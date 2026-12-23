@@ -14,7 +14,7 @@ on:
         default: 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   analyze:
@@ -29,35 +29,42 @@ jobs:
           URL: ${{ inputs.xapk_url || 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest' }}
         run: |
           set -euo pipefail
-          mkdir -p ffvn/work ffvn/report
+          mkdir -p ffvn/work
           UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36"
           curl -fL --retry 3 --retry-delay 3 -A "$UA" -o ffvn/work/ffvn.xapk "$URL"
           ls -lh ffvn/work/ffvn.xapk
           file ffvn/work/ffvn.xapk
-          python3 - <<'PY'
-          import zipfile
-          p = 'ffvn/work/ffvn.xapk'
-          print('zip?', zipfile.is_zipfile(p))
-          if not zipfile.is_zipfile(p):
-              print(open(p, 'rb').read(1500))
-          PY
 
       - name: Check analyzer syntax
         run: python3 -m py_compile tools/ffvn_analyze.py
 
       - name: Analyze XAPK
-        run: python3 tools/ffvn_analyze.py ffvn/work/ffvn.xapk ffvn/report
+        run: python3 tools/ffvn_analyze.py ffvn/work/ffvn.xapk ffvn-report
 
       - name: Show report
         run: |
-          cat ffvn/report/ffvn-xapk-analysis.md
-          ls -lh ffvn/report
+          cat ffvn-report/ffvn-xapk-analysis.md
+          ls -lh ffvn-report
+
+      - name: Commit report
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ffvn-report
+          if git diff --cached --quiet; then
+            echo "No report changes"
+            exit 0
+          fi
+          git commit -m "Add FF VN XAPK analysis report"
+          git pull --rebase origin main || true
+          git push
 
       - name: Upload analysis
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ffvn-xapk-analysis
-          path: ffvn/report
+          path: ffvn-report
           if-no-files-found: warn
           retention-days: 14

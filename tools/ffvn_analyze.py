@@ -1,32 +1,31 @@
 #!/usr/bin/env python3
-"""Phân tích XAPK Free Fire VN để làm AimLab (không sửa, không chạy game).
-
-Đọc XAPK (zip các APK split), liệt kê file, trích strings từ
-global-metadata.dat / libil2cpp.so / asset text, tìm các từ khóa về aim,
-sensitivity, movement, weapon switch, animation, nhân vật.
+"""Phân tích XAPK Free Fire VN để làm AimLab (tĩnh, không sửa, không chạy game).
 
 Dùng: python3 tools/ffvn_analyze.py <xapk> <report_dir>
+
+Kết quả gọn: report_dir/ffvn-xapk-analysis.md (tóm tắt + trích từ khóa),
+report_dir/apk-files.txt, report_dir/apk-entries.txt, report_dir/assets-tree.txt,
+report_dir/keywords-<blob>.txt. Các file giải nén tạm bị xóa trước khi xong.
 """
 import json
 import re
+import shutil
 import sys
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 KEYWORDS = {
     "aim": re.compile(
-        r"aim(?:_|-|\b)|aiming|aimassist|aim_assist|aimprecision|aim_precision|precision",
-        re.I,
+        r"aim(?:_|-|\b)|aiming|aimassist|aim_assist|aimprecision|aim_precision|precision", re.I
     ),
     "sensitivity": re.compile(r"sensitiv", re.I),
     "headshot": re.compile(r"head[_ ]?shot", re.I),
     "movement": re.compile(
-        r"movement|\bjump\b|\bcrouch\b|\bslide\b|\bsprint\b|\bstrafe\b|camera|free[ _]?look",
-        re.I,
+        r"movement|\bjump\b|\bcrouch\b|\bslide\b|\bsprint\b|\bstrafe\b|camera|free[ _]?look", re.I
     ),
     "switch_reload": re.compile(
-        r"weapon[_ ]?switch|quick[_ ]?switch|auto[_ ]?switch|reload|\bswap\b|fire[_ ]?button",
-        re.I,
+        r"weapon[_ ]?switch|quick[_ ]?switch|auto[_ ]?switch|reload|\bswap\b|fire[_ ]?button", re.I
     ),
     "animation": re.compile(r"animat(?:ion|or|orcontroller)", re.I),
     "weapons": re.compile(
@@ -36,15 +35,16 @@ KEYWORDS = {
     "characters": re.compile(r"\bcharacter\b|\bskill\b|\bhero\b|\bability\b", re.I),
 }
 
-TEXT_EXT = {
-    ".json", ".xml", ".txt", ".cfg", ".ini", ".bytes", ".csv", ".yaml", ".yml",
-    ".html", ".strings", ".plist",
-}
+TEXT_EXT = {".json", ".xml", ".txt", ".cfg", ".ini", ".bytes", ".csv", ".yaml", ".yml", ".strings", ".plist"}
+BLOB_NAMES = ("global-metadata.dat", "libil2cpp.so", "globalgamemanagers", "level0",
+              "resources.assets", "sharedassets0.assets")
 
 CHUNK = 8 * 1024 * 1024
 OVERLAP = 64 * 1024
-PRINTABLE = re.compile(rb"[\x20-\x7e]{6,400}")
-MAX_PER_KW = 80
+PRINTABLE = re.compile(rb"[\x20-\x7e]{6,300}")
+MAX_PER_KW = 60
+MAX_TEXT_SCAN = 2 * 1024 * 1024   # MB text asset đọc hết
+MAX_TEXT_HITS = 40                # dòng mỗi keyword gộp từ text asset
 
 
 def strings_in(data):
@@ -52,100 +52,84 @@ def strings_in(data):
         yield m.group(0).decode("ascii", "replace")
 
 
-def scan_path(path, notes, limit_mb=160):
-    """Quét strings trong file (đọc theo chunk) và ghi các dòng khớp từ khóa."""
+def scan_file(path, limit_mb=150):
     hits = {k: [] for k in KEYWORDS}
     size = path.stat().st_size
     max_bytes = min(size, limit_mb * 1024 * 1024)
-    try:
-        with path.open("rb") as f:
-            read = 0
-            tail = b""
-            while read < max_bytes:
-                block = f.read(min(CHUNK, max_bytes - read))
-                if not block:
-                    break
-                read += len(block)
-                buf = tail + block
-                for s in strings_in(buf):
-                    for kw, rx in KEYWORDS.items():
-                        if len(hits[kw]) < MAX_PER_KW and rx.search(s):
-                            hits[kw].append(s)
-                tail = block[-OVERLAP:]
-    except Exception as e:  # noqa: BLE001
-        notes.append(f"{path.name}: lỗi đọc {e}")
-        return hits
-    notes.append(
-        f"{path.name}: {size / 1048576:.1f} MB, quét {max_bytes / 1048576:.1f} MB, "
-        + ", ".join(f"{k}={len(v)}" for k, v in hits.items() if v)
-    )
-    return hits
-
-
-def write_hits(out_dir, name, hits):
-    lines = []
-    for kw, values in hits.items():
-        if not values:
-            continue
-        lines.append(f"## {kw} ({len(values)})")
-        lines.extend(f"- {v}" for v in values)
-        lines.append("")
-    if lines:
-        (out_dir / f"keywords-{name}.txt").write_text("\n".join(lines), encoding="utf-8")
-    return sum(len(v) for v in hits.values())
+    seen = {k: set() for k in KEYWORDS}
+    with path.open("rb") as f:
+        read = 0
+        tail = b""
+        while read < max_bytes:
+            block = f.read(min(CHUNK, max_bytes - read))
+            if not block:
+                break
+            read += len(block)
+            buf = tail + block
+            for s in strings_in(buf):
+                for kw, rx in KEYWORDS.items():
+                    if len(hits[kw]) >= MAX_PER_KW or s in seen[kw]:
+                        continue
+                    if rx.search(s):
+                        seen[kw].add(s)
+                        hits[kw].append(s)
+            tail = block[-OVERLAP:]
+    return hits, size, max_bytes
 
 
 def main():
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     xapk = Path(sys.argv[1])
-    out = Path(sys.argv[2])
-    out.mkdir(parents=True, exist_ok=True)
+    out = Path(sys.argv[2]).resolve()
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    work = out / "_work"
+    work.mkdir()
 
-    notes = []
-    summary = []
     if not zipfile.is_zipfile(xapk):
-        raise SystemExit(f"{xapk} không phải file zip/XAPK ({xapk.stat().st_size} bytes)")
+        raise SystemExit(f"{xapk} không phải zip/XAPK")
 
+    summary = []
+    manifest_text = ""
     with zipfile.ZipFile(xapk) as z:
         names = z.namelist()
-        (out / "xapk-files.txt").write_text("\n".join(names), encoding="utf-8")
-        summary.append(f"XAPK có {len(names)} entry, {xapk.stat().st_size / 1048576:.1f} MB")
+        summary.append(f"XAPK: {len(names)} entry, {xapk.stat().st_size / 1048576:.1f} MB")
         for n in names:
             if n.lower().endswith("manifest.json"):
                 raw = z.read(n)
-                (out / "xapk-manifest.json").write_bytes(raw)
                 try:
-                    manifest = json.loads(raw.decode("utf-8"))
-                    summary.append("XAPK manifest: " + json.dumps(manifest, ensure_ascii=False)[:4000])
-                except Exception as e:  # noqa: BLE001
-                    summary.append(f"manifest.json không parse được: {e}")
-        z.extractall(out / "xapk")
-    summary.append("")
+                    manifest_text = json.dumps(json.loads(raw.decode("utf-8")), ensure_ascii=False, indent=1)
+                except Exception:  # noqa: BLE001
+                    manifest_text = raw.decode("utf-8", "replace")
+        z.extractall(work / "xapk")
+    if manifest_text:
+        (out / "xapk-manifest.txt").write_text(manifest_text, encoding="utf-8")
+        summary.append("manifest.json: xem xapk-manifest.txt")
 
-    apk_files = sorted((out / "xapk").rglob("*.apk"))
-    summary.append(f"Tìm thấy {len(apk_files)} APK: " + ", ".join(p.name for p in apk_files))
+    apk_files = sorted((work / "xapk").rglob("*.apk"))
+    summary.append(f"APK: {len(apk_files)} file")
     with (out / "apk-files.txt").open("w", encoding="utf-8") as fh:
         for p in apk_files:
-            fh.write(f"{p.relative_to(out)}  {p.stat().st_size / 1048576:.1f} MB\n")
-    summary.append("")
+            fh.write(f"{p.relative_to(work / 'xapk')}  {p.stat().st_size / 1048576:.1f} MB\n")
 
-    blob_names = ("global-metadata.dat", "libil2cpp.so", "globalgamemanagers",
-                  "level0", "resources.assets", "sharedassets0.assets")
-    text_files = []
+    blob_paths = []
+    text_paths = []
+    asset_dirs = Counter()
     for apk in apk_files:
-        try:
-            with zipfile.ZipFile(apk) as az:
-                entries = az.infolist()
-                (out / f"apk-entries-{apk.stem}.txt").write_text(
-                    "\n".join(f"{e.filename}  {e.file_size}" for e in entries),
-                    encoding="utf-8",
-                )
+        with zipfile.ZipFile(apk) as az:
+            entries = az.infolist()
+            with (out / f"apk-entries-{apk.stem}.txt").open("w", encoding="utf-8") as fh:
                 for e in entries:
+                    fh.write(f"{e.filename}  {e.file_size}\n")
                     low = e.filename.lower()
-                    if any(b in low for b in blob_names):
-                        summary.append(f"{apk.name}: {e.filename} ({e.file_size / 1048576:.1f} MB)")
-                        dest = out / "blobs" / e.filename.replace("/", "__")
+                    if low.startswith("assets/"):
+                        parts = e.filename.split("/")
+                        if len(parts) >= 2:
+                            asset_dirs["/".join(parts[:2])] += 1
+                    if any(b in low for b in BLOB_NAMES) and e.file_size > 0:
+                        dest = work / "blobs" / e.filename.replace("/", "__")
                         dest.parent.mkdir(exist_ok=True)
                         with az.open(e) as src, dest.open("wb") as dst:
                             while True:
@@ -153,50 +137,73 @@ def main():
                                 if not b:
                                     break
                                 dst.write(b)
-                    elif Path(low).suffix in TEXT_EXT and e.file_size < 2 * 1024 * 1024:
-                        dest = out / "text" / e.filename.replace("/", "__")
+                        blob_paths.append(dest)
+                    elif low.startswith("assets/") and Path(low).suffix in TEXT_EXT \
+                            and 0 < e.file_size < 512 * 1024 and len(text_paths) < 400:
+                        dest = work / "text" / e.filename.replace("/", "__")
                         dest.parent.mkdir(exist_ok=True)
                         dest.write_bytes(az.read(e))
-                        text_files.append(dest)
-        except Exception as e:  # noqa: BLE001
-            notes.append(f"{apk.name}: lỗi mở APK {e}")
+                        text_paths.append(dest)
 
+    (out / "assets-tree.txt").write_text(
+        "\n".join(f"{k}  {v}" for k, v in asset_dirs.most_common()), encoding="utf-8"
+    )
+    summary.append(f"Blob: {len(blob_paths)} file; text asset trong assets/: {len(text_paths)} file")
     summary.append("")
-    summary.append(f"Text asset đã trích: {len(text_files)}")
 
-    all_hits = {}
-    for p in sorted((out / "blobs").glob("*")) if (out / "blobs").exists() else []:
-        hits = scan_path(p, notes)
-        all_hits[p.name] = hits
-        write_hits(out, p.name, hits)
-    for p in text_files:
+    for p in blob_paths:
+        try:
+            hits, size, scanned = scan_file(p)
+            n = sum(len(v) for v in hits.values())
+            summary.append(f"- {p.name}: {size / 1048576:.1f} MB, quét {scanned / 1048576:.1f} MB, {n} dòng khớp")
+            if n:
+                lines = []
+                for kw, vals in hits.items():
+                    if vals:
+                        lines.append(f"## {kw} ({len(vals)})")
+                        lines.extend(f"- {v}" for v in vals)
+                        lines.append("")
+                (out / f"keywords-{p.name}.txt").write_text("\n".join(lines), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            summary.append(f"- {p.name}: lỗi {e}")
+
+    text_hits = {k: [] for k in KEYWORDS}
+    text_sources = []
+    for p in text_paths:
         try:
             data = p.read_bytes()
-            hits = {k: [] for k in KEYWORDS}
+            if len(data) > MAX_TEXT_SCAN:
+                data = data[:MAX_TEXT_SCAN]
             for s in strings_in(data):
                 for kw, rx in KEYWORDS.items():
-                    if len(hits[kw]) < MAX_PER_KW and rx.search(s):
-                        hits[kw].append(s)
-            if any(hits.values()):
-                all_hits[p.name] = hits
-                write_hits(out, p.name, hits)
-        except Exception as e:  # noqa: BLE001
-            notes.append(f"{p.name}: lỗi đọc {e}")
+                    if len(text_hits[kw]) < MAX_TEXT_HITS and rx.search(s):
+                        text_hits[kw].append(f"{p.name}: {s}")
+                        text_sources.append(p.name)
+        except Exception:  # noqa: BLE001
+            pass
+    if any(text_hits.values()):
+        lines = []
+        for kw, vals in text_hits.items():
+            if vals:
+                lines.append(f"## {kw} ({len(vals)})")
+                lines.extend(f"- {v}" for v in vals)
+                lines.append("")
+        (out / "keywords-text-assets.txt").write_text("\n".join(lines), encoding="utf-8")
+    summary.append(f"Text asset có từ khóa: {len(set(text_sources))} file")
+    summary.append("")
 
     (out / "ffvn-xapk-analysis.md").write_text(
         "# Phân tích XAPK Free Fire VN\n\n"
         + "\n".join(summary)
-        + "\n\n## Ghi chú quét\n\n"
-        + "\n".join(f"- {n}" for n in notes)
-        + "\n\n## Giới hạn\n\n"
-        + "- Chỉ phân tích tĩnh: tên class/field/asset/string; không chạy game, "
-          "không suy ra thông số cơ học khi chưa kiểm chứng trong Training Ground.\n"
-        + "- Không copy asset gốc: nhân vật sẽ tẩy trắng (silhouette trắng) khi dựng AimLab; "
-          "animation giữ nguyên vì cần cho aim.\n",
+        + "\n## Giới hạn\n\n"
+        + "- Phân tích tĩnh: tên class/field/asset/string; chưa chạy game, chưa kết luận thông số cơ học.\n"
+        + "- Không copy asset gốc: nhân vật tẩy trắng (silhouette trắng); animation giữ để aim.\n",
         encoding="utf-8",
     )
+
+    shutil.rmtree(work, ignore_errors=True)
     print("\n".join(summary))
-    print("Xong:", out / "ffvn-xapk-analysis.md")
+    print("Report:", out / "ffvn-xapk-analysis.md")
 
 
 if __name__ == "__main__":
