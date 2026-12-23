@@ -39,6 +39,32 @@ TEXT_EXT = {".json", ".xml", ".txt", ".cfg", ".ini", ".bytes", ".csv", ".yaml", 
 BLOB_NAMES = ("global-metadata.dat", "libil2cpp.so", "globalgamemanagers", "level0",
               "resources.assets", "sharedassets0.assets")
 
+DEEP_KEYWORDS = {
+    "recoil_spread": re.compile(
+        r"recoil|spread|bloom|accuracy|accurate|dispersion|scatter|bullet[_ ]?spread", re.I
+    ),
+    "hitbox_damage": re.compile(
+        r"hit[_ ]?box|hurt[_ ]?box|\bbone\b|collider|damage[_ ]?ratio|head[_ ]?damage|limb|armor|helmet",
+        re.I,
+    ),
+    "move": re.compile(
+        r"\bjump\b|\bcrouch\b|prone|crawl|\bslide\b|\bsprint\b|\bdash\b|move[_ ]?speed|velocity|accel|stamina",
+        re.I,
+    ),
+    "fire_time": re.compile(
+        r"fire[_ ]?interval|fire[_ ]?rate|burst|auto[_ ]?fire|shoot[_ ]?interval|fire[_ ]?time|"
+        r"reload[_ ]?time|switch[_ ]?time|equip[_ ]?time", re.I
+    ),
+    "aim_lock": re.compile(
+        r"aim[_ ]?assist|aux[_ ]?aim|lock[_ ]?time|snap|absorb|magnet", re.I
+    ),
+    "fpp_fov": re.compile(r"\bfpp\b|first[_ ]?person|\btpp\b|third[_ ]?person|\bfov\b", re.I),
+    "weapon_cfg": re.compile(
+        r"weapon[_ ]?(table|config|data)|gun[_ ]?config|attach|scope|sight", re.I
+    ),
+    "ballistics": re.compile(r"gravity|bullet[_ ]?speed|trajectory|ballistic|penetrat", re.I),
+}
+
 CHUNK = 8 * 1024 * 1024
 OVERLAP = 64 * 1024
 PRINTABLE = re.compile(rb"[\x20-\x7e]{6,300}")
@@ -52,11 +78,12 @@ def strings_in(data):
         yield m.group(0).decode("ascii", "replace")
 
 
-def scan_file(path, limit_mb=150):
-    hits = {k: [] for k in KEYWORDS}
+def scan_file(path, keywords=None, max_per_kw=MAX_PER_KW, limit_mb=150):
+    keywords = keywords or KEYWORDS
+    hits = {k: [] for k in keywords}
     size = path.stat().st_size
     max_bytes = min(size, limit_mb * 1024 * 1024)
-    seen = {k: set() for k in KEYWORDS}
+    seen = {k: set() for k in keywords}
     with path.open("rb") as f:
         read = 0
         tail = b""
@@ -67,8 +94,8 @@ def scan_file(path, limit_mb=150):
             read += len(block)
             buf = tail + block
             for s in strings_in(buf):
-                for kw, rx in KEYWORDS.items():
-                    if len(hits[kw]) >= MAX_PER_KW or s in seen[kw]:
+                for kw, rx in keywords.items():
+                    if len(hits[kw]) >= max_per_kw or s in seen[kw]:
                         continue
                     if rx.search(s):
                         seen[kw].add(s)
@@ -164,6 +191,18 @@ def main():
                         lines.extend(f"- {v}" for v in vals)
                         lines.append("")
                 (out / f"keywords-{p.name}.txt").write_text("\n".join(lines), encoding="utf-8")
+            if ("global-metadata" in p.name or "globalgamemanagers" in p.name or "libil2cpp" in p.name):
+                deep, _, _ = scan_file(p, DEEP_KEYWORDS, max_per_kw=120)
+                dn = sum(len(v) for v in deep.values())
+                summary.append(f"  deep {p.name}: {dn} dòng khớp")
+                if dn:
+                    lines = []
+                    for kw, vals in deep.items():
+                        if vals:
+                            lines.append(f"## {kw} ({len(vals)})")
+                            lines.extend(f"- {v}" for v in vals)
+                            lines.append("")
+                    (out / f"keywords-deep-{p.name}.txt").write_text("\n".join(lines), encoding="utf-8")
         except Exception as e:  # noqa: BLE001
             summary.append(f"- {p.name}: lỗi {e}")
 
