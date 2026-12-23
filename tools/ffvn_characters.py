@@ -8,6 +8,7 @@ Dùng: python3 tools/ffvn_characters.py <xapk> <report_dir>
 - Tìm các tên liên quan nhân vật/animation, xuất texture PNG (nếu có) và danh sách AnimationClip.
 """
 import re
+import shutil
 import sys
 import zipfile
 from collections import Counter
@@ -61,6 +62,7 @@ def main():
         import UnityPy  # noqa: PLC0415
         from PIL import Image  # noqa: F401, PLC0415
     except Exception as e:  # noqa: BLE001
+        shutil.rmtree(work, ignore_errors=True)
         (out / "characters-report.md").write_text(
             "# Trích nhân vật Free Fire VN\n\nKhông import được UnityPy/PIL: " + str(e) + "\n",
             encoding="utf-8",
@@ -139,6 +141,7 @@ def main():
         "- Dùng cho AimLab: nhân vật gốc chỉ để tham chiếu; khi dựng sẽ tẩy trắng (silhouette trắng), animation giữ nguyên.",
     ]
     (out / "characters-report.md").write_text("\n".join(report), encoding="utf-8")
+    shutil.rmtree(work, ignore_errors=True)
     print("\n".join(report[:14]))
     print("Report:", out / "characters-report.md")
 
