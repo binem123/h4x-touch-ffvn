@@ -1,0 +1,100 @@
+name: Build h4x_v1 20X files
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'h4x-v1/**'
+      - '.github/workflows/h4x-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-h4x-v1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate h4x_v1 root certificate
+        run: |
+          mkdir -p out
+          openssl req -x509 -newkey rsa:4096 -sha512 -days 18250 -nodes \
+            -keyout out/h4x_v1.key -out out/h4x_v1.crt \
+            -subj "/C=VN/O=h4x_v1/OU=h4x_v1/CN=h4x_v1 Root CA" \
+            -addext "basicConstraints=critical,CA:TRUE" \
+            -addext "keyUsage=critical,digitalSignature,keyCertSign,cRLSign" \
+            -addext "subjectKeyIdentifier=hash" \
+            -addext "authorityKeyIdentifier=keyid:always"
+          openssl x509 -in out/h4x_v1.crt -outform DER -out out/h4x_v1.der
+          openssl x509 -in out/h4x_v1.crt -noout -subject -issuer -dates -fingerprint -sha256 > out/h4x_v1_cert_info.txt
+          openssl verify -CAfile out/h4x_v1.crt out/h4x_v1.crt
+          rm out/h4x_v1.key
+          cat out/h4x_v1_cert_info.txt
+
+      - name: Generate upgraded h4x_v1 files
+        run: |
+          set +e
+          python3 h4x-v1/gen/generate.py > gen.log 2>&1
+          code=$?
+          cat gen.log
+          if [ "$code" -ne 0 ]; then
+            cp gen.log h4x_v1_error.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add h4x_v1_error.txt
+            git commit -m "Log h4x_v1 generator error" || true
+            git pull --rebase || true
+            git push || true
+            exit "$code"
+          fi
+          exit 0
+
+      - name: Show outputs
+        run: |
+          ls -lh out/
+          cat out/h4x_v1_INFO.txt
+          test -s out/h4x_v1.crt
+          test -s out/h4x_v1.mobileconfig
+          test -s out/h4x_v1.accessibilityPunctuationGroup
+          test -s out/h4x_v1.voicecontrolcommands
+
+      - name: Create h4x_v1 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: h4x_v1
+          name: h4x_v1 — 20X Edition
+          body: |
+            **h4x_v1 — 20X Edition**
+
+            4 file mới, không còn chữ China/DPI/Oreki — chỉ có **h4x_v1**:
+            - `h4x_v1.crt` — chứng chỉ gốc h4x_v1 Root CA (RSA 4096, SHA-512)
+            - `h4x_v1.mobileconfig` — profile 20x: 5.060 preference key (Switch + Free Fire VN + Touch 20X), chứng chỉ mới, Zalo 0395 390 596
+            - `h4x_v1.accessibilityPunctuationGroup` — 2.880 entry dấu câu (20x)
+            - `h4x_v1.voicecontrolcommands` — 560 lệnh Voice Control (20x)
+            - `h4x_v1_INFO.txt` — thông số, SHA-256 và hướng dẫn cài
+          prerelease: false
+          files: |
+            out/h4x_v1.crt
+            out/h4x_v1.mobileconfig
+            out/h4x_v1.accessibilityPunctuationGroup
+            out/h4x_v1.voicecontrolcommands
+            out/h4x_v1_INFO.txt
+
+      - name: Upload h4x_v1 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: h4x_v1_20x_files
+          path: |
+            out/h4x_v1.crt
+            out/h4x_v1.mobileconfig
+            out/h4x_v1.accessibilityPunctuationGroup
+            out/h4x_v1.voicecontrolcommands
+            out/h4x_v1_INFO.txt

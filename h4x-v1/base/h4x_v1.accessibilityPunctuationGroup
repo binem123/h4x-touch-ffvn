@@ -1,0 +1,1016 @@
+{
+  "entries": [
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.AccessibilityShortcutEnabled = true",
+      "punctuation": "AccessibilityShortcutLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.AssistiveTouchEnabled = false",
+      "punctuation": "AssistiveTouchLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.BoldTextEnabled = false",
+      "punctuation": "BoldTextLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.ButtonShapesEnabled = false",
+      "punctuation": "ButtonShapesLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.DifferentiateWithoutColorEnabled = false",
+      "punctuation": "ColorSenseLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.FullKeyboardAccessEnabled = false",
+      "punctuation": "FullKeyboardLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.GrayscaleEnabled = false",
+      "punctuation": "GrayscaleLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.HoverTextEnabled = false",
+      "punctuation": "HoverTextLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.IncreaseContrastEnabled = true",
+      "punctuation": "ContrastLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.InvertColorsEnabled = false",
+      "punctuation": "InvertColorsLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.MonoAudioEnabled = false",
+      "punctuation": "MonoAudioLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.OnOffLabelsEnabled = true",
+      "punctuation": "ToggleLabelsLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.ReduceMotionEnabled = true",
+      "punctuation": "MotionLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.ReduceTransparencyEnabled = true",
+      "punctuation": "TransparencyLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SmartInvertColorsEnabled = false",
+      "punctuation": "SmartInvertLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SoundDetectionEnabled = false",
+      "punctuation": "SoundDetectionLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SpeakAutoUnlockEnabled = false",
+      "punctuation": "SpeakUnlockLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SpeakScreenEnabled = false",
+      "punctuation": "ScreenSpeakLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SpeakSelectionEnabled = false",
+      "punctuation": "SelectionSpeakLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.SwitchControlEnabled = false",
+      "punctuation": "SwitchControlLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.TouchAccommodationsEnabled = true",
+      "punctuation": "TouchAccommodationLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.VoiceControlEnabled = true",
+      "punctuation": "VoiceControlLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.VoiceOverTouchEnabled = false",
+      "punctuation": "VoiceOverTouchLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.ZoomTouchEnabled = false",
+      "punctuation": "ZoomTouchLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.UIKit.UIAnimationDragCoefficient = 0.7",
+      "punctuation": "DragCoefficientLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.UIKit.UIKeyboardAnimationDragCoefficient = 0.7",
+      "punctuation": "KeyboardDragLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.UIKit.UIPercentDrivenInteractiveTransitionEnabled = true",
+      "punctuation": "PercentTransitionLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBAppSwitcherBlurEnabled = false",
+      "punctuation": "SwitcherBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBControlCenterBlurEnabled = false",
+      "punctuation": "ControlBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBCoverSheetBlurEnabled = false",
+      "punctuation": "CoverBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBDashBoardBlurEnabled = false",
+      "punctuation": "DashBoardBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBDockBlurEnabled = false",
+      "punctuation": "DockBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBDockIconExpansionEnabled = true",
+      "punctuation": "DockExpandLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBDockIconGlassEnabled = false",
+      "punctuation": "DockGlassLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBDontDelayTouch = true",
+      "punctuation": "TouchFlowLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBFolderBlurEnabled = false",
+      "punctuation": "FolderBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBHomeGestureEnabled = true",
+      "punctuation": "HomeGestureLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBHomeScreenBlurEnabled = false",
+      "punctuation": "HomeBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBIconBadgeAnimationEnabled = false",
+      "punctuation": "BadgeAnimLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBIconFadeEnabled = true",
+      "punctuation": "IconFadeLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBIconLaunchAnimationEnabled = true",
+      "punctuation": "LaunchAnimLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBIconParallax = false",
+      "punctuation": "ParallelIconLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBLaunchTransitionDuration = 0.25",
+      "punctuation": "LaunchTimeLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBNotificationCenterBlurEnabled = false",
+      "punctuation": "NotifyBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBPagedShowPageDots = true",
+      "punctuation": "PageDotsLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBShowDockInApp = true",
+      "punctuation": "InAppDockLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBSpotlightBlurEnabled = false",
+      "punctuation": "SpotlightBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SBWallpaperParallaxEnabled = false",
+      "punctuation": "WallpaperLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.AllowPopups = false",
+      "punctuation": "PopupLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.AutoFillPasswords = true",
+      "punctuation": "AutoFillLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.BlockPopups = true",
+      "punctuation": "PopBlockLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.JavaScriptEnabled = true",
+      "punctuation": "ScriptLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.OpenNewTabsInBackground = false",
+      "punctuation": "TabLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.PreloadTopHit = true",
+      "punctuation": "TopHitLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.PrivateBrowsingEnabled = true",
+      "punctuation": "PrivateLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.SavePasswordsEnabled = false",
+      "punctuation": "SavePassLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.SearchPrediction = true",
+      "punctuation": "PredictLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.UniversalSearchEnabled = true",
+      "punctuation": "UniSearchLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.WarnAboutFraudulentWebsites = true",
+      "punctuation": "FraudWarnLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Safari.WebKitJavaScriptEnabled = true",
+      "punctuation": "WebKitScriptLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilesafari.CrossSiteTrackingPreventionEnabled = true",
+      "punctuation": "CrossTrackLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilesafari.DoNotTrackEnabled = true",
+      "punctuation": "DoNotTrackLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilesafari.FingerprintProtectionEnabled = true",
+      "punctuation": "PrintGuardLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.AppStore.AutoDownloadAppUpdates = false",
+      "punctuation": "UpdateAutoLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.AppStore.AutoDownloadApps = false",
+      "punctuation": "AutoAppLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.AppStore.AutomaticDownloadsEnabled = false",
+      "punctuation": "AutoDownloadLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.AppStore.InstallAutomaticUpdates = false",
+      "punctuation": "AutoInstallLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.AppStore.RequirePassword = true",
+      "punctuation": "PassRequireLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilemail.AskBeforeDeleting = false",
+      "punctuation": "DeleteAskLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilemail.LoadRemoteImages = false",
+      "punctuation": "RemoteImageLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilemail.PrivacyProtectionMailEnabled = true",
+      "punctuation": "MailPrivacyLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mobilemail.ThreadingEnabled = true",
+      "punctuation": "MailThreadLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.AutoBrightnessEnabled = true",
+      "punctuation": "AutoBrightLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.BatteryPercentageAlwaysEnabled = true",
+      "punctuation": "BattAlwaysLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.BatteryPercentageEnabled = true",
+      "punctuation": "BattPercentLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.BatterySaverEnabled = true",
+      "punctuation": "BattSaverLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.LowPowerModeEnabled = true",
+      "punctuation": "LowPowerLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.BackgroundAppRefreshEnabled = true",
+      "punctuation": "BgRefreshLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.CPUThrottleReduction = 0.6",
+      "punctuation": "CPUThrottleLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.DynamicPowerManagementEnabled = true",
+      "punctuation": "DynPowerLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.IdleSleepDelay = 300",
+      "punctuation": "IdleSleepLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.LowBatteryThreshold = 20",
+      "punctuation": "LowBattLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.ProcessPriorityBoost = true",
+      "punctuation": "ProcBoostLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.powerd.ThermalAggressiveThrottling = false",
+      "punctuation": "AggroThermLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.BatteryHealthMonitoringEnabled = true",
+      "punctuation": "BattHealthLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.BatteryTemperatureLimit = 40",
+      "punctuation": "TempLimitLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.ChargingOptimizationEnabled = true",
+      "punctuation": "ChargeOptLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.CoreBoostEnabled = true",
+      "punctuation": "CoreBoostLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.CPUFrequencyBoost = true",
+      "punctuation": "CPUBoostLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.GPUFrequencyBoost = true",
+      "punctuation": "GPUBoostLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.OptimizedBatteryChargingEnabled = true",
+      "punctuation": "FastChargeLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.SustainedPerformanceEnabled = true",
+      "punctuation": "SustainLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.ThermalMitigationEnabled = true",
+      "punctuation": "ThermalLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.ThermalPressureLevel = 0",
+      "punctuation": "PressureLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.ThermalTrapEnabled = false",
+      "punctuation": "TrapLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.thermalmonitord.ThermalWarningEnabled = false",
+      "punctuation": "WarnLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.AutoMixEnabled = true",
+      "punctuation": "AutoMixLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.DolbyAtmosEnabled = true",
+      "punctuation": "DolbyAtmosLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.HighQualityAudioEnabled = true",
+      "punctuation": "HQAudioLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.LosslessAudioEnabled = true",
+      "punctuation": "LosslessLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.SoundCheckEnabled = false",
+      "punctuation": "SoundCheckLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Music.SpatialAudioEnabled = true",
+      "punctuation": "SpatialAudioLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.AutoHDREnabled = true",
+      "punctuation": "AutoHDLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.GridEnabled = true",
+      "punctuation": "GridLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.LensCorrectionEnabled = true",
+      "punctuation": "LensFixLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.LevelEnabled = true",
+      "punctuation": "LevelLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.LivePhotoAutoEnabled = false",
+      "punctuation": "LiveAutoLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.MirrorFrontCamera = false",
+      "punctuation": "MirrorFrontLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.QRCodeDetectionEnabled = true",
+      "punctuation": "QRLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Camera.QuickTakeEnabled = true",
+      "punctuation": "QuickTakeLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Photos.AutomaticPlaybackEnabled = false",
+      "punctuation": "AutoPlayLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Photos.AutoplayVideoEnabled = false",
+      "punctuation": "AutoVideoLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Photos.LivePhotoLoopEnabled = false",
+      "punctuation": "LiveLoopLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Photos.MemoriesEnabled = false",
+      "punctuation": "MemoryLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Photos.SharedAlbumsEnabled = true",
+      "punctuation": "SharedAlbumLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mediaremote.HapticFeedbackEnabled = true",
+      "punctuation": "HapticFeedbackLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.mediaremote.NowPlayingBlurEnabled = false",
+      "punctuation": "NowPlayingBlurLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.KeyboardHapticsEnabled = true",
+      "punctuation": "KeyHapticLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.RingHapticsEnabled = true",
+      "punctuation": "RingHapticLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.springboard.SystemHapticsEnabled = true",
+      "punctuation": "SysHapticLock",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "com.apple.Accessibility.accessibilitypun = true",
+      "punctuation": "h4x_v1 • Accessibility Pun",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "ads_sensitivity=0.95 aim_acceleration=0.99 aim_assist_level=10 aim_elasticity=0.998 aim_snap_precision=0.995 aim_snap_threshold=0.007 anti_stutter_enabled=true app_bundle_id=com.dts.freefire cpu_throttle_reduction=0.62 fps_boost=true fps_limit=90 general_sensitivity=1.1 gpu_priority=performance headshot_bias=0.99 recoil_neutralizer=0.72 render_smoothing=0.9 scope_sensitivity=1.1 scope_snap_assist=precision:ultra spray_tracking_control=aggressive thermal_management=optimized",
+      "punctuation": "h4x_v1 • Free Fire Core 🔥",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1014_aimassist=0.995 m1014_headshot_bias=0.99 m1014_recoil=0.75 m1014_spread=2.7",
+      "punctuation": "h4x_v1 • Free Fire • M1014",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1887_aimassist=0.998 m1887_headshot_bias=0.995 m1887_kickback_reduction=0.998 m1887_recoil=0.85 m1887_recoil_damping=0.08 m1887_shot_sync_correction=aggressive m1887_spread=2.9 m1887_spread_balancer=0.998",
+      "punctuation": "h4x_v1 • Free Fire • M1887",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1887x_aimassist=0.998 m1887x_headshot_bias=0.995 m1887x_recoil=0.85 m1887x_spread=2.9",
+      "punctuation": "h4x_v1 • Free Fire • M1887x",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m590_aimassist=0.99 m590_headshot_bias=0.98 m590_recoil=0.8 m590_spread=2.8",
+      "punctuation": "h4x_v1 • Free Fire • M590",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "mag7_aimassist=0.99 mag7_headshot_bias=0.98 mag7_recoil=0.85 mag7_spread=3",
+      "punctuation": "h4x_v1 • Free Fire • MAG7",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "mp40_headshot_bias=0.97 mp40_horizontal_control=0.015 mp40_kickback_reduction=0.998 mp40_recoil_damping=0.08 mp40_spray_predict=aggressive mp40_vertical_limiter=0.04",
+      "punctuation": "h4x_v1 • Free Fire • MP40",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "scaj_aimassist=0.99 scaj_headshot_bias=0.98 scaj_recoil=0.8 scaj_spread=3",
+      "punctuation": "h4x_v1 • Free Fire • SCAJ",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "spas12_aimassist=0.99 spas12_headshot_bias=0.98 spas12_recoil=0.75 spas12_spread=3.2",
+      "punctuation": "h4x_v1 • Free Fire • SPAS12",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "trogon_aimassist=0.99 trogon_headshot_bias=0.98 trogon_recoil=0.85 trogon_spread=3.2",
+      "punctuation": "h4x_v1 • Free Fire • Trogon",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "ump_headshot_bias=0.97 ump_horizontal_control=0.01 ump_kickback_reduction=0.998 ump_recoil_damping=0.08 ump_spray_predict=aggressive ump_vertical_limiter=0.05",
+      "punctuation": "h4x_v1 • Free Fire • UMP",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "ads_sensitivity=1.1 anti_stutter_enabled=true cpu_throttle_reduction=0.6 fps_boost=true fps_limit=120 general_sensitivity=1.2 gpu_priority=performance render_smoothing=0.92 scope_sensitivity=1.2 thermal_management=optimized",
+      "punctuation": "h4x_v1 • Free Fire VN Core 🔥",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1014_aimassist=0.999 m1014_headshot_bias=0.995 m1014_recoil=0.7 m1014_spread=2.6",
+      "punctuation": "h4x_v1 • Free Fire VN • M1014",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1887_aimassist=0.9995 m1887_headshot_bias=0.998 m1887_kickback_reduction=0.9995 m1887_recoil=0.8 m1887_recoil_damping=0.08 m1887_shot_sync_correction=aggressive m1887_spread=2.8 m1887_spread_balancer=0.9995",
+      "punctuation": "h4x_v1 • Free Fire VN • M1887",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m1887x_aimassist=0.9995 m1887x_headshot_bias=0.998 m1887x_recoil=0.8 m1887x_spread=2.8",
+      "punctuation": "h4x_v1 • Free Fire VN • M1887x",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "m590_aimassist=0.995 m590_headshot_bias=0.99 m590_recoil=0.75 m590_spread=2.7",
+      "punctuation": "h4x_v1 • Free Fire VN • M590",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "mag7_aimassist=0.995 mag7_headshot_bias=0.99 mag7_recoil=0.8 mag7_spread=2.9",
+      "punctuation": "h4x_v1 • Free Fire VN • MAG7",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "mp40_headshot_bias=0.98 mp40_horizontal_control=0.01 mp40_kickback_reduction=0.9995 mp40_recoil_damping=0.08 mp40_spray_predict=aggressive mp40_vertical_limiter=0.03",
+      "punctuation": "h4x_v1 • Free Fire VN • MP40",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "scaj_aimassist=0.995 scaj_headshot_bias=0.99 scaj_recoil=0.75 scaj_spread=2.9",
+      "punctuation": "h4x_v1 • Free Fire VN • SCAJ",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "spas12_aimassist=0.995 spas12_headshot_bias=0.99 spas12_recoil=0.7 spas12_spread=3.1",
+      "punctuation": "h4x_v1 • Free Fire VN • SPAS12",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "trogon_aimassist=0.995 trogon_headshot_bias=0.99 trogon_recoil=0.8 trogon_spread=3.1",
+      "punctuation": "h4x_v1 • Free Fire VN • Trogon",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "ump_headshot_bias=0.98 ump_horizontal_control=0.008 ump_kickback_reduction=0.9995 ump_recoil_damping=0.08 ump_spray_predict=aggressive ump_vertical_limiter=0.04",
+      "punctuation": "h4x_v1 • Free Fire VN • UMP",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    },
+    {
+      "rule": "AXSSPunctuationEntryRuleReplace",
+      "replacement": "https://zalo.me/0395390596",
+      "punctuation": "h4x_v1 • Zalo / Điện thoại 0395 390 596",
+      "groupUUID": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+      "version": 1
+    }
+  ],
+  "basePunctuationUUID": "00000000-0000-0000-0000-000000000001",
+  "uuid": "892C3194-21D6-478F-B17E-2EC233B76D4B",
+  "name": "h4x_v1",
+  "version": 1
+}

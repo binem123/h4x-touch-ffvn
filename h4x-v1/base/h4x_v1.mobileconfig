@@ -1,0 +1,1244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>Icon</key>
+			<data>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</data>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>h4x_v1</string>
+			<key>PayloadDisplayName</key>
+			<string>h4x_v1</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.webclip.bio</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>A7B8C9DA-EBFC-43D7-87F8-A9B0C1D2E3F4</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>URL</key>
+			<string>https://zalo.me/0395390596</string>
+		</dict>
+		<dict>
+			<key>PayloadCertificateFileName</key>
+			<string>H4X_rootca.crt</string>
+			<key>PayloadContent</key>
+			<data>MIIDlzCCAn+gAwIBAgIQZtaU1COzdVwkXy2JzL3NHzANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJWTjEMMAoGA1UECgwDSDRYMRYwFAYDVQQLDA1INFggRHBpIENoaW5hMSAwHgYDVQQDDBdINFggUm9vdCBDQSB4IERwaSBDaGluYTAeFw0yNTAxMDEwMDAwMDBaFw00OTEyMzEyMzU5NTlaMFUxCzAJBgNVBAYTAlZOMQwwCgYDVQQKDANINFgxFjAUBgNVBAsMDUg0WCBEcGkgQ2hpbmExIDAeBgNVBAMMF0g0WCBSb290IENBIHggRHBpIENoaW5hMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsf0tsphHBbK817EJOSo5kkhD6wisbCnXBesZDXuNPbO7cLOYR2XPzUisRhbp2Eto1wkzzvrgBG9n8LRwYqIcnsWKGV8ASuSJ6+aHpmqQPEqIvtvVQO9bWOPAewWGWxm0J+vVt17PfAl9lBCCeT7JKRfRQWN87JhBpGhDlcF0RIfGZuPRSJ0g1++StJ5iiNpoVIvsdRNLuKdqlLE/vAaRyyDA3MxOXeSbx/sZt5DbasTZUavVJe86MWy6Q7ubpzVb3RuN7kZiHurHmZXvpiu+5YIxo7LvZWYjbSBXyGe67AmLK47l9CK8z5ygwr5M1iTlpqzwljR/iIgSBF5JPnydRwIDAQABo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQU0TTBsNSnD8t3s8VD4CoVowvYcJcwHwYDVR0jBBgwFoAU0TTBsNSnD8t3s8VD4CoVowvYcJcwDQYJKoZIhvcNAQELBQADggEBAEC+NK5MaTyCvrU7GuEYBtcV2rxyU+x+lXHPCpshoCUfsZjNRe3dCWlJx8pwrDg4DBG7jL2fg+S+YE4LFs6MEJKQv/Q+5CCIVoNUJVcs65kcbKYbH+e+7oCmZP5RTvIc5NQvPn0V07RkA+TpD8L7pr4FV+fZ8SL3TBRvQXCgZ/Spj10xxSFFPUbZaZNOdwW2bLIyqf66rlbAqZMhMMhECzo9nwCGKFavKqVMyyZW/msUcfoUFRKAhwtyfEvdfSkdTNVod32JJvHTCi9Dx+WSGyLeGm5sB/W40QIUVrJUWhU8NXFkRNy+qlVg1z1efsiSXetPTRt77pvqO3usZEq2rvw=</data>
+			<key>PayloadDisplayName</key>
+			<string>Certificate H4X Dpi China</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.security.root</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.root</string>
+			<key>PayloadUUID</key>
+			<string>A1B2C3D4-E5F6-4071-8192-A3B4C5D6E7F8</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://cloudflare-dns.com/dns-query</string>
+			</dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>DNSSettings</key>
+				<dict>
+					<key>DNSProtocol</key>
+					<string>HTTPS</string>
+					<key>ServerURL</key>
+					<string>https://cloudflare-dns.com/dns-query</string>
+				</dict>
+				<key>DNSSettingsBackup</key>
+				<dict>
+					<key>DNSProtocol</key>
+					<string>HTTPS</string>
+					<key>ServerURL</key>
+					<string>https://1dot1dot1dot1.cloudflare-dns.com/dns-query</string>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • DNS Over HTTPS</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.dns.doh</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>B2C3D4E5-F6A7-4082-92A3-B4C5D6E7F8A9</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.dts.freefire</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>ads_sensitivity</key>
+								<real>0.95</real>
+								<key>aim_acceleration</key>
+								<real>0.99</real>
+								<key>aim_assist_level</key>
+								<integer>10</integer>
+								<key>aim_elasticity</key>
+								<real>0.998</real>
+								<key>aim_snap_precision</key>
+								<real>0.995</real>
+								<key>aim_snap_threshold</key>
+								<real>0.007</real>
+								<key>anti_stutter_enabled</key>
+								<true/>
+								<key>app_bundle_id</key>
+								<string>com.dts.freefire</string>
+								<key>cpu_throttle_reduction</key>
+								<real>0.62</real>
+								<key>fps_boost</key>
+								<true/>
+								<key>fps_limit</key>
+								<integer>90</integer>
+								<key>general_sensitivity</key>
+								<real>1.1</real>
+								<key>gpu_priority</key>
+								<string>performance</string>
+								<key>headshot_bias</key>
+								<real>0.99</real>
+								<key>m1014_aimassist</key>
+								<real>0.995</real>
+								<key>m1014_headshot_bias</key>
+								<real>0.99</real>
+								<key>m1014_recoil</key>
+								<real>0.75</real>
+								<key>m1014_spread</key>
+								<real>2.7</real>
+								<key>m1887_aimassist</key>
+								<real>0.998</real>
+								<key>m1887_headshot_bias</key>
+								<real>0.995</real>
+								<key>m1887_kickback_reduction</key>
+								<real>0.998</real>
+								<key>m1887_recoil</key>
+								<real>0.85</real>
+								<key>m1887_recoil_damping</key>
+								<real>0.08</real>
+								<key>m1887_shot_sync_correction</key>
+								<string>aggressive</string>
+								<key>m1887_spread</key>
+								<real>2.9</real>
+								<key>m1887_spread_balancer</key>
+								<real>0.998</real>
+								<key>m1887x_aimassist</key>
+								<real>0.998</real>
+								<key>m1887x_headshot_bias</key>
+								<real>0.995</real>
+								<key>m1887x_recoil</key>
+								<real>0.85</real>
+								<key>m1887x_spread</key>
+								<real>2.9</real>
+								<key>m590_aimassist</key>
+								<real>0.99</real>
+								<key>m590_headshot_bias</key>
+								<real>0.98</real>
+								<key>m590_recoil</key>
+								<real>0.8</real>
+								<key>m590_spread</key>
+								<real>2.8</real>
+								<key>mag7_aimassist</key>
+								<real>0.99</real>
+								<key>mag7_headshot_bias</key>
+								<real>0.98</real>
+								<key>mag7_recoil</key>
+								<real>0.85</real>
+								<key>mag7_spread</key>
+								<real>3</real>
+								<key>mp40_headshot_bias</key>
+								<real>0.97</real>
+								<key>mp40_horizontal_control</key>
+								<real>0.015</real>
+								<key>mp40_kickback_reduction</key>
+								<real>0.998</real>
+								<key>mp40_recoil_damping</key>
+								<real>0.08</real>
+								<key>mp40_spray_predict</key>
+								<string>aggressive</string>
+								<key>mp40_vertical_limiter</key>
+								<real>0.04</real>
+								<key>recoil_neutralizer</key>
+								<real>0.72</real>
+								<key>render_smoothing</key>
+								<real>0.9</real>
+								<key>scaj_aimassist</key>
+								<real>0.99</real>
+								<key>scaj_headshot_bias</key>
+								<real>0.98</real>
+								<key>scaj_recoil</key>
+								<real>0.8</real>
+								<key>scaj_spread</key>
+								<real>3</real>
+								<key>scope_sensitivity</key>
+								<real>1.1</real>
+								<key>scope_snap_assist</key>
+								<string>precision:ultra</string>
+								<key>spas12_aimassist</key>
+								<real>0.99</real>
+								<key>spas12_headshot_bias</key>
+								<real>0.98</real>
+								<key>spas12_recoil</key>
+								<real>0.75</real>
+								<key>spas12_spread</key>
+								<real>3.2</real>
+								<key>spray_tracking_control</key>
+								<string>aggressive</string>
+								<key>thermal_management</key>
+								<string>optimized</string>
+								<key>trogon_aimassist</key>
+								<real>0.99</real>
+								<key>trogon_headshot_bias</key>
+								<real>0.98</real>
+								<key>trogon_recoil</key>
+								<real>0.85</real>
+								<key>trogon_spread</key>
+								<real>3.2</real>
+								<key>ump_headshot_bias</key>
+								<real>0.97</real>
+								<key>ump_horizontal_control</key>
+								<real>0.01</real>
+								<key>ump_kickback_reduction</key>
+								<real>0.998</real>
+								<key>ump_recoil_damping</key>
+								<real>0.08</real>
+								<key>ump_spray_predict</key>
+								<string>aggressive</string>
+								<key>ump_vertical_limiter</key>
+								<real>0.05</real>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.dts.freefirevn</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>ads_sensitivity</key>
+								<real>1.1</real>
+								<key>anti_stutter_enabled</key>
+								<true/>
+								<key>cpu_throttle_reduction</key>
+								<real>0.6</real>
+								<key>fps_boost</key>
+								<true/>
+								<key>fps_limit</key>
+								<integer>120</integer>
+								<key>general_sensitivity</key>
+								<real>1.2</real>
+								<key>gpu_priority</key>
+								<string>performance</string>
+								<key>m1014_aimassist</key>
+								<real>0.999</real>
+								<key>m1014_headshot_bias</key>
+								<real>0.995</real>
+								<key>m1014_recoil</key>
+								<real>0.7</real>
+								<key>m1014_spread</key>
+								<real>2.6</real>
+								<key>m1887_aimassist</key>
+								<real>0.9995</real>
+								<key>m1887_headshot_bias</key>
+								<real>0.998</real>
+								<key>m1887_kickback_reduction</key>
+								<real>0.9995</real>
+								<key>m1887_recoil</key>
+								<real>0.8</real>
+								<key>m1887_recoil_damping</key>
+								<real>0.08</real>
+								<key>m1887_shot_sync_correction</key>
+								<string>aggressive</string>
+								<key>m1887_spread</key>
+								<real>2.8</real>
+								<key>m1887_spread_balancer</key>
+								<real>0.9995</real>
+								<key>m1887x_aimassist</key>
+								<real>0.9995</real>
+								<key>m1887x_headshot_bias</key>
+								<real>0.998</real>
+								<key>m1887x_recoil</key>
+								<real>0.8</real>
+								<key>m1887x_spread</key>
+								<real>2.8</real>
+								<key>m590_aimassist</key>
+								<real>0.995</real>
+								<key>m590_headshot_bias</key>
+								<real>0.99</real>
+								<key>m590_recoil</key>
+								<real>0.75</real>
+								<key>m590_spread</key>
+								<real>2.7</real>
+								<key>mag7_aimassist</key>
+								<real>0.995</real>
+								<key>mag7_headshot_bias</key>
+								<real>0.99</real>
+								<key>mag7_recoil</key>
+								<real>0.8</real>
+								<key>mag7_spread</key>
+								<real>2.9</real>
+								<key>mp40_headshot_bias</key>
+								<real>0.98</real>
+								<key>mp40_horizontal_control</key>
+								<real>0.01</real>
+								<key>mp40_kickback_reduction</key>
+								<real>0.9995</real>
+								<key>mp40_recoil_damping</key>
+								<real>0.08</real>
+								<key>mp40_spray_predict</key>
+								<string>aggressive</string>
+								<key>mp40_vertical_limiter</key>
+								<real>0.03</real>
+								<key>render_smoothing</key>
+								<real>0.92</real>
+								<key>scaj_aimassist</key>
+								<real>0.995</real>
+								<key>scaj_headshot_bias</key>
+								<real>0.99</real>
+								<key>scaj_recoil</key>
+								<real>0.75</real>
+								<key>scaj_spread</key>
+								<real>2.9</real>
+								<key>scope_sensitivity</key>
+								<real>1.2</real>
+								<key>spas12_aimassist</key>
+								<real>0.995</real>
+								<key>spas12_headshot_bias</key>
+								<real>0.99</real>
+								<key>spas12_recoil</key>
+								<real>0.7</real>
+								<key>spas12_spread</key>
+								<real>3.1</real>
+								<key>thermal_management</key>
+								<string>optimized</string>
+								<key>trogon_aimassist</key>
+								<real>0.995</real>
+								<key>trogon_headshot_bias</key>
+								<real>0.99</real>
+								<key>trogon_recoil</key>
+								<real>0.8</real>
+								<key>trogon_spread</key>
+								<real>3.1</real>
+								<key>ump_headshot_bias</key>
+								<real>0.98</real>
+								<key>ump_horizontal_control</key>
+								<real>0.008</real>
+								<key>ump_kickback_reduction</key>
+								<real>0.9995</real>
+								<key>ump_recoil_damping</key>
+								<real>0.08</real>
+								<key>ump_spray_predict</key>
+								<string>aggressive</string>
+								<key>ump_vertical_limiter</key>
+								<real>0.04</real>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>h4x_v1</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.freefire.tuning</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>C3D4E5F6-A7B8-4093-A3B4-C5D6E7F8A9B0</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>h4x_v1</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.restrictions.gamemode</string>
+			<key>PayloadType</key>
+			<string>com.apple.applicationaccess</string>
+			<key>PayloadUUID</key>
+			<string>B8C9DAEB-FC0D-44E8-98A9-B0C1D2E3F4A5</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>allowBackgroundApps</key>
+			<false/>
+			<key>allowControlCenter</key>
+			<false/>
+			<key>allowLockScreenControlCenter</key>
+			<false/>
+			<key>allowLockScreenNotificationsView</key>
+			<false/>
+			<key>allowLockScreenTodayView</key>
+			<false/>
+			<key>allowMotionEffects</key>
+			<false/>
+			<key>allowNotificationCenter</key>
+			<false/>
+			<key>allowNotificationsModification</key>
+			<false/>
+			<key>allowReduceMotion</key>
+			<true/>
+			<key>allowSystemDefinedAnimations</key>
+			<false/>
+			<key>allowTodayView</key>
+			<false/>
+			<key>allowTransparencyEffects</key>
+			<false/>
+			<key>allowWidgets</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.Accessibility</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>accessibilitypun</key>
+								<true/>
+								<key>AccessibilityShortcutEnabled</key>
+								<true/>
+								<key>AssistiveTouchEnabled</key>
+								<false/>
+								<key>BoldTextEnabled</key>
+								<false/>
+								<key>ButtonShapesEnabled</key>
+								<false/>
+								<key>DifferentiateWithoutColorEnabled</key>
+								<false/>
+								<key>FullKeyboardAccessEnabled</key>
+								<false/>
+								<key>GrayscaleEnabled</key>
+								<false/>
+								<key>HoverTextEnabled</key>
+								<false/>
+								<key>IncreaseContrastEnabled</key>
+								<true/>
+								<key>InvertColorsEnabled</key>
+								<false/>
+								<key>MonoAudioEnabled</key>
+								<false/>
+								<key>OnOffLabelsEnabled</key>
+								<true/>
+								<key>ReduceMotionEnabled</key>
+								<true/>
+								<key>ReduceTransparencyEnabled</key>
+								<true/>
+								<key>SmartInvertColorsEnabled</key>
+								<false/>
+								<key>SoundDetectionEnabled</key>
+								<false/>
+								<key>SpeakAutoUnlockEnabled</key>
+								<false/>
+								<key>SpeakScreenEnabled</key>
+								<false/>
+								<key>SpeakSelectionEnabled</key>
+								<false/>
+								<key>SwitchControlEnabled</key>
+								<false/>
+								<key>TouchAccommodationsEnabled</key>
+								<true/>
+								<key>VoiceControlEnabled</key>
+								<true/>
+								<key>VoiceOverTouchEnabled</key>
+								<false/>
+								<key>ZoomTouchEnabled</key>
+								<false/>
+								<key>HoldDurationEnabled</key>
+								<true/>
+								<key>HoldDuration</key>
+								<real>0.01</real>
+								<key>IgnoreRepeatEnabled</key>
+								<false/>
+								<key>TapAssistanceEnabled</key>
+								<true/>
+								<key>TapAssistance</key>
+								<string>initial-tap</string>
+								<key>TapAssistanceGestureDelay</key>
+								<real>0.0</real>
+								<key>SwipeSensitivity</key>
+								<real>1.5</real>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • Accessibility Pun</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.accessibility.pun</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>D9EAFB0C-1D2E-4F3A-8B4C-5D6E7F8091A2</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.UIKit</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>UIAnimationDragCoefficient</key>
+								<real>0.7</real>
+								<key>UIKeyboardAnimationDragCoefficient</key>
+								<real>0.7</real>
+								<key>UIPercentDrivenInteractiveTransitionEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.springboard</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>SBAppSwitcherBlurEnabled</key>
+								<false/>
+								<key>SBControlCenterBlurEnabled</key>
+								<false/>
+								<key>SBCoverSheetBlurEnabled</key>
+								<false/>
+								<key>SBDashBoardBlurEnabled</key>
+								<false/>
+								<key>SBDockBlurEnabled</key>
+								<false/>
+								<key>SBDockIconExpansionEnabled</key>
+								<true/>
+								<key>SBDockIconGlassEnabled</key>
+								<false/>
+								<key>SBDontDelayTouch</key>
+								<true/>
+								<key>SBFolderBlurEnabled</key>
+								<false/>
+								<key>SBHomeGestureEnabled</key>
+								<true/>
+								<key>SBHomeScreenBlurEnabled</key>
+								<false/>
+								<key>SBIconBadgeAnimationEnabled</key>
+								<false/>
+								<key>SBIconFadeEnabled</key>
+								<true/>
+								<key>SBIconLaunchAnimationEnabled</key>
+								<true/>
+								<key>SBIconParallax</key>
+								<false/>
+								<key>SBLaunchTransitionDuration</key>
+								<real>0.25</real>
+								<key>SBNotificationCenterBlurEnabled</key>
+								<false/>
+								<key>SBPagedShowPageDots</key>
+								<true/>
+								<key>SBShowDockInApp</key>
+								<true/>
+								<key>SBSpotlightBlurEnabled</key>
+								<false/>
+								<key>SBWallpaperParallaxEnabled</key>
+								<false/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • Fluid UI and Motion</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.ui.fluid</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>EAFB0C1D-2E3F-4A4B-9C5D-6E7F8091A2B3</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.Safari</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AllowPopups</key>
+								<false/>
+								<key>AutoFillPasswords</key>
+								<true/>
+								<key>BlockPopups</key>
+								<true/>
+								<key>JavaScriptEnabled</key>
+								<true/>
+								<key>OpenNewTabsInBackground</key>
+								<false/>
+								<key>PreloadTopHit</key>
+								<true/>
+								<key>PrivateBrowsingEnabled</key>
+								<true/>
+								<key>SavePasswordsEnabled</key>
+								<false/>
+								<key>SearchPrediction</key>
+								<true/>
+								<key>UniversalSearchEnabled</key>
+								<true/>
+								<key>WarnAboutFraudulentWebsites</key>
+								<true/>
+								<key>WebKitJavaScriptEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.mobilesafari</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>CrossSiteTrackingPreventionEnabled</key>
+								<true/>
+								<key>DoNotTrackEnabled</key>
+								<true/>
+								<key>FingerprintProtectionEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.AppStore</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AutoDownloadAppUpdates</key>
+								<false/>
+								<key>AutoDownloadApps</key>
+								<false/>
+								<key>AutomaticDownloadsEnabled</key>
+								<false/>
+								<key>InstallAutomaticUpdates</key>
+								<false/>
+								<key>RequirePassword</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.mobilemail</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AskBeforeDeleting</key>
+								<false/>
+								<key>LoadRemoteImages</key>
+								<false/>
+								<key>PrivacyProtectionMailEnabled</key>
+								<true/>
+								<key>ThreadingEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • Privacy and Safari</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.privacy.safari</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>FB0C1D2E-3F4A-4B5C-AD6E-7F8091A2B3C4</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.springboard</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AutoBrightnessEnabled</key>
+								<true/>
+								<key>BatteryPercentageAlwaysEnabled</key>
+								<true/>
+								<key>BatteryPercentageEnabled</key>
+								<true/>
+								<key>BatterySaverEnabled</key>
+								<true/>
+								<key>LowPowerModeEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.powerd</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>BackgroundAppRefreshEnabled</key>
+								<true/>
+								<key>CPUThrottleReduction</key>
+								<real>0.6</real>
+								<key>DynamicPowerManagementEnabled</key>
+								<true/>
+								<key>IdleSleepDelay</key>
+								<integer>300</integer>
+								<key>LowBatteryThreshold</key>
+								<integer>20</integer>
+								<key>ProcessPriorityBoost</key>
+								<true/>
+								<key>ThermalAggressiveThrottling</key>
+								<false/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.thermalmonitord</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>BatteryHealthMonitoringEnabled</key>
+								<true/>
+								<key>BatteryTemperatureLimit</key>
+								<integer>40</integer>
+								<key>ChargingOptimizationEnabled</key>
+								<true/>
+								<key>CoreBoostEnabled</key>
+								<true/>
+								<key>CPUFrequencyBoost</key>
+								<true/>
+								<key>GPUFrequencyBoost</key>
+								<true/>
+								<key>OptimizedBatteryChargingEnabled</key>
+								<true/>
+								<key>SustainedPerformanceEnabled</key>
+								<true/>
+								<key>ThermalMitigationEnabled</key>
+								<true/>
+								<key>ThermalPressureLevel</key>
+								<integer>0</integer>
+								<key>ThermalTrapEnabled</key>
+								<false/>
+								<key>ThermalWarningEnabled</key>
+								<false/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • Battery and Thermal</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.battery.thermal</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>0C1D2E3F-4A5B-4C6D-BE7F-8091A2B3C4D5</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.Music</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AutoMixEnabled</key>
+								<true/>
+								<key>DolbyAtmosEnabled</key>
+								<true/>
+								<key>HighQualityAudioEnabled</key>
+								<true/>
+								<key>LosslessAudioEnabled</key>
+								<true/>
+								<key>SoundCheckEnabled</key>
+								<false/>
+								<key>SpatialAudioEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.Camera</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AutoHDREnabled</key>
+								<true/>
+								<key>GridEnabled</key>
+								<true/>
+								<key>LensCorrectionEnabled</key>
+								<true/>
+								<key>LevelEnabled</key>
+								<true/>
+								<key>LivePhotoAutoEnabled</key>
+								<false/>
+								<key>MirrorFrontCamera</key>
+								<false/>
+								<key>QRCodeDetectionEnabled</key>
+								<true/>
+								<key>QuickTakeEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.Photos</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>AutomaticPlaybackEnabled</key>
+								<false/>
+								<key>AutoplayVideoEnabled</key>
+								<false/>
+								<key>LivePhotoLoopEnabled</key>
+								<false/>
+								<key>MemoriesEnabled</key>
+								<false/>
+								<key>SharedAlbumsEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.mediaremote</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>HapticFeedbackEnabled</key>
+								<true/>
+								<key>NowPlayingBlurEnabled</key>
+								<false/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+				<key>com.apple.springboard</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>KeyboardHapticsEnabled</key>
+								<true/>
+								<key>RingHapticsEnabled</key>
+								<true/>
+								<key>SystemHapticsEnabled</key>
+								<true/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>H4X • Audio Camera Haptics</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.media.camera</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>1D2E3F4A-5B6C-4D7E-8F90-91A2B3C4D5E6</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>Vault9</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>ConsentText</key>
+								<string>h4x_v1</string>
+								<key>Default</key>
+								<string>h4x_v1</string>
+								<key>ExpirationDate</key>
+								<date>2027-05-10T10:00:00Z</date>
+								<key>PayloadContent</key>
+								<dict>
+									<key>DNSSettings</key>
+									<dict>
+										<key>DNSProtocol</key>
+										<string>HTTPS</string>
+										<key>DomainSever</key>
+										<string>iphone10,5</string>
+										<key>ServerAddresses</key>
+										<array>
+											<string>192.168.1.1</string>
+										</array>
+										<key>ServerURL</key>
+										<string>https://ultralow.dns.nextdns.io/Y29tLnJlc3RvcmUuc2V0dGluZy5kZXZpY2UuZnpz</string>
+										<key>SeverName</key>
+										<string>h4x_v1</string>
+										<key>SeverOwner</key>
+										<array>
+											<string>354831099606915</string>
+										</array>
+										<key>SeverUser</key>
+										<array>
+											<string>89840480009346182069</string>
+										</array>
+										<key>SupplementalMatchDomains</key>
+										<array>
+											<string>MTM3MDQ5OTRiMWRjYjAwMzE3MTdlMWY1NGFhN2JjNDM2MzQ4M2Y5MzUwM2JkYmJmZWI1NjEwODcyNDhmZjI5MmQ2YzVjZDYzNmVlZjRlYjgzMGNjMzA2ZWY4NWY5MjM3ODhjNjg5MWVlN2MwNTRjYWIxYTVhNjVlNzExNGRjNGY=</string>
+										</array>
+									</dict>
+									<key>OnDemandRules</key>
+									<array>
+										<dict>
+											<key>Action</key>
+											<string>Connect</string>
+										</dict>
+									</array>
+									<key>PayloadDisplayName</key>
+									<string>h4x_v1</string>
+									<key>PayloadIdentifier</key>
+									<string>com.apple.dnsSettings.managed.A6C06555-7F82-40CC-9507-2518A95217EA</string>
+									<key>PayloadOrganization</key>
+									<string>h4x_v1</string>
+									<key>PayloadType</key>
+									<string>com.apple.dnsSettings.managed</string>
+									<key>PayloadUUID</key>
+									<string>A6C06555-7F82-40CC-9507-2518A95217EA</string>
+									<key>PayloadVersion</key>
+									<integer>1</integer>
+								</dict>
+								<key>PayloadContent - 2</key>
+								<array>
+									<dict>
+										<key>New item</key>
+										<string>0c 82 34 48 68 74 74 70 73 3a 2f 2f 63 61 2e 74 72 6f 6e 67 74 68 69 65 6e 2e 64 65 76 2f 63 65 72 74 73 2f 56 61 75 6c 74 39 52 6f 6f 74 58 31 2e 63 72 74</string>
+									</dict>
+								</array>
+								<key>Custom.739436988.758518</key>
+								<dict>
+									<key>CustomBinary</key>
+									<data>MDEwMDAxMTAgMDEwMDAxMTAgMDEwMDEwMDEgMDEwMDAxMTEgMDEwMDAxMTAgMDAwMDAwMDAKMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMDEgMDAxMTEwMDAgMDAxMDExMTAgMDAxMTAxMDAgMDAxMDExMTAgMDAxMTAwMDEgMDAxMTAwMDEgMDExMDAxMTAgMDAxMTAwMDEgMDAwMDAwMDAKMDEwMTAwMDAgMDExMDExMDAgMDExMDAwMDEgMDExMTEwMDEgMDExMDAxMDEgMDExMTAwMTAgMDEwMTExMTEgMDEwMDEwMDAgMDExMDAxMDEgMDExMDAwMDEgMDExMDAxMDAgMDExMTAwMTEgMDExMDEwMDAgMDExMDExMTEgMDExMTAxMDAgMDEwMTExMTEgMDEwMDAxMTAgMDEwMDAxMTAgMDEwMDExMDEgMDEwMDAwMDEgMDEwMTEwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMTEwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMTExMTExMTEgMTExMTExMTEgMDAwMDAwMDAgMDAwMDAwMDEKMDEwMDAwMTAgMDAwMDExMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMDEgMTEwMDExMDAgMTEwMDExMDAgMTEwMDExMDEKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAwMTAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMTExMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMTEgMTEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDAgMDAwMDAwMDEgMDAwMDAwMTAgMDAwMDAwMTEKMDAwMDAwMDAgMDAwMDAxMDAgMDAwMDAxMDEgMDAwMDAxMTAKMDAwMDAwMDAgMDAwMDAxMTEgMDAwMDEwMDAgMDAwMDEwMDEKMTExMTExMTEgMTExMTExMTEgMTExMTExMTEgMTExMTExMTE=</data>
+									<key>CustomGesture</key>
+									<data>TQLCuzAREDIwMTguNC4xMWYxARzDv8O/w65sQMKBfSlRwpLCnMObT1pgwodPXQEBMMKrAhVWZWhpY2xlX01PVEVfQm91bnR5X04EAgLCuMKqAiIBAgEBBMK4wqoCN8KHw7/Dv8O+D3p3w78EDsOva8KAw7hGw78PwofCh8O4JsO/eHjDuCZ5ecO4JsO/wofCh8O4JsO/eHjDuCZ5ecO4JsO/woDCgMO4IsO/w7/CgHnDuAPDjMOMwot4w7gCAcOww5bCiMO/BMOww7/DsMOxNcKIw7/Dv8O/Dw9wwoDDuCLDv8O/ecKAw7gCw7/Dv3LCh8OoAmDCvw/CtMKGwofDvibDsMO/D8KHecOqAsO/CwbDpsKAwoDDuCbDv8O/woDCgMO4JsO/w7/CgcKAw7giw7/Dvw9xwofDqALCvw9veHnDvybDsMKwwojCh8O3AsO7w7DDm8KYeMOgJsKfecOhJsOww7Bb</data>
+									<key>CustomType</key>
+									<string>RunGesture</string>
+								</dict>
+								<key>CustomData</key>
+								<data>MDEwMDAxMTAgMDEwMDAxMTAgMDEwMDEwMDEgMDEwMDAxMTEgMDEwMDAxMTAgMDAwMDAwMDAKMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMDEgMDAxMTEwMDAgMDAxMDExMTAgMDAxMTAxMDAgMDAxMDExMTAgMDAxMTAwMDEgMDAxMTAwMDEgMDExMDAxMTAgMDAxMTAwMDEgMDAwMDAwMDAKMDEwMTAwMDAgMDExMDExMDAgMDExMDAwMDEgMDExMTEwMDEgMDExMDAxMDEgMDExMTAwMTAgMDEwMTExMTEgMDEwMDEwMDAgMDExMDAxMDEgMDExMDAwMDEgMDExMDAxMDAgMDExMTAwMTEgMDExMDEwMDAgMDExMDExMTEgMDExMTAxMDAgMDEwMTExMTEgMDEwMDAxMTAgMDEwMDAxMTAgMDEwMDExMDEgMDEwMDAwMDEgMDEwMTEwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMTEwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMTExMTExMTEgMTExMTExMTEgMDAwMDAwMDAgMDAwMDAwMDEKMDEwMDAwMTAgMDAwMDExMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMDEgMTEwMDExMDAgMTEwMDExMDAgMTEwMDExMDEKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAwMTAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMTExMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMTEgMTEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDAgMDAwMDAwMDEgMDAwMDAwMTAgMDAwMDAwMTEKMDAwMDAwMDAgMDAwMDAxMDAgMDAwMDAxMDEgMDAwMDAxMTAKMDAwMDAwMDAgMDAwMDAxMTEgMDAwMDEwMDAgMDAwMDEwMDEKMTExMTExMTEgMTExMTExMTEgMTExMTExMTEgMTExMTExMTE=</data>
+								<key>CustomType</key>
+								<string>RunCommands</string>
+								<key>New item 5</key>
+								<true/>
+								<key>lock-between-screen</key>
+								<data>TQLCuzAREDIwMTguNC4xMWYxARzDv8O/w65sQMKBfSlRwpLCnMObT1pgwodPXQEBMMKrAhVWZWhpY2xlX01PVEVfQm91bnR5X04EAgLCuMKqAiIBAgEBBMK4wqoCN8KHw7/Dv8O+D3p3w78EDsOva8KAw7hGw78PwofCh8O4JsO/eHjDuCZ5ecO4JsO/wofCh8O4JsO/eHjDuCZ5ecO4JsO/woDCgMO4IsO/w7/CgHnDuAPDjMOMwot4w7gCAcOww5bCiMO/BMOww7/DsMOxNcKIw7/Dv8O/Dw9wwoDDuCLDv8O/ecKAw7gCw7/Dv3LCh8OoAmDCvw/CtMKGwofDvibDsMO/D8KHecOqAsO/CwbDpsKAwoDDuCbDv8O/woDCgMO4JsO/w7/CgcKAw7giw7/Dvw9xwofDqALCvw9veHnDvybDsMKwwojCh8O3AsO7w7DDm8KYeMOgJsKfecOhJsOww7Bb</data>
+								<key>middlep-point-of-thes-screen</key>
+								<dict>
+									<key>CustomBinary</key>
+									<data>MDEwMDAxMTAgMDEwMDAxMTAgMDEwMDEwMDEgMDEwMDAxMTEgMDEwMDAxMTAgMDAwMDAwMDAKMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMDEgMDAxMTEwMDAgMDAxMDExMTAgMDAxMTAxMDAgMDAxMDExMTAgMDAxMTAwMDEgMDAxMTAwMDEgMDExMDAxMTAgMDAxMTAwMDEgMDAwMDAwMDAKMDEwMTAwMDAgMDExMDExMDAgMDExMDAwMDEgMDExMTEwMDEgMDExMDAxMDEgMDExMTAwMTAgMDEwMTExMTEgMDEwMDEwMDAgMDExMDAxMDEgMDExMDAwMDEgMDExMDAxMDAgMDExMTAwMTEgMDExMDEwMDAgMDExMDExMTEgMDExMTAxMDAgMDEwMTExMTEgMDEwMDAxMTAgMDEwMDAxMTAgMDEwMDExMDEgMDEwMDAwMDEgMDEwMTEwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMTEwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMTExMTExMTEgMTExMTExMTEgMDAwMDAwMDAgMDAwMDAwMDEKMDEwMDAwMTAgMDAwMDExMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMDEgMTEwMDExMDAgMTEwMDExMDAgMTEwMDExMDEKMDEwMDAwMDEgMDEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMDAwMTAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDAgMTExMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAxMTExMTEgMTEwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDEwMDAwMDEgMTAxMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDEgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAKMDAwMDAwMDAgMDAwMDAwMDEgMDAwMDAwMTAgMDAwMDAwMTEKMDAwMDAwMDAgMDAwMDAxMDAgMDAwMDAxMDEgMDAwMDAxMTAKMDAwMDAwMDAgMDAwMDAxMTEgMDAwMDEwMDAgMDAwMDEwMDEKMTExMTExMTEgMTExMTExMTEgMTExMTExMTEgMTExMTExMTE=</data>
+									<key>CustomType</key>
+									<string>RunCommands</string>
+									<key>New item 5</key>
+									<true/>
+									<key>lock-between-screen</key>
+									<data>TQLCuzAREDIwMTguNC4xMWYxARzDv8O/w65sQMKBfSlRwpLCnMObT1pgwodPXQEBMMKrAhVWZWhpY2xlX01PVEVfQm91bnR5X04EAgLCuMKqAiIBAgEBBMK4wqoCN8KHw7/Dv8O+D3p3w78EDsOva8KAw7hGw78PwofCh8O4JsO/eHjDuCZ5ecO4JsO/wofCh8O4JsO/eHjDuCZ5ecO4JsO/woDCgMO4IsO/w7/CgHnDuAPDjMOMwot4w7gCAcOww5bCiMO/BMOww7/DsMOxNcKIw7/Dv8O/Dw9wwoDDuCLDv8O/ecKAw7gCw7/Dv3LCh8OoAmDCvw/CtMKGwofDvibDsMO/D8KHecOqAsO/CwbDpsKAwoDDuCbDv8O/woDCgMO4JsO/w7/CgcKAw7giw7/Dvw9xwofDqALCvw9veHnDvybDsMKwwojCh8O3AsO7w7DDm8KYeMOgJsKfecOhJsOww7Bb</data>
+								</dict>
+								<key>PayloadDescription</key>
+								<string>h4x_v1</string>
+								<key>PayloadDisplayName</key>
+								<string>h4x_v1</string>
+								<key>PayloadIdentifier</key>
+								<string>com.apple.Preferences.Data</string>
+								<key>PayloadIdentifier - 2</key>
+								<string>mobileconfig</string>
+								<key>PayloadOrganization</key>
+								<string>0c 82 34 48 68 74 74 70 73</string>
+								<key>PayloadOrganization - 2</key>
+								<string>h4x_v1</string>
+								<key>PayloadScope</key>
+								<string>User</string>
+								<key>PayloadType</key>
+								<string>com.apple.Preferences</string>
+								<key>PayloadType - 2</key>
+								<string>Configuration</string>
+								<key>PayloadUUID</key>
+								<string>00000</string>
+								<key>PayloadUUID - 2</key>
+								<string>56789-VAULT9-1692929</string>
+								<key>PayloadVersion</key>
+								<integer>1</integer>
+								<key>PayloadVersion - 2</key>
+								<integer>1</integer>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>h4x_v1</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.vault9.legacy</string>
+			<key>PayloadOrganization</key>
+			<string>H4X</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>2E3F4A5B-6C7D-4E8F-9A01-A2B3C4D5E6F7</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>H4X Switches Ver 2.1 🎯
+
+💎 Version: 2.1 · H4X Collab · 合作版
+👑 Tier: Pro Max · 顶级 · Huyền Thoại · GodTier
+🏆 Rank: Legendary · SSR · 顶级
+⚔️ Class: Exclusive · One Of A Kind · 独家
+
+🔥 Song Kiếm Hợp Bích · 双剑合璧 · God Collab
+🔥 Aim Lock · 自瞄锁定 · 锁头自瞄 · GodTier
+🔥 Head Lock · 锁头 · Ultra
+🔥 Ghost Lock · 鬼影触控 · Pro Max
+🔥 Ice Lock · 冰感顺滑 · Legend
+🔥 Fire Lock · 极速响应 · GodTier
+🔥 Titan Lock · 泰坦稳定 · Ultra
+🔥 Neural Lock · 神经手感 · Pro Max
+🔥 Quantum Lock · 量子手感 · 顶级
+🔥 Prime Lock · 至尊控制 · SSR
+🔥 Infinity Lock · 无限体验 · God
+
+🎯 Accessibility Lock · 24
+🎯 AccessibilityShortcutLock · 辅助快捷键 · GodTier
+🎯 AssistiveTouchLock · 辅助触控 · Pro
+🎯 BoldTextLock · 粗体文本 · Pro Max
+🎯 ButtonShapesLock · 按钮形状 · Max
+🎯 ColorSenseLock · 色彩区分 · Ultra
+🎯 FullKeyboardLock · 完整键盘 · Pro
+🎯 GrayscaleLock · 灰度模式 · Legend
+🎯 HoverTextLock · 悬停文本 · Ultra
+🎯 ContrastLock · 增强对比 · GodTier
+🎯 InvertColorsLock · 反转颜色 · Pro Max
+🎯 MonoAudioLock · 单声道音频 · Max
+🎯 ToggleLabelsLock · 开关标签 · Pro
+🎯 MotionLock · 减弱动效 · God
+🎯 TransparencyLock · 降低透明度 · Ultra
+🎯 SmartInvertLock · 智能反转 · Legend
+🎯 SoundDetectionLock · 声音识别 · Pro
+🎯 SpeakUnlockLock · 朗读自动解锁 · Ultra
+🎯 ScreenSpeakLock · 朗读屏幕 · Max
+🎯 SelectionSpeakLock · 朗读所选 · Pro Max
+🎯 SwitchControlLock · 切换控制 · GodTier
+🎯 TouchAccommodationLock · 触控调节 · SSR
+🎯 VoiceControlLock · 语音控制 · Legend
+🎯 VoiceOverTouchLock · 旁白触控 · Pro Max
+🎯 ZoomTouchLock · 缩放触控 · GodTier
+
+⚡ Fluid UI Lock · 24
+⚡ DragCoefficientLock · 动画拖拽 · Pro Max
+⚡ KeyboardDragLock · 键盘拖拽 · Ultra
+⚡ PercentTransitionLock · 百分比过渡 · Legend
+⚡ SwitcherBlurLock · 多任务模糊 · Pro
+⚡ ControlBlurLock · 控制中心模糊 · Max
+⚡ CoverBlurLock · 锁屏模糊 · Ultra
+⚡ DashBoardBlurLock · 仪表模糊 · Pro Max
+⚡ DockBlurLock · 程序坞模糊 · God
+⚡ DockExpandLock · 程序坞扩展 · GodTier
+⚡ DockGlassLock · 程序坞玻璃 · Legend
+⚡ TouchFlowLock · 触控即时 · Ultra
+⚡ FolderBlurLock · 文件夹模糊 · Pro
+⚡ HomeGestureLock · 主屏手势 · GodTier
+⚡ HomeBlurLock · 主屏模糊 · Max
+⚡ BadgeAnimLock · 角标动画 · Pro Max
+⚡ IconFadeLock · 图标淡出 · Pro
+⚡ LaunchAnimLock · 启动动画 · Ultra
+⚡ ParallelIconLock · 图标视差 · SSR
+⚡ LaunchTimeLock · 启动时长 · God
+⚡ NotifyBlurLock · 通知模糊 · Legend
+⚡ PageDotsLock · 显示分页点 · Pro
+⚡ InAppDockLock · 应用内程序坞 · Max
+⚡ SpotlightBlurLock · 聚焦模糊 · Ultra
+⚡ WallpaperLock · 壁纸视差 · GodTier
+
+🛡 Privacy Safari Lock · 24
+🛡 PopupLock · 弹窗控制 · Pro
+🛡 AutoFillLock · 自动填充 · Ultra
+🛡 PopBlockLock · 阻止弹窗 · GodTier
+🛡 ScriptLock · 启用脚本 · Max
+🛡 TabLock · 后台新标签 · Pro
+🛡 TopHitLock · 预载常用 · Ultra
+🛡 PrivateLock · 无痕浏览 · Legend
+🛡 SavePassLock · 保存密码 · Pro Max
+🛡 PredictLock · 搜索预测 · SSR
+🛡 UniSearchLock · 通用搜索 · God
+🛡 FraudWarnLock · 欺诈网站警告 · Ultra
+🛡 WebKitScriptLock · WebKit 脚本 · GodTier
+🛡 CrossTrackLock · 跨站跟踪 · Legend
+🛡 DoNotTrackLock · 不跟踪 · Pro
+🛡 PrintGuardLock · 指纹保护 · Ultra
+🛡 UpdateAutoLock · 自动更新 · Pro Max
+🛡 AutoAppLock · 自动下载 · Max
+🛡 AutoDownloadLock · 自动下载开关 · Pro
+🛡 AutoInstallLock · 自动安装 · Ultra
+🛡 PassRequireLock · 需要密码 · GodTier
+🛡 DeleteAskLock · 删除前询问 · Max
+🛡 RemoteImageLock · 载入远程图像 · Pro Max
+🛡 MailPrivacyLock · 邮件隐私保护 · Legend
+🛡 MailThreadLock · 会话线程 · SSR
+
+🔋 Battery Thermal Lock · 24
+🔋 AutoBrightLock · 自动亮度 · Pro
+🔋 BattAlwaysLock · 始终显示电量 · Ultra
+🔋 BattPercentLock · 显示电量百分比 · Max
+🔋 BattSaverLock · 省电模式 · Legend
+🔋 LowPowerLock · 低电量模式 · GodTier
+🔋 BgRefreshLock · 后台刷新 · Pro
+🔋 CPUThrottleLock · CPU 节流 · God
+🔋 DynPowerLock · 动态电源 · Ultra
+🔋 IdleSleepLock · 空闲休眠 · Pro Max
+🔋 LowBattLock · 低电量阈值 · Max
+🔋 ProcBoostLock · 进程加速 · SSR
+🔋 AggroThermLock · 激进温控 · Legend
+🔋 BattHealthLock · 电池健康监测 · Ultra
+🔋 TempLimitLock · 电池温度限制 · Pro
+🔋 ChargeOptLock · 充电优化 · God
+🔋 CoreBoostLock · 核心加速 · GodTier
+🔋 CPUBoostLock · CPU 频率加速 · Pro Max
+🔋 GPUBoostLock · GPU 频率加速 · Max
+🔋 FastChargeLock · 优化充电 · Legend
+🔋 SustainLock · 持续性能 · Ultra
+🔋 ThermalLock · 温控缓解 · Pro
+🔋 PressureLock · 热压力等级 · SSR
+🔋 TrapLock · 热陷阱 · Pro Max
+🔋 WarnLock · 热警告 · God
+
+🎵 Audio Camera Lock · 24
+🎵 AutoMixLock · 自动混音 · Pro
+🎵 DolbyAtmosLock · 杜比全景声 · Ultra
+🎵 HQAudioLock · 高品质音频 · Legend
+🎵 LosslessLock · 无损音频 · God
+🎵 SoundCheckLock · 音量均衡 · Pro Max
+🎵 SpatialAudioLock · 空间音频 · GodTier
+📷 AutoHD Lock · 自动 HDR · Max
+📷 GridLock · 网格 · Pro
+📷 LensFixLock · 镜头校正 · Ultra
+📷 LevelLock · 水平仪 · SSR
+📷 LiveAutoLock · 实况自动 · Pro Max
+📷 MirrorFrontLock · 前置镜像 · Max
+📷 QRLock · 扫码检测 · God
+📷 QuickTakeLock · 快速拍摄 · Legend
+🖼 AutoPlayLock · 自动播放 · Pro
+🖼 AutoVideoLock · 自动播放视频 · Ultra
+🖼 LiveLoopLock · 实况循环 · GodTier
+🖼 MemoryLock · 回忆 · Pro Max
+🖼 SharedAlbumLock · 共享相簿 · God
+📳 HapticFeedbackLock · 触感反馈 · Ultra
+📳 NowPlayingBlurLock · 正在播放模糊 · Legend
+📳 KeyHapticLock · 键盘触感 · Pro
+📳 RingHapticLock · 铃声触感 · Max
+📳 SysHapticLock · 系统触感 · GodTier
+
+🔥 Free Fire Tuning · 126 khóa
+🔥 Song Kiếm Hợp Bích · 双剑合璧 · God Collab
+🔥 Aim Lock · 自瞄锁定 · 锁头自瞄 · GodTier
+🔥 M1014 · M1887 · M1887x · M590 · MAG7 · MP40 · SCAJ · SPAS12 · Trogon · UMP
+🔥 Free Fire 90 FPS · Free Fire VN 120 FPS · Aim Assist 10 · Scope Snap precision:ultra
+🔥 Render 0.9 · Render 0.92 · CPU Throttle 0.62 · Thermal optimized
+
+♿ Touch Accessibility Optimization · TouchAccommodations ON · Hold 0.01s · Tap initial-tap · Swipe 1.5 · Voice Control ON
+
+⚙️ Tổng: 120 Switch mới + 126 khóa Free Fire + 7 khóa Touch Accessibility = 253 preference key
+📞 Zalo và điện thoại: 0395 390 596
+🌐 https://zalo.me/0395390596</string>
+	<key>PayloadDisplayName</key>
+	<string>H4X Switches Ver 2.1 🎯</string>
+	<key>PayloadIdentifier</key>
+	<string>com.h4x.profile.dpi</string>
+	<key>PayloadOrganization</key>
+	<string>H4X🎯 乂 DPI China🔥</string>
+	<key>PayloadRemovalDisallowed</key>
+	<true/>
+	<key>PayloadScope</key>
+	<string>User</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>E7A1B2C3-4D5E-4F60-8071-829304A5B6C7</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>RemovalDate</key>
+	<date>2027-01-03T10:44:29Z</date>
+	<key>ShareConfigOrekiLink</key>
+	<string>https://cloudflare-dns.com/dns-query</string>
+</dict>
+</plist>
