@@ -28,7 +28,22 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build release APK
-        run: gradle assembleRelease --no-daemon --stacktrace
+        id: build
+        run: |
+          set +e
+          gradle assembleRelease --no-daemon --stacktrace > build.log 2>&1
+          code=$?
+          tail -n 120 build.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add build.log
+            git commit -m "CI build log (failure)" || true
+            git push || true
+            exit "$code"
+          fi
+          exit 0
 
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk H4X_Touch_FFVN_v1.0.0.apk
