@@ -1,0 +1,80 @@
+name: Extract Free Fire VN characters and animations
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'tools/ffvn_characters.py'
+      - '.github/workflows/ffvn-characters.yml'
+  workflow_dispatch:
+    inputs:
+      xapk_url:
+        description: 'Direct XAPK URL (APKPure)'
+        required: false
+        default: 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest'
+
+permissions:
+  contents: write
+
+jobs:
+  characters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install UnityPy
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install UnityPy pillow
+
+      - name: Download XAPK
+        env:
+          URL: ${{ inputs.xapk_url || 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest' }}
+        run: |
+          set -euo pipefail
+          mkdir -p ffvn/work
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36"
+          curl -fL --retry 3 --retry-delay 3 -A "$UA" -o ffvn/work/ffvn.xapk "$URL"
+          ls -lh ffvn/work/ffvn.xapk
+
+      - name: Check script syntax
+        run: python3 -m py_compile tools/ffvn_characters.py
+
+      - name: Extract characters and animations
+        run: python3 tools/ffvn_characters.py ffvn/work/ffvn.xapk ffvn-report/characters
+
+      - name: Show report
+        run: |
+          head -n 60 ffvn-report/characters/characters-report.md || true
+          ls -lh ffvn-report/characters || true
+          ls -lh ffvn-report/characters/textures 2>/dev/null | head -n 30 || true
+
+      - name: Commit report
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ffvn-report/characters
+          if git diff --cached --quiet; then
+            echo "No character changes"
+            exit 0
+          fi
+          git commit -m "Add FF VN characters and animations report"
+          git pull --rebase origin main || true
+          git push
+
+      - name: Upload characters report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffvn-characters
+          path: ffvn-report/characters
+          if-no-files-found: warn
+          retention-days: 14
