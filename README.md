@@ -36,7 +36,8 @@ Workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) sẽ:
 2. Mở run **Build APK and test on Android emulator** mới nhất.
 3. Tải artifact **H4X_Touch_FFVN_v1.0.0**, hoặc vào **Releases** và tải `H4X_Touch_FFVN_v1.0.0.apk`.
 4. Cài APK lên điện thoại Android (cho phép “Cài đặt ứng dụng không rõ nguồn gốc”), mở app và test.
-5. Nếu muốn xem bản chạy trên Android ảo: tải artifact **h4x-touch-screenshots**.
+5. **Xem trực tiếp**: mở **Releases** → bản `v1.0.0-build.<số>` → tải `h4x_touch_home.png` (màn hình chính) và `h4x_touch_hud.png` (HUD nổi) do Android ảo chụp, không cần đăng nhập GitHub.
+6. Không có stream máy ảo theo thời gian thực — workflow chỉ chụp 2 ảnh trên trong lúc smoke test (artifact **h4x-touch-screenshots** vẫn được upload nếu cần).
 
 ## Quyền
 
