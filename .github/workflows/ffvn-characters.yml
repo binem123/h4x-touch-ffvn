@@ -34,15 +34,62 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install UnityPy pillow
 
+      - name: Cache XAPK
+        id: cache-xapk
+        uses: actions/cache@v4
+        with:
+          path: ffvn/work/ffvn.xapk
+          key: ffvn-xapk-2019121495
+
       - name: Download XAPK
+        if: steps.cache-xapk.outputs.cache-hit != 'true'
         env:
           URL: ${{ inputs.xapk_url || 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest' }}
         run: |
           set -euo pipefail
           mkdir -p ffvn/work
-          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36"
-          curl -fL --retry 3 --retry-delay 3 -A "$UA" -o ffvn/work/ffvn.xapk "$URL"
-          ls -lh ffvn/work/ffvn.xapk
+          OUT=ffvn/work/ffvn.xapk
+          UA_MOBILE="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36"
+          UA_DESK="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+          ok=0
+          try() {
+            echo "Try: $1"
+            if curl -fsSL --retry 2 --retry-delay 2 -A "$2" -H "Referer: https://apkpure.com/" -o "$OUT" "$1" \
+               && python3 -c "import zipfile,sys; sys.exit(0 if zipfile.is_zipfile('$OUT') else 1)"; then
+              ok=1
+              return 0
+            fi
+            rm -f "$OUT"
+            return 1
+          }
+          try "$URL" "$UA_MOBILE" || true
+          if [ "$ok" -ne 1 ]; then try "https://d.apkpure.com/b/XAPK/com.garena.ffvn?versionCode=2019121495" "$UA_MOBILE" || true; fi
+          if [ "$ok" -ne 1 ]; then try "https://d.apkpure.com/b/XAPK/com.garena.ffvn?versionCode=2019121495" "$UA_DESK" || true; fi
+          if [ "$ok" -ne 1 ]; then
+            echo "Direct links failed, reading APKPure download page..."
+            curl -sL -A "$UA_DESK" "https://apkpure.com/vn/free-fire-vn/com.garena.ffvn/download" -o ffvn/work/page.html || true
+            python3 - <<'PY'
+          import re
+          html = open('ffvn/work/page.html', encoding='utf-8', errors='replace').read()
+          urls = []
+          for m in re.finditer(r'https?:\\?/\\?/[^"\'\s<>]+', html):
+              u = m.group(0).replace('\\/', '/').replace('\\u0026', '&').replace('\\u003d', '=')
+              if ('winudf.com' in u or 'd.apkpure.com' in u) and ('XAPK' in u or 'APK' in u or '.xapk' in u or '.apk' in u):
+                  if u not in urls:
+                      urls.append(u)
+          print('\n'.join(urls[:15]))
+          open('ffvn/work/urls.txt', 'w').write('\n'.join(urls[:15]))
+          PY
+            while IFS= read -r u; do
+              [ -z "$u" ] && continue
+              if try "$u" "$UA_DESK"; then break; fi
+            done < ffvn/work/urls.txt || true
+          fi
+          if [ "$ok" -ne 1 ] || [ ! -f "$OUT" ]; then
+            echo "Could not download XAPK"
+            exit 1
+          fi
+          ls -lh "$OUT"
 
       - name: Check script syntax
         run: python3 -m py_compile tools/ffvn_characters.py
