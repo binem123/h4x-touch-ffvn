@@ -101,7 +101,7 @@ def main():
                     seen_names.add(obj_name)
                     if len(name_hits) < TOP_KEYWORD_LINES:
                         name_hits.append(f"{obj_name}  [{t}]  ({Path(name).name[:16]}…)")
-                if t in ("Texture2D", "Sprite") and tex_saved < MAX_TEXTURES and KEYWORDS.search(obj_name):
+                if t in ("Texture2D", "Sprite") and tex_saved < MAX_TEXTURES:
                     try:
                         data = obj.read()
                         img = data.image
@@ -110,7 +110,7 @@ def main():
                         img = img.convert("RGBA")
                         if max(img.size) > MAX_TEX_SIDE:
                             img.thumbnail((MAX_TEX_SIDE, MAX_TEX_SIDE))
-                        safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", obj_name)[:60]
+                        safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", obj_name or "tex")[:60]
                         img.save(tex_dir / f"{safe}.png")
                         tex_saved += 1
                     except Exception:  # noqa: BLE001
