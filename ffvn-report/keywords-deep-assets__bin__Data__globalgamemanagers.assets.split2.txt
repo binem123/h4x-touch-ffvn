@@ -1,0 +1,24 @@
+## hitbox_damage (5)
+- MotionPlatformExportHitFlyCollider
+- UGCRepairArmorKitRepItem
+- HangCollider_Capsule
+- UISceneEditItemAttributeColliderController
+- BRMobile/Avatar/Helmet
+
+## aim_lock (4)
+- RoomRuleSnapshot
+- LevelMagneticField
+- LeanSnapshot
+- PixelSnap
+
+## weapon_cfg (5)
+- SpecialAttachmentInfoFactory
+- SkillEclipseManVfxAttachShoulder
+- UGCAPIGetGyroscopeOrientation
+- CustomABAttacher
+- AIAttachEffect
+
+## ballistics (3)
+- UGCAPICreateProjectileTrajectory
+- LevelLowGravityArea
+- UGCProjectileTrajectoryRepItem

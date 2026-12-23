@@ -1,0 +1,89 @@
+## recoil_spread (1)
+- PlayerSkillHealingSpread
+
+## hitbox_damage (27)
+- NoBuildNavMeshCollider
+- PlayerSkillAwakeningStrengthenArmor
+- ClimbingTriggerSetting
+- ClimbingTriggerSettingManager
+- PlayerSkillSuperArmor
+- BipedLimbOrientations
+- UGCSkeletonCustomHitBox
+- PlayerSkillArmorBonusOfKill
+- UGCHelmetRepItem
+- StreamerCollider
+- UGCColliderShapeRepItem
+- NotServerSceneCollider
+- UIHudPlayerArmorStatsController
+- HorseColliderOpt
+- BEV_Climb
+- UIHudPlayerArmorStatsView
+- MarkColliderHelper
+- UIHudDebugColliderView
+- VehicleTriggerCollider
+- LimbIK
+- SAColliderBuilderCommon
+- TriggerActionSpawnCollider
+- MotionPlatformExportStuckRecoveryCollider
+- HangColliderPlaneProperty
+- DynamicBoneCollider
+- NotServerSceneAllChildrenCollider
+- IKSolverLimb
+
+## move (3)
+- PlayerSkillIncreaseShootAndMoveSpeed
+- UIHudAcceleratorView
+- UIHudAcceleratorController
+
+## fire_time (1)
+- AutoFireWeaponData
+
+## aim_lock (3)
+- UGCAimAssistEntity
+- UIHudAuxAimView
+- UIHudAutoAbsorbAimTargetView
+
+## fpp_fov (1)
+- UGCFirstPersonModelCamera
+
+## weapon_cfg (31)
+- WeaponScopeSkinData_Generated
+- WeaponScopeSkinData
+- AOFieldsAttacher
+- UIScopeSelectView
+- WeaponData
+- Attachment
+- StreamerMapBakerTest.GroundAttacherCheck
+- PVSGroundAttacherRecord
+- UISightReskinCommonView
+- SpecialAttachmentInfo
+- HeatGunAttachmentInfo
+- UIHudHippoCrisisEquipmentItemAttachView
+- RegionlessAttachmentLoader
+- UGCAttachmentRepItem
+- HippoCrisisWeaponData_Generated
+- HippoCrisisWeaponData
+- UIHudInventoryAttachmentSlotItemView
+- AutoFireWeaponData
+- UIScopeSelectController
+- UGCEquipmentAttachmentRepItem
+- ClippingAttachment
+- AtlasAttachmentLoader
+- UGCAPIGetGyroscopeRotationRate
+- PVSGroundAttacher
+- UIHudInventoryAttachmentGoldSlotItemController
+- WeaponTelescope
+- PointAttachment
+- WeaponData_Generated
+- UGCAPIGetGyroscopeGravity
+- UIHudSightController
+- LPVSItemAttacher
+
+## ballistics (7)
+- SoulBondWithGravity
+- UGCLevelLowGravity
+- UGCAPICreatePlayableTrajectory
+- LowGravityAreaSafeZone
+- UGCLowGravityRepItem
+- UGCAPICreateProjectileTrajectory
+- UGCAPIGetGyroscopeGravity

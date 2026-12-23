@@ -1,0 +1,147 @@
+## recoil_spread (4)
+- PlayerSkillChangeScatter
+- PlayerSkillIncreaseSpeedAndAccuracyWhenFiring
+- PlayerSkillChangeScatterSighting
+- PlayerSkillIncreaseHPAndDecreaseScatter
+
+## hitbox_damage (49)
+- ColliderEventHelper
+- RCC_WheelCollider
+- HangCollider
+- UGCResourceCollider
+- ClimbingTrigger
+- SABoneColliderBuilder
+- PrefabColliderExportHelper
+- UGCColliderRepItem
+- IceWallCrossHairAvoidPlayerColliders
+- AIPawnColliderExportHelper
+- UserDataExportTriggerColliderOnly
+- SuperEmoteCollider
+- LevelDynamicColliderAttackScript
+- BTWaterCircleExcludeCollider
+- LevelClimbingTrigger
+- EmoteLeaderCollider
+- HangCollider_Plane
+- PlayerColliderChecker
+- LevelDynamicCollider
+- SABoneCollider
+- FootstepSphereCollider
+- UIHudDebugColliderController
+- HangColliderCapsuleProperty
+- SABoneColliderCommon
+- ColliderWatcherManager
+- DuoEmoteInviteCollider
+- Debug_ColliderTrigger
+- WeaponColliderChecker
+- ServerColliderConfig
+- SABoneColliderChild
+- NotServerCollider
+- UGCLootItemBoxArmorRepItem
+- HangCollider_Sphere
+- PlayerSkillHPBiteArmor
+- DanceGroupHitbox
+- UIScrollViewColliderSync
+- ColliderWatcher
+- LCollider
+- PrefabColliderExportLabel
+- HangColliderSphereProperty
+- UICustomMeshCollider
+- CooperateEmoteCollider
+- ClimbingTriggerSettingData
+- UIColliderAutoSize
+- UGCLocalColliderIntegrityValidator
+- UMADynamicBoneColliderProperties
+- HitDetectColliderHelper
+- ClothesColliderCheck
+- HalloweenBossColliderHelper
+
+## move (2)
+- UGCAPIGetUserAcceleration
+- PlayerSkillShootRateToMoveSpeed
+
+## fire_time (5)
+- UIHudAutoFireSwitchView
+- AutoFireWeapon
+- UIHudAutoFireSwitchController
+- WeaponAirBurst
+- AI_CheckAutoFire
+
+## aim_lock (16)
+- UIHudAuxAimController
+- UGCAnimPlayableSnap
+- UGCAnimPlayableSnapClip
+- RoomRuleSnapshotAdapter
+- UISnapshotPoint
+- MagneticFieldData
+- UserDataSnapShotManager
+- WeaponAimAssistAutoAbsorbData_Generated
+- WeaponAimAssistAutoAbsorbData
+- TimelineAudioSnapshotClip
+- UGCAimAssistEntityRepItem
+- AimAssists
+- IAimAssist
+- TimelineAudioSnapshotBehaviour
+- UIHudAutoAbsorbAimTargetController
+- WeaponFireComponentAutoAbsorb
+
+## fpp_fov (2)
+- UGCFirstPersonCamera
+- UGCThirdPersonCamera
+
+## weapon_cfg (49)
+- HippoCrisisAttachmentTable_EquipmentData_Generated
+- HippoCrisisAttachmentTable_EquipmentData
+- UGCPlayableControllerAttachableRepItem
+- UIHudHippoCrisisEquipmentItemAttachController
+- UGCAPIGetGyroscopeRotationUnbiased
+- Attachment
+- HippoCrisisAttachmentData_Generated
+- HippoCrisisAttachmentData
+- AttachmentLaserSightParticleFitter
+- RegionAttachment
+- VertexAttachment
+- AttachmentLoader
+- UISightReskinCommonController
+- WeaponEasterEggTelescope
+- UGCLootItemBoxSightRepItem
+- UIScopeSelectItemController
+- UIHudTutorialSniperScopeTypeController
+- UIScopeSelectItemView
+- AdminAbuseTargetScopeHelper
+- AOFieldsCameraAttacher
+- PlayerSkillChangeScatterSighting
+- AttachmentData
+- UIHudReinforcedAnviWeaponAttachmentItemView
+- SightReskinScopeConfigManager
+- ScriptScope
+- SeasonReplayDestinyWeaponData
+- SightCameraRot
+- MeshAttachment
+- UIHudInventoryAttachmentSlotItemController
+- EquipmentAttachmentData_Generated
+- EquipmentAttachmentData
+- UGCAPIGetGyroscopeGravity
+- NewSightHelper
+- UIHudInventoryAttachmentLockedSlotItemController
+- UGCBehaviourTreeAttachableForClientRepItem
+- PrefabAttacher
+- PathAttachment
+- UIHudReinforcedAnviWeaponAttachmentItemController
+- BoundingBoxAttachment
+- AttachmentData_Generated
+- UIHudTutorialSniperScopeTypeView
+- UIBigMapAttachmentController
+- WeaponSwitchBySightData_Generated
+- WeaponSwitchBySightData
+- UIHudSightView
+- EquipmentAttachment
+- UIBigMapAttachmentInfoView
+- FPPWeaponData_Generated
+- FPPWeaponData
+
+## ballistics (5)
+- UGCPlayableTrajectoryRepItem
+- LowGravityAreaManager
+- UGCPlayableTrajectory
+- UGCAPIGetGyroscopeGravity
+- UGCProjectileTrajectory

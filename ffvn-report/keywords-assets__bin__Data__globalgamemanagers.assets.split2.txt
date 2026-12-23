@@ -1,0 +1,50 @@
+## aim (2)
+- _PRECISION_HIGHV
+- _PRECISION_HIGH*
+
+## movement (24)
+- UGCTimelinePreviewSwitchCameraTrack
+- CameraFogSetting
+- VehiclePassengerCamera
+- UIOrthoCamera
+- AvatarCameraMoveComp
+- UGCAPIAddMovementEffect
+- RCC_Camera
+- LudoGameCamera
+- UGCAPIGetCameraPixelColor
+- UIHudCameraInGameController
+- CameraMgr
+- UGCAPICameraSingleRaycast
+- UGCAPIAddOrRemoveCustomCameraCullingMask
+- UIHudSceneEditCameraHeightView
+- CameraModeManager
+- UIHudCameraOperationBtnOutGameController
+- UIHudCameraOperationBtnOutInGameController
+- vec3 _WorldSpaceCameraPos;$
+- CAMERA_PERSPECTIVE
+- CAMERA_PERSPECTIVE_STUFFED
+- CameraPos_
+- CameraPos
+- CameraPos;l
+- CameraPos&
+
+## switch_reload (3)
+- UIHudReloadBtnView
+- UIHudWeaponSwitchInfoView
+- WeaponReloadSpeedByAmmoComponent
+
+## animation (11)
+- AnimationEventSoundData_Generated
+- AnimationEventSoundData
+- UGCTimeLineAnimationTrack
+- UGCAPIResetAnimationByController
+- AnimationState
+- UGCAPIStopPlayerdataAnimationByController
+- UGCAPIPausePlayerdataAnimationByController
+- SpineAnimationStateMixerBehaviour
+- Animation
+- UILadderAnimationParam
+- UGCAnimationControllerRepItem
+
+## weapons (1)
+- Weapon

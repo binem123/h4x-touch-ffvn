@@ -1,0 +1,127 @@
+name: Extract Free Fire VN characters and animations
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'tools/ffvn_characters.py'
+      - '.github/workflows/ffvn-characters.yml'
+  workflow_dispatch:
+    inputs:
+      xapk_url:
+        description: 'Direct XAPK URL (APKPure)'
+        required: false
+        default: 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest'
+
+permissions:
+  contents: write
+
+jobs:
+  characters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install UnityPy
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install UnityPy pillow
+
+      - name: Cache XAPK
+        id: cache-xapk
+        uses: actions/cache@v4
+        with:
+          path: ffvn/work/ffvn.xapk
+          key: ffvn-xapk-2019121495
+
+      - name: Download XAPK
+        if: steps.cache-xapk.outputs.cache-hit != 'true'
+        env:
+          URL: ${{ inputs.xapk_url || 'https://d.apkpure.com/b/XAPK/com.garena.ffvn?version=latest' }}
+        run: |
+          set -euo pipefail
+          mkdir -p ffvn/work
+          OUT=ffvn/work/ffvn.xapk
+          UA_MOBILE="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36"
+          UA_DESK="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+          ok=0
+          try() {
+            echo "Try: $1"
+            if curl -fsSL --retry 2 --retry-delay 2 -A "$2" -H "Referer: https://apkpure.com/" -o "$OUT" "$1" \
+               && python3 -c "import zipfile,sys; sys.exit(0 if zipfile.is_zipfile('$OUT') else 1)"; then
+              ok=1
+              return 0
+            fi
+            rm -f "$OUT"
+            return 1
+          }
+          try "$URL" "$UA_MOBILE" || true
+          if [ "$ok" -ne 1 ]; then try "https://d.apkpure.com/b/XAPK/com.garena.ffvn?versionCode=2019121495" "$UA_MOBILE" || true; fi
+          if [ "$ok" -ne 1 ]; then try "https://d.apkpure.com/b/XAPK/com.garena.ffvn?versionCode=2019121495" "$UA_DESK" || true; fi
+          if [ "$ok" -ne 1 ]; then
+            echo "Direct links failed, reading APKPure download page..."
+            curl -sL -A "$UA_DESK" "https://apkpure.com/vn/free-fire-vn/com.garena.ffvn/download" -o ffvn/work/page.html || true
+            python3 - <<'PY'
+          import re
+          html = open('ffvn/work/page.html', encoding='utf-8', errors='replace').read()
+          urls = []
+          for m in re.finditer(r'https?:\\?/\\?/[^"\'\s<>]+', html):
+              u = m.group(0).replace('\\/', '/').replace('\\u0026', '&').replace('\\u003d', '=')
+              if ('winudf.com' in u or 'd.apkpure.com' in u) and ('XAPK' in u or 'APK' in u or '.xapk' in u or '.apk' in u):
+                  if u not in urls:
+                      urls.append(u)
+          print('\n'.join(urls[:15]))
+          open('ffvn/work/urls.txt', 'w').write('\n'.join(urls[:15]))
+          PY
+            while IFS= read -r u; do
+              [ -z "$u" ] && continue
+              if try "$u" "$UA_DESK"; then break; fi
+            done < ffvn/work/urls.txt || true
+          fi
+          if [ "$ok" -ne 1 ] || [ ! -f "$OUT" ]; then
+            echo "Could not download XAPK"
+            exit 1
+          fi
+          ls -lh "$OUT"
+
+      - name: Check script syntax
+        run: python3 -m py_compile tools/ffvn_characters.py
+
+      - name: Extract characters and animations
+        run: python3 tools/ffvn_characters.py ffvn/work/ffvn.xapk ffvn-report/characters
+
+      - name: Show report
+        run: |
+          head -n 60 ffvn-report/characters/characters-report.md || true
+          ls -lh ffvn-report/characters || true
+          ls -lh ffvn-report/characters/textures 2>/dev/null | head -n 30 || true
+
+      - name: Commit report
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ffvn-report/characters
+          if git diff --cached --quiet; then
+            echo "No character changes"
+            exit 0
+          fi
+          git commit -m "Add FF VN characters and animations report"
+          git pull --rebase origin main || true
+          git push
+
+      - name: Upload characters report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffvn-characters
+          path: ffvn-report/characters
+          if-no-files-found: warn
+          retention-days: 14

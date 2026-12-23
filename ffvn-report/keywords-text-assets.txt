@@ -1,0 +1,8 @@
+## movement (1)
+- assets__bin__Data__RuntimeInitializeOnLoads.json: me":"ResetCameraTransformCache","loadTypes":4,"isUnityClass":false}]}
+
+## switch_reload (1)
+- assets__bin__Data__ScriptingAssemblies.json: ntentLoadModule.dll","UnityEngine.CoreModule.dll","UnityEngine.CrashReportingModule.dll","UnityEngine.DSPGraphModule.dll","UnityEngine.DirectorModule.dll","UnityEngine.GIModule.dll","UnityEngine.GameCenterModule.dll","UnityEngine.GridModule.dll","UnityEngine.HotReloadModule.dll","UnityEngine.IMGUIMo
+
+## animation (1)
+- assets__bin__Data__ScriptingAssemblies.json: {"names":["UnityEngine.dll","UnityEngine.AIModule.dll","UnityEngine.ARModule.dll","UnityEngine.AccessibilityModule.dll","UnityEngine.AndroidJNIModule.dll","UnityEngine.AnimationModule.dll","UnityEngine.AssetBundleModule.dll","UnityEngine.AudioModule.dll","UnityEngine.ClothModule.dll","UnityEngine.Co
