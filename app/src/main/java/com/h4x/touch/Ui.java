@@ -173,7 +173,7 @@ public final class Ui {
 
     public static int getPointerSpeed(Context c) {
         try {
-            return Settings.System.getInt(c.getContentResolver(), Settings.System.POINTER_SPEED, 0);
+            return Settings.System.getInt(c.getContentResolver(), "pointer_speed", 0);
         } catch (Exception e) {
             return 0;
         }
@@ -182,7 +182,7 @@ public final class Ui {
     public static boolean setPointerSpeed(Context c, int value) {
         try {
             int v = Math.max(-7, Math.min(7, value));
-            return Settings.System.putInt(c.getContentResolver(), Settings.System.POINTER_SPEED, v);
+            return Settings.System.putInt(c.getContentResolver(), "pointer_speed", v);
         } catch (Exception e) {
             return false;
         }
