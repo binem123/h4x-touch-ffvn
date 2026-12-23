@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://dns.quad9.net/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>h4x_v1 DNS • Quad9 DoH</string>
+			<key>PayloadIdentifier</key>
+			<string>com.h4x.v1.dns.quad9</string>
+			<key>PayloadOrganization</key>
+			<string>h4x_v1</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>5E1A1004-7D2C-4B1E-9A04-111111111111</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>h4x_v1 DNS • Quad9 DNS over HTTPS (chặn malware)</string>
+	<key>PayloadDisplayName</key>
+	<string>h4x_v1 DNS • Quad9 DoH</string>
+	<key>PayloadIdentifier</key>
+	<string>com.h4x.v1.profile.dns.quad9</string>
+	<key>PayloadOrganization</key>
+	<string>h4x_v1</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>User</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>5E1A1004-7D2C-4B1E-9A04-222222222222</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

@@ -1,0 +1,57 @@
+name: Publish h4x_v1 DNS profiles
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'h4x-v1/dns/**'
+      - '.github/workflows/h4x-v1-dns.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-dns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate DNS profiles
+        run: |
+          python3 - <<'PY'
+          import glob, plistlib
+          files = sorted(glob.glob('h4x-v1/dns/*.mobileconfig'))
+          assert files, 'no DNS profiles found'
+          for f in files:
+              with open(f, 'rb') as fp:
+                  p = plistlib.load(fp)
+              assert p['PayloadType'] == 'Configuration', f
+              payload = p['PayloadContent'][0]
+              assert payload['PayloadType'] == 'com.apple.dnsSettings.managed', f
+              dns = payload['DNSSettings']
+              assert dns['DNSProtocol'] == 'HTTPS', f
+              assert dns['ServerURL'].startswith('https://'), f
+              print(f, 'OK', dns['ServerURL'])
+          PY
+
+      - name: Create h4x_v1_dns release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: h4x_v1_dns
+          name: h4x_v1 DNS — DNS over HTTPS nhanh
+          body: |
+            **h4x_v1 DNS** — 4 profile DNS over HTTPS cài nhanh cho iPhone:
+            - `h4x_v1_dns_cloudflare.mobileconfig` — Cloudflare 1.1.1.1 (nhanh, ổn định)
+            - `h4x_v1_dns_google.mobileconfig` — Google 8.8.8.8
+            - `h4x_v1_dns_adguard.mobileconfig` — AdGuard (chặn quảng cáo)
+            - `h4x_v1_dns_quad9.mobileconfig` — Quad9 (chặn malware)
+
+            Cách cài: tải file → Cài đặt > Đã tải xuống (hoặc Cài đặt > Chung > VPN & Quản lý thiết bị) → Cài đặt. Chỉ dùng 1 profile DNS cùng lúc.
+          prerelease: false
+          files: |
+            h4x-v1/dns/h4x_v1_dns_cloudflare.mobileconfig
+            h4x-v1/dns/h4x_v1_dns_google.mobileconfig
+            h4x-v1/dns/h4x_v1_dns_adguard.mobileconfig
+            h4x-v1/dns/h4x_v1_dns_quad9.mobileconfig
