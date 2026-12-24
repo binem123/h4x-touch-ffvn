@@ -94,6 +94,7 @@ jobs:
             adb shell settings put secure accessibility_enabled 1
             sleep 2
             adb logcat -d -t 400 | grep -E "FATAL EXCEPTION|AndroidRuntime" && exit 1 || true
+            python3 tools/autoclick_ci_test.py
 
       - name: Upload screenshots
         if: always()

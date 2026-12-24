@@ -12,6 +12,7 @@ import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -38,6 +39,7 @@ public class AutoClickService extends AccessibilityService {
 
     public static final double MIN_MS = 0.001;
     public static final double MAX_MS = 100.0;
+    private static final String TAG = "H4XAutoClick";
 
     private static volatile AutoClickService instance;
 
@@ -56,6 +58,8 @@ public class AutoClickService extends AccessibilityService {
     private boolean spamming = false;
     private boolean fingerDown = false;
     private long tapStartNanos = 0L;
+    private int tapDone = 0;
+    private int tapCancel = 0;
     private Runnable pendingHold;
 
     private final Runnable spamRunnable = new Runnable() {
@@ -68,11 +72,13 @@ public class AutoClickService extends AccessibilityService {
     private final GestureResultCallback tapCallback = new GestureResultCallback() {
         @Override
         public void onCompleted(GestureDescription gestureDescription) {
+            tapDone++;
             afterTap(false);
         }
 
         @Override
         public void onCancelled(GestureDescription gestureDescription) {
+            tapCancel++;
             afterTap(true);
         }
     };
@@ -396,14 +402,20 @@ public class AutoClickService extends AccessibilityService {
         }
         if (picker != null) setPickerVisible(false);
         spamming = true;
+        tapDone = 0;
+        tapCancel = 0;
+        Log.d(TAG, "start target=" + tx + "," + ty + " duration=" + durationMs
+                + " interval=" + intervalMs + " toggle=" + toggleMode);
         handler.removeCallbacks(spamRunnable);
         handler.post(spamRunnable);
         updateBubbleStyle();
     }
 
     private void stopSpam() {
+        boolean was = spamming;
         spamming = false;
         handler.removeCallbacks(spamRunnable);
+        if (was) Log.d(TAG, "stop done=" + tapDone + " cancel=" + tapCancel);
         updateBubbleStyle();
     }
 
@@ -426,8 +438,12 @@ public class AutoClickService extends AccessibilityService {
                     .build();
             tapStartNanos = System.nanoTime();
             boolean ok = dispatchGesture(gd, tapCallback, handler);
-            if (!ok) stopSpam();
+            if (!ok) {
+                Log.d(TAG, "dispatch failed");
+                stopSpam();
+            }
         } catch (Exception e) {
+            Log.d(TAG, "dispatch error " + e);
             stopSpam();
         }
     }
