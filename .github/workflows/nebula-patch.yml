@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'nebula/tools/patch.py'
+      - 'nebula/source/h4x_touch_module.apk'
       - '.github/workflows/nebula-patch.yml'
   workflow_dispatch:
 
@@ -68,6 +69,7 @@ jobs:
             - Mở full: license Elite (cấp 3) + hạn 2100, mở giới hạn độ nhạy / target / phản hồi chạm...
             - Bỏ tài khoản / không cần đăng nhập, không cần mua gói: license luôn Elite kể cả offline; credit/balance xử lý local (unlimited), không cần server sensix-api.
             - Fix chế độ chơi (Competitive / Balanced) trong overlay và Game Space: sessionMode luôn hợp lệ để mode đã chọn không bị rơi về Balanced.
+            - Thêm module **AutoClick Macro** vào thẳng Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo/Gloo Wall, giữ nút AUTO để spam hoặc bật/tắt, nhịp/thời gian chạm 0.001–100ms, vẫn kéo tâm bằng ngón khác (dùng AccessibilityService, không root).
             - Bypass PairIP license check (chạy được khi cài ngoài Google Play).
             - Fix activation bị treo / không kết nối: bỏ kiểm tra chữ ký APK gốc trong native (NebulaService không còn halt sau khi re-sign) — Start, Start via Shizuku, Start via Wireless Debugging đều chạy.
             - Hỗ trợ cả **arm64-v8a (64-bit)** và armeabi-v7a (32-bit) — thêm split config.arm64_v8a.apk chính thức từ APKPure cùng version 1.3.3.

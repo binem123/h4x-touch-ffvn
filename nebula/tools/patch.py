@@ -25,6 +25,7 @@ ARM64_XAPK_URLS = [
 WORK = ROOT / "nebula-work-patch"
 OUTDIR = ROOT / "nebula-out"
 REPORT = ROOT / "nebula-report"
+MODULE_APK = ROOT / "nebula" / "source" / "h4x_touch_module.apk"
 REPORT.mkdir(parents=True, exist_ok=True)
 OUTDIR.mkdir(parents=True, exist_ok=True)
 if WORK.exists():
@@ -229,6 +230,212 @@ def rebuild_base_apk(orig_apk, new_dex, out_apk):
         zout.writestr(ni, new_dex)
 
 
+def normalize_dollar_resources(dec):
+    res = dec / "res"
+    renames = []
+    for src in [f for f in res.rglob("*") if f.is_file() and "$" in f.name]:
+        old_name = src.name
+        new_name = old_name.replace("$", "")
+        dst = src.with_name(new_name)
+        if dst.exists():
+            stem = Path(new_name).stem
+            suf = Path(new_name).suffix
+            i = 1
+            while dst.exists():
+                dst = src.with_name("%s_%d%s" % (stem, i, suf))
+                i += 1
+            new_name = dst.name
+        old_stem = src.stem
+        new_stem = dst.stem
+        src.rename(dst)
+        renames.append((old_name, new_name))
+        renames.append((old_stem, new_stem))
+    changed = 0
+    for f in res.rglob("*"):
+        if not f.is_file() or f.suffix not in (".xml", ".txt"):
+            continue
+        try:
+            t = f.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        if "$" not in t:
+            continue
+        nt = t
+        for old, new in renames:
+            if "$" in old:
+                nt = nt.replace(old, new)
+        if nt != t:
+            f.write_text(nt, encoding="utf-8")
+            changed += 1
+    log("normalized dollar resources: files=%d refs=%d" % (len(renames) // 2, changed))
+
+
+def ensure_attrs(dec):
+    attrs = dec / "res" / "values" / "attrs.xml"
+    if not attrs.exists():
+        return
+    t = attrs.read_text(encoding="utf-8", errors="replace")
+    add = ""
+    for name in ("state_liftable", "state_lifted"):
+        if ('name="%s"' % name) not in t:
+            add += '    <attr name="%s" format="boolean" />\n' % name
+    if add:
+        t = t.replace("</resources>", add + "</resources>")
+        attrs.write_text(t, encoding="utf-8")
+        log("added missing attrs:", add.strip())
+
+
+def patch_nebula_module(dec):
+    man = dec / "AndroidManifest.xml"
+    t = man.read_text(encoding="utf-8", errors="replace")
+    if "com.h4x.touch.AutoClickService" not in t:
+        snippet = (
+            '        <activity android:exported="true" android:name="com.h4x.touch.AutoClickActivity" android:screenOrientation="portrait"/>\n'
+            '        <service android:exported="true" android:label="H4X AutoClick Macro" android:name="com.h4x.touch.AutoClickService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">\n'
+            '            <intent-filter>\n'
+            '                <action android:name="android.accessibilityservice.AccessibilityService"/>\n'
+            '            </intent-filter>\n'
+            '            <meta-data android:name="android.accessibilityservice" android:resource="@xml/h4x_autoclick_config"/>\n'
+            '        </service>\n'
+        )
+        idx = t.rfind("</application>")
+        if idx < 0:
+            raise RuntimeError("manifest </application> not found")
+        t = t[:idx] + snippet + t[idx:]
+        man.write_text(t, encoding="utf-8")
+    xml_dir = dec / "res" / "xml"
+    xml_dir.mkdir(parents=True, exist_ok=True)
+    (xml_dir / "h4x_autoclick_config.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"\n'
+        '    android:accessibilityEventTypes="typeWindowStateChanged"\n'
+        '    android:accessibilityFeedbackType="feedbackGeneric"\n'
+        '    android:accessibilityFlags="flagDefault"\n'
+        '    android:canPerformGestures="true"\n'
+        '    android:description="@string/h4x_autoclick_desc"\n'
+        '    android:notificationTimeout="50" />\n',
+        encoding="utf-8")
+    sp = dec / "res" / "values" / "strings.xml"
+    st = sp.read_text(encoding="utf-8", errors="replace")
+    if 'name="h4x_autoclick_desc"' not in st:
+        st = st.replace(
+            "</resources>",
+            '    <string name="h4x_autoclick_desc">Bấm liên tục tại vị trí đã chọn — spam keo Free Fire VN</string>\n</resources>')
+        sp.write_text(st, encoding="utf-8")
+    lp = dec / "res" / "layout" / "fragment_setting.xml"
+    lt = lp.read_text(encoding="utf-8", errors="replace")
+    if "btn_h4x_autoclick" not in lt:
+        row = (
+            '            <LinearLayout android:clickable="true" android:focusable="true" android:id="@+id/btn_h4x_autoclick" android:onClick="onH4xAutoClick" style="@style/HomeRow">\n'
+            '                <ImageView android:src="@drawable/ic_tap" style="@style/HomeRowIcon" />\n'
+            '                <TextView android:text="AutoClick Macro" style="@style/HomeRowTitle" />\n'
+            '                <ImageView style="@style/HomeRowChevron" />\n'
+            '            </LinearLayout>\n'
+        )
+        pos = lt.find('<LinearLayout android:id="@id/btn_manage_keymap"')
+        if pos < 0:
+            pos = lt.find('<LinearLayout android:id="@+id/btn_manage_keymap"')
+        if pos < 0:
+            raise RuntimeError("btn_manage_keymap row not found in fragment_setting.xml")
+        lt = lt[:pos] + row + lt[pos:]
+        lp.write_text(lt, encoding="utf-8")
+    ma = dec / "smali" / "com" / "nebula" / "hnx" / "activity" / "MainActivity.smali"
+    mat = ma.read_text(encoding="utf-8", errors="replace")
+    if "onH4xAutoClick" not in mat:
+        method = (
+            '\n.method public onH4xAutoClick(Landroid/view/View;)V\n'
+            '    .locals 3\n\n'
+            '    new-instance v0, Landroid/content/Intent;\n\n'
+            '    invoke-direct {v0}, Landroid/content/Intent;-><init>()V\n\n'
+            '    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n\n'
+            '    move-result-object v1\n\n'
+            '    const-string v2, "com.h4x.touch.AutoClickActivity"\n\n'
+            '    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\n\n'
+            '    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n\n'
+            '    return-void\n'
+            '.end method\n'
+        )
+        mat = mat.rstrip() + "\n" + method
+        ma.write_text(mat, encoding="utf-8")
+    log("patched Nebula module hooks: manifest + strings + settings row + MainActivity.onH4xAutoClick")
+
+
+def extract_module_dex():
+    if not MODULE_APK.exists():
+        raise RuntimeError("module APK not found: " + str(MODULE_APK))
+    with zipfile.ZipFile(MODULE_APK) as z:
+        if "classes.dex" not in z.namelist():
+            raise RuntimeError("module APK has no classes.dex")
+        return z.read("classes.dex")
+
+
+def compare_resource_ids(orig_apk, built_apk):
+    aapt2 = find_android_build_tool("aapt2") or find_tool("aapt2")
+    if not aapt2:
+        log("resource-id compare skipped (no aapt2)")
+        return
+    try:
+        def dump2(apk):
+            p = subprocess.run([aapt2, "dump", "resources", str(apk)],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               text=True, errors="replace", timeout=300)
+            return p.stdout or ""
+        def parse(out):
+            mapping = {}
+            rx = re.compile(r"resource (0x[0-9a-fA-F]+) ([^\s]+)")
+            for line in out.splitlines():
+                m = rx.search(line)
+                if m:
+                    mapping[m.group(2).replace("$", "")] = m.group(1).lower()
+            return mapping
+        a = parse(dump2(orig_apk))
+        b = parse(dump2(built_apk))
+        common = [k for k in a if k in b]
+        diff = [k for k in common if a[k] != b[k]]
+        missing = [k for k in a if k not in b]
+        log("resource ids: orig=%d built=%d common=%d moved=%d missing=%d" % (
+            len(a), len(b), len(common), len(diff), len(missing)))
+        if diff:
+            log("resource id moved samples:", [(k, a[k], b[k]) for k in diff[:10]])
+        if missing:
+            log("resource id missing samples:", missing[:10])
+    except Exception as e:
+        log("resource-id compare error:", e)
+
+
+def rebuild_base_apk_with_module(orig_apk, built_apk, new_dex, module_dex, out_apk):
+    with zipfile.ZipFile(orig_apk) as oz, zipfile.ZipFile(built_apk) as bz, \
+            zipfile.ZipFile(out_apk, "w") as zout:
+        for item in oz.infolist():
+            if item.is_dir():
+                continue
+            name = item.filename
+            if name in ("classes.dex", "AndroidManifest.xml", "resources.arsc") or name.startswith("res/") \
+                    or is_root_sig_entry(name):
+                continue
+            data = oz.read(name)
+            ni = zipfile.ZipInfo(name, date_time=item.date_time)
+            ni.compress_type = item.compress_type
+            ni.external_attr = item.external_attr
+            zout.writestr(ni, data)
+        for item in bz.infolist():
+            if item.is_dir():
+                continue
+            name = item.filename
+            if name in ("AndroidManifest.xml", "resources.arsc") or name.startswith("res/"):
+                data = bz.read(name)
+                ni = zipfile.ZipInfo(name, date_time=item.date_time)
+                ni.compress_type = item.compress_type
+                ni.external_attr = item.external_attr
+                zout.writestr(ni, data)
+        ni = zipfile.ZipInfo("classes.dex", date_time=(2026, 1, 1, 0, 0, 0))
+        ni.compress_type = zipfile.ZIP_DEFLATED
+        zout.writestr(ni, new_dex)
+        ni = zipfile.ZipInfo("classes2.dex", date_time=(2026, 1, 1, 0, 0, 0))
+        ni.compress_type = zipfile.ZIP_DEFLATED
+        zout.writestr(ni, module_dex)
+
+
 def sha256_file(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -423,6 +630,10 @@ def main():
     edit_smali(dec, "smali/q71.smali", patch_q71)
     change("Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)")
 
+    # --- 6) add AutoClick Macro module (H4X Touch classes2.dex + Nebula Settings entry) ---
+    patch_nebula_module(dec)
+    change("Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo, giữ nút AUTO để spam hoặc bật/tắt, 0.001–100ms, vẫn kéo tâm")
+
     (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
 
     # --- strip debug directives (.line / .local) so the rebuilt dex stays small ---
@@ -447,58 +658,34 @@ def main():
     log("stripped debug directives:", removed)
     change("Debug: bỏ .line/.local khỏi dex để giảm dung lượng (không đổi hành vi)")
 
-    # --- build patched classes.dex from smali ---
+    # --- normalize resources for aapt2 rebuild (Nebula has $-prefixed drawable files) ---
+    normalize_dollar_resources(dec)
+    ensure_attrs(dec)
+
+    # --- build patched APK (classes.dex + rebuilt AndroidManifest/resources) ---
     new_dex = None
-
-    def try_bundled_smali():
-        import glob
-        jar = None
-        cands = []
-        for pat in ("/usr/share/java/*apktool*.jar", "/usr/share/apktool/*.jar", "/usr/lib/apktool/*.jar",
-                    "/usr/share/java/apktool.jar"):
-            cands += glob.glob(pat)
-        for c in cands:
-            if zipfile.is_zipfile(c):
-                with zipfile.ZipFile(c) as z:
-                    if "org/jf/smali/Main.class" in z.namelist():
-                        jar = c
-                        break
-        if not jar:
-            log("bundled smali Main not found in apktool jars:", cands)
-            return None
-        out_dex = WORK / "assembled.dex"
-        rc, out = run(["java", "-cp", jar, "org.jf.smali.Main", "assemble", str(dec / "smali"), "-o", str(out_dex)])
-        log("bundled smali rc:", rc, "jar:", jar)
-        if rc == 0 and out_dex.exists():
-            return out_dex.read_bytes()
-        return None
-
-    new_dex = try_bundled_smali()
+    built_apk = WORK / "built.apk"
+    rc, out = run(["apktool", "b", "--use-aapt2", dec, "-o", built_apk])
+    if built_apk.exists():
+        try:
+            with zipfile.ZipFile(built_apk) as bz:
+                if "classes.dex" in bz.namelist():
+                    new_dex = bz.read("classes.dex")
+                    log("built apk entries:", len(bz.namelist()))
+        except Exception as e:
+            log("read built apk error:", e)
     if not new_dex:
-        log("bundled smali failed; trying apktool build")
-        built = WORK / "built.apk"
-        rc, out = run(["apktool", "b", dec, "-o", built])
-        if built.exists():
-            try:
-                with zipfile.ZipFile(built) as bz:
-                    if "classes.dex" in bz.namelist():
-                        new_dex = bz.read("classes.dex")
-            except Exception as e:
-                log("read built apk error:", e)
-        if not new_dex:
-            for cand in list(WORK.rglob("classes.dex")) + list(dec.rglob("classes.dex")):
-                log("candidate dex:", cand, cand.stat().st_size)
-                new_dex = cand.read_bytes()
-                break
-    if not new_dex:
-        raise RuntimeError("could not build patched classes.dex")
+        raise RuntimeError("could not build patched classes.dex/resources (apktool b --use-aapt2 rc=%s)" % rc)
     log("new classes.dex size:", len(new_dex))
+    compare_resource_ids(base_apk, built_apk)
 
-    # --- inject classes.dex into original base APK (resources untouched) ---
+    # --- inject classes.dex/classes2.dex + rebuilt resources into base APK ---
     apks_dir = WORK / "apks"
     apks_dir.mkdir(parents=True)
     patched_base = apks_dir / "com.nebula.hnx.apk"
-    rebuild_base_apk(base_apk, new_dex, patched_base)
+    module_dex = extract_module_dex()
+    log("module classes.dex size:", len(module_dex))
+    rebuild_base_apk_with_module(base_apk, built_apk, new_dex, module_dex, patched_base)
     split_names = []
     for p in sorted(xdir.glob("*.apk")):
         if p.name == "com.nebula.hnx.apk":
