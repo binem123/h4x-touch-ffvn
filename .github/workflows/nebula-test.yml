@@ -60,9 +60,11 @@ jobs:
       - name: Save result
         if: always()
         run: |
+          mkdir -p nebula-report
+          ls -la nebula-report || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f nebula-report/test_log.txt nebula-report/test_home.png nebula-report/crash.txt
+          git add -f nebula-report || true
           git commit -m "Nebula patched smoke test" || true
           git pull --rebase || true
           git push || true
