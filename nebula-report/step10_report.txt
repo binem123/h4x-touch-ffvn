@@ -1,0 +1,39 @@
+apktool rc=0
+id button_mode_nebula = 0x7f0a00dc
+id button_mode_dynamic = 0x7f0a00db
+id button_mode_durable = 0x7f0a00da
+id button_mode_advanced = 0x7f0a00d9
+id button_resolution_scale = 0x7f0a00df
+id button_monitoring_info = 0x7f0a00dd
+id button_crosshair_assistant = 0x7f0a00d6
+id button_sensitivity = 0x7f0a00e0
+id button_orientation_lock = 0x7f0a00de
+id button_show_coord = 0x7f0a00e2
+id button_show_touches = 0x7f0a00e3
+id button_clear_ram = 0x7f0a00d5
+id button_edit_keymap = 0x7f0a00d7
+id button_setting_general = 0x7f0a00e1
+id layout_menu_content = 0x7f0a01e8
+id layout_menu_bottom = 0x7f0a01e7
+id btn_space_graphics_reset = 0x7f0a00bf
+id spaceSharpSwitch = 0x7f0a02ff
+id spaceTextureSeek = 0x7f0a0304
+id btn_add_credit = 0x7f0a008c
+id btn_watch_ads = 0x7f0a00ca
+id button_activate = 0x7f0a00d2
+candidate classes: {'cx.smali': ['btn_watch_ads'], 'tb0.smali': ['btn_space_graphics_reset', 'spaceSharpSwitch', 'spaceTextureSeek'], 'cd1.smali': ['button_activate'], 'f40.smali': ['button_clear_ram', 'button_crosshair_assistant', 'button_edit_keymap', 'button_mode_advanced', 'button_mode_durable', 'button_mode_dynamic', 'button_mode_nebula', 'button_monitoring_info', 'button_orientation_lock', 'button_resolution_scale', 'button_sensitivity', 'button_setting_general', 'button_show_coord', 'button_show_touches', 'layout_menu_bottom', 'layout_menu_content'], 'com/nebula/hnx/activity/fragment/c.smali': ['btn_add_credit']}
+cd1.smali deps=['NebulaUserService']
+com/nebula/hnx/activity/fragment/c.smali deps=['pr;']
+cx.smali deps=['pr;']
+f40.smali deps=['Settings$']
+tb0.smali deps=['NebulaUserService']
+key angle in ['yn1.smali', 'gb0.smali']
+key ANGLE in []
+key debug.hwui in []
+key setprop in ['gb0.smali']
+key getprop in ['gb0.smali']
+key device_config in ['h50.smali']
+key surfaceflinger in []
+key game_space in []
+key sessionMode in ['sq0.smali', 'pr.smali', 'com/nebula/hnx/d.smali', 'com/nebula/hnx/INebulaBinder.smali', 'com/nebula/hnx/INebulaBinder$Stub.smali', 'com/nebula/hnx/activity/service/MainForegroundService.smali']
+key exec( in ['nw.smali', 'ox.smali', 'e4.smali', 'c6.smali', 'du0.smali', 'w5.smali', 'kz.smali', 'y40.smali', 'v9.smali', 'hr.smali', 'fn2.smali', 'gb0.smali', 'ti2.smali', 'com/nebula/hnx/d.smali', 'com/nebula/hnx/INebulaBinder.smali', 'com/nebula/hnx/INebulaBinder$Stub.smali', 'com/nebula/hnx/adb/server/service/NebulaUserService.smali']
