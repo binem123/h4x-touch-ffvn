@@ -94,6 +94,7 @@ public class AutoClickService extends AccessibilityService {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         reloadPrefs();
+        Log.d(TAG, "service connected");
         if (prefs.getBoolean(KEY_PICKER, false)) showPicker();
         if (prefs.getBoolean(KEY_BUBBLE, false)) showBubble();
     }

@@ -30,12 +30,19 @@ def dump_ui():
         return None
 
 
-def find_text(root, label):
+def all_texts(root):
+    if root is None:
+        return []
+    return [n.attrib.get("text", "") for n in root.iter("node") if n.attrib.get("text")]
+
+
+def find_text(root, label, contains=False):
     if root is None:
         return None
     for node in root.iter("node"):
         t = node.attrib.get("text", "")
-        if t == label:
+        ok = (label in t) if contains else (t == label)
+        if ok:
             m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.attrib.get("bounds", ""))
             if m:
                 x1, y1, x2, y2 = map(int, m.groups())
@@ -43,52 +50,77 @@ def find_text(root, label):
     return None
 
 
-def tap_label(label, scrolls=5):
-    for i in range(scrolls + 1):
+def tap_label(label, scrolls=8):
+    for attempt in range(scrolls + 1):
         root = dump_ui()
         pos = find_text(root, label)
         if pos:
+            if pos[1] > 2160 and attempt < scrolls:
+                adb("shell", "input", "swipe", 540, 1700, 540, 1100, 250)
+                time.sleep(0.4)
+                continue
             adb("shell", "input", "tap", pos[0], pos[1])
             print("tapped %s at %s" % (label, pos))
             return True
-        if i < scrolls:
-            adb("shell", "input", "swipe", 540, 1850, 540, 850, 250)
-            time.sleep(0.4)
+        adb("shell", "input", "swipe", 540, 1850, 540, 850, 250)
+        time.sleep(0.4)
     print("not found:", label)
     return False
 
 
+def wait_connected():
+    for i in range(4):
+        adb("shell", "settings", "put", "secure", "enabled_accessibility_services", SERVICE)
+        adb("shell", "settings", "put", "secure", "accessibility_enabled", "1")
+        time.sleep(1.5)
+        root = dump_ui()
+        texts = all_texts(root)
+        connected = any("Đã kết nối" in t for t in texts)
+        print("connect try %d: connected=%s texts=%s" % (
+            i + 1, connected,
+            [t for t in texts if "Trợ năng" in t or "kết nối" in t or "Chưa bật" in t][:4]))
+        if connected:
+            return True
+    return False
+
+
 def main():
-    adb("logcat", "-c")
-    adb("shell", "am", "force-stop", PKG)
-    adb("shell", "settings", "put", "secure", "enabled_accessibility_services", SERVICE)
-    adb("shell", "settings", "put", "secure", "accessibility_enabled", "1")
-    time.sleep(2)
-    rc, dump = adb("shell", "dumpsys", "accessibility")
-    print("accessibility has service:", "AutoClickService" in dump)
+    adb("shell", "settings", "put", "secure", "enabled_accessibility_services", "")
+    adb("shell", "settings", "put", "secure", "accessibility_enabled", "0")
+    time.sleep(0.5)
     adb("shell", "am", "start", "-n", PKG + "/.AutoClickActivity")
     time.sleep(2)
+    if not wait_connected():
+        print("FAIL: accessibility service not connected")
+        return 1
+    adb("logcat", "-c")
 
-    if not tap_label("Đặt vị trí trên game"):
+    if not tap_label("Hiện nút AUTO trên game", scrolls=8):
+        print("FAIL: cannot find show AUTO button")
+        return 1
+    for _ in range(4):
+        adb("shell", "input", "swipe", 540, 800, 540, 1900, 200)
+    time.sleep(0.5)
+
+    if not tap_label("Đặt vị trí trên game", scrolls=4):
         print("FAIL: cannot tap set position")
         return 1
     time.sleep(1.5)
-    # kéo vòng ngắm từ giữa màn hình (540,1200) về (340,800)
     adb("shell", "input", "swipe", 540, 1200, 340, 800, 600)
-    time.sleep(1.0)
-    _, log = adb("logcat", "-d", "-t", "200")
-    print("after drag logcat has saved-toast:", "Đã lưu vị trí bấm" in log)
+    time.sleep(1.6)
+    root = dump_ui()
+    texts = all_texts(root)
+    placed = [t for t in texts if "Đã đặt" in t or "Chưa chọn" in t]
+    print("position status:", placed[:3])
+    if not any("Đã đặt" in t for t in texts):
+        print("FAIL: target position not saved")
+        return 1
 
-    if not tap_label("Tắt tâm ngắm", scrolls=2):
+    if not tap_label("Tắt tâm ngắm", scrolls=3):
         print("WARN: cannot tap turn off picker (continue)")
     time.sleep(0.5)
-    if not tap_label("Hiện nút AUTO trên game", scrolls=6):
-        print("FAIL: cannot tap show AUTO")
-        return 1
-    time.sleep(1.5)
 
     adb("logcat", "-c")
-    # giữ nút AUTO ở mặc định (x≈42..193, y≈367..454) khoảng 900ms
     adb("shell", "input", "swipe", 120, 410, 120, 410, 900)
     time.sleep(1.2)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
@@ -101,7 +133,6 @@ def main():
         done, cancel = int(stops[-1][0]), int(stops[-1][1])
         print("starts=%s stops=%s" % (starts, stops))
         ok = done + cancel > 0 and done > 0
-    # test không chạm thì tắt hẳn: đợi thêm, không được có thêm start/stop
     adb("logcat", "-c")
     time.sleep(1.0)
     _, logs2 = adb("logcat", "-d", "-s", "H4XAutoClick:D")
