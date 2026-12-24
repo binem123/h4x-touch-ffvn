@@ -31,7 +31,7 @@ jobs:
         run: |
           set +e
           STEP=$(head -n 1 nebula/STEP.txt 2>/dev/null | tr -d '\r')
-          [ -z "$STEP" ] && STEP=inspect.py
+          [ -z "$STEP" ] && STEP=step1_inspect.py
           echo "Running nebula/tools/$STEP"
           python3 "nebula/tools/$STEP" > nebula-report-run.log 2>&1
           code=$?

@@ -28,6 +28,10 @@ ELITE_EXPIRY_MS = 4102444800000  # 2100-01-01T00:00:00Z
 KEY_ALIAS = "h4x"
 KEY_PASS = "h4xnebula"
 
+# apktool needs a bigger heap for this large dex
+os.environ["JAVA_OPTS"] = "-Xmx4g"
+os.environ["_JAVA_OPTIONS"] = "-Xmx4g"
+
 LOG = []
 CHANGES = []
 
