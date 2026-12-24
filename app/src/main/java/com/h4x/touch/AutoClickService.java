@@ -2,6 +2,7 @@ package com.h4x.touch;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.accessibilityservice.GestureDescription.StrokeDescription;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
@@ -40,6 +41,9 @@ public class AutoClickService extends AccessibilityService {
     public static final double MIN_MS = 0.001;
     public static final double MAX_MS = 100.0;
     private static final String TAG = "H4XAutoClick";
+    private static final long SETUP_DURATION_MS = 30000L;
+    private static final long SETUP_RENEW_MS = 12000L;
+    private static final int SINK_SIZE = 4;
 
     private static volatile AutoClickService instance;
 
@@ -51,6 +55,15 @@ public class AutoClickService extends AccessibilityService {
     private WindowManager.LayoutParams pickerLp;
     private TextView bubble;
     private WindowManager.LayoutParams bubbleLp;
+    private View sink;
+    private WindowManager.LayoutParams sinkLp;
+    private int sinkX = SINK_SIZE / 2;
+    private int sinkY = SINK_SIZE / 2;
+    private StrokeDescription setupStroke;
+    private boolean setupBusy = false;
+    private boolean setupEnding = false;
+    private boolean tapInFlight = false;
+    private boolean setupAfterTap = false;
 
     private double intervalMs = 10.0;
     private double durationMs = 1.0;
@@ -62,6 +75,20 @@ public class AutoClickService extends AccessibilityService {
     private int tapCancel = 0;
     private Runnable pendingHold;
 
+    private final Runnable setupRenewRunnable = new Runnable() {
+        @Override
+        public void run() {
+            renewSetupStroke();
+        }
+    };
+
+    private final Runnable setupRetryRunnable = new Runnable() {
+        @Override
+        public void run() {
+            ensureSetupStroke();
+        }
+    };
+
     private final Runnable spamRunnable = new Runnable() {
         @Override
         public void run() {
@@ -72,12 +99,14 @@ public class AutoClickService extends AccessibilityService {
     private final GestureResultCallback tapCallback = new GestureResultCallback() {
         @Override
         public void onCompleted(GestureDescription gestureDescription) {
+            tapInFlight = false;
             tapDone++;
             afterTap(false);
         }
 
         @Override
         public void onCancelled(GestureDescription gestureDescription) {
+            tapInFlight = false;
             tapCancel++;
             afterTap(true);
         }
@@ -109,7 +138,6 @@ public class AutoClickService extends AccessibilityService {
 
     @Override
     public boolean onUnbind(android.content.Intent intent) {
-        stopSpam();
         removePicker();
         removeBubble();
         return super.onUnbind(intent);
@@ -117,7 +145,6 @@ public class AutoClickService extends AccessibilityService {
 
     @Override
     public void onDestroy() {
-        stopSpam();
         removePicker();
         removeBubble();
         if (instance == this) instance = null;
@@ -141,7 +168,16 @@ public class AutoClickService extends AccessibilityService {
     }
 
     public void refreshConfig() {
+        boolean wasToggle = toggleMode;
         reloadPrefs();
+        if (toggleMode != wasToggle) {
+            if (toggleMode) {
+                stopSpam(false);
+                teardownSetup(true);
+            } else if (bubble != null) {
+                createSinkIfNeeded();
+            }
+        }
         updateBubbleStyle();
     }
 
@@ -181,13 +217,10 @@ public class AutoClickService extends AccessibilityService {
         int tx = prefs.getInt(KEY_X, -1);
         int ty = prefs.getInt(KEY_Y, -1);
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        if (tx >= 0 && ty >= 0) {
-            pickerLp.x = tx - size / 2;
-            pickerLp.y = ty - size / 2;
-        } else {
-            pickerLp.x = dm.widthPixels / 2 - size / 2;
-            pickerLp.y = dm.heightPixels / 2 - size / 2;
-        }
+        final int wantX = (tx >= 0 && ty >= 0) ? tx : dm.widthPixels / 2;
+        final int wantY = (tx >= 0 && ty >= 0) ? ty : dm.heightPixels / 2;
+        pickerLp.x = wantX - size / 2;
+        pickerLp.y = wantY - size / 2;
         view.setOnTouchListener(new View.OnTouchListener() {
             float downRawX, downRawY;
             int startX, startY;
@@ -215,8 +248,10 @@ public class AutoClickService extends AccessibilityService {
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         if (moved && prefs != null) {
-                            int cx = pickerLp.x + size / 2;
-                            int cy = pickerLp.y + size / 2;
+                            int[] loc = new int[2];
+                            v.getLocationOnScreen(loc);
+                            int cx = loc[0] + v.getWidth() / 2;
+                            int cy = loc[1] + v.getHeight() / 2;
                             prefs.edit().putInt(KEY_X, cx).putInt(KEY_Y, cy).apply();
                             Log.d(TAG, "picker saved x=" + cx + " y=" + cy);
                             Ui.toast(AutoClickService.this, "Đã lưu vị trí bấm (" + cx + ", " + cy + ")");
@@ -230,6 +265,22 @@ public class AutoClickService extends AccessibilityService {
             wm.addView(view, pickerLp);
             picker = view;
             Log.d(TAG, "picker shown x=" + pickerLp.x + " y=" + pickerLp.y);
+            view.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (picker == null || picker.getParent() == null) return;
+                    int[] loc = new int[2];
+                    picker.getLocationOnScreen(loc);
+                    int dx = wantX - (loc[0] + picker.getWidth() / 2);
+                    int dy = wantY - (loc[1] + picker.getHeight() / 2);
+                    if (dx != 0 || dy != 0) {
+                        pickerLp.x += dx;
+                        pickerLp.y += dy;
+                        try { wm.updateViewLayout(picker, pickerLp); } catch (Exception ignored) {}
+                    }
+                    Log.d(TAG, "picker aligned x=" + pickerLp.x + " y=" + pickerLp.y);
+                }
+            });
         } catch (Exception e) {
             picker = null;
             Log.d(TAG, "picker error " + e);
@@ -319,7 +370,8 @@ public class AutoClickService extends AccessibilityService {
                             pendingHold = new Runnable() {
                                 @Override
                                 public void run() {
-                                    if (fingerDown && !moved && !spamming) startSpam();
+                                    if (!fingerDown || moved || spamming) return;
+                                    if (toggleMode) startSpam(); else startHoldSpam();
                                 }
                             };
                             handler.postDelayed(pendingHold, 60L);
@@ -382,15 +434,19 @@ public class AutoClickService extends AccessibilityService {
                         + " w=" + bubble.getWidth() + " h=" + bubble.getHeight());
             }
         });
+        if (!toggleMode) createSinkIfNeeded();
     }
 
     private void removeBubble() {
-        stopSpam();
+        fingerDown = false;
+        cancelPendingHold();
+        stopSpam(false);
         if (bubble != null && wm != null) {
             try { wm.removeView(bubble); } catch (Exception ignored) {}
         }
         bubble = null;
         bubbleLp = null;
+        teardownSetup(true);
     }
 
     private void updateBubbleStyle() {
@@ -407,7 +463,260 @@ public class AutoClickService extends AccessibilityService {
         }
     }
 
+    // ---------------- setup stroke: keeps user touch streams alive ----------------
+
+    private void createSinkIfNeeded() {
+        if (wm == null || toggleMode) return;
+        if (sink != null) {
+            ensureSetupStroke();
+            return;
+        }
+        View v = new View(this);
+        v.setClickable(true);
+        sinkLp = new WindowManager.LayoutParams(
+                SINK_SIZE, SINK_SIZE,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        sinkLp.gravity = Gravity.TOP | Gravity.START;
+        sinkLp.x = 0;
+        sinkLp.y = 0;
+        try {
+            wm.addView(v, sinkLp);
+            sink = v;
+            v.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (sink == null || sink.getParent() == null) return;
+                    int[] loc = new int[2];
+                    sink.getLocationOnScreen(loc);
+                    sinkX = loc[0] + sink.getWidth() / 2;
+                    sinkY = loc[1] + sink.getHeight() / 2;
+                    Log.d(TAG, "sink rect x=" + loc[0] + " y=" + loc[1]
+                            + " w=" + sink.getWidth() + " h=" + sink.getHeight());
+                    ensureSetupStroke();
+                }
+            });
+        } catch (Exception e) {
+            sink = null;
+            Log.d(TAG, "sink error " + e);
+        }
+    }
+
+    private void removeSinkNow() {
+        if (sink != null && wm != null) {
+            try { wm.removeView(sink); } catch (Exception ignored) {}
+        }
+        sink = null;
+        sinkLp = null;
+    }
+
+    private void ensureSetupStroke() {
+        if (toggleMode || bubble == null || sink == null) return;
+        if (setupStroke != null || setupBusy || setupEnding || spamming) return;
+        if (tapInFlight) {
+            setupAfterTap = true;
+            return;
+        }
+        final int[] loc = new int[2];
+        sink.getLocationOnScreen(loc);
+        sinkX = loc[0] + sink.getWidth() / 2;
+        sinkY = loc[1] + sink.getHeight() / 2;
+        Path p = new Path();
+        p.moveTo(sinkX, sinkY);
+        final StrokeDescription sd = new StrokeDescription(p, 0L, SETUP_DURATION_MS, true);
+        GestureDescription gd = new GestureDescription.Builder().addStroke(sd).build();
+        setupBusy = true;
+        boolean ok = dispatchGesture(gd, new GestureResultCallback() {
+            @Override
+            public void onCompleted(GestureDescription gestureDescription) {
+                setupBusy = false;
+                setupStroke = sd;
+                Log.d(TAG, "setup open");
+                scheduleSetupRenew();
+            }
+
+            @Override
+            public void onCancelled(GestureDescription gestureDescription) {
+                setupBusy = false;
+                setupStroke = null;
+                Log.d(TAG, "setup cancelled");
+                scheduleSetupRetry();
+            }
+        }, handler);
+        if (!ok) {
+            setupBusy = false;
+            setupStroke = null;
+            scheduleSetupRetry();
+        }
+    }
+
+    private void renewSetupStroke() {
+        if (setupStroke == null || toggleMode || sink == null || bubble == null) return;
+        if (setupBusy || setupEnding || spamming || tapInFlight) {
+            handler.postDelayed(setupRenewRunnable, 500L);
+            return;
+        }
+        Path p = new Path();
+        p.moveTo(sinkX, sinkY);
+        final StrokeDescription next = setupStroke.continueStroke(p, 0L, SETUP_DURATION_MS, true);
+        if (next == null) return;
+        GestureDescription gd = new GestureDescription.Builder().addStroke(next).build();
+        setupBusy = true;
+        boolean ok = dispatchGesture(gd, new GestureResultCallback() {
+            @Override
+            public void onCompleted(GestureDescription gestureDescription) {
+                setupBusy = false;
+                setupStroke = next;
+                Log.d(TAG, "setup renewed");
+                scheduleSetupRenew();
+            }
+
+            @Override
+            public void onCancelled(GestureDescription gestureDescription) {
+                setupBusy = false;
+                setupStroke = null;
+                Log.d(TAG, "setup renew cancelled");
+                scheduleSetupRetry();
+            }
+        }, handler);
+        if (!ok) {
+            setupBusy = false;
+            setupStroke = null;
+            scheduleSetupRetry();
+        }
+    }
+
+    private void scheduleSetupRenew() {
+        handler.removeCallbacks(setupRenewRunnable);
+        if (!toggleMode && setupStroke != null && sink != null && bubble != null) {
+            handler.postDelayed(setupRenewRunnable, SETUP_RENEW_MS);
+        }
+    }
+
+    private void scheduleSetupRetry() {
+        handler.removeCallbacks(setupRetryRunnable);
+        if (!toggleMode && sink != null && bubble != null) {
+            handler.postDelayed(setupRetryRunnable, 300L);
+        }
+    }
+
+    private void teardownSetup(final boolean removeSinkAfter) {
+        handler.removeCallbacks(setupRenewRunnable);
+        handler.removeCallbacks(setupRetryRunnable);
+        if (setupBusy || setupEnding) {
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    teardownSetup(removeSinkAfter);
+                }
+            }, 30L);
+            return;
+        }
+        if (setupStroke != null) {
+            final StrokeDescription old = setupStroke;
+            setupStroke = null;
+            Path p = new Path();
+            p.moveTo(sinkX, sinkY);
+            StrokeDescription end = old.continueStroke(p, 0L, 1L, false);
+            if (end != null) {
+                setupEnding = true;
+                boolean ok = dispatchGesture(
+                        new GestureDescription.Builder().addStroke(end).build(),
+                        new GestureResultCallback() {
+                            @Override
+                            public void onCompleted(GestureDescription gestureDescription) {
+                                setupEnding = false;
+                                Log.d(TAG, "setup closed");
+                                if (removeSinkAfter) removeSinkNow();
+                            }
+
+                            @Override
+                            public void onCancelled(GestureDescription gestureDescription) {
+                                setupEnding = false;
+                                Log.d(TAG, "setup end cancelled");
+                                if (removeSinkAfter) removeSinkNow();
+                            }
+                        }, handler);
+                if (!ok) {
+                    setupEnding = false;
+                    if (removeSinkAfter) removeSinkNow();
+                    return;
+                }
+                if (removeSinkAfter) {
+                    handler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            removeSinkNow();
+                        }
+                    }, 300L);
+                }
+                return;
+            }
+        }
+        if (removeSinkAfter) removeSinkNow();
+    }
+
     // ---------------- auto click engine ----------------
+
+    private void startHoldSpam() {
+        if (!fingerDown || spamming) return;
+        if (toggleMode) {
+            startSpam();
+            return;
+        }
+        if (setupBusy || setupEnding) {
+            cancelPendingHold();
+            pendingHold = new Runnable() {
+                @Override
+                public void run() {
+                    if (!fingerDown || spamming) return;
+                    if (toggleMode) startSpam(); else startHoldSpam();
+                }
+            };
+            handler.postDelayed(pendingHold, 10L);
+            return;
+        }
+        if (setupStroke == null) {
+            Log.d(TAG, "hold spam without setup");
+            startSpam();
+            return;
+        }
+        final StrokeDescription old = setupStroke;
+        setupStroke = null;
+        handler.removeCallbacks(setupRenewRunnable);
+        Path p = new Path();
+        p.moveTo(sinkX, sinkY);
+        final StrokeDescription end = old.continueStroke(p, 0L, 1L, false);
+        if (end == null) {
+            startSpam();
+            return;
+        }
+        setupEnding = true;
+        boolean ok = dispatchGesture(
+                new GestureDescription.Builder().addStroke(end).build(),
+                new GestureResultCallback() {
+                    @Override
+                    public void onCompleted(GestureDescription gestureDescription) {
+                        setupEnding = false;
+                        Log.d(TAG, "setup closed");
+                        if (fingerDown && !spamming) startSpam(); else ensureSetupStroke();
+                    }
+
+                    @Override
+                    public void onCancelled(GestureDescription gestureDescription) {
+                        setupEnding = false;
+                        Log.d(TAG, "setup end cancelled");
+                        if (fingerDown && !spamming) startSpam(); else ensureSetupStroke();
+                    }
+                }, handler);
+        if (!ok) {
+            setupEnding = false;
+            Log.d(TAG, "setup end dispatch failed");
+            if (fingerDown && !spamming) startSpam(); else ensureSetupStroke();
+        }
+    }
 
     private void startSpam() {
         if (spamming) return;
@@ -421,6 +730,7 @@ public class AutoClickService extends AccessibilityService {
         }
         if (picker != null) setPickerVisible(false);
         spamming = true;
+        setupAfterTap = false;
         tapDone = 0;
         tapCancel = 0;
         Log.d(TAG, "start target=" + tx + "," + ty + " duration=" + durationMs
@@ -431,11 +741,18 @@ public class AutoClickService extends AccessibilityService {
     }
 
     private void stopSpam() {
+        stopSpam(true);
+    }
+
+    private void stopSpam(boolean reschedule) {
         boolean was = spamming;
         spamming = false;
         handler.removeCallbacks(spamRunnable);
         if (was) Log.d(TAG, "stop done=" + tapDone + " cancel=" + tapCancel);
         updateBubbleStyle();
+        if (reschedule && !toggleMode && bubble != null) {
+            if (tapInFlight) setupAfterTap = true; else ensureSetupStroke();
+        }
     }
 
     private void performTap() {
@@ -456,19 +773,28 @@ public class AutoClickService extends AccessibilityService {
                     .addStroke(stroke)
                     .build();
             tapStartNanos = System.nanoTime();
+            tapInFlight = true;
             boolean ok = dispatchGesture(gd, tapCallback, handler);
             if (!ok) {
+                tapInFlight = false;
                 Log.d(TAG, "dispatch failed");
                 stopSpam();
             }
         } catch (Exception e) {
+            tapInFlight = false;
             Log.d(TAG, "dispatch error " + e);
             stopSpam();
         }
     }
 
     private void afterTap(boolean cancelled) {
-        if (!spamming) return;
+        if (!spamming) {
+            if (setupAfterTap) {
+                setupAfterTap = false;
+                ensureSetupStroke();
+            }
+            return;
+        }
         long intervalNanos = Math.max(0L, (long) (intervalMs * 1_000_000.0));
         long nextStart = tapStartNanos + intervalNanos;
         long delayNanos = nextStart - System.nanoTime();

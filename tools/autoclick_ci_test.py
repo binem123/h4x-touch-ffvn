@@ -128,11 +128,15 @@ def main():
     print(logs.strip())
     starts = re.findall(r"start target=(-?\d+),(-?\d+) duration=([0-9.]+) interval=([0-9.]+) toggle=(\w+)", logs)
     stops = re.findall(r"stop done=(\d+) cancel=(\d+)", logs)
+    ups = re.findall(r"bubble up moved=false action=(\d+)", logs)
     ok = False
     if starts and stops:
         done, cancel = int(stops[-1][0]), int(stops[-1][1])
-        print("starts=%s stops=%s" % (starts, stops))
+        print("starts=%s stops=%s bubble_up=%s" % (starts, stops, ups))
         ok = done + cancel > 0 and done > 0
+        if ups and ups[-1] != "1":
+            print("FAIL: bubble touch was cancelled while holding, not released")
+            ok = False
     adb("logcat", "-c")
     time.sleep(1.0)
     _, logs2 = adb("logcat", "-d", "-s", "H4XAutoClick:D")
