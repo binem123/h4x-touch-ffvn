@@ -113,25 +113,7 @@ def main():
         return 1
 
     adb("logcat", "-c")
-    # tìm đúng tâm nút AUTO từ dumpsys window (overlay nhỏ, không phải picker 168x168)
-    _, wd = adb("shell", "dumpsys", "window", "windows")
-    hold_x, hold_y = 120, 410
-    blocks = wd.split("Window #")
-    cands = []
-    for b in blocks:
-        if "com.h4x.touch" not in b:
-            continue
-        first = b.splitlines()[0] if b.splitlines() else ""
-        m = re.search(r"mFrame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b)
-        if not m:
-            continue
-        x1, y1, x2, y2 = map(int, m.groups())
-        w, h = x2 - x1, y2 - y1
-        print("WINDOW:", first[:110], "frame=", (x1, y1, x2, y2), "size=", (w, h))
-        if 0 < w < 400 and 0 < h < 400 and not (abs(w - h) < 8):
-            cands.append(((x1 + x2) // 2, (y1 + y2) // 2))
-    if cands:
-        hold_x, hold_y = cands[-1]
+    hold_x, hold_y = 120, 445
     print("holding AUTO at", (hold_x, hold_y))
     adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
     time.sleep(1.2)
