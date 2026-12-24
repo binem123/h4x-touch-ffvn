@@ -1,0 +1,26 @@
+decode rc=0
+animator: <?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_enabled="true" app:state_liftable="true" app:state_lifted="false">
+        <objectAnimator android:duration="@integer/app_bar_elevation_anim_duration" android:valueTo="0.0dip" android:valueType="floatType" android:propertyName="elevation" />
+    </item>
+    <item android:state_enabled="true">
+        <objectAnimator android:duration="@integer/app_bar_elevation_anim_duration" android:valueTo="@dimen/design_appb
+added attrs: <attr name="state_liftable" format="boolean" />
+    <attr name="state_lifted" format="boolean" />
+build rc=0 exists=True
+output tail:
+Picked up _JAVA_OPTIONS: -Xmx4g
+I: Using Apktool 2.7.0-dirty
+I: Checking whether sources has changed...
+I: Smaling smali folder into classes.dex...
+I: Checking whether resources has changed...
+I: Building resources...
+W: aapt: brut.common.BrutException: brut.common.BrutException: Could not extract resource: /prebuilt/linux/aapt2_64 (defaulting to $PATH binary)
+I: Copying libs... (/kotlin)
+I: Copying libs... (/META-INF/services)
+I: Building apk file...
+I: Copying unknown files/dir...
+I: Built apk into: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-step15/built.apk
+entries=639 arsc=True dex=True manifest=True
