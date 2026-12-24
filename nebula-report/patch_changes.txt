@@ -1,6 +1,6 @@
 PairIP: LicenseClient.checkLicense() -> no-op (bỏ kiểm tra license Google Play)
-License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE
+License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE; sessionMode -> 1 (mode Competitive/Balanced chọn trong app vẫn giữ đúng)
 Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK gốc; tiến trình ADB/NebulaService không còn halt(11) sau khi re-sign)
-License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)
-Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit
+License/Account: cn0 m=3 (Elite), n=2100-01-01; cn0.k() luôn Elite + phát thông báo UI, không gọi server/không cần đăng nhập hay lic_cache
+Credits/Account: pr.j() trả mode trực tiếp (0 balanced, 1 competitive), không trừ credit/ticket; pr.a() trả JSON local (balance/unlimited + credit wait/claim) — không cần server hay đăng nhập
 Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
