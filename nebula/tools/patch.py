@@ -308,6 +308,28 @@ def main():
 
     (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
 
+    # --- strip debug directives (.line / .local) so the rebuilt dex stays small ---
+    removed = 0
+    dbg_prefixes = (".line ", ".local ", ".end local", ".restart local", ".prologue")
+    for sf in (dec / "smali").rglob("*.smali"):
+        try:
+            txt = sf.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        out_lines = []
+        changed_any = False
+        for line in txt.splitlines():
+            st = line.strip()
+            if st.startswith(dbg_prefixes):
+                removed += 1
+                changed_any = True
+            else:
+                out_lines.append(line)
+        if changed_any:
+            sf.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    log("stripped debug directives:", removed)
+    change("Debug: bỏ .line/.local khỏi dex để giảm dung lượng (không đổi hành vi)")
+
     # --- build patched classes.dex from smali ---
     new_dex = None
 
