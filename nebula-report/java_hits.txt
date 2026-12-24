@@ -1,0 +1,6 @@
+jadx missing
+jadx not available, trying download...
+$ bash -lc curl -s https://api.github.com/repos/skylot/jadx/releases/latest | grep browser_download_url | grep -E 'jadx-[0-9.]+\\.zip' | head -n1 | cut -d '"' -f4
+
+jadx url: 
+No jadx; abort
