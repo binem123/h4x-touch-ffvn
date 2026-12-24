@@ -86,6 +86,14 @@ jobs:
             sleep 3
             adb exec-out screencap -p > h4x_touch_hud.png
             adb logcat -d -t 400 | grep -E "FATAL EXCEPTION|AndroidRuntime" && exit 1 || true
+            adb shell am start -n com.h4x.touch/.AutoClickActivity
+            sleep 2
+            adb exec-out screencap -p > h4x_touch_autoclick.png
+            adb logcat -d -t 400 | grep -E "FATAL EXCEPTION|AndroidRuntime" && exit 1 || true
+            adb shell settings put secure enabled_accessibility_services com.h4x.touch/com.h4x.touch.AutoClickService
+            adb shell settings put secure accessibility_enabled 1
+            sleep 2
+            adb logcat -d -t 400 | grep -E "FATAL EXCEPTION|AndroidRuntime" && exit 1 || true
 
       - name: Upload screenshots
         if: always()

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">H4X Touch FF VN</string>
+    <string name="autoclick_service_label">H4X AutoClick Macro</string>
+    <string name="autoclick_service_desc">Bấm liên tục tại vị trí đã chọn — spam keo Free Fire VN, vẫn kéo tâm bình thường</string>
 </resources>

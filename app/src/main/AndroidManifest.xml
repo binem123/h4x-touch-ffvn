@@ -34,6 +34,7 @@
         </activity>
 
         <activity android:name=".PointerSpeedActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".AutoClickActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".TouchTestActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ProfilesActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".DeviceInfoActivity" android:exported="false" android:screenOrientation="portrait" />
@@ -47,6 +48,19 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="gaming_hud_overlay" />
+        </service>
+
+        <service
+            android:name=".AutoClickService"
+            android:exported="true"
+            android:label="@string/autoclick_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/autoclick_config" />
         </service>
     </application>
 </manifest>

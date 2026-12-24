@@ -1,0 +1,444 @@
+package com.h4x.touch;
+
+import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.GestureDescription;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.DisplayMetrics;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.TextView;
+
+/**
+ * AutoClick Macro cho Free Fire VN: bấm lặp tại một điểm (nút Keo / Gloo Wall) bằng
+ * AccessibilityService.dispatchGesture. Nút AUTO nổi: giữ để spam (hoặc chạm bật/tắt),
+ * kéo để dời nút; ngón khác vẫn kéo tâm bình thường.
+ */
+public class AutoClickService extends AccessibilityService {
+    public static final String PREFS = "h4x_autoclick";
+    public static final String KEY_X = "target_x";
+    public static final String KEY_Y = "target_y";
+    public static final String KEY_INTERVAL = "interval_ms";
+    public static final String KEY_DURATION = "duration_ms";
+    public static final String KEY_MODE = "mode"; // 0 = giữ để spam, 1 = bật/tắt
+    public static final String KEY_BUBBLE = "bubble_enabled";
+    public static final String KEY_PICKER = "picker_enabled";
+    public static final String KEY_BX = "bubble_x";
+    public static final String KEY_BY = "bubble_y";
+
+    public static final double MIN_MS = 0.001;
+    public static final double MAX_MS = 100.0;
+
+    private static volatile AutoClickService instance;
+
+    private SharedPreferences prefs;
+    private WindowManager wm;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    private View picker;
+    private WindowManager.LayoutParams pickerLp;
+    private TextView bubble;
+    private WindowManager.LayoutParams bubbleLp;
+
+    private double intervalMs = 10.0;
+    private double durationMs = 1.0;
+    private boolean toggleMode = false;
+    private boolean spamming = false;
+    private boolean fingerDown = false;
+    private long tapStartNanos = 0L;
+    private Runnable pendingHold;
+
+    private final Runnable spamRunnable = new Runnable() {
+        @Override
+        public void run() {
+            performTap();
+        }
+    };
+
+    private final GestureResultCallback tapCallback = new GestureResultCallback() {
+        @Override
+        public void onCompleted(GestureDescription gestureDescription) {
+            afterTap();
+        }
+
+        @Override
+        public void onCancelled(GestureDescription gestureDescription) {
+            afterTap();
+        }
+    };
+
+    public static AutoClickService get() {
+        return instance;
+    }
+
+    @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        instance = this;
+        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        reloadPrefs();
+        if (prefs.getBoolean(KEY_PICKER, false)) showPicker();
+        if (prefs.getBoolean(KEY_BUBBLE, false)) showBubble();
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+    }
+
+    @Override
+    public void onInterrupt() {
+    }
+
+    @Override
+    public boolean onUnbind(android.content.Intent intent) {
+        stopSpam();
+        removePicker();
+        removeBubble();
+        return super.onUnbind(intent);
+    }
+
+    @Override
+    public void onDestroy() {
+        stopSpam();
+        removePicker();
+        removeBubble();
+        if (instance == this) instance = null;
+        super.onDestroy();
+    }
+
+    private int dp(float v) {
+        return Ui.dp(this, v);
+    }
+
+    private static double clampMs(double v) {
+        if (Double.isNaN(v) || Double.isInfinite(v)) return 1.0;
+        return Math.max(MIN_MS, Math.min(MAX_MS, v));
+    }
+
+    public void reloadPrefs() {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        intervalMs = clampMs(prefs.getFloat(KEY_INTERVAL, 10f));
+        durationMs = clampMs(prefs.getFloat(KEY_DURATION, 1f));
+        toggleMode = prefs.getInt(KEY_MODE, 0) == 1;
+    }
+
+    public void refreshConfig() {
+        reloadPrefs();
+        updateBubbleStyle();
+    }
+
+    public void setPickerVisible(boolean visible) {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.edit().putBoolean(KEY_PICKER, visible).apply();
+        if (visible) showPicker(); else removePicker();
+    }
+
+    public void setBubbleVisible(boolean visible) {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.edit().putBoolean(KEY_BUBBLE, visible).apply();
+        if (visible) showBubble(); else removeBubble();
+    }
+
+    public boolean isPickerVisible() {
+        return picker != null;
+    }
+
+    public boolean isBubbleVisible() {
+        return bubble != null;
+    }
+
+    // ---------------- target picker overlay (draggable crosshair) ----------------
+
+    private void showPicker() {
+        if (picker != null || wm == null) return;
+        final int size = dp(64);
+        PickerView view = new PickerView(this);
+        pickerLp = new WindowManager.LayoutParams(
+                size, size,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        pickerLp.gravity = Gravity.TOP | Gravity.START;
+        int tx = prefs.getInt(KEY_X, -1);
+        int ty = prefs.getInt(KEY_Y, -1);
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        if (tx >= 0 && ty >= 0) {
+            pickerLp.x = tx - size / 2;
+            pickerLp.y = ty - size / 2;
+        } else {
+            pickerLp.x = dm.widthPixels / 2 - size / 2;
+            pickerLp.y = dm.heightPixels / 2 - size / 2;
+        }
+        view.setOnTouchListener(new View.OnTouchListener() {
+            float downRawX, downRawY;
+            int startX, startY;
+            boolean moved;
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downRawX = e.getRawX();
+                        downRawY = e.getRawY();
+                        startX = pickerLp.x;
+                        startY = pickerLp.y;
+                        moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - downRawX;
+                        float dy = e.getRawY() - downRawY;
+                        if (!moved && (Math.abs(dx) > dp(4) || Math.abs(dy) > dp(4))) moved = true;
+                        if (moved) {
+                            pickerLp.x = startX + (int) dx;
+                            pickerLp.y = startY + (int) dy;
+                            try { wm.updateViewLayout(picker, pickerLp); } catch (Exception ignored) {}
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        if (moved && prefs != null) {
+                            int cx = pickerLp.x + size / 2;
+                            int cy = pickerLp.y + size / 2;
+                            prefs.edit().putInt(KEY_X, cx).putInt(KEY_Y, cy).apply();
+                            Ui.toast(AutoClickService.this, "Đã lưu vị trí bấm (" + cx + ", " + cy + ")");
+                        }
+                        return true;
+                }
+                return false;
+            }
+        });
+        try {
+            wm.addView(view, pickerLp);
+            picker = view;
+        } catch (Exception e) {
+            picker = null;
+        }
+    }
+
+    private void removePicker() {
+        if (picker != null && wm != null) {
+            try { wm.removeView(picker); } catch (Exception ignored) {}
+        }
+        picker = null;
+        pickerLp = null;
+    }
+
+    private static class PickerView extends View {
+        private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        PickerView(Context c) {
+            super(c);
+            float d = c.getResources().getDisplayMetrics().density;
+            ring.setStyle(Paint.Style.STROKE);
+            ring.setStrokeWidth(3f * d);
+            ring.setColor(Ui.CYAN);
+            dot.setStyle(Paint.Style.FILL);
+            dot.setColor(Ui.ORANGE);
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeWidth(2f * d);
+            line.setColor(Ui.CYAN);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float cx = getWidth() / 2f;
+            float cy = getHeight() / 2f;
+            float d = getResources().getDisplayMetrics().density;
+            float r = Math.min(cx, cy) - 5f * d;
+            canvas.drawCircle(cx, cy, r, ring);
+            canvas.drawCircle(cx, cy, 4.5f * d, dot);
+            canvas.drawLine(cx - r - 4f * d, cy, cx - r + 5f * d, cy, line);
+            canvas.drawLine(cx + r - 5f * d, cy, cx + r + 4f * d, cy, line);
+            canvas.drawLine(cx, cy - r - 4f * d, cx, cy - r + 5f * d, line);
+            canvas.drawLine(cx, cy + r - 5f * d, cx, cy + r + 4f * d, line);
+        }
+    }
+
+    // ---------------- floating AUTO trigger bubble ----------------
+
+    private void showBubble() {
+        if (bubble != null || wm == null) return;
+        bubble = new TextView(this);
+        bubble.setText("AUTO");
+        bubble.setTextSize(13);
+        bubble.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        bubble.setTextColor(Ui.BG);
+        bubble.setGravity(Gravity.CENTER);
+        bubble.setPadding(dp(12), dp(9), dp(12), dp(9));
+        bubble.setElevation(dp(4));
+        bubbleLp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        bubbleLp.gravity = Gravity.TOP | Gravity.START;
+        bubbleLp.x = prefs.getInt(KEY_BX, dp(16));
+        bubbleLp.y = prefs.getInt(KEY_BY, dp(140));
+        bubble.setOnTouchListener(new View.OnTouchListener() {
+            float downRawX, downRawY;
+            int startX, startY;
+            boolean moved;
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downRawX = e.getRawX();
+                        downRawY = e.getRawY();
+                        startX = bubbleLp.x;
+                        startY = bubbleLp.y;
+                        moved = false;
+                        fingerDown = true;
+                        if (!toggleMode) {
+                            cancelPendingHold();
+                            pendingHold = new Runnable() {
+                                @Override
+                                public void run() {
+                                    if (fingerDown && !moved && !spamming) startSpam();
+                                }
+                            };
+                            handler.postDelayed(pendingHold, 60L);
+                        }
+                        updateBubbleStyle();
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - downRawX;
+                        float dy = e.getRawY() - downRawY;
+                        if (!moved && (Math.abs(dx) > dp(6) || Math.abs(dy) > dp(6))) {
+                            moved = true;
+                            cancelPendingHold();
+                            if (!toggleMode) stopSpam();
+                        }
+                        if (moved) {
+                            bubbleLp.x = startX + (int) dx;
+                            bubbleLp.y = startY + (int) dy;
+                            try { wm.updateViewLayout(bubble, bubbleLp); } catch (Exception ignored) {}
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        fingerDown = false;
+                        cancelPendingHold();
+                        if (moved) {
+                            prefs.edit().putInt(KEY_BX, bubbleLp.x).putInt(KEY_BY, bubbleLp.y).apply();
+                            if (!toggleMode) stopSpam();
+                        } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                            if (toggleMode) {
+                                if (spamming) stopSpam(); else startSpam();
+                            } else {
+                                stopSpam();
+                            }
+                        } else {
+                            stopSpam();
+                        }
+                        updateBubbleStyle();
+                        return true;
+                }
+                return false;
+            }
+        });
+        try {
+            wm.addView(bubble, bubbleLp);
+        } catch (Exception e) {
+            bubble = null;
+            return;
+        }
+        updateBubbleStyle();
+    }
+
+    private void removeBubble() {
+        stopSpam();
+        if (bubble != null && wm != null) {
+            try { wm.removeView(bubble); } catch (Exception ignored) {}
+        }
+        bubble = null;
+        bubbleLp = null;
+    }
+
+    private void updateBubbleStyle() {
+        if (bubble == null) return;
+        boolean active = spamming || (fingerDown && !toggleMode);
+        bubble.setBackground(Ui.rounded(this, active ? Ui.ORANGE : Ui.CYAN, 22, Ui.ORANGE));
+        bubble.setTextColor(Ui.BG);
+    }
+
+    private void cancelPendingHold() {
+        if (pendingHold != null) {
+            handler.removeCallbacks(pendingHold);
+            pendingHold = null;
+        }
+    }
+
+    // ---------------- auto click engine ----------------
+
+    private void startSpam() {
+        if (spamming) return;
+        reloadPrefs();
+        int tx = prefs.getInt(KEY_X, -1);
+        int ty = prefs.getInt(KEY_Y, -1);
+        if (tx < 0 || ty < 0) {
+            Ui.toast(this, "Chưa chọn vị trí bấm — mở H4X AutoClick để đặt vị trí");
+            return;
+        }
+        if (picker != null) setPickerVisible(false);
+        spamming = true;
+        handler.removeCallbacks(spamRunnable);
+        handler.post(spamRunnable);
+        updateBubbleStyle();
+    }
+
+    private void stopSpam() {
+        spamming = false;
+        handler.removeCallbacks(spamRunnable);
+        updateBubbleStyle();
+    }
+
+    private void performTap() {
+        if (!spamming) return;
+        int tx = prefs.getInt(KEY_X, -1);
+        int ty = prefs.getInt(KEY_Y, -1);
+        if (tx < 0 || ty < 0) {
+            stopSpam();
+            return;
+        }
+        long dur = Math.max(1L, Math.round(durationMs));
+        try {
+            Path path = new Path();
+            path.moveTo((float) tx, (float) ty);
+            GestureDescription.StrokeDescription stroke =
+                    new GestureDescription.StrokeDescription(path, 0L, dur);
+            GestureDescription gd = new GestureDescription.Builder()
+                    .addStroke(stroke)
+                    .build();
+            tapStartNanos = System.nanoTime();
+            boolean ok = dispatchGesture(gd, tapCallback, handler);
+            if (!ok) stopSpam();
+        } catch (Exception e) {
+            stopSpam();
+        }
+    }
+
+    private void afterTap() {
+        if (!spamming) return;
+        long intervalNanos = Math.max(0L, (long) (intervalMs * 1_000_000.0));
+        long nextStart = tapStartNanos + intervalNanos;
+        long delayNanos = nextStart - System.nanoTime();
+        long delayMs = delayNanos > 0L ? delayNanos / 1_000_000L : 0L;
+        handler.removeCallbacks(spamRunnable);
+        handler.postDelayed(spamRunnable, Math.max(0L, delayMs));
+    }
+}

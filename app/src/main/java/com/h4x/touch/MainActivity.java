@@ -46,11 +46,14 @@ public class MainActivity extends Activity {
         Ui.addButton(this, quickCard, "Bật HUD FF VN", false, v -> startHud());
         Ui.addButton(this, quickCard, "Kiểm tra cảm ứng", false,
                 v -> startActivity(new Intent(this, TouchTestActivity.class)));
+        Ui.addButton(this, quickCard, "AutoClick Macro (spam keo)", false,
+                v -> startActivity(new Intent(this, AutoClickActivity.class)));
         Ui.addButton(this, quickCard, "Mở Free Fire VN", false, v -> Ui.openFreeFireVN(this));
         Ui.addButton(this, quickCard, "Mở cài đặt màn hình", false,
                 v -> Ui.openIntent(this, Settings.ACTION_DISPLAY_SETTINGS));
 
         addToolCard(content, "Tăng nhạy màn", "Độ nhạy con trỏ, preset FF VN, vùng cảm ứng", PointerSpeedActivity.class);
+        addToolCard(content, "AutoClick Macro", "Spam keo FF VN — giữ/đè bấm liên tục, vẫn kéo tâm", AutoClickActivity.class);
         addToolCard(content, "Kiểm tra cảm ứng", "Đo đa điểm, tốc độ sự kiện, độ trễ", TouchTestActivity.class);
         addToolCard(content, "Hồ sơ Free Fire VN", "Preset FF VN, áp dụng nhanh", ProfilesActivity.class);
         addToolCard(content, "Thông tin thiết bị", "Màn hình, RAM, pin, mạng, con trỏ", DeviceInfoActivity.class);

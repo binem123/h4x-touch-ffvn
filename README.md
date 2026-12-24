@@ -19,6 +19,7 @@
 - **Thông tin thiết bị**: model, Android, màn hình/refresh rate, RAM, CPU, pin, con trỏ, mạng; sao chép báo cáo.
 - **Công cụ**: mở Free Fire VN, DND/Game Mode, tối ưu pin, mở nhanh cài đặt, lệnh ADB có thể sao chép.
 - **Boost nhạy FF VN**: một chạm đặt con trỏ `+4`, bật HUD nếu có quyền Overlay, mở tối ưu pin.
+- **AutoClick Macro**: spam keo FF VN — đặt vị trí nút Keo/Gloo Wall, giữ nút AUTO để bấm liên tục (hoặc chạy bật/tắt), vẫn kéo tâm bằng ngón khác; nhịp/thời gian chạm 0.001–100 ms (AccessibilityService, không root).
 
 ## Android ảo trên GitHub Actions
 
