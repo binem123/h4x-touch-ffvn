@@ -308,10 +308,11 @@ def patch_nebula_module(dec):
     (xml_dir / "h4x_autoclick_config.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"\n'
-        '    android:accessibilityEventTypes="typeWindowStateChanged"\n'
+        '    android:accessibilityEventTypes="typeWindowStateChanged|typeTouchInteractionStart|typeTouchInteractionEnd"\n'
         '    android:accessibilityFeedbackType="feedbackGeneric"\n'
         '    android:accessibilityFlags="flagDefault"\n'
         '    android:canPerformGestures="true"\n'
+        '    android:canRequestTouchExplorationMode="true"\n'
         '    android:description="@string/h4x_autoclick_desc"\n'
         '    android:notificationTimeout="50" />\n',
         encoding="utf-8")
