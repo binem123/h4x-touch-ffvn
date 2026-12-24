@@ -1,0 +1,1291 @@
+ELF
+tdP
+Android
+r29
+14206865
+GNU
+\+_
+__cxa_finalize
+__cxa_atexit
+__register_atfork
+JNI_OnLoad
+__android_log_print
+free
+calloc
+__errno
+close
+memcmp
+__read_chk
+__open_2
+strlen
+__stack_chk_fail
+__stack_chk_guard
+memchr
+abort
+malloc
+read
+getauxval
+OPENSSL_memory_alloc
+OPENSSL_memory_free
+OPENSSL_memory_get_size
+sysconf
+mmap
+madvise
+munmap
+perror
+syscall
+pthread_rwlock_wrlock
+pthread_rwlock_unlock
+pthread_once
+pthread_getspecific
+pthread_key_create
+pthread_mutex_lock
+pthread_mutex_unlock
+pthread_setspecific
+memcpy
+memmove
+memset
+libc.so
+LIBC
+liblog.so
+libm.so
+libdl.so
+libadb.so
+%o2lu,
+xoEZ
+bm2
+k\Q
+8{k
+Asu
+!2H
+Jo=
+nr{[t
+O<lw
+GQc
+;0*u
+#(6
+z+`E
+do\	MKZ
+rb>^SO
+r>s
+Y,G
+[ee[0
+	Z#a
+enq
+^ZSw
+0oe
+I	A
+hjWf
+`?R
+S6h
+]1~
+|IDt
+n(l
+W]v1C
+1b<
+V7{
+l"bup
+Dyq
+nE7J
+Og<
+2!Y|
+i{X
+%%99=n
+wv^b
+>um:
+Z$m
+J+C7
+Ys<
+y_(
+]7G0p
+j^|
+W_/O
+!/[
+4mXK
+lFB
+Z0Nb
+V>M
+%dqK
+?D.
+Cf'C
+jRr[9	
+}?#
+3{bF}
+BRC
+wy@
+`-V
+,i\
+6i!Xfffffffffffffffffffffffffffffff
+TO|
+F^Q
+>G0
+'Lk
+{d*5%
+96EQ
+Q<8
+m4:
+]L]
+b`cZ
+p	j
+%ro
+1g66T@
+(G=
+-|^
+3H1
+^z/
+a8h
+Lee
+tLVF
+iXOw
+<fq
+p'd
+b^xG
+]?o
+Eu#?
+IX#m
+NB/
+mX>
+k82
+|d?X=
+.<E
+(J[B)[B
+EVP_AEAD_CTX_new
+Features
+aes
+nativeMsg
+failed to open /dev/urandom
+/proc/cpuinfo
+Unable to generate the SPAKE2 public key.
+hkdf.cc.inc
+Unable to create a SPAKE2 context.
+Failed to decrypt (in_len=%d, out_len=%u, out_len_needed=%d)
+sha2
+entropy fill failed
+com/nebula/hnx/adb/activation/PairingContext
+(J)[B
+digest.cc.inc
+nativeInitCipher
+nativeConstructor
+Failed to encrypt (in_len=%d, out_len=%u, out_len_needed=%d)
+(J)V
+nativeEncrypt
+their_msg size [%d] greater then max size [%d].
+HKDF
+sha1
+getrandom
+nativeDestroy
+AdbPairClient
+Unable to process their public key
+/dev/urandom
+aead.cc.inc
+nativeDecrypt
+e_aes.cc.inc
+pmull
+mem.cc
+(J[B)Z
+(Z[B)J
+@=M`kn
+adb pair client
+adb pair server
+adb pairing_auth aes-128-gcm key
+FxD
+IyD	h	h
+IyD
+G F)F
+GpG
+FqHxD
+qJzD
+F@!
+F F
+! (
+"\A
+!TQ	
+VFP QFF
+HF)F"F
+0F!F@"
+0F@
+RB7L|D
+6MF
+({DzD
+!F0F
+2F F
+nF!F0F
+1F F
+*  H
+  `'
+FQH
+hxD
+  )
+LJzD
+FYF
+<I<J
+(yDzD
+1F(F
+*F0F
+1F(F
+!F*F0F
+'N~D
+G(FYF "
+(F "
+YF "@F
+@F "
+@F@"@%
+FxD
+0F)F"F
+IyD	h	h
+ 0` `ih1
+hh `
+FP1xD
+)F2F@F
+2F(F
+ F)F
+IyD	h	h
+HmF("xD
+ F)F
+IyD	h	h
+@lM
+i%D
+|E!D
+DfD)
+|E)
+|C+DAp
+Vc\
+r\	
+~DdD
+Cr*
+r+D
+fDAs
+At$
+|A)D
+Q#D\
+v\	!
+u)D
+HxD
+JzD
+")FpgA
+`PF
+!F2e
+zDQF~DXF
+QF*F F
+!F@F
+ FYF*F
+PFAF"F
+QF F
+!F(F
+G(F)F
+G(FQF*F
+G F!F*F
+G F!F
+G F)F"F
+G(F!F
+(F)F
+(F!F*F
+ F)F
+	%-
+ F!F
+(F)F
+)F F
+ F!F
+ F"F
+ F!F
+	%-
+ F!F
+(F!F*F
+ F)F
+1%-
+ F!F
+(F)F
+)F F
+c%-
+ F!F
+ F"F
+ F!F
+1%-
+ F!F
+ F"F
+G F!F
+G F!F
+PF!F
+PFQF"F
+QF(F
+(F)F
+)F"F0F
+JPFQFzD
+QF F
+PF!F
+JzD
+JzD
+jFa
+IyD	h	h
+DUjb
+(	h
+hDb
+Ub"
+~EEa
+Rb"
+Ra!
+~EI
+Qb!
+`A`
+KjTjb
+#Da
+h	hCb@
+HxD
+!F(F
+I(F "yD
+JzD
+oFKja
+	hCb
+F"F
+F1F
+1F"F
+zD]
+F~DBF
+!FBF3F]
+F~DBF
+IFRF
+QFBF
+!FJF3F
+F0H
+FxD
+F!F2F
+@F+K{D
+G*K
+!F2F{DPF
+G'L
+0	AFZF|DHF
+1F2F(F
+@FIFZF
+GPFIFZF
+GHF)F
+IFBF
+G(FIFBF
+IyD	h	h
+F0H
+FxD
+F!F2F
+@F+K{D
+G*K
+!F2F{DPF
+G'L
+AF|DHF
+QFZF
+1F2F(F
+@FIFZF
+GPFIFZF
+GHF)F
+IFBF
+G(FIFBF
+IyD	h	h
+FxD
+oHxD
+@F!F
+QFBF(F
+QFBF
+P5AFRF(F
+(F)FJF
+@4x6
+`?"\b
+d\g
+?*l
+30C
+`!F
+AF~DO
+(FRF
+ FRF
+@F1F
+	1FBFHF
+0FIF
+HF1F
+0FIF
+IyD	h	h
+~J~
+L1A
+!Aa
+QA`
+F,H
+FxD
+F)F2F
+XF'K{D
+G&K
+)F2F{DPF
+G#M
+YFJF}D@F
+QF F
+XFAF"F
+GPFAF"F
+G@F)F
+AF"F
+G(FAF"F
+	IyD	h	h
+JzD
+FxD
+@d1F
+("PF
+HFQF
+IF(F
+HF*F
+ FIF
+0FIF
+XFO
+NHYFxD
+F(F
+GLH)FxD
+FXF
+G(FYF
+GXF)F
+G(FYF
+GXF)F
+G(FYF
+ o 
+}DAFO
+0FJF
+ FJF
+)FXF
+IyD	h	h
+F,H
+FxD
+*L|D
+G#M
+IFJF}DPF
+G LHFQF|D
+1FBF F
+ F1FBF
+1FBF}DPF
+G0F!F
+XF2F
+G0FQF
+IyD	h	h
+HxD
+ F)F
+IyD	h	h
+F~D
+`j8
+_Q)
+M&F
+[UB
+XA~K
+yI@
+dN5
+PA0
+CKo
+9NHA
+ZA#
+bQ"
+PA$
+XFE
+RZ.
+`RH
+HC+
+xKHA&
+XC/
+bQ@
+aH7
+@\L
+_\@
+fKI
+JMHA
+PA4
+D`A
+cRI
+(I$M7
+!I+
+FPA6
+PA-
+fPR
+aPR
+hA[
+hA,
+HA-
+JAa
+#MF[
+FaA
+.Fo
+`P6
+bQb
+a^B
+pAl
+`PB
+ZQA
+_Z"
+	bA
+b^o
+_Yo
+#EpM
+}JC
+dSl
+_Qo
+nJd
+AAqF
+rAbN
+aQk
+CrO
++NK
+RBs7
+aPY
+_SA
+_Qo
+_S@
++uS	
+`P@
+!kv
+`Po
+_R+vO
+0(w9
+FbH
+FxD
+HF_L|D
+IFPF
+GPFQF
+GZMPF1FRF}D
+GHFIFRF
+IF0F
+GPFQF2F
+G0FQF
+0F1F
+(F!F*F
+ F)F
+	%-
+ F!F
+(F)F
+)F F
+ F!F
+ F"F
+ F!F
+	%-
+ F!F
+(F!F*F
+ F)F
+1%-
+ F!F
+(F)F
+)F F
+c%-
+ F!F
+ F"F
+ F!F
+1%-
+ F!F
+ F"F
+ F!F
+ F!F
+	IyD	h	h
+ThO
+ePi
+rAL
+rAh
+~BBaD
+iA"
+kA!
+|@0bC
+~BrbC
+XC"
+|A1`
+Pa 
+`p`$
+	%O
+JAO
+~CA
+X`!
+~E@
+Ma	
+eFXAO
+Yd#
+AFsA
+~B@
+$ @
+#YC"
+Pa 
+#PP
+#@e@
+@l@@
+ !FzD
+F@h	
+0F)F"F
+0F)F"F
+0F)F"F
+0F)F"F
+F,H
+FxD
+'IyD	h	h
+XFIF2FCF
+AFPF
+XFIF*FSF
+hCF
+(Dd
+IyD	h	h
+ F)F2F
+IyD	h
+ F)F2F
+	HxD
+HxD
+Xl@
+FxD
+hYh
+iF8
+IxDyD
+IxDyD
+h	h)` `
+IyD	h	h
+qxD
+(F3F
+20F1F*FF
+q"F3F
+IyD	h	h
+F5H
+FxD
+0 A
+ F!F2F
+ FIF
+1\"\Q@!T
+ FIF
+ jF
+Xp!F
+ FIF
+r F
+IyD	h	h
+Kb@BT
+14F
+AF*FKF
+GMD
+j\C\Z@BT
++b@
++D\b@BT
+0F)F
+*FO
+0F)F
+2PF
+0r\
+|b@jT
++T@
+KD\b@BT
+(F	
+2FO
+2F!F
+0FYF
+0r\
+|U@
+@Pb@
+F(H
+FxD
+Pp-
+jF(F)F
+(F!F
+(F)F
+(FIFBF
+JzD
+(F"F]
+Uh4CNh
+hlA
+hlAL
+&@Q
+&Pd
+&@L
+@`FpG
+@5D 
+JzD
+FkH
+)xD
+  (
+\Z@
+ YFzD
+0! F@
+XF2F #
+0!VF@
+!F0"
+4XF)F"F3F
+	%D
+IyD	h	h
+oF@x
+ F1FJFCF
+$ F
+K|"
+%{D
+ %`
+i F
+  ` F
+F F+F
+Kx"{D
+  `
+F/I
+F|iyD
+F	h	h
+ (Ku"{D3
+ $Kg"{D)
+Ks"{D
+!*F
+	JzD
+#di
+D1FBF+F
+Ks"{D
+Ke"{D
+Kg"{D
+!*F
+Ks"{D
+ 	Kh"{D
+!*F
+IxD@0yD
+HxD@0
+KyD
+	K{D
+JzD
+HxD
+& F
+i F)F
+ 	Kd"
+${D
+KB"
+${D
+FBi F
+@h(`
+i F
+IxDx0yD
+HxD 0
+LxD
+M{D
+& !}DO
+(r|D
+\ D
+   `
+n<:
+@(2
+@	p
+AFJF
+(F1F
+LE/
+(FAF
+AF"F
+AF(0"F
+n D
+	j;
+l>+
+y!~
+0hd
+IF"F
+IF2F
+ AF
+	(FIF
+@FIF"F
+ pG
+FxD
+)F"F
+JzD
+FyD	h	h
+${D
+IyD	h	h
+FHH
+FxD
+ >K
+!d"{D
+<IyD	h	h
+%QFHF#F
+ LFXE:
+IF2F
+iPF
+iPF
+iPF
+G FIF
+"F@D
+D\F
+F(F
+"{D
+HxD
+G(F1FBF
+F(F
+IyD	h	h
+.}]
+FGH
++xD
+`FE
+hPF
+)FBF
+iPF
+)FBF
+h@F
+)F2F
+i@F
+uHE
+h(F
+JzD
+FxD
+FjF
+q0F
+G0FAF"F
+JzD
+0}D
+G FO
+F>H>ixD0.
+0-7
+ -0
+@-.
+F*FPF
+!F2F@
+%I"
+ yD0(
+\#\Z@"T
+JzD
+@F#F
+F0"(F
+>)xH@
+FKI
+OyD	h	hy
+!0F
+0F!F*F
+qpU:H
+0F!F*F
+0F!FRF
+ FO
+%/-
+ F!FBF
+&!F2F
+JzD
+F%H
+hxD0.
+@,$
+ ,"
+F"FHF
+)F2F
+xQ@
+JzD
+F!H
+0*F
+ 0(
+2\Q@1T
+(FBF3F
+IyD	h	h
+FHH
+?xD
+2@Br
+?JzD
+!2F
+PIF
+@F1F
+GHF1FZF
+oFO
+0F)F"F]
+0F)F"F]
+ F1F
+`f F1F
+Fp)	
+ FIF
+ FIF
+FxD
+JzD
+`A )
+Kt"
+${D
+Kf"
+${D
+$ F
+F7H
+ 0Ku"
+${DI
+ *Kg"
+${D<
+F;i
+ #F
+i(F
+(FKF
+Ko"
+${D
+IyD	h	h
+F-HxD
+F(F
+(F!FJFCF
+ 3F
+(FSF2F<i
+0F!FRF
+!o"{D
+!e"{D
+IyD	h	h
+HxD
+HxD
+HxD
+vHxD
+tL|D F
+HF!F
+(F1FO
+	HF
+IHxD
+}DHF1F
+ FQF2F:#
+ F)F
+ F.I.NyD~D
+G-I
+F FyD
+5*I FyD
+5(I FyD
+%(F
+ "IyD
+IyD	h	h
+InFyD	h	h
+(F1F "
+0F!F
+JzD
+F@h
+F!F"F
+F*F F
+C(D
+oFAh
+x +
+hR\ *
+Fhh
+(h!F
+HxD
+KA"
+${D
+(F!F
+F	HxD
+HxD
+(F]
+EF!F*F
+&0F]
+[l@#C
+1F*F
+$ F]
+!N"I~D0
+ 1x
+*$!
+I(h
+ FIF
+N~D0x
+!F"#
+(F!FO
+(F!F
+(F!F
+HxD
+IxDyD
+"xD
+&($
+M}D(FO
+HxD
+IyD
+IyD	h	h
+HxD
+N~D
+(F!F
+0h)F"FO
+HxD
+p1F*FCF
+ F]
+ pG
+HlF
+FxD
+ F1F*F
+@F!F
+IyD	h	h
+@F6
+F	I}DyD(F
+hh0
+I|D
+@	``
+F~D
+FyD0F
+ph 
+h!F
+HxD
+N~D
+nF`
+1FA
+`(F
+IyD	h	h
+d0O
+  R
+Pa 
+P! 
+PA 
+Ra"
+0 R
+^!F
+V!&
+^!F
+\!,
+\Al
+\!,
+\Al
+rAB
+V!F
+PaN
+XAB
+\!H
+T!N
+^!B
+\A@
+rA@
+\AH
+^aN
+B(L
+LHN
+HhB
+|aB
+B(J
+N(N
+HHF
+tA&
+p!pG
+Bit-sliced AES for NEON, CRYPTOGAMS by <appro@openssl.org>
+rAB
+Z!N
+XaB
+TAJ
+V!D
+P!N
+R!J
+zaH
+paN
+zAH
+tAN
+|AB
+B(J
+N(N
+LhF
+p!pG
+FUF
+BlF 
+UF 
+vA`
+lFUF
+vA`
+vA`
+FUF
+`( 
+bH 
+dh"
+r!`
+kpG
+pGGHASH for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>
+ta&
+TA@
+TA@
+ 0S
+ 0S
+TA@
+*tA
+TA@
+GHASH for ARMv8, CRYPTOGAMS by <appro@openssl.org>
+D7q
+Ut]
+$o,
+vRQ>
+g))
+'8!
+m,M
+8STs
+jv.
+LwH'
+o.h
+toc
+dDO
+fDO
+dDO
+fDO
+hZh
+ifD
+F$dD
+p`_D
+;P 
+MD	
+DDA
+7P"
+fD"
+B$dD
+pE	
+p`_D
+;P$
+MD	
+DDA
+7P&
+fD&
+@9!
+dDn
+MD	
+dDn
+MD	
+hdD
+ieD
+0{D 
+h,d
+j,f
+h,`
+j,b
+h,d
+j,f
+h,`
+j,b
+h,d
+j,f
+h,`
+j,b
+h,c
+j,c
+h,j
+j, 
+pGSHA256 block transform for ARMv4/NEON/ARMv8, CRYPTOGAMS by <appro@openssl.org>
+D7q/;M
+opE
+%O8
++Yo,
+RQ>
+g))
+&\8!
+m,M
+eU$
+* qW
+LwH'
+4cZ
+cwO
+o.h
+t`/
+Coc
++Sr
+L*~e
+XGJ
+hFh
+KhQ
+JcO
+n(c
+nHc
+nhc
+ s~
+pGSHA512 block transform for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>
+p*Z
+x"R
+M|1}0
+5+A
+iJ#
+^Vector Permutation AES for ARMv7 NEON, Mike Hamburg (Stanford University)
+_.j
+Pa)
+,^r
+W}9D*
+F&`
+U2>
+`B"
+2>Y
+Pa)
+pG-
+4~o%
+'bQvE
+}|M
+6_w
+_.j
+XaL
+JpG
+JDO
+)9"
+FJF
+	@ 
+	@ 
+yD"F	h	h
+H"yD@F
+iyD0F
+F0hBF
+\S0F
+	IyD	h	h
+F@K
+F@HAI{DxD
+*yD	h	h
+"@	
+F0hAF
+"0F
+F0hAF
+20F
+XF #!F
+0hAFRF
+S0F
+ @!
+)FA
+JyDzD
+JyDzD
+0hAFRF
+C0F
+GXF
+IyD	h	h
+(FIF
+FQj
+"(F
+F(hcj1F
+G0F
+F@H
+FxD
+hIF
+"(F
+F!(
+8I  8J3FyD
+(hIF
+2(F
+FPF@#
+F(hIF"F
+c(F
+xD!Fl
+JyDzD
+JzD
+JzD
+IyD
+JzD
+FOH
+FxD
+h)F
+2 F
+)F h
+" F
+FPF
+FXFQF
+1FW
+F h
+hZF
+S F
+F hW
+JyDzDm
+ SF
+IyD	h	h
+FHH
+FxD
+h)F
+2 F
+)F h
+" F
+F0F
+FPFIF
+,\IF
+0F[F
+F h
+h*F
+c F
+F hW
+ F)F
+JyDzDm
+ [F
+IyD	h	h
+D`GO
+D`G@
+D`G
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+aeabi
+C2.09
+.fini_array
+.ARM.exidx
+.text
+.got
+.comment
+.note.android.ident
+.got.plt
+.rel.plt
+.bss
+.ARM.attributes
+.dynstr
+.gnu.version_r
+.data.rel.ro
+.relr.dyn
+.rel.dyn
+.gnu.version
+.dynsym
+.gnu.hash
+.relro_padding
+.note.gnu.build-id
+.dynamic
+.ARM.extab
+.shstrtab
+.rodata

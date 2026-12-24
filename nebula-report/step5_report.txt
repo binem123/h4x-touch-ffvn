@@ -1,0 +1,401 @@
+base exists: True
+libs: ['libadb.so', 'libinput_native.so', 'libint_core.so', 'libstarter.so']
+=== libstarter strings ===
+ELF
+/system/bin/linker
+Android
+r29
+14206865
+GNU
+`pm
+__libc_init
+__cxa_atexit
+__register_atfork
+strncmp
+getuid
+fprintf
+exit
+android_get_device_api_level
+printf
+fflush
+access
+popen
+pclose
+__android_log_print
+getpid
+__system_property_get
+kill
+__errno
+fgets
+fork
+setsid
+chdir
+dup2
+close
+__open_2
+setenv
+dirname
+malloc
+realloc
+strdup
+execvp
+__vsnprintf_chk
+puts
+fwrite
+memcmp
+stderr
+stdout
+setns
+opendir
+readdir
+atoi
+closedir
+__read_chk
+strlen
+dlopen
+dlsym
+sysconf
+free
+__write_chk
+__strlen_chk
+posix_memalign
+vfprintf
+vasprintf
+android_set_abort_message
+openlog
+syslog
+closelog
+abort
+__sF
+__aeabi_memcpy
+__aeabi_memmove
+__aeabi_memclr8
+calloc
+__stack_chk_guard
+__stack_chk_fail
+libdl.so
+LIBC
+libc.so
+LIBC_N
+LIBC_Q
+liblog.so
+libm.so
+com.nebula.hnx.adb.server.service.NebulaService
+false
+/system/lib64/libselinux.so
+info: use apk path from argv
+/proc
+info: killing old process...
+info: switch cgroup succeeded, cgroup in /acct
+libselinux.so
+info: selinux_check_access %s %s %s %s: %d
+info: switch cgroup succeeded, cgroup in /sys/fs/cgroup
+binder
+fatal: the su you are using does not allow app (u:r:untrusted_app:s0) to connect to su (%s) with binder.
+freecon
+/proc/self/attr/current
+SensiX
+child
+bad_alloc was thrown in -fno-exceptions mode
+--apk=
+fatal: can't kill %d, please try to stop existing Shizuku from app first.
+info: starter begin
+libc++
+/dev/memcg/apps
+info: switching mount namespace to init...
+info: starting server...
+length_error was thrown in -fno-exceptions mode with message "%s"
+/acct
+fatal: run Shizuku from non root nor adb user (uid=%d).
+nebula_engine
+%s/lib/%s
+/system/bin
+setcon
+start_server
+/system/bin/app_process
+info: nebula_starter exit with 0
+/sys/fs/cgroup
+-Djava.class.path=%s
+--nice-name=%s
+/system/lib/libselinux.so
+/dev/cg2_bpf
+info: nebula_server pid is %d
+getcon
+package:
+ro.config.per_app_memcg
+-Dnebula.library.path=%s
+warn: failed to kill %d (%s)
+CLASSPATH
+info: switch cgroup succeeded, cgroup in /dev/memcg/apps
+call
+arm
+u:r:untrusted_app:s0
+pm path com.nebula.hnx
+/proc/%d/ns/mnt
+fatal: can't fork
+exec app_process
+fatal: can't get path of manager
+fatal: can't access manager %s
+selinux_check_access
+basic_string
+transfer
+can't set CLASSPATH
+info: killed %d (%s)
+warn: can't switch cgroup
+info: switch cgroup succeeded, cgroup in /dev/cg2_bpf
+/proc/%d/cmdline
+info: apk path is %s
+/dev/null
+setfilecon
+%s/cgroup.procs
+0H-
+FxD
+F&hIF
+"0F
+!xD
+!xD
+!xD
+FyD
+IzDyD
+`(F
+I(FyD
+I(FyD
+IzDyD
+`(F
+IyD
+H!FxD
+HxD
+H"F
+IxDyD
+H!FxD
+HxD	
+H!FxD
+HxD
+HxD
+  !{D
+ F "
+HxD
+ (`
+I(hyD
+F(hyD
+*h C@
+HxD
+HxD
+HxD
+HxD
+HxD
+FPF
+!F8
++::
+HFO
+R[F
+(F1F@
+iH1F
+"xD
+ F	!
+aHxD
+`HxD!F2F
+UHxD
+MHNIxDyD
+Q F
+ FO
+QJF
+X@F
+m	.C
+AE_
+IxDyD
+ `pAE
+"yD F
+H!!
+"xD
+HxD
+QFxD
+HxD
+JyDzD
+"xD
+HxD
+0xD
+JyDzD
+HxD
+!xD
+H!F
+"xD
+@FO
+xKxI{DyD
+FsHxD
+ 	0`{DHF
+FHF
+kK``HF{D
+QxD
+"yD
+HH!FxD
+FHxDb
+FHxD
+EHxD
+ cJyDzD
+FEHxD
+F5HxD
+F/J
+ yD
+azD
+ h!F
+*H)FxD
+(HxD
+&H"F&IxDyD
+HyD+FxD
+!FzD
+H"F
+KxDyD
+V{D
+HxD
+"yD	h	h
+IyD	h	h
+IyD	h	h
+"cF
+IyD	h	h
+!xD
+ )F
+F F1F*FO
+h F
+$.` F]
+m'K
+F'I
+{DyD	h	hG
+{D F
+ FO
+F(F!FO
+F(F
+ FO
+	IyD	h	h
+"yD	h	h
+IyD	h	h
+8FAF"F
+l``
+AF"F
+ 8U(F
+F(F!F
+IxDyD
+HxD
+HxD
+!F*F
+"xD
+IyD
+D`G
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+aeabi
+C2.09
+.ARM.exidx
+.text
+.got
+.comment
+.note.android.ident
+.got.plt
+.rel.plt
+.bss
+.ARM.attributes
+.dynstr
+.gnu.version_r
+.interp
+.relr.dyn
+.rel.dyn
+.gnu.version
+.dynsym
+.gnu.hash
+.relro_padding
+__lcxx_override
+.note.gnu.build-id
+.dynamic
+.ARM.extab
+.shstrtab
+.tdata
+.rodata
+.data
+
+=== libstarter readelf ===
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x236c
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          10784 (bytes into file)
+  Flags:                             0x5000200, Version5 EABI, soft-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         12
+  Size of section headers:           40 (bytes)
+  Number of section headers:         28
+  Section header string table index: 27
+
+Dynamic section at offset 0x24e0 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000001e (FLAGS)                      BIND_NOW
+ 0x6ffffffb (FLAGS_1)                    Flags: NOW PIE
+ 0x00000015 (DEBUG)                      0x0
+ 0x00000011 (REL)                        0xa48
+ 0x00000012 (RELSZ)                      32 (bytes)
+ 0x00000013 (RELENT)                     8 (bytes)
+ 0x6fffe000 (Operating System specific: 6fffe000)        0xa68
+ 0x6fffe001 (Operating System specific: 6fffe001)        0x10
+ 0x6fffe003 (Operating System specific: 6fffe003)        0x4
+ 0x00000017 (JMPREL)                     0xae0
+ 0x00000002 (PLTRELSZ)                   488 (bytes)
+ 0x00000003 (PLTGOT)                     0x45cc
+ 0x00000014 (PLTREL)                     REL
+ 0x00000006 (SYMTAB)                     0x284
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x7a0
+ 0x0000000a (STRSZ)                      677 (bytes)
+ 0x6ffffef5 (GNU_HASH)                   0x788
+ 0x6ffffff0 (VERSYM)                     0x6a4
+ 0x6ffffffe (VERNEED)                    0x728
+ 0x6fffffff (VERNEEDNUM)                 2
+ 0x00000000 (NULL)                       0x0
+
+=== libint_core.so filtered strings (11) ===
+Android
+android_set_abort_message
+deviceSig
+com/nebula/hnx/runtime/NebulaIntNative
+com/nebula/hnx/runtime/NebulaLicNative
+/base.apk
+APK Sig Block 42
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+.note.android.ident
+=== libadb.so filtered strings (11) ===
+Android
+__android_log_print
+sha2
+com/nebula/hnx/adb/activation/PairingContext
+sha1
+pGSHA256 block transform for ARMv4/NEON/ARMv8, CRYPTOGAMS by <appro@openssl.org>
+pGSHA512 block transform for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+.note.android.ident
+apktool rc=0 exists=True
+dumped smali: com/nebula/hnx/runtime/NebulaIntNative.smali (112504 bytes)
+dumped smali: com/nebula/hnx/runtime/NebulaLicNative.smali (46989 bytes)
+dumped smali: com/nebula/hnx/adb/server/service/NebulaService.smali (205216 bytes)
+dumped smali: com/nebula/hnx/adb/server/binder/NebulaBinder.smali (2498339 bytes)
+dumped smali: be1.smali (460860 bytes)
+dumped smali: de1.smali (80107 bytes)
+dumped smali: eu.smali (1254689 bytes)
+dumped smali: cn0.smali (657241 bytes)
+dumped smali: com/nebula/hnx/runtime/NebulaNative.smali (218774 bytes)
+NebulaIntNative referenced by 4 smali files: ['c9.smali', 'com/nebula/hnx/runtime/NebulaIntNative.smali', 'com/nebula/hnx/adb/server/service/NebulaService.smali', 'com/nebula/hnx/adb/server/binder/NebulaBinder.smali']

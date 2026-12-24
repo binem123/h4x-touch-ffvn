@@ -1,0 +1,311 @@
+ELF
+/system/bin/linker
+Android
+r29
+14206865
+GNU
+`pm
+__libc_init
+__cxa_atexit
+__register_atfork
+strncmp
+getuid
+fprintf
+exit
+android_get_device_api_level
+printf
+fflush
+access
+popen
+pclose
+__android_log_print
+getpid
+__system_property_get
+kill
+__errno
+fgets
+fork
+setsid
+chdir
+dup2
+close
+__open_2
+setenv
+dirname
+malloc
+realloc
+strdup
+execvp
+__vsnprintf_chk
+puts
+fwrite
+memcmp
+stderr
+stdout
+setns
+opendir
+readdir
+atoi
+closedir
+__read_chk
+strlen
+dlopen
+dlsym
+sysconf
+free
+__write_chk
+__strlen_chk
+posix_memalign
+vfprintf
+vasprintf
+android_set_abort_message
+openlog
+syslog
+closelog
+abort
+__sF
+__aeabi_memcpy
+__aeabi_memmove
+__aeabi_memclr8
+calloc
+__stack_chk_guard
+__stack_chk_fail
+libdl.so
+LIBC
+libc.so
+LIBC_N
+LIBC_Q
+liblog.so
+libm.so
+com.nebula.hnx.adb.server.service.NebulaService
+false
+/system/lib64/libselinux.so
+info: use apk path from argv
+/proc
+info: killing old process...
+info: switch cgroup succeeded, cgroup in /acct
+libselinux.so
+info: selinux_check_access %s %s %s %s: %d
+info: switch cgroup succeeded, cgroup in /sys/fs/cgroup
+binder
+fatal: the su you are using does not allow app (u:r:untrusted_app:s0) to connect to su (%s) with binder.
+freecon
+/proc/self/attr/current
+SensiX
+child
+bad_alloc was thrown in -fno-exceptions mode
+--apk=
+fatal: can't kill %d, please try to stop existing Shizuku from app first.
+info: starter begin
+libc++
+/dev/memcg/apps
+info: switching mount namespace to init...
+info: starting server...
+length_error was thrown in -fno-exceptions mode with message "%s"
+/acct
+fatal: run Shizuku from non root nor adb user (uid=%d).
+nebula_engine
+%s/lib/%s
+/system/bin
+setcon
+start_server
+/system/bin/app_process
+info: nebula_starter exit with 0
+/sys/fs/cgroup
+-Djava.class.path=%s
+--nice-name=%s
+/system/lib/libselinux.so
+/dev/cg2_bpf
+info: nebula_server pid is %d
+getcon
+package:
+ro.config.per_app_memcg
+-Dnebula.library.path=%s
+warn: failed to kill %d (%s)
+CLASSPATH
+info: switch cgroup succeeded, cgroup in /dev/memcg/apps
+call
+arm
+u:r:untrusted_app:s0
+pm path com.nebula.hnx
+/proc/%d/ns/mnt
+fatal: can't fork
+exec app_process
+fatal: can't get path of manager
+fatal: can't access manager %s
+selinux_check_access
+basic_string
+transfer
+can't set CLASSPATH
+info: killed %d (%s)
+warn: can't switch cgroup
+info: switch cgroup succeeded, cgroup in /dev/cg2_bpf
+/proc/%d/cmdline
+info: apk path is %s
+/dev/null
+setfilecon
+%s/cgroup.procs
+0H-
+FxD
+F&hIF
+"0F
+!xD
+!xD
+!xD
+FyD
+IzDyD
+`(F
+I(FyD
+I(FyD
+IzDyD
+`(F
+IyD
+H!FxD
+HxD
+H"F
+IxDyD
+H!FxD
+HxD	
+H!FxD
+HxD
+HxD
+  !{D
+ F "
+HxD
+ (`
+I(hyD
+F(hyD
+*h C@
+HxD
+HxD
+HxD
+HxD
+HxD
+FPF
+!F8
++::
+HFO
+R[F
+(F1F@
+iH1F
+"xD
+ F	!
+aHxD
+`HxD!F2F
+UHxD
+MHNIxDyD
+Q F
+ FO
+QJF
+X@F
+m	.C
+AE_
+IxDyD
+ `pAE
+"yD F
+H!!
+"xD
+HxD
+QFxD
+HxD
+JyDzD
+"xD
+HxD
+0xD
+JyDzD
+HxD
+!xD
+H!F
+"xD
+@FO
+xKxI{DyD
+FsHxD
+ 	0`{DHF
+FHF
+kK``HF{D
+QxD
+"yD
+HH!FxD
+FHxDb
+FHxD
+EHxD
+ cJyDzD
+FEHxD
+F5HxD
+F/J
+ yD
+azD
+ h!F
+*H)FxD
+(HxD
+&H"F&IxDyD
+HyD+FxD
+!FzD
+H"F
+KxDyD
+V{D
+HxD
+"yD	h	h
+IyD	h	h
+IyD	h	h
+"cF
+IyD	h	h
+!xD
+ )F
+F F1F*FO
+h F
+$.` F]
+m'K
+F'I
+{DyD	h	hG
+{D F
+ FO
+F(F!FO
+F(F
+ FO
+	IyD	h	h
+"yD	h	h
+IyD	h	h
+8FAF"F
+l``
+AF"F
+ 8U(F
+F(F!F
+IxDyD
+HxD
+HxD
+!F*F
+"xD
+IyD
+D`G
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+aeabi
+C2.09
+.ARM.exidx
+.text
+.got
+.comment
+.note.android.ident
+.got.plt
+.rel.plt
+.bss
+.ARM.attributes
+.dynstr
+.gnu.version_r
+.interp
+.relr.dyn
+.rel.dyn
+.gnu.version
+.dynsym
+.gnu.hash
+.relro_padding
+__lcxx_override
+.note.gnu.build-id
+.dynamic
+.ARM.extab
+.shstrtab
+.tdata
+.rodata
+.data

@@ -1,0 +1,804 @@
+ELF
+Android
+r29
+14206865
+GNU
+__cxa_finalize
+__cxa_atexit
+__register_atfork
+dladdr
+strlen
+fopen
+fseek
+ftell
+fclose
+fread
+memcmp
+kill
+getpid
+_exit
+JNI_OnLoad
+clock_gettime
+pthread_mutex_lock
+pthread_mutex_unlock
+pthread_mutex_destroy
+free
+malloc
+posix_memalign
+__start___lcxx_override
+__stop___lcxx_override
+memchr
+abort
+vfprintf
+vasprintf
+android_set_abort_message
+openlog
+syslog
+closelog
+__sF
+__aeabi_memcpy
+__aeabi_memmove
+__aeabi_memclr
+__aeabi_memclr4
+__aeabi_memclr8
+__stack_chk_guard
+__stack_chk_fail
+libdl.so
+LIBC
+libc.so
+LIBC_N
+liblog.so
+libm.so
+libint_core.so
+exp
+()Ljava/lang/String;
+competitive
+(Ljava/lang/String;)Ljava/lang/String;
+(Ljava/lang/String;)I
+gamePkg
+N3buLaHnX2026Sec
+()V
+typ
+balanced
+bad_alloc was thrown in -fno-exceptions mode
+libc++
+cost
+length_error was thrown in -fno-exceptions mode with message "%s"
+nonce
+()J
+lvl
+login
+deviceSig
+(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+com/nebula/hnx/runtime/NebulaIntNative
+mutex lock failed
+DwRYMQlbel5iA3EIcmJfUgwJJEN2UHBUHXcKCg5pUSZ0A1ZPdFFyWm8IBHMMY1ZZfHJYMwlbei1iCgQIdRJfIHwJUkN2VXFUanEKdnJpV1J0CltPCllyV2EIdQMMaiA=
+out_of_range was thrown in -fno-exceptions mode with message "%s"
+(Ljava/lang/String;)Z
+iat
+(Ljava/lang/String;)J
+vector
+()I
+/dev/urandom
+system_error was thrown in -fno-exceptions mode with error %i and message "%s"
+basic_string
+(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+egdYMApbf1xiC3YIcGRfIQ0JVEJ2J3xUbXYKCnJpVFR0AVBPDVhyLB0IdQIMECRZCwJYTQlbfF1iAQkIcBVfIn0JIU12WAlUagYKBgZpIFB0BCNPClZyVm8IcwMMElI=
+0123456789abcdef
+vipUntil
+mode
+com/nebula/hnx/runtime/NebulaLicNative
+/base.apk
+APK Sig Block 42
+D7q
+Ut]
+$o,
+vRQ>
+g))
+'8!
+m,M
+8STs
+jv.
+LwH'
+o.h
+toc
+&PL
+#A5
+I.T
+n~3
+,&p
+o*H
+]F(
+wy@
+D7q/;M
+opE
+%O8
++Yo,
+RQ>
+g))
+&\8!
+m,M
+eU$
+* qW
+LwH'
+4cZ
+cwO
+o.h
+t`/
+Coc
++Sr
+L*~e
+XGJ
+FEHFI
+xDyD	h	h
+&(F/!O
+Hk!xD
+IyD	h	h
+HF)F2F#F
+a2X
+0F!F
+F,H
+)xD
+F F*F
+"yD
+!JzD
+ F1F
+HFAF
+ FCF
+@F]
+CYD
+AYaE
+FbF
+$ F
+DaE
+HxD
+HxD
+D F
+HF1F
+HF1F"F
+!"F+F
+F	0F]
+QE5
+4Fo
+D F
+F(DQF
+HFAF*F
+@F]
+ FQF
+` FAF*F
+ `U0F
+` F]
+HxD
+HxD
+HxD
+2(F
+F(h!F2F
+2(F
+20F
+F0h)F"F
+20F
+G@F]
+#yDzD
+F(F
+F(F
+!xD
+AXXF
+/)O
+? +)
+ FYFdF
+%sH
+]xD
+\A@@F
+S]:+
+6%F
+ .0
+J (D
+C1C)C!C
+IyD	h	h
+ F%
+FZHxD
+(F)F
+ IyD	h	h
+ 7)hT
+(F)F
+n<:
+2@*
+10)
+DfD
+3D#D
+dsF
+F3J
+FzD
+@s@O
+q6R
+43DO
+&@,
+|fFD
+F3DNF
+IyD	h	h
+1I@
+yDBF	h	h
+(h&I
+iyD(F
+F(h
+#J1F
+\C(FzD
+(hAl(F
+G(h1F
+m(F
+Al(F
+iyD
+\c)FzD
+hIl
+m)F
+G@F
+JzD
+H}DxD
+N~D0F
+F@F
+p(F
+"HF
+JzD
+*xD
+2 F
+F h1F
+2 F
+F hQF
+2 F
+F(F
+%yD
+yD@F
+@FyD
+@FyD
+@FyD
+@FyD
+@FyD
+uHxD
+tHxD
+sHxD
+jHxD
+ hIF2F
+2 F
+2 F
+ hQFZF
+2 F
+RIyD	h	h
+EH+F
+ZzD:H
+`IBx
+xDO
+zrxDK
+1&M
+L|D F
+HxD
+h F
+.F0F]
+HxD
+IxDyD
+eHF
+F0F)F
+F&HO
+8xD
+20F
+HxD
+jFxDIF
+HxD
+40h)FJF
+20F
+IyD	h	h
+@F!F
+HxD
+JxD
+LzD
+M{D
+|D}D
+pA`
+HyDxD
+F-H.IxDyD	h	h	
++N~D0F
+ AF
+zuP
+ H KxD{D
+1xD
+`AF-
+pxD
+"HF
+JzD
+*xD
+2HF
+2HF
+2HF
+2HF
+2HF
+BFO
+BFO
+%@F"F
+"UFF$
+ UyD
+yDBF
+yD"
+2HF
+2HF
+2HF
+2HF
+2HF
+ZIyD	h	h
+@F'
+:HxD
+9HxD
+|D!F
+:HxD
+*JO
+|DO
+xD8
+` F
+HA!
+FxD
+2XF
+@yD
+F F
+F F
+PFzD
+IxDyD`
+|AFA
+	xD
+rF[0
+ #\
+q2k@
+@F0!2F
+10)
+*XF@
+@	@
+10)
+$` 
+0@(A
+ FQF
+HF`!BF
+1@)
+!`T
+1@)
+1@)
+HF`!
+ FQF
+!pT
+1 )
+0 (Sp
+)F2F
+2XF
+"XF
+JzD
+L|D F
+HxD
+h F
+2(F
+HxD
+FyD
+xHh
+(yD
+HxD
+(h!FBF
+2(F
+G0F]
+HxD
+HxD
+pB`
+HyDxD
+LxDyD|D"F
+M"FyD}D
+f(F
+I(F"FyD
+F5H6I
+5JxDyD
+"+F
+F(F
+%iF
+A1P@
+Q@qUB
+5P@
+ yD2\
+(Zp
+	IyD	h	h
+FxD
+F0F@#ZF
+@(@
+*@ F
+J0F
+(FAF "
+I(F "yD
+(FIFRF
+8 O
+"qY,
+qQShX
+CP`{
+0Fp!
+cXRh
+@)uq
+prp
+hzIF|
+PFd!
+RFxD
+$`@
+PFO
+M}DL
+F+F`F
+ `Z
+.@S
+ 0Y
+"0U
+#`[
+0 (
+1d)
+1@)
+0F`
+* F
+yD@
+ 0[
+	PF)FJF
+ F)F
+HFQF"F
+L!B
+F(F)FZF
+!RF
+!RF3F
+!0[BB
+1()
+(F)F
+(F)F
+|HJ
+!0[BB
+(F)F
+(F!F
+*F0F1F
+0F1F"F
+0F1F"F
+0F1F"F
+XF!F
+XFYF
+XFYF
+YF"F
+1()
+(F2F
+2F@F
+)F F
+2 *
+!pT
+1()
+!hT
+1()
+1()
+ IyD	h	h
+HFO
+l>+
+y!~
+	j;
+F.I
+%yD	h	h
+F3F
+IyD	h	h
+$yD	h	h
+FrFcF
+K{D
+Fhh
+h!F
+FrH
+F|D
+FxD
+F!F
+HFRF
+ !\
+	\E
+)	:
+1YE
+%IyD	h	h
+x"*"
+0XE
+0XE
+2ZE2F
+=)<
+AE"
+ .)
+>"+)
+-)	
+$}D
+CzD
+zsQ
+IyD	h	h
+F@h
+"yD
+"yD
+HiFxD
+K{D
+0CA
+hLhP@
+FxD
+*y@
+L0A
+ cO
+XjJ
+`cF
+B2B
+`dK
+SlA
+HFAF
+/J FIFzD
+ FIF"F
+ F!F
+ FIF"F
+!F0F
+2 *
+IBD
+HF!FBF
+JzD
+!nO
+an@
+sYA
+ZcB
+`PA
+`hC
+qQA
+`lA
+ fO
+~A@
+D`f
+~AQ
+D`e
+QF@F
+(F!FJF
+QF2F
+1FJF
+@F!FRF
+jcD@
+"0N
+Jx0x1zD
+FMH
+FxD
+PFQFJF
+0F1F
+  Q
+XFYF
+@F!F2F
+ F!F*F
+0F1F"F
+XF!F*F
+IyD	h	h
+bEd
+qE8
+]]%
+6!D
+DKB
+5)A
+ pG
+PFQFJF
+(F)F
+  Q
+XF1FBF
+0F1F*F
+@FAFRF
+QF*F
+FQh
+(L-
+#YF
+%eC
+PCJ
+LqF
+)DF'
+"jC
+0bA
+|AY
+0aA
+~CO
+Qasb*
+Dpa)
+|C@
+~AQ
+Dp`.
+FCFzD
+3vh
+|CH
+1s`S
+bEp
+ArO
+rAs
+AvO
+!Aw
+1()
+IyD	h	h
+iMh
+&"ZC
+pCNi
+#& q
+UFF
+TaF
+*bZ
+)aB
+~DC
+~CO
+Dia
+(`A
+~AQ
+Dh`
+FxD
+)F F
+ F!F
+ FAF"F
+(F)F"F
+(F)F
+(F!F*F
+ F)F
+% F!F
+(F!F*F
+ F)F
+	% F!F
+(F)F
+)F F
+% F!F
+ F"F
+ F!F
+	% F!F
+(F!F*F
+ F)F
+1% F!F
+(F)F
+)F F
+c% F!F
+ F)F"F
+ F!F
+1& F!F
+<	0FIF2F
+0F1F
+0F1F
+0F1FBF
+HF1F
+HFIFBF
+$)F
+`@F
+@BE
+ yDQ
+  RBE
+ F)F
+FXF1FzD
+@H@
+@H@
+@H@
+@H@
+@H@
+!pT
+1()
+!`T
+1()
+!hT
+1()
+IyD	h	h
+1F F
+(F!F
+2 *
+2 *
+JzD
+Kp=
+K8!!
+YhX
+&F(D
+(FIF
+IF@F
+AD$
+MhX
+@pG
+@pG
+@0%
+IF"
+4c@O
+X$O
+Y#X@}D
+k@U
+e@O
+qa@O
+NdD
+RFa@
+.XF
+Ch%
+Qp\
+	`@A
+rA%
+Bd[h4
+Bd]h
+5pAO
+Fn@O
+Z%n@O
+Ee@O
+\$e@
+	Pvh
+qAO
+s@O
+KfF
+n@O
+te@O
+HdD
+Fe@v
+aXA
+HbsA
+aPA
+`Kc
+H`&
+IyD
+HxD
+(FIFBF
+DYD:F
+!8D
+`)TJ
+0Dh`
+F(F1F"F
+ (U
+0F*F
+ pe`
+ pU F
+'HF
+@FIF
+@FIF
+ ph
+F F+F
+!p``
+!9T F
+FMh
+ Fp
+PF1FJF
+ 1F
+(F3F
+0FA
+,T(D
+!Ap
+ ;F
+"xy
+"pa`
+"BT F
+FpG
++A`
+"BTpG
+0F*F
+ pU
+he`
+0F*F
+ pU
+F(F!F
+xCh
+ pG
+HxD
+HxD
+!F*F
+"xD
+IyD
+D`G@
+D`G@
+D`G@
+D`G
+Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+aeabi
+C2.09
+.init_array
+.fini_array
+.ARM.exidx
+.text
+.got
+.comment
+.note.android.ident
+.got.plt
+.rel.plt
+.bss
+.ARM.attributes
+.dynstr
+.gnu.version_r
+.data.rel.ro
+.relr.dyn
+.rel.dyn
+.gnu.version
+.dynsym
+.gnu.hash
+.relro_padding
+__lcxx_override
+.note.gnu.build-id
+.dynamic
+.ARM.extab
+.shstrtab
+.rodata
+.data
