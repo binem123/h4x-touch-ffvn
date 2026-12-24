@@ -1,7 +1,6 @@
 package com.h4x.touch;
 
 import android.accessibilityservice.AccessibilityService;
-import android.accessibilityservice.AccessibilityServiceInfo;
 import android.accessibilityservice.GestureDescription;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -9,14 +8,11 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
-import android.graphics.Region;
 import android.graphics.Typeface;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.DisplayMetrics;
 import android.util.Log;
-import android.view.Display;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -61,7 +57,6 @@ public class AutoClickService extends AccessibilityService {
     private boolean toggleMode = false;
     private boolean spamming = false;
     private boolean fingerDown = false;
-    private boolean touchTracking = false;
     private long tapStartNanos = 0L;
     private int tapDone = 0;
     private int tapCancel = 0;
@@ -99,67 +94,13 @@ public class AutoClickService extends AccessibilityService {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         reloadPrefs();
-        enableTouchTracking();
         Log.d(TAG, "service connected");
         if (prefs.getBoolean(KEY_PICKER, false)) showPicker();
         if (prefs.getBoolean(KEY_BUBBLE, false)) showBubble();
     }
 
-    /**
-     * Bật touch exploration + vùng passthrough toàn màn hình để mọi cú chạm vẫn đi thẳng
-     * xuống game như bình thường, đồng thời service nhận được TYPE_TOUCH_INTERACTION_*
-     * để biết lúc người dùng nhấc ngón tay khỏi nút AUTO (dispatchGesture sẽ hủy touch
-     * stream của nút AUTO ngay ở cú tap đầu tiên).
-     */
-    private void enableTouchTracking() {
-        if (Build.VERSION.SDK_INT < 30) {
-            Log.d(TAG, "touch tracking unavailable sdk=" + Build.VERSION.SDK_INT);
-            return;
-        }
-        try {
-            AccessibilityServiceInfo info = getServiceInfo();
-            if (info == null) return;
-            info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
-            info.eventTypes |= AccessibilityEvent.TYPE_TOUCH_INTERACTION_START
-                    | AccessibilityEvent.TYPE_TOUCH_INTERACTION_END;
-            setServiceInfo(info);
-            applyPassthroughRegion();
-            touchTracking = true;
-            handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (touchTracking) applyPassthroughRegion();
-                }
-            }, 600L);
-            Log.d(TAG, "touch tracking enabled");
-        } catch (Exception e) {
-            Log.d(TAG, "touch tracking error " + e);
-        }
-    }
-
-    private void applyPassthroughRegion() {
-        if (Build.VERSION.SDK_INT < 30) return;
-        try {
-            setTouchExplorationPassthroughRegion(Display.DEFAULT_DISPLAY,
-                    new Region(-100000, -100000, 100000, 100000));
-        } catch (Exception e) {
-            Log.d(TAG, "passthrough error " + e);
-        }
-    }
-
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
-        int type = event.getEventType();
-        if (type == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
-            Log.d(TAG, "touch start");
-        } else if (type == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
-            Log.d(TAG, "touch end spamming=" + spamming + " fingerDown=" + fingerDown);
-            if (!toggleMode && (spamming || fingerDown)) {
-                fingerDown = false;
-                cancelPendingHold();
-                stopSpam();
-            }
-        }
     }
 
     @Override
@@ -380,15 +321,6 @@ public class AutoClickService extends AccessibilityService {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         Log.d(TAG, "bubble down raw=" + e.getRawX() + "," + e.getRawY());
-                        // Android cũ: dispatchGesture cắt stream nên không có ACTION_UP;
-                        // chạm lại nút AUTO để tắt.
-                        if (!toggleMode && spamming && !touchTracking) {
-                            fingerDown = false;
-                            cancelPendingHold();
-                            stopSpam();
-                            updateBubbleStyle();
-                            return true;
-                        }
                         downRawX = e.getRawX();
                         downRawY = e.getRawY();
                         startX = bubbleLp.x;
@@ -438,13 +370,10 @@ public class AutoClickService extends AccessibilityService {
                                 stopSpam();
                             }
                         } else {
-                            if (!toggleMode && touchTracking) {
+                            if (!toggleMode && spamming) {
                                 // Cú tap đầu của dispatchGesture hủy stream của nút AUTO;
-                                // vẫn đang giữ — nhả tay sẽ báo qua touch interaction end.
+                                // bỏ qua cancel này và chờ ACTION_UP thật khi nhả tay.
                                 Log.d(TAG, "hold cancel ignored");
-                            } else if (!toggleMode && spamming) {
-                                Log.d(TAG, "hold cancel ignored (fallback)");
-                                fingerDown = false;
                             } else {
                                 fingerDown = false;
                                 stopSpam();
