@@ -116,6 +116,9 @@ def main():
     if not tap_label("Tắt tâm ngắm", scrolls=3):
         print("WARN: cannot tap turn off picker (continue)")
     time.sleep(0.5)
+    _, prelogs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
+    print("---- pre-hold logs ----")
+    print(prelogs.strip() or "(none)")
 
     adb("logcat", "-c")
     adb("shell", "input", "swipe", 120, 410, 120, 410, 900)

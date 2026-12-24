@@ -218,6 +218,7 @@ public class AutoClickService extends AccessibilityService {
                             int cx = pickerLp.x + size / 2;
                             int cy = pickerLp.y + size / 2;
                             prefs.edit().putInt(KEY_X, cx).putInt(KEY_Y, cy).apply();
+                            Log.d(TAG, "picker saved x=" + cx + " y=" + cy);
                             Ui.toast(AutoClickService.this, "Đã lưu vị trí bấm (" + cx + ", " + cy + ")");
                         }
                         return true;
@@ -228,8 +229,10 @@ public class AutoClickService extends AccessibilityService {
         try {
             wm.addView(view, pickerLp);
             picker = view;
+            Log.d(TAG, "picker shown x=" + pickerLp.x + " y=" + pickerLp.y);
         } catch (Exception e) {
             picker = null;
+            Log.d(TAG, "picker error " + e);
         }
     }
 
@@ -304,6 +307,7 @@ public class AutoClickService extends AccessibilityService {
             public boolean onTouch(View v, MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
+                        Log.d(TAG, "bubble down");
                         downRawX = e.getRawX();
                         downRawY = e.getRawY();
                         startX = bubbleLp.x;
@@ -338,6 +342,7 @@ public class AutoClickService extends AccessibilityService {
                         return true;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
+                        Log.d(TAG, "bubble up moved=" + moved + " action=" + e.getActionMasked());
                         fingerDown = false;
                         cancelPendingHold();
                         if (moved) {
@@ -360,8 +365,10 @@ public class AutoClickService extends AccessibilityService {
         });
         try {
             wm.addView(bubble, bubbleLp);
+            Log.d(TAG, "bubble shown x=" + bubbleLp.x + " y=" + bubbleLp.y);
         } catch (Exception e) {
             bubble = null;
+            Log.d(TAG, "bubble error " + e);
             return;
         }
         updateBubbleStyle();
@@ -398,6 +405,7 @@ public class AutoClickService extends AccessibilityService {
         int tx = prefs.getInt(KEY_X, -1);
         int ty = prefs.getInt(KEY_Y, -1);
         if (tx < 0 || ty < 0) {
+            Log.d(TAG, "start blocked: no target");
             Ui.toast(this, "Chưa chọn vị trí bấm — mở H4X AutoClick để đặt vị trí");
             return;
         }
