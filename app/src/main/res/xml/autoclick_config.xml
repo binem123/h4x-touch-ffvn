@@ -6,4 +6,4 @@
     android:canPerformGestures="true"
     android:canRequestTouchExplorationMode="true"
     android:description="@string/autoclick_service_desc"
-    android:notificationTimeout="50" />
+    android:notificationTimeout="0" />
