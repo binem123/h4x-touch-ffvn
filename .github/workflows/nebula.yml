@@ -29,18 +29,21 @@ jobs:
       - name: Inspect XAPK
         run: |
           set +e
-          python3 nebula/tools/inspect.py > nebula-report-run.log 2>&1
+          STEP=$(head -n 1 nebula/STEP.txt 2>/dev/null | tr -d '\r')
+          [ -z "$STEP" ] && STEP=inspect.py
+          echo "Running nebula/tools/$STEP"
+          python3 "nebula/tools/$STEP" > nebula-report-run.log 2>&1
           code=$?
           tail -n 80 nebula-report-run.log
-          if [ ! -f nebula-report/inspect.txt ]; then
+          echo "step_exit=$code" >> nebula-report-run.log
+          if [ ! -f nebula-report/inspect.txt ] && [ ! -f nebula-report/deep.txt ]; then
             mkdir -p nebula-report
             cp nebula-report-run.log nebula-report/inspect.txt
           fi
-          echo "inspect_exit=$code" >> nebula-report/inspect.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f nebula-report
-          git commit -m "Nebula inspect report" || true
+          git commit -m "Nebula analysis report" || true
           git pull --rebase || true
           git push || true
           exit 0
