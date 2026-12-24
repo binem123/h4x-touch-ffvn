@@ -1,40 +1,286 @@
 apktool rc=0
-id button_mode_nebula = 0x7f0a00dc
-id button_mode_dynamic = 0x7f0a00db
-id button_mode_durable = 0x7f0a00da
-id button_mode_advanced = 0x7f0a00d9
-id button_resolution_scale = 0x7f0a00df
-id button_monitoring_info = 0x7f0a00dd
-id button_crosshair_assistant = 0x7f0a00d6
-id button_sensitivity = 0x7f0a00e0
-id button_orientation_lock = 0x7f0a00de
-id button_show_coord = 0x7f0a00e2
-id button_show_touches = 0x7f0a00e3
-id button_clear_ram = 0x7f0a00d5
-id button_edit_keymap = 0x7f0a00d7
-id button_setting_general = 0x7f0a00e1
-id layout_menu_content = 0x7f0a01e8
-id layout_menu_bottom = 0x7f0a01e7
-id btn_space_graphics_reset = 0x7f0a00bf
-id spaceSharpSwitch = 0x7f0a02ff
-id spaceTextureSeek = 0x7f0a0304
-id btn_add_credit = 0x7f0a008c
-id btn_watch_ads = 0x7f0a00ca
-id button_activate = 0x7f0a00d2
-candidate classes: {'cx.smali': ['btn_watch_ads'], 'tb0.smali': ['btn_space_graphics_reset', 'spaceSharpSwitch', 'spaceTextureSeek'], 'cd1.smali': ['button_activate'], 'f40.smali': ['button_clear_ram', 'button_crosshair_assistant', 'button_edit_keymap', 'button_mode_advanced', 'button_mode_durable', 'button_mode_dynamic', 'button_mode_nebula', 'button_monitoring_info', 'button_orientation_lock', 'button_resolution_scale', 'button_sensitivity', 'button_setting_general', 'button_show_coord', 'button_show_touches', 'layout_menu_bottom', 'layout_menu_content'], 'com/nebula/hnx/activity/fragment/c.smali': ['btn_add_credit']}
-cd1.smali deps=['NebulaUserService']
-com/nebula/hnx/activity/fragment/c.smali deps=['pr;']
-cx.smali deps=['pr;']
-f40.smali deps=['Settings$']
-tb0.smali deps=['NebulaUserService']
-key angle in ['yn1.smali', 'gb0.smali']
-key ANGLE in []
-key debug.hwui in []
-key setprop in ['gb0.smali']
-key getprop in ['gb0.smali']
-key device_config in ['h50.smali']
-key surfaceflinger in []
-key game_space in []
-key sessionMode in ['sq0.smali', 'pr.smali', 'com/nebula/hnx/d.smali', 'com/nebula/hnx/INebulaBinder.smali', 'com/nebula/hnx/INebulaBinder$Stub.smali', 'com/nebula/hnx/activity/service/MainForegroundService.smali']
-key exec( in ['nw.smali', 'ox.smali', 'e4.smali', 'c6.smali', 'du0.smali', 'w5.smali', 'kz.smali', 'y40.smali', 'v9.smali', 'hr.smali', 'fn2.smali', 'gb0.smali', 'ti2.smali', 'com/nebula/hnx/d.smali', 'com/nebula/hnx/INebulaBinder.smali', 'com/nebula/hnx/INebulaBinder$Stub.smali', 'com/nebula/hnx/adb/server/service/NebulaUserService.smali']
+=== gb0.smali size=251644 ===
+.method static constructor <clinit>()V
+.method public static a(Landroid/content/Context;Ljava/lang/String;)Z
+invoke-static {v4}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+.method public static b()V
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->isConnected()Z
+invoke-static {v7}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v7}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v12}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v7}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v7}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v7}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v10}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v12}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v10}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+invoke-static {v10}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->exec(Ljava/lang/String;)Ljava/lang/String;
+.method public static c(Landroid/content/Context;Ljava/lang/String;)I
+strings(31): const-string v5, "grafis_prefs"
+const-string v6, "_sharp_pixel"
+const-string v4, ":"
+const-string v6, ""
+const-string v7, "\'"
+const-string v5, "setprop debug.angle.feature_overrides_enabled "
+const-string v4, "angle_gl_driver_selection_pkgs"
+const-string v7, "angle_gl_driver_selection_values"
+const-string v9, "angle_egl_features"
+const-string v12, "default"
+const-string v12, "angle"
+const-string v7, "getprop ro.gfx.angle.supported"
+const-string v8, "true"
+const-string v8, "1"
+const-string v7, "getprop ro.hardware.egl"
+const-string v8, "angle"
+const-string v11, ""
+const-string v14, "pm path "
+const-string v12, "package:"
+const-string v7, "pm list packages angle"
+const-string v7, "ls /apex 2>/dev/null"
+const-string v7, "ls /system/lib64 /system/lib64/egl /system/lib /system/lib/egl /system_ext/lib64 /product/lib64 /vendor/lib64 /vendor/lib64/egl /vendor/lib/egl 2>/dev/null"
+const-string v7, "_angle.so"
+const-string v8, "probe"
+const-string v10, "getprop debug.angle.feature_overrides_enabled"
+const-string v12, "setprop debug.angle.feature_overrides_enabled "
+const-string v12, "setprop debug.angle.feature_overrides_enabled \'"
+const-string v11, "\'"
+const-string v10, "nebula_angle_probe"
+const-string v0, "grafis_prefs"
+const-string p1, "_texture"
+=== yn1.smali size=1712545 ===
+.method static synthetic constructor <clinit>()V
+.method public static A(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+.method public static final D(Lpq;Ljava/lang/Throwable;)V
+invoke-direct {v1, v2, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method public static E(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;)V
+.method public static G(Ljava/lang/String;)Ljava/lang/String;
+.method public static H(Lkz;Ljava/lang/String;Ljava/lang/String;)Z
+.method public static K(Lkz;Ljava/lang/String;)Ljava/lang/String;
+.method public static L(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/HashMap;)Ljava/lang/reflect/Type;
+.method public static final M(Lpq;Lca0;)Ljava/lang/Object;
+.method public static N(Lca0;)Ljava/lang/Object;
+.method public static Q(Ljava/lang/Object;Ljava/lang/String;)V
+invoke-static {p0, p1}, Lth0;->L(Ljava/lang/String;Ljava/lang/RuntimeException;)V
+.method public static R(Ljava/lang/reflect/Type;)Ljava/lang/String;
+.method public static T(ILjava/lang/String;I)V
+.method public static U(J)I
+.method public static a(Ljava/util/List;I)I
+.method public static final b(Ljava/net/URL;Lads_mobile_sdk/uu0;Lads_mobile_sdk/iz0;)Ljava/net/URL;
+.method public static c(Ljava/lang/Object;Ljava/lang/Class;)V
+.method public static d(Ljava/util/concurrent/ThreadPoolExecutor;ILads_mobile_sdk/iz0;)V
+.method public static e(Ljava/lang/Object;)V
+.method public static f(ILjava/lang/Object;)V
+.method public static final g(Lo90;Ljava/lang/Object;Lpq;)V
+.method public static final h(Lo90;Ljava/lang/Object;Lgo;)Lgo;
+invoke-direct {p2, p1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method public static i(Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+.method public static m(Ljava/lang/reflect/Type;)V
+.method public static n(Lb51;Ls00;Landroid/view/View;Landroid/view/View;Lq41;Z)I
+.method public static o(Lb51;Ls00;Landroid/view/View;Landroid/view/View;Lq41;ZZ)I
+.method public static p(Lb51;Ls00;Landroid/view/View;Landroid/view/View;Lq41;Z)I
+.method public static q(Lorg/json/JSONObject;)Ljava/lang/String;
+.method public static r(Lkz;Ljava/lang/String;)V
+.method public static s(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;)Z
+.method public static t(Lsj;)Ljava/lang/String;
+.method public static u(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
+.method public static v()Ljava/lang/reflect/InvocationHandler;
+.method public static x(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+.method public static y(Ljava/lang/reflect/Type;)Ljava/lang/Class;
+.method public abstract B()I
+.method public abstract C(Landroid/view/View;I)Landroid/view/ViewPropertyAnimator;
+.method public abstract F()Z
+.method public abstract I(Li1;Li1;)V
+.method public abstract J(Li1;Ljava/lang/Thread;)V
+.method public abstract O(Z)V
+.method public abstract P(Z)V
+.method public abstract S(Landroid/text/method/TransformationMethod;)Landroid/text/method/TransformationMethod;
+.method public abstract j(Lk1;Lw0;Lw0;)Z
+.method public abstract k(Lk1;Ljava/lang/Object;Ljava/lang/Object;)Z
+.method public abstract l(Lk1;Li1;Li1;)Z
+.method public abstract w([Landroid/text/InputFilter;)[Landroid/text/InputFilter;
+.method public abstract z(Landroid/view/View;Landroid/view/ViewGroup$MarginLayoutParams;)I
+strings(153): const-string v8, "/vendor/lib64/egl/libGLESv2_angle.so"
+const-string v9, "/vendor/lib64/libGLESv2_angle.so"
+const-string v0, "/apex/com.android.angle"
+const-string v1, "/apex/com.google.android.angle"
+const-string v2, "/system/lib64/libGLESv2_angle.so"
+const-string v3, "/system/lib64/libEGL_angle.so"
+const-string v4, "/system/lib64/egl/libGLESv2_angle.so"
+const-string v5, "/system/lib/libGLESv2_angle.so"
+const-string v6, "/system_ext/lib64/libGLESv2_angle.so"
+const-string v7, "/product/lib64/libGLESv2_angle.so"
+const-string v0, "com.android.angle"
+const-string v1, "com.google.android.angle"
+const-string v0, "cmd settings --user 0 put global %s %s"
+const-string v1, "content insert --uri content://settings/global --bind name:s:%s --bind value:s:%s"
+const-string v2, "settings put global %s %s"
+const-string v3, "settings --user 0 put global %s %s"
+const-string v4, "cmd settings put global %s %s"
+const-string p1, " is not the same as or a subtype of "
+const-string v2, "Exception while trying to handle coroutine exception"
+const-string v3, "sig"
+const-string v3, "version"
+const-string v7, "triggers"
+const-string v8, "bs"
+const-string v9, "by"
+const-string v10, "bx"
+const-string v11, "id"
+const-string v15, "bt"
+const-string v15, "targets"
+const-string v3, "tx"
+const-string v3, "ty"
+const-string v3, "md"
+const-string v3, "cd"
+const-string v0, "ci"
+const-string v0, "rr"
+const-string v0, "dj"
+const-string v0, "ij"
+const-string v1, "sensitivities"
+const-string v3, "accEn"
+const-string v7, "acc"
+const-string v13, "smy"
+const-string v14, "smx"
+const-string v4, "global"
+const-string v4, "en"
+const-string v4, "area"
+const-string v6, "cl"
+const-string v6, "ct"
+const-string v6, "cr"
+const-string v6, "cb"
+const-string v1, "Invalid file"
+const-string v3, "Failed to verify file: "
+const-string v0, ""
+const-string v1, "\n"
+const-string v2, "\'"
+const-string v0, "settings get global "
+const-string p0, "null"
+const-string v0, " cannot be cast to "
+const-string v1, "%5Bgw_fbsaeid%5D"
+const-string v2, "gads_firebase_analytics_url_macro"
+const-string p2, "gmp_app_id"
+const-string p2, "fbs_aiid"
+const-string p2, "fbs_aeid"
+const-string p1, " must be set"
+const-string v1, "gad:thread_keep_alive_time"
+const-string p0, "Cannot return null from a non- @Provides method"
+const-string v1, "kotlin.jvm.functions.Function"
+const-string v1, "Exception in undelivered element handler for "
+const-string p0, "Primitive type is not allowed"
+const-string v2, "v="
+const-string v2, "version"
+const-string v2, "triggers"
+const-string v4, "bs"
+const-string v6, "by"
+const-string v7, "bx"
+const-string v9, "id"
+const-string v14, "t["
+const-string v14, "bt"
+const-string v14, "targets"
+const-string v5, "g["
+const-string v5, "tx"
+const-string v5, "ty"
+const-string v5, "md"
+const-string v5, "cd"
+const-string v5, "ci"
+const-string v5, "rr"
+const-string v5, "dj"
+const-string v5, "ij"
+const-string v2, "sensitivities"
+const-string v5, "accEn"
+const-string v8, "acc"
+const-string v9, "smy"
+const-string v12, "smx"
+const-string v15, "s["
+const-string v2, "global"
+const-string v2, "gl["
+const-string v2, "en"
+const-string v2, "area"
+const-string v2, "cl"
+const-string v2, "ct"
+const-string v2, "cr"
+const-string v2, "cb"
+const-string v1, "HmacSHA256"
+const-string v5, "uqeN\'Z/vuKb*rT~E|y<yW<et#{Z{H&=e,NvWWBRf"
+const-string v0, "settings delete global "
+const-string v1, "null"
+const-string v0, "settings --user 0 delete global "
+const-string v1, "content delete --uri content://settings/global --where \"name=\'"
+const-string p1, "\'\""
+const-string v2, "\\r"
+const-string v2, "\\f"
+const-string v2, "\\v"
+const-string v2, "\\n"
+const-string v2, "\\t"
+const-string v2, "\\b"
+const-string v2, "\\a"
+const-string v2, "\\\\"
+const-string v2, "\\\'"
+const-string v2, "\\\""
+const-string v5, "package"
+const-string v0, "version"
+const-string v8, "bs"
+const-string v9, "by"
+const-string v10, "bx"
+const-string v11, "id"
+const-string v8, "bt"
+const-string v6, "tx"
+const-string v1, "ty"
+const-string v1, "md"
+const-string v1, "cd"
+const-string v1, "ci"
+const-string v1, "rr"
+const-string v1, "dj"
+const-string v1, "ij"
+const-string v1, "targets"
+const-string v1, "triggers"
+const-string v5, "accEn"
+const-string v7, "acc"
+const-string v12, "smy"
+const-string v13, "smx"
+const-string v1, "sensitivities"
+const-string v1, "en"
+const-string v1, "area"
+const-string v1, "cl"
+const-string v1, "ct"
+const-string v1, "cr"
+const-string v3, "cb"
+const-string v1, "global"
+const-string v0, "sig"
+const-string v3, "Failed to create file:"
+const-string v2, "org.chromium.support_lib_glue.SupportLibReflectionUtil"
+const-string v1, "createWebViewProviderFactory"
+const-string v0, "null"
+const-string v1, "Expected a Class, ParameterizedType, or GenericArrayType, but <"
+const-string v2, "> is of type "
+=== cd1.smali size=355820 ===
+.method public constructor <init>()V
+.method public final E(Landroid/view/View;Landroid/os/Bundle;)V
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->isConnected()Z
+invoke-static {v5}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->addConnectionBinderListener(Lcom/nebula/hnx/adb/server/service/NebulaUserService$ConnectionServiceListener;)V
+.method public final N(Z)V
+.method public final O()V
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->getPidBinder()I
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->getUidBinder()I
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->getProtocolVersion()D
+.method public final t(Landroid/os/Bundle;)V
+.method public final u(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;
+.method public final w()V
+invoke-static {v0}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->removeConnectionBinderListener(Lcom/nebula/hnx/adb/server/service/NebulaUserService$ConnectionServiceListener;)V
+=== f40.smali size=144883 ===
+.method public constructor <init>(Lg40;)V
+.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+invoke-static {v12, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;)I
+invoke-static/range {v24 .. v24}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+=== tb0.smali size=248120 ===
+.method static constructor <clinit>()V
+.method public constructor <init>(Lcom/nebula/hnx/client/widget/GlassFrameLayout;)V
+.method public final a(Landroid/view/View;)V
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->isConnected()Z
+.method public final b()V
+invoke-static {}, Lcom/nebula/hnx/adb/server/service/NebulaUserService;->isConnected()Z
+.method public final c()V
+.method public final d(I)V
 step_exit=0
