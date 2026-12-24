@@ -66,7 +66,10 @@ jobs:
             - Bỏ quảng cáo: không khởi tạo / không tải quảng cáo AdMob.
             - Bỏ credit: không trừ credit, không cần credit/ticket khi mở game.
             - Mở full: license Elite (cấp 3) + hạn 2100, mở giới hạn độ nhạy / target / phản hồi chạm...
+            - Bỏ tài khoản / không cần đăng nhập, không cần mua gói: license luôn Elite kể cả offline (server chỉ là phụ).
             - Bypass PairIP license check (chạy được khi cài ngoài Google Play).
+            - Fix activation bị treo / không kết nối: bỏ kiểm tra chữ ký APK gốc trong native (NebulaService không còn halt sau khi re-sign) — Start, Start via Shizuku, Start via Wireless Debugging đều chạy.
+            - Hỗ trợ cả **arm64-v8a (64-bit)** và armeabi-v7a (32-bit) — thêm split config.arm64_v8a.apk chính thức từ APKPure cùng version 1.3.3.
 
             Cài đặt: gỡ Nebula Touch gốc (nếu đang cài) rồi cài file `.xapk` bằng APKPure / SAI / ZArchiver.
             File ký bằng khoá riêng của H4X nên không cài đè trực tiếp lên bản gốc Play Store.

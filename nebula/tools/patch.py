@@ -5,16 +5,23 @@ Only smali code inside classes.dex is changed. Resources, manifest, native libs 
 stay byte-for-byte as shipped; config splits are re-signed with the same key as the patched base APK.
 """
 import hashlib
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 import zipfile
 from pathlib import Path
 
 ROOT = Path.cwd()
 XAPK = ROOT / "nebula" / "source" / "nebula_touch_1.3.3.xapk"
+ARM64_XAPK_URLS = [
+    "https://d.apkpure.com/b/XAPK/com.nebula.hnx?versionCode=133&nc=arm64-v8a&sv=32",
+    "https://d.apkpure.com/b/XAPK/com.nebula.hnx?versionCode=133&nc=arm64-v8a",
+    "https://d.apkpure.com/b/XAPK/com.nebula.hnx?version=latest&nc=arm64-v8a",
+]
 WORK = ROOT / "nebula-work-patch"
 OUTDIR = ROOT / "nebula-out"
 REPORT = ROOT / "nebula-report"
@@ -230,6 +237,78 @@ def sha256_file(p):
     return h.hexdigest()
 
 
+def fetch_arm64_split():
+    """Download the official 1.3.3 arm64-v8a XAPK from APKPure and return its config.arm64_v8a.apk."""
+    dst = WORK / "arm64.xapk"
+    ua = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
+    for url in ARM64_XAPK_URLS:
+        for attempt in range(3):
+            try:
+                if dst.exists():
+                    dst.unlink()
+                log("downloading arm64 XAPK:", url, "attempt", attempt + 1)
+                req = urllib.request.Request(url, headers={
+                    "User-Agent": ua,
+                    "Accept": "*/*",
+                    "Accept-Encoding": "identity",
+                    "Referer": "https://apkpure.com/",
+                })
+                with urllib.request.urlopen(req, timeout=180) as r, open(dst, "wb") as f:
+                    log("arm64 http status:", getattr(r, "status", "?"), "final url:", r.geturl())
+                    shutil.copyfileobj(r, f)
+                log("arm64 XAPK size:", dst.stat().st_size)
+                if dst.stat().st_size < 100000 or not zipfile.is_zipfile(dst):
+                    log("arm64 download is not a valid zip")
+                    continue
+                with zipfile.ZipFile(dst) as z:
+                    names = z.namelist()
+                    log("arm64 XAPK entries:", names)
+                    target = None
+                    for n in names:
+                        if "arm64" in n.lower() and n.endswith(".apk"):
+                            target = n
+                            break
+                    if not target:
+                        log("no arm64 split in downloaded XAPK")
+                        break
+                    data = z.read(target)
+                out = WORK / "config.arm64_v8a.apk"
+                out.write_bytes(data)
+                with zipfile.ZipFile(out) as cz:
+                    zn = cz.namelist()
+                    libs = [x for x in zn if x.startswith("lib/") and x.endswith(".so")]
+                    log("arm64 split file:", target, "size:", len(data), "libs:", libs)
+                    if not libs:
+                        log("arm64 split has no .so libs")
+                        break
+                return out
+            except Exception as e:
+                log("arm64 download error:", e)
+                rc = shutil.which("curl")
+                if rc:
+                    rc2, out2 = run([rc, "-L", "--fail", "--retry", "3", "-A", ua,
+                                     "-H", "Referer: https://apkpure.com/", "-o", dst, url])
+                    if rc2 == 0 and dst.exists() and dst.stat().st_size >= 100000 and zipfile.is_zipfile(dst):
+                        try:
+                            with zipfile.ZipFile(dst) as z:
+                                names = z.namelist()
+                                log("arm64 XAPK entries (curl):", names)
+                                target = next((n for n in names if "arm64" in n.lower() and n.endswith(".apk")), None)
+                                if target:
+                                    data = z.read(target)
+                                    out = WORK / "config.arm64_v8a.apk"
+                                    out.write_bytes(data)
+                                    with zipfile.ZipFile(out) as cz:
+                                        libs = [x for x in cz.namelist() if x.startswith("lib/") and x.endswith(".so")]
+                                    log("arm64 split file (curl):", target, "size:", len(data), "libs:", libs)
+                                    if libs:
+                                        return out
+                        except Exception as e2:
+                            log("arm64 curl parse error:", e2)
+    return None
+
+
 def main():
     for stale in ("patch_ok.txt", "patch_changes.txt"):
         p = REPORT / stale
@@ -279,6 +358,15 @@ def main():
 
     edit_smali(dec, nb, patch_binder)
     change("License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE")
+
+    # --- 2b) native APK signature check off (re-signed APK fails original signature check) ---
+    def patch_int_native(text):
+        text = stub_int(text, "a(Ljava/lang/String;)Z", 1)
+        text = stub_void(text, "b(Lra;)V")
+        return text
+
+    edit_smali(dec, "smali/com/nebula/hnx/runtime/NebulaIntNative.smali", patch_int_native)
+    change("Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK gốc; tiến trình ADB/NebulaService không còn halt(11) sau khi re-sign)")
 
     # --- 3) default license state in cn0 (works even without binder/session) ---
     edit_smali(dec, "smali/cn0.smali", patch_cl_init)
@@ -388,6 +476,14 @@ def main():
             continue
         split_names.append(p.name)
         rewrite_zip_without_sigs(p, apks_dir / p.name)
+    # --- add official 64-bit (arm64-v8a) split from APKPure same version/signature ---
+    arm64_split = fetch_arm64_split()
+    if not arm64_split:
+        raise RuntimeError("could not obtain arm64-v8a split (APKPure download failed)")
+    if "config.arm64_v8a.apk" not in split_names:
+        split_names.append("config.arm64_v8a.apk")
+    rewrite_zip_without_sigs(arm64_split, apks_dir / "config.arm64_v8a.apk")
+    change("64-bit: thêm split config.arm64_v8a.apk (APKPure 1.3.3 cùng signature gốc) — chạy được trên máy arm64-v8a lẫn armeabi-v7a")
     log("apks to sign:", ["com.nebula.hnx.apk"] + split_names)
 
     # --- keystore ---
@@ -438,10 +534,22 @@ def main():
     if out_xapk.exists():
         out_xapk.unlink()
     with zipfile.ZipFile(out_xapk, "w", zipfile.ZIP_DEFLATED) as zout:
-        for name in ("manifest.json", "icon.png"):
-            p = xdir / name
-            if p.exists():
-                zout.write(p, name)
+        p = xdir / "manifest.json"
+        if p.exists():
+            mj = json.loads(p.read_text(encoding="utf-8"))
+            sc = mj.get("split_configs") or []
+            if "config.arm64_v8a" not in sc:
+                sc.append("config.arm64_v8a")
+            mj["split_configs"] = sc
+            sa = mj.get("split_apks") or []
+            if not any(str(x.get("id", "")).startswith("config.arm64_v8a") for x in sa if isinstance(x, dict)):
+                sa.append({"file": "config.arm64_v8a.apk", "id": "config.arm64_v8a"})
+            mj["split_apks"] = sa
+            mj["total_size"] = int(mj.get("total_size", 0)) + (WORK / "config.arm64_v8a.apk").stat().st_size
+            zout.writestr("manifest.json", json.dumps(mj, ensure_ascii=False, separators=(",", ":")))
+        icon = xdir / "icon.png"
+        if icon.exists():
+            zout.write(icon, "icon.png")
         for name in ["com.nebula.hnx.apk"] + split_names:
             zout.write(signed_dir / name, name)
     log("XAPK output:", out_xapk, out_xapk.stat().st_size, "sha256=" + sha256_file(out_xapk))
