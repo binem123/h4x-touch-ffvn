@@ -125,8 +125,12 @@ def find_touchscreen():
                     dev["pressure_max"] = int(m.group(1))
         if dev["max_x"] > 0 and dev["max_y"] > 0:
             candidates.append(dev)
-    print("touch candidates:", [(c["path"], c["name"], c["max_x"], c["max_y"], c["direct"])
+    print("touch candidates:", [(c["path"], c["name"], c["max_x"], c["max_y"], c["direct"],
+                                 c["slot"], c["tracking"], c["btn"])
                                 for c in candidates])
+    for c in candidates:
+        if c["name"].lower().endswith("_1") and "touch" in c["name"].lower():
+            return c
     for c in candidates:
         if c["direct"] and "touch" in c["name"].lower():
             return c
@@ -228,6 +232,7 @@ def main():
     print("adb id:", uid.strip())
     dev = find_touchscreen()
     if dev:
+        print("chosen touchscreen:", dev)
         raw_down(dev, hold_x, hold_y)
         time.sleep(0.9)
         raw_up(dev)
