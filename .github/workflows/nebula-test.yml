@@ -1,0 +1,68 @@
+name: Nebula Touch patched smoke test
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'nebula/tools/test_trigger.txt'
+      - '.github/workflows/nebula-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download patched XAPK
+        run: |
+          mkdir -p nebula-report
+          curl -sL -o patched.xapk "https://github.com/binem123/h4x-touch-ffvn/releases/download/nebula_patch_v1/Nebula_Touch_1.3.3_h4x_patched.xapk"
+          ls -lh patched.xapk
+          unzip -o -q patched.xapk -d patched
+          ls -lh patched
+          unzip -l patched/com.nebula.hnx.apk | grep -E "classes.dex|AndroidManifest" || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulator smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set +e
+            adb install-multiple -r patched/com.nebula.hnx.apk patched/config.armeabi_v7a.apk patched/config.en.apk patched/config.fr.apk patched/config.mdpi.apk > nebula-report/test_log.txt 2>&1
+            echo "INSTALL_RC=$?" >> nebula-report/test_log.txt
+            adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity >> nebula-report/test_log.txt 2>&1
+            sleep 10
+            adb exec-out screencap -p > nebula-report/test_home.png
+            adb shell dumpsys activity activities | grep -iE "mResumedActivity|topResumedActivity|com.nebula.hnx" >> nebula-report/test_log.txt 2>&1
+            adb logcat -d -t 1000 | grep -E "FATAL EXCEPTION|AndroidRuntime" > nebula-report/crash.txt
+            adb logcat -d -t 1000 | grep -iE "nebula|sensix|pairip|license" >> nebula-report/test_log.txt 2>&1
+            if [ -s nebula-report/crash.txt ]; then
+              echo "CRASH FOUND" >> nebula-report/test_log.txt
+              exit 1
+            fi
+            exit 0
+
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f nebula-report/test_log.txt nebula-report/test_home.png nebula-report/crash.txt
+          git commit -m "Nebula patched smoke test" || true
+          git pull --rebase || true
+          git push || true

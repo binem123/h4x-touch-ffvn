@@ -5,7 +5,8 @@ on:
     branches: [ main ]
     paths:
       - 'nebula/source/**'
-      - 'nebula/tools/**'
+      - 'nebula/STEP.txt'
+      - 'nebula/tools/step*.py'
       - '.github/workflows/nebula.yml'
   workflow_dispatch:
 
