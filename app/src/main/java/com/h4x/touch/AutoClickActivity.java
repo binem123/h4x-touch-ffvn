@@ -121,10 +121,10 @@ public class AutoClickActivity extends Activity {
         // --- mode ---
         LinearLayout modeCard = Ui.card(this, content);
         modeCard.addView(Ui.text(this, "Kiểu chạy", 16, Ui.TEXT, true));
-        modeHoldBtn = Ui.addButton(this, modeCard, "Giữ nút AUTO để spam (đè)", true, v -> setMode(0));
+        modeHoldBtn = Ui.addButton(this, modeCard, "Giữ nút AUTO để spam", true, v -> setMode(0));
         modeToggleBtn = Ui.addButton(this, modeCard, "Bật/tắt: chạm nút AUTO", false, v -> setMode(1));
         TextView modeHint = Ui.hint(this,
-                "Giữ: đè nút AUTO mới bấm, nhả tay dừng. Bật/tắt: chạm 1 lần bấm liên tục, chạm lại để dừng.");
+                "Chạm hoặc giữ nút AUTO để bật spam liên tục; chạm lại nút AUTO để tắt hết (Android cắt cảm ứng nút khi bắn nên nhả tay cần chạm lại).");
         modeHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         modeCard.addView(modeHint);
 
@@ -278,7 +278,7 @@ public class AutoClickActivity extends Activity {
         }
         int mode = prefs.getInt(AutoClickService.KEY_MODE, 0);
         if (modeHoldBtn != null && modeToggleBtn != null) {
-            styleMode(modeHoldBtn, mode == 0, "Giữ nút AUTO để spam (đè)");
+            styleMode(modeHoldBtn, mode == 0, "Giữ nút AUTO để spam");
             styleMode(modeToggleBtn, mode == 1, "Bật/tắt: chạm nút AUTO");
         }
     }

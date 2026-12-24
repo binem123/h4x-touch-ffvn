@@ -236,25 +236,38 @@ def main():
         raw_down(dev, hold_x, hold_y)
         time.sleep(0.9)
         raw_up(dev)
+        time.sleep(0.7)
     else:
         print("no raw touchscreen; falling back to input swipe")
         adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
-    time.sleep(1.2)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- H4XAutoClick logs after hold ----")
     print(logs.strip())
     starts = re.findall(r"start target=(-?\d+),(-?\d+) duration=([0-9.]+) interval=([0-9.]+) toggle=(\w+)", logs)
+    if not starts:
+        print("FAIL: hold did not start auto click")
+        return 1
+    # Chạm lại nút AUTO để tắt hết.
+    if dev:
+        raw_down(dev, hold_x, hold_y)
+        time.sleep(0.08)
+        raw_up(dev)
+    else:
+        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 80)
+    time.sleep(0.8)
+    _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
+    print("---- H4XAutoClick logs after stop tap ----")
+    print(logs.strip())
     stops = re.findall(r"stop done=(\d+) cancel=(\d+)", logs)
-    ups = re.findall(r"bubble up moved=false action=(\d+)", logs)
     ok = False
-    if starts and stops:
+    if stops:
         done, cancel = int(stops[-1][0]), int(stops[-1][1])
-        print("starts=%s stops=%s bubble_up=%s" % (starts, stops, ups))
+        print("stops=%s" % (stops,))
         ok = done + cancel > 0 and done >= 20
         if done < 20:
             print("FAIL: too few completed taps (%d)" % done)
-    if not stops and ups and ups[-1] == "3":
-        print("FAIL: bubble touch was cancelled and release never arrived")
+    else:
+        print("FAIL: second tap on AUTO did not stop auto click")
     adb("logcat", "-c")
     time.sleep(1.0)
     _, logs2 = adb("logcat", "-d", "-s", "H4XAutoClick:D")

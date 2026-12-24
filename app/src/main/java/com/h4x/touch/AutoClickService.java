@@ -22,8 +22,8 @@ import android.widget.TextView;
 
 /**
  * AutoClick Macro cho Free Fire VN: bấm lặp tại một điểm (nút Keo / Gloo Wall) bằng
- * AccessibilityService.dispatchGesture. Nút AUTO nổi: giữ để spam (hoặc chạm bật/tắt),
- * kéo để dời nút; ngón khác vẫn kéo tâm bình thường.
+ * AccessibilityService.dispatchGesture. Nút AUTO nổi: chạm/giữ để bật spam, chạm lại
+ * để tắt hết, kéo để dời nút; ngón khác vẫn kéo tâm bình thường.
  */
 public class AutoClickService extends AccessibilityService {
     public static final String PREFS = "h4x_autoclick";
@@ -326,18 +326,24 @@ public class AutoClickService extends AccessibilityService {
                         startX = bubbleLp.x;
                         startY = bubbleLp.y;
                         moved = false;
-                        fingerDown = true;
-                        if (!toggleMode) {
+                        if (spamming) {
+                            // Chạm lại nút AUTO để tắt hết.
+                            fingerDown = false;
                             cancelPendingHold();
-                            pendingHold = new Runnable() {
-                                @Override
-                                public void run() {
-                                    if (!fingerDown || moved || spamming) return;
-                                    startSpam();
-                                }
-                            };
-                            handler.postDelayed(pendingHold, 60L);
+                            stopSpam();
+                            updateBubbleStyle();
+                            return true;
                         }
+                        fingerDown = true;
+                        cancelPendingHold();
+                        pendingHold = new Runnable() {
+                            @Override
+                            public void run() {
+                                if (!fingerDown || moved || spamming) return;
+                                startSpam();
+                            }
+                        };
+                        handler.postDelayed(pendingHold, 60L);
                         updateBubbleStyle();
                         return true;
                     case MotionEvent.ACTION_MOVE:
@@ -346,7 +352,7 @@ public class AutoClickService extends AccessibilityService {
                         if (!moved && (Math.abs(dx) > dp(6) || Math.abs(dy) > dp(6))) {
                             moved = true;
                             cancelPendingHold();
-                            if (!toggleMode) stopSpam();
+                            stopSpam();
                         }
                         if (moved) {
                             bubbleLp.x = startX + (int) dx;
@@ -361,23 +367,17 @@ public class AutoClickService extends AccessibilityService {
                         if (moved) {
                             fingerDown = false;
                             prefs.edit().putInt(KEY_BX, bubbleLp.x).putInt(KEY_BY, bubbleLp.y).apply();
-                            if (!toggleMode) stopSpam();
+                            stopSpam();
                         } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                            boolean wasDown = fingerDown;
                             fingerDown = false;
-                            if (toggleMode) {
-                                if (spamming) stopSpam(); else startSpam();
-                            } else {
-                                stopSpam();
-                            }
+                            // Chạm nhanh (nhả trước 60ms) vẫn bật auto.
+                            if (!spamming && wasDown) startSpam();
                         } else {
-                            if (!toggleMode && spamming) {
-                                // Cú tap đầu của dispatchGesture hủy stream của nút AUTO;
-                                // bỏ qua cancel này và chờ ACTION_UP thật khi nhả tay.
-                                Log.d(TAG, "hold cancel ignored");
-                            } else {
-                                fingerDown = false;
-                                stopSpam();
-                            }
+                            // dispatchGesture hủy touch stream của nút AUTO ở cú tap đầu;
+                            // bỏ qua cancel này, auto vẫn chạy tới khi chạm lại nút AUTO.
+                            fingerDown = false;
+                            if (spamming) Log.d(TAG, "hold cancel ignored");
                         }
                         updateBubbleStyle();
                         return true;
@@ -419,7 +419,7 @@ public class AutoClickService extends AccessibilityService {
 
     private void updateBubbleStyle() {
         if (bubble == null) return;
-        boolean active = spamming || (fingerDown && !toggleMode);
+        boolean active = spamming || fingerDown;
         bubble.setBackground(Ui.rounded(this, active ? Ui.ORANGE : Ui.CYAN, 22, Ui.ORANGE));
         bubble.setTextColor(Ui.BG);
     }
