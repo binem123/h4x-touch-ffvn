@@ -66,17 +66,36 @@ def main():
     jadx = find_jadx()
     if not jadx:
         log("jadx not available, trying download...")
-        rc, out = run(["bash", "-lc",
-                       "curl -s https://api.github.com/repos/skylot/jadx/releases/latest "
-                       "| grep browser_download_url | grep -E 'jadx-[0-9.]+\\\\.zip' | head -n1 | cut -d '\"' -f4"])
-        url = ""
-        for line in out.splitlines():
-            if "github.com" in line and line.endswith(".zip"):
-                url = line.strip()
-        log("jadx url:", url)
-        if url:
-            run(["bash", "-lc", "cd %s && curl -sL -o jadx.zip '%s' && unzip -q -o jadx.zip -d jadx && chmod +x jadx/bin/jadx" % (WORK, url)])
-            jadx = find_jadx()
+        try:
+            import json as _json
+            import urllib.request
+            req = urllib.request.Request(
+                "https://api.github.com/repos/skylot/jadx/releases/latest",
+                headers={"User-Agent": "nebula-ci"})
+            data = _json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+            url = ""
+            for a in data.get("assets", []):
+                n = a.get("name", "")
+                if n.startswith("jadx-") and n.endswith(".zip"):
+                    url = a.get("browser_download_url", "")
+                    break
+            log("jadx url:", url)
+            if url:
+                zpath = WORK / "jadx.zip"
+                urllib.request.urlretrieve(url, str(zpath))
+                jdir = WORK / "jadx"
+                jdir.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(zpath) as jz:
+                    jz.extractall(jdir)
+                for p in jdir.rglob("*"):
+                    if p.is_file() and (p.name == "jadx" or p.name.startswith("jadx.") or p.suffix == ".sh"):
+                        try:
+                            os.chmod(p, 0o755)
+                        except Exception:
+                            pass
+                jadx = find_jadx()
+        except Exception as e:
+            log("jadx download error:", e)
     if not jadx:
         log("No jadx; abort")
         (REPORT / "java_hits.txt").write_text("jadx missing\n" + "\n".join(LOG), encoding="utf-8")
