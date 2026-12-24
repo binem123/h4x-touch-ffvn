@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/black_94" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/emptyMappingState" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <include layout="@layout/card_empty_game" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerMappingManager" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:paddingHorizontal="@dimen/_12sdp" />
+    <com.nebula.hnx.client.widget.GlassFrameLayout android:id="@id/headerMapping" android:layout_width="fill_parent" android:layout_height="wrap_content" app:glassBackdropColor="@color/black_94" app:glassBlurRadius="@dimen/_12sdp" app:glassCornerRadius="0.0dip" app:glassFadeBottom="true" app:glassFadeLength="@dimen/_14sdp" app:glassFallbackColor="@color/black_94" app:glassRefractionAmount="0.0dip" app:glassRimWidth="0.0dip" app:glassTintColor="#b30f1515">
+        <LinearLayout android:orientation="vertical" android:id="@id/headerMappingContent" android:paddingTop="@dimen/_8sdp" android:paddingBottom="@dimen/_18sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_12sdp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <com.nebula.hnx.client.widget.GlassFrameLayout android:id="@id/backGlass" android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp" app:glassBackdropColor="@color/black_94" app:glassBlurRadius="@dimen/_6sdp" app:glassFallbackColor="@color/surface_high" app:glassRefractionAmount="@dimen/_3sdp" app:glassRefractionHeight="@dimen/_6sdp" app:glassTintColor="#14ffffff">
+                    <ImageView android:id="@id/button_back" android:background="@drawable/bg_glass_pressed" android:padding="@dimen/_8sdp" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_arrow_back" android:contentDescription="@android:string/cancel" />
+                </com.nebula.hnx.client.widget.GlassFrameLayout>
+                <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/managing_mapping" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" android:layout_marginStart="@dimen/_10sdp" />
+            </LinearLayout>
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/tiffany_primary" android:id="@id/txt_missing_language_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:text="@string/managing_mapping_desc" android:fontFamily="@font/sf_pro_light" />
+        </LinearLayout>
+    </com.nebula.hnx.client.widget.GlassFrameLayout>
+</FrameLayout>

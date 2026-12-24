@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_dialog_bottom" android:paddingTop="@dimen/_8sdp" android:paddingBottom="@dimen/_18sdp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_14sdp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bg_sheet_handle" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_4sdp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/linear_app_item" android:background="@drawable/bg_surface" android:padding="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">
+        <ImageView android:id="@id/appIcon" android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_40sdp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="@dimen/_12sdp">
+            <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:id="@id/appName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/gfbold" />
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:ellipsize="middle" android:id="@id/appPackage" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/sf_pro_light" />
+        </LinearLayout>
+        <ImageView android:id="@id/bgIcon" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_16sdp" android:paddingHorizontal="@dimen/_2sdp">
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/game_mode" android:layout_weight="1.0" android:textAllCaps="true" android:fontFamily="@font/gfbold" android:letterSpacing="0.08" />
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/tiffany_primary" android:id="@id/appMode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/gfbold" />
+    </LinearLayout>
+    <com.nebula.hnx.client.widget.LiquidGlassLayout android:orientation="horizontal" android:id="@id/modeGlass" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:baselineAligned="false" app:glassContentColor="#8cffffff" app:glassCornerRadius="@dimen/_16sdp" app:glassFallbackColor="@android:color/transparent" app:glassIndicatorColor="#24ffffff" app:glassIndicatorInset="@dimen/_4sdp" app:glassIndicatorRadius="@dimen/_12sdp" app:glassItemBackground="@drawable/bg_surface" app:glassLensZoom="1.0" app:glassRefractionAmount="@dimen/_10sdp" app:glassRefractionHeight="@dimen/_8sdp" app:glassRimWidth="0.0dip" app:glassSelectedContentColor="@color/anti_flash_white" app:glassSpringDamping="1.0" app:glassTintColor="@android:color/transparent">
+        <LinearLayout android:orientation="vertical" android:id="@id/btn_competitive" android:padding="@dimen/_14sdp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:contentDescription="@string/competitive" android:layout_marginEnd="@dimen/_8sdp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@id/img_blue_magic" android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp" android:src="@drawable/ic_trophy" android:importantForAccessibility="no" app:tint="@drawable/image_inactive" />
+                <Space android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:id="@id/txt_cost_competitive" android:background="@drawable/bg_chip_glass" android:text="@string/credit_cost_competitive" style="@style/ModeCostChip" />
+            </LinearLayout>
+            <TextView android:id="@id/header_blue_magic" android:text="@string/competitive" style="@style/ModeTitle" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/btn_balance" android:padding="@dimen/_14sdp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:contentDescription="@string/balance">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@id/img_direct_open" android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp" android:src="@drawable/ic_oval_half" android:importantForAccessibility="no" app:tint="@drawable/image_inactive" />
+                <Space android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:id="@id/txt_cost_balance" android:background="@drawable/bg_chip_glass" android:text="@string/credit_cost_balance" style="@style/ModeCostChip" />
+            </LinearLayout>
+            <TextView android:id="@id/header_direct_open" android:text="@string/balance" style="@style/ModeTitle" />
+        </LinearLayout>
+    </com.nebula.hnx.client.widget.LiquidGlassLayout>
+    <com.nebula.hnx.client.widget.GlassFrameLayout android:id="@id/swipeButtonContainer" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/_40sdp" android:layout_marginTop="@dimen/_15sdp" app:glassFallbackColor="@color/surface" app:glassTintColor="#0fffffff">
+        <View android:id="@id/strokeProgressSlide" android:background="@drawable/bg_slide_progress" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/thumbSlide" android:background="@drawable/bg_thumb_slide_glass" android:layout_width="@dimen/_70sdp" android:layout_height="fill_parent" android:elevation="@dimen/_2sdp">
+            <ImageView android:id="@id/imgArrowRight" android:layout_width="wrap_content" android:layout_height="@dimen/_30sdp" android:src="@drawable/ic_arrow_right_slide" android:scaleType="centerCrop" android:importantForAccessibility="no" app:tint="#8c0f1515" />
+            <TextView android:textSize="@dimen/_11sdp" android:textColor="@color/anti_flash_white" android:gravity="center" android:id="@id/txtCountDelayed" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:fontFamily="@font/sf_pro_semibold" />
+        </LinearLayout>
+    </com.nebula.hnx.client.widget.GlassFrameLayout>
+</LinearLayout>

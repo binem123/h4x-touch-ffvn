@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.viewpager2.widget.ViewPager2 android:id="@id/viewPager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <LinearLayout android:gravity="center" android:layout_gravity="bottom|center" android:id="@id/bottomTab" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/_80sdp">
+            <com.nebula.hnx.client.widget.LiquidGlassLayout android:orientation="horizontal" android:id="@id/tabContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="@dimen/_42sdp" android:layout_marginTop="@dimen/_10sdp" android:layout_marginHorizontal="@dimen/_35sdp" app:glassBackdropColor="@color/black_94" app:glassBlurRadius="@dimen/_8sdp" app:glassContentColor="#8cffffff" app:glassFallbackColor="@color/surface" app:glassIndicatorColor="#24ffffff" app:glassIndicatorInset="@dimen/_1sdp" app:glassRefractionAmount="@dimen/_10sdp" app:glassRefractionHeight="@dimen/_5sdp" app:glassSelectedContentColor="@color/anti_flash_white" app:glassTintColor="#14ffffff">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/tab_game" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/tab_game">
+                    <ImageView android:id="@id/ic_tab_game" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" android:src="@drawable/ic_game" android:importantForAccessibility="no" app:tint="@color/anti_flash_white" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/tab_account" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/tab_account">
+                    <ImageView android:id="@id/ic_tab_account" android:padding="@dimen/_2sdp" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" android:src="@drawable/ic_profile" android:importantForAccessibility="no" app:tint="@color/anti_flash_white" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/tab_setting" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/tab_setting">
+                    <ImageView android:id="@id/ic_tab_setting" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" android:src="@drawable/ic_settings" android:importantForAccessibility="no" app:tint="@color/anti_flash_white" />
+                </LinearLayout>
+            </com.nebula.hnx.client.widget.LiquidGlassLayout>
+        </LinearLayout>
+        <com.nebula.hnx.client.widget.GlassFrameLayout android:id="@id/headerBar" android:layout_width="fill_parent" android:layout_height="@dimen/_70sdp" app:glassBackdropColor="@color/black_94" app:glassBlurRadius="@dimen/_12sdp" app:glassCornerRadius="0.0dip" app:glassFadeBottom="true" app:glassFadeLength="@dimen/_16sdp" app:glassFallbackColor="@color/black_94" app:glassRefractionAmount="0.0dip" app:glassRimWidth="0.0dip" app:glassTintColor="#b30f1515">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/_12sdp" android:paddingBottom="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:baselineAligned="false" android:paddingHorizontal="@dimen/_14sdp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="@dimen/_17sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_header_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/header_game" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/gfbold" android:accessibilityHeading="true" />
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:id="@id/txt_version_app" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:text="@string/by_henpeex" android:includeFontPadding="false" android:fontFamily="@font/sf_pro_light" />
+                </LinearLayout>
+                <com.nebula.hnx.client.widget.GlassFrameLayout android:id="@id/userIdGlass" android:layout_width="wrap_content" android:layout_height="@dimen/_20sdp" app:glassBackdropColor="@color/black_94" app:glassBlurRadius="@dimen/_6sdp" app:glassCornerRadius="@dimen/_10sdp" app:glassFallbackColor="@color/surface" app:glassRefractionAmount="@dimen/_3sdp" app:glassRefractionHeight="@dimen/_5sdp" app:glassTintColor="#14ffffff">
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:id="@id/txt_user_id" android:background="@drawable/bg_glass_pressed" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="fill_parent" android:maxWidth="@dimen/_120sdp" android:minWidth="@dimen/_55sdp" android:text="ID" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/sf_pro_semibold" android:paddingHorizontal="@dimen/_10sdp" />
+                </com.nebula.hnx.client.widget.GlassFrameLayout>
+            </LinearLayout>
+        </com.nebula.hnx.client.widget.GlassFrameLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.nebula.hnx.client.widget.GlassFrameLayout android:background="@drawable/bg_space_card" android:layout_width="@dimen/space_item_width" android:layout_height="@dimen/_154sdp" app:glassBlurRadius="@dimen/_12sdp" app:glassCornerRadius="@dimen/_3sdp" app:glassFallbackColor="#ff2a2e33" app:glassRefractionAmount="@dimen/_6sdp" app:glassRefractionHeight="@dimen/_12sdp" app:glassTintColor="#331e2226"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:id="@id/spaceItemName" android:layout_width="fill_parent" android:layout_height="@dimen/_23sdp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/gfbold" android:paddingHorizontal="@dimen/_24sdp" />
+    <com.nebula.hnx.client.widget.GlassFrameLayout android:layout_gravity="center|top" android:id="@id/spaceItemIconBox" android:background="@drawable/bg_space_icon" android:padding="@dimen/_3sdp" android:layout_width="@dimen/_49sdp" android:layout_height="@dimen/_49sdp" android:layout_marginTop="@dimen/_64sdp" app:glassBlurRadius="@dimen/_8sdp" app:glassCornerRadius="@dimen/_9sdp" app:glassFallbackColor="#ff2a2e33" app:glassRefractionAmount="@dimen/_4sdp" app:glassRefractionHeight="@dimen/_8sdp" app:glassTintColor="#401e2226">
+        <ImageView android:id="@id/spaceItemIcon" android:layout_width="fill_parent" android:layout_height="fill_parent" android:importantForAccessibility="no" />
+    </com.nebula.hnx.client.widget.GlassFrameLayout>
+</com.nebula.hnx.client.widget.GlassFrameLayout>

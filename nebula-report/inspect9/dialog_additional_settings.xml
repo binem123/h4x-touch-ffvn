@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/bg_dialog_bottom" android:paddingTop="@dimen/_15sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_15sdp">
+        <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/additional_settings" android:fontFamily="@font/sf_pro_semibold" />
+        <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/_30sdp" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp">
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_coordinate_touch" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_light" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_location_coord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp">
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_touch" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_light" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_show_touch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+            </LinearLayout>
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/tiffany_primary" android:id="@id/txt_additional_settings_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:text="@string/additional_settings_hint" android:fontFamily="@font/sf_pro_light" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/bg_dismiss" android:background="#99000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:gravity="center" android:layout_gravity="center|top" android:orientation="vertical" android:id="@id/floating_view" android:background="@drawable/item_gradient_top_black" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="@dimen/_200sdp" android:layout_height="@dimen/_15sdp" android:layout_marginTop="@dimen/_5sdp" android:layout_marginBottom="@dimen/_minus20sdp">
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_gravity="center" android:id="@id/txt_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="20:30 AM" android:fontFamily="@font/time_bold_upright" />
+        </FrameLayout>
+        <com.nebula.hnx.client.overlay.menu.view.ShapeHitFrameLayout android:id="@id/layout_menu_content" android:background="@drawable/bg_floating_content_top" android:layout_width="@dimen/_540sdp" android:layout_height="@dimen/_130sdp" android:layout_marginTop="@dimen/_10sdp" android:translationZ="2.0dip" android:outlineProvider="none" app:hitPathData="M239.98,134.92l-11.33,13.17h-212.24l-15.02,-16.08v-111.08l15.02,-19h138.85l11.61,15h206.28l11.61,-15h138.85l15.02,19v111.08l-15.02,16.08h-212.24l-11.33,-13.17z" app:hitViewportHeight="150.0" app:hitViewportWidth="540.0">
+            <com.nebula.hnx.client.overlay.menu.view.InnerGlowFrameView android:id="@id/inner_glow_frame" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <com.nebula.hnx.client.view.IndicatorView android:layout_gravity="center" android:id="@id/indicator_cpu" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_62sdp" android:layout_marginBottom="@dimen/_2sdp" android:layout_marginStart="@dimen/_72sdp" />
+                <com.nebula.hnx.client.view.IndicatorView android:layout_gravity="center" android:id="@id/indicator_ram" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_62sdp" android:layout_marginBottom="@dimen/_2sdp" android:scaleX="-1.0" android:layout_marginEnd="@dimen/_72sdp" />
+                <FrameLayout android:layout_gravity="center" android:background="@drawable/bg_floating_fps_top" android:layout_width="@dimen/_135sdp" android:layout_height="@dimen/_65sdp">
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_5sdp">
+                        <TextView android:textSize="@dimen/_20sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_fps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60" android:fontFamily="@font/time_bold_upright" />
+                        <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus5sdp" android:text="FPS" android:fontFamily="@font/gfbold" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="end|center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_5sdp" android:layout_marginEnd="@dimen/_10sdp">
+                        <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/tiffany_primary" android:id="@id/txt_cpu_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60%" android:fontFamily="@font/time_bold_upright" />
+                        <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="CPU" android:fontFamily="@font/gfbold" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="start|center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_5sdp" android:layout_marginStart="@dimen/_10sdp">
+                        <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/tiffany_primary" android:id="@id/txt_ram_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60%" android:fontFamily="@font/time_bold_upright" />
+                        <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="RAM" android:fontFamily="@font/gfbold" />
+                    </LinearLayout>
+                </FrameLayout>
+                <LinearLayout android:gravity="center" android:layout_gravity="start|center" android:orientation="vertical" android:layout_width="@dimen/_165sdp" android:layout_height="@dimen/_120sdp" android:layout_marginStart="@dimen/_5sdp">
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_edit_keymap" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_tap" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/edit_keymap" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_setting_general" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_settings_2" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/general_settings" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_monitoring_info" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_stats" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/monitoring_info" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_crosshair_assistant" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_17sdp" android:layout_height="@dimen/_17sdp" android:src="@drawable/crosshair_preview" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/crosshair_assistant" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_sensitivity" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_line" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_sensitivity" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/sensitivity_settings" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_resolution_scale" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_streamline" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_resolution_scale" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/resolution_scale" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:layout_gravity="end|center" android:orientation="vertical" android:layout_width="@dimen/_165sdp" android:layout_height="@dimen/_120sdp" android:layout_marginEnd="@dimen/_5sdp">
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_orientation_lock" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:src="@drawable/ic_orientation_unlocked" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/orientation_lock" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_show_coord" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_target" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/show_coordinates" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_show_touches" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_17sdp" android:layout_height="@dimen/_17sdp" android:src="@drawable/ic_circle_dashed" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/show_touches" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_clear_ram" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_clear_option" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_clear_ram" android:layout_width="@dimen/_37sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="Pembersih Ram" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_back_to_app" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_logout" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_return_to_app" android:layout_width="@dimen/_37sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="@string/return_to_app" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/button_shutdown_nebula" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_gravity="center" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/ic_poweroff" />
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_turn_off_app" android:layout_width="@dimen/_37sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="@string/turn_off_app" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </com.nebula.hnx.client.overlay.menu.view.ShapeHitFrameLayout>
+        <com.nebula.hnx.client.overlay.menu.view.PanelOutlineClipLayout android:id="@id/layout_bottom_container" android:layout_width="@dimen/_540sdp" android:layout_height="wrap_content">
+            <com.nebula.hnx.client.overlay.menu.view.ShapeHitFrameLayout android:layout_gravity="center|top" android:id="@id/layout_menu_bottom" android:background="@drawable/bg_floating_content_bottom" android:layout_width="@dimen/_340sdp" android:layout_height="@dimen/_92sdp" android:layout_marginTop="@dimen/_minus27sdp" app:hitPathData="M0,0 H400 V24.5 L396.54,35.43 L334.26,65.39 H242.70 L232.37,77.84 H167.63 L157.30,65.39 H65.74 L3.46,35.43 L0,24.5 Z" app:hitViewportHeight="92.0" app:hitViewportWidth="400.0">
+                <ImageView android:layout_gravity="bottom|center" android:id="@id/show_menu_bottom" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_20sdp" android:layout_marginBottom="@dimen/_10sdp" android:src="@drawable/ic_down_arrow" />
+                <LinearLayout android:gravity="center" android:layout_gravity="center|top" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_330sdp" android:layout_height="@dimen/_40sdp" android:layout_marginTop="@dimen/_20sdp">
+                    <FrameLayout android:id="@id/tab_menu_bottom" android:background="@drawable/bg_tab_menu_bottom_panel" android:padding="@dimen/_2sdp" android:layout_width="@dimen/_60sdp" android:layout_height="@dimen/_20sdp">
+                        <View android:id="@id/tab_indicator" android:background="@drawable/bg_tab_menu_bottom_indicator" android:layout_width="@dimen/_28sdp" android:layout_height="fill_parent" />
+                        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                            <ImageView android:id="@id/tab_game_mode" android:padding="@dimen/_2sdp" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_controller_mode" android:tint="@color/anti_flash_white" android:layout_weight="1.0" />
+                            <ImageView android:id="@id/tab_game_info" android:padding="@dimen/_2sdp" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_info" android:tint="@color/anti_flash_white" android:layout_weight="1.0" />
+                        </LinearLayout>
+                    </FrameLayout>
+                    <FrameLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_184sdp" android:layout_height="wrap_content">
+                        <LinearLayout android:id="@id/layout_game_mode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_20sdp">
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/button_mode_nebula" android:background="@drawable/bg_game_mode_button" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">
+                                <ImageView android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" android:src="@drawable/mode_nebula" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/button_mode_dynamic" android:background="@drawable/bg_game_mode_button" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" android:src="@drawable/mode_dynamic" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/button_mode_durable" android:background="@drawable/bg_game_mode_button" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" android:src="@drawable/mode_durable" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/button_mode_advanced" android:background="@drawable/bg_game_mode_button" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" android:src="@drawable/mode_advanced" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout android:id="@id/layout_game_info" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_20sdp">
+                            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="@dimen/_25sdp" android:layout_height="wrap_content">
+                                <ImageView android:id="@id/icon_info_fps" android:background="@drawable/bg_info_icon_glow" android:padding="@dimen/_4sdp" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:src="@drawable/ic_info_fps" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+                                <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_info_fps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="--" android:singleLine="true" android:fontFamily="@font/gfbold" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="@dimen/_25sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:id="@id/icon_info_ram" android:background="@drawable/bg_info_icon_glow" android:padding="@dimen/_4sdp" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:src="@drawable/ic_info_ram" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+                                <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_info_ram" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="--" android:singleLine="true" android:fontFamily="@font/gfbold" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="@dimen/_25sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:id="@id/icon_info_temp" android:background="@drawable/bg_info_icon_glow" android:padding="@dimen/_4sdp" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:src="@drawable/ic_info_temp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+                                <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_info_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="--" android:singleLine="true" android:fontFamily="@font/gfbold" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="@dimen/_25sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_20sdp">
+                                <ImageView android:id="@id/icon_info_cpu" android:background="@drawable/bg_info_icon_glow" android:padding="@dimen/_4sdp" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:src="@drawable/ic_info_cpu" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+                                <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:id="@id/txt_info_cpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_minus3sdp" android:text="--" android:singleLine="true" android:fontFamily="@font/gfbold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </com.nebula.hnx.client.overlay.menu.view.ShapeHitFrameLayout>
+            <FrameLayout android:layout_gravity="top" android:id="@id/layout_seekbar" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:layout_gravity="start|center" android:orientation="horizontal" android:layout_width="@dimen/_130sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_15sdp">
+                    <ImageView android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:src="@drawable/ic_brightness" />
+                    <SeekBar android:id="@id/brightness_seekbar" android:paddingTop="@dimen/_8sdp" android:paddingBottom="@dimen/_8sdp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxHeight="@dimen/_3sdp" android:progressDrawable="@drawable/bg_progress_seekbar" android:minHeight="@dimen/_3sdp" android:thumb="@drawable/ic_thumb_pentagon" android:layout_weight="1.0" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp" android:progressTint="@color/tiffany_primary" android:progressBackgroundTint="@color/tiffany_primary" android:thumbTint="@color/tiffany_primary" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:layout_gravity="end|center" android:orientation="horizontal" android:layout_width="@dimen/_130sdp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/_15sdp">
+                    <SeekBar android:id="@id/volume_seekbar" android:paddingTop="@dimen/_8sdp" android:paddingBottom="@dimen/_8sdp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxHeight="@dimen/_3sdp" android:progressDrawable="@drawable/bg_progress_seekbar" android:minHeight="@dimen/_3sdp" android:thumb="@drawable/ic_thumb_pentagon" android:layout_weight="1.0" android:scaleX="-1.0" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp" android:progressTint="@color/tiffany_primary" android:progressBackgroundTint="@color/tiffany_primary" android:thumbTint="@color/tiffany_primary" />
+                    <ImageView android:padding="@dimen/_1sdp" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_11sdp" android:src="@drawable/ic_volume_filled" />
+                </LinearLayout>
+            </FrameLayout>
+        </com.nebula.hnx.client.overlay.menu.view.PanelOutlineClipLayout>
+    </LinearLayout>
+</FrameLayout>

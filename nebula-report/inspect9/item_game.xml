@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:stateListAnimator="@animator/press_scale" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="@dimen/_16sdp" app:cardElevation="0.0dip" app:cardPreventCornerOverlap="true" app:cardUseCompatPadding="false" app:strokeWidth="0.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:background="@drawable/bg_offer_hero" android:layout_width="fill_parent" android:layout_height="@dimen/_65sdp">
+        <ImageView android:layout_gravity="end|center" android:id="@id/appIconBg" android:visibility="gone" android:layout_width="@dimen/_140sdp" android:layout_height="@dimen/_140sdp" android:scaleType="centerCrop" android:alpha="0.1" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_minus30sdp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/linear_app_item" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp">
+            <ImageView android:id="@id/appIcon" android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_40sdp" android:scaleType="centerInside" android:adjustViewBounds="true" android:importantForAccessibility="no" />
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="@dimen/_10sdp" android:layout_marginEnd="@dimen/_10sdp">
+                <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:id="@id/appName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/gfbold" />
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/tap_to_start_game" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/sf_pro_light" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

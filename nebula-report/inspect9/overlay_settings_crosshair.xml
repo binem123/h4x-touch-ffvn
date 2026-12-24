@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/bg_dismiss" android:background="#4d000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:layout_gravity="end" android:orientation="vertical" android:background="@drawable/bg_floating_setting" android:paddingTop="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_285sdp" android:layout_height="fill_parent" android:paddingStart="@dimen/_12sdp" android:paddingEnd="@dimen/_12sdp">
+        <TextView android:textSize="@dimen/_12sdp" android:textColor="@color/anti_flash_white" android:id="@id/label_edit_selected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/crosshair_assist" android:fontFamily="@font/sf_pro_semibold" />
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/crosshair_assist_desc" android:fontFamily="@font/sf_pro_light" />
+        <ScrollView android:paddingBottom="@dimen/_8sdp" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="#8cffffff" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="POSITION" android:fontFamily="@font/sf_pro_semibold" android:letterSpacing="0.06" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_card" android:padding="@dimen/_8sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:baselineAligned="false">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <Button android:textSize="@dimen/_8sdp" android:textColor="@color/black_94" android:id="@id/buttonResetX" android:layout_width="fill_parent" android:layout_height="@dimen/_27sdp" android:text="@string/reset_x" android:textAllCaps="false" android:fontFamily="@font/sf_pro_light" style="@style/BtnStyle" />
+                        <Button android:textSize="@dimen/_8sdp" android:textColor="@color/black_94" android:id="@id/buttonResetY" android:layout_width="fill_parent" android:layout_height="@dimen/_27sdp" android:layout_marginTop="@dimen/_8sdp" android:text="@string/reset_y" android:textAllCaps="false" android:fontFamily="@font/sf_pro_light" style="@style/BtnStyle" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_6sdp">
+                        <ImageView android:id="@id/btnUpY" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:src="@drawable/ic_up" android:importantForAccessibility="no" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="@dimen/_1sdp">
+                            <ImageView android:id="@id/btnLeftX" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:src="@drawable/ic_up" android:rotation="270.0" android:importantForAccessibility="no" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="@dimen/_46sdp" android:layout_height="@dimen/_46sdp">
+                                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                    <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/gray_dark" android:id="@id/txtLeftX" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="X" android:fontFamily="@font/sf_pro_semibold" />
+                                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@id/txtValueX" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:fontFamily="@font/sf_pro_semibold" android:layout_marginStart="@dimen/_3sdp" />
+                                </LinearLayout>
+                                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp">
+                                    <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/gray_dark" android:id="@id/txtLeftY" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Y" android:fontFamily="@font/sf_pro_semibold" />
+                                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@id/txtValueY" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:fontFamily="@font/sf_pro_semibold" android:layout_marginStart="@dimen/_3sdp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                            <ImageView android:id="@id/btnRightX" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:src="@drawable/ic_up" android:rotation="90.0" android:importantForAccessibility="no" />
+                        </LinearLayout>
+                        <ImageView android:id="@id/btnDownY" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:src="@drawable/ic_up" android:rotation="180.0" android:importantForAccessibility="no" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="#8cffffff" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:text="STYLE" android:fontFamily="@font/sf_pro_semibold" android:letterSpacing="0.06" />
+                <LinearLayout android:orientation="vertical" android:id="@id/linearCrosshair" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:paddingVertical="@dimen/_5sdp">
+                    <HorizontalScrollView android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_4sdp">
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <LinearLayout android:gravity="center" android:id="@id/crosshairDefault" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_1" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair2" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_2" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair3" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_3" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair4" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_4" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair5" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_5" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair6" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_6" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                            <LinearLayout android:gravity="center" android:id="@id/crosshair7" android:background="@drawable/bg_crosshair_toggle" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp">
+                                <ImageView android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/crosshair_7" android:importantForAccessibility="no" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="#8cffffff" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:text="@string/color" android:fontFamily="@font/sf_pro_semibold" android:letterSpacing="0.06" />
+                <LinearLayout android:orientation="vertical" android:id="@id/linearColorCrosshair" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:paddingVertical="@dimen/_5sdp">
+                    <HorizontalScrollView android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_4sdp">
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorRed" android:background="@drawable/bg_color_red" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorTiffany" android:background="@drawable/bg_color_tiffany" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorGreen" android:background="@drawable/bg_color_green" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorYellow" android:background="@drawable/bg_color_yellow" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorWhite" android:background="@drawable/bg_color_white" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnColorBlack" android:background="@drawable/bg_color_black" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_margin="@dimen/_3sdp" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:baselineAligned="false">
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="#8cffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/size_crosshair" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" android:letterSpacing="0.06" />
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="#ff21f1a8" android:id="@id/txtPercentSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="20%" android:fontFamily="@font/sf_pro_semibold" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/layoutSizeCrosshair" android:background="@drawable/bg_card" android:padding="@dimen/_8sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp">
+                    <SeekBar android:id="@id/barSizeCrosshair" android:layout_width="fill_parent" android:layout_height="@dimen/_17sdp" android:max="100" android:progress="40" android:progressDrawable="@drawable/bg_progress_seekbar" android:thumb="@android:color/transparent" android:splitTrack="false" />
+                    <Button android:textSize="@dimen/_8sdp" android:textColor="@color/black_94" android:layout_gravity="end" android:id="@id/buttonResetSize" android:layout_width="@dimen/_85sdp" android:layout_height="@dimen/_25sdp" android:layout_marginTop="@dimen/_8sdp" android:text="@string/reset_size" android:textAllCaps="false" android:fontFamily="@font/sf_pro_light" style="@style/BtnStyle" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:gravity="center" android:layout_gravity="end" android:id="@id/btn_cancel" android:background="@drawable/bg_button_mapping" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_85sdp" android:layout_height="@dimen/_30sdp" android:layout_marginTop="@dimen/_10sdp">
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/exit" android:textAllCaps="true" android:fontFamily="@font/sf_pro_light" android:letterSpacing="0.08" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

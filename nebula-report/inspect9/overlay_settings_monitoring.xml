@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/bg_dismiss" android:background="#4d000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:layout_gravity="end" android:orientation="vertical" android:background="@drawable/bg_floating_setting" android:paddingTop="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_285sdp" android:layout_height="fill_parent" android:paddingStart="@dimen/_12sdp" android:paddingEnd="@dimen/_12sdp">
+        <TextView android:textSize="@dimen/_12sdp" android:textColor="@color/anti_flash_white" android:id="@id/label_edit_selected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/monitoring_info" android:fontFamily="@font/sf_pro_semibold" />
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/monitoring_info_desc" android:fontFamily="@font/sf_pro_light" />
+        <ScrollView android:paddingBottom="@dimen/_20sdp" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:layout_marginBottom="@dimen/_5sdp">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/level_refresh_rate" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <LinearLayout android:orientation="horizontal" android:id="@id/tabBar" android:background="@drawable/bg_tab" android:layout_width="@dimen/_150sdp" android:layout_height="@dimen/_23sdp" android:weightSum="3.0">
+                        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:gravity="center" android:id="@id/tab_refresh_low" android:background="@drawable/bg_tab" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/low" android:layout_weight="1.0" />
+                        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:gravity="center" android:id="@id/tab_refresh_balanced" android:background="@drawable/bg_tab" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/balanced" android:layout_weight="1.0" />
+                        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/gray_dark" android:gravity="center" android:id="@id/tab_refresh_high" android:background="@drawable/bg_tab" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/high" android:layout_weight="1.0" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_cpu" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_cpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_ram" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_ram" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_battery" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_battery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_temp" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_fps" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_fps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/show_monitoring_time" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/monitoring_info_guide" android:fontFamily="@font/sf_pro_light" />
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:gravity="center" android:layout_gravity="end" android:id="@id/btn_cancel" android:background="@drawable/bg_button_mapping" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_85sdp" android:layout_height="@dimen/_30sdp" android:layout_marginTop="@dimen/_10sdp">
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/exit" android:textAllCaps="true" android:fontFamily="@font/sf_pro_light" android:letterSpacing="0.08" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

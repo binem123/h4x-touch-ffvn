@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:background="@color/black_94" android:paddingTop="@dimen/_70sdp" android:fitsSystemWindows="false" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/_130sdp" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <include layout="@layout/card_credit_info" />
+        <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/_10sdp">
+            <TextView android:layout_width="0.0dip" android:text="@string/library_game" android:layout_weight="1.0" style="@style/HomeSectionLabel" />
+            <include layout="@layout/card_add_game" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerGame" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" android:paddingHorizontal="@dimen/_12sdp" app:layoutManager="com.nebula.hnx.client.widget.NoScrollLinearLayoutManager" />
+            <include android:layout_width="fill_parent" android:layout_height="@dimen/_110sdp" android:layout_marginTop="0.0dip" android:layout_marginHorizontal="@dimen/_12sdp" layout="@layout/card_empty_game" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

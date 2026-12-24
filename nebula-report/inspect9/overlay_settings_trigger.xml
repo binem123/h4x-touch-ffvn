@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/bg_dismiss" android:background="#73000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:layout_gravity="end" android:orientation="vertical" android:background="@drawable/bg_floating_setting" android:padding="@dimen/_10sdp" android:layout_width="@dimen/_320sdp" android:layout_height="fill_parent">
+        <TextView android:textSize="@dimen/_12sdp" android:textColor="@color/anti_flash_white" android:id="@id/label_edit_selected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/konfigurasi_trigger1" android:fontFamily="@font/sf_pro_semibold" />
+        <ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/block_accidental_touches" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                    <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_block_touch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/switch_thumb" android:hapticFeedbackEnabled="false" app:thumbTint="@color/switch_thumb_tint" app:track="@drawable/switch_track" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/layout_trigger_sensitivity" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:paddingStart="@dimen/_5sdp" android:paddingEnd="@dimen/_10sdp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_2sdp">
+                        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/triggers_sensitivity" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                        <RadioButton android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/radio_triggers_sensitivity" android:paddingTop="0.0dip" android:paddingBottom="0.0dip" android:focusable="false" android:clickable="false" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_30sdp" android:minWidth="0.0dip" android:minHeight="0.0dip" android:paddingStart="0.0dip" android:paddingEnd="0.0dip" android:buttonTint="@color/radio_tint_selector" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_5sdp" android:paddingVertical="@dimen/_2sdp">
+                        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/hide_sensitivity_triggers" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_semibold" />
+                        <RadioButton android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/radio_hide_sensitivity_triggers" android:paddingTop="0.0dip" android:paddingBottom="0.0dip" android:focusable="false" android:clickable="false" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_30sdp" android:minWidth="0.0dip" android:minHeight="0.0dip" android:paddingStart="0.0dip" android:paddingEnd="0.0dip" android:buttonTint="@color/radio_tint_selector" />
+                    </LinearLayout>
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/tiffany_primary" android:id="@id/txt_missing_language_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:layout_marginBottom="@dimen/_10sdp" android:text="@string/triggers_sensitivity_desc" android:fontFamily="@font/sf_pro_light" android:layout_marginStart="@dimen/_4sdp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:gravity="center_vertical" android:id="@id/title_target_count" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/total_target_0" android:layout_weight="1.0" android:fontFamily="@font/sf_pro_light" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/btn_add_target" android:background="@drawable/bg_button_mapping" android:padding="@dimen/_5sdp" android:layout_width="@dimen/_35sdp" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:src="@drawable/ic_add" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:gravity="center" android:layout_gravity="center" android:id="@id/label_empty_targets" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/not_have_target" android:fontFamily="@font/sf_pro_light" />
+                    <androidx.recyclerview.widget.RecyclerView android:scrollbarSize="0.0dip" android:id="@id/recycler_targets" android:layout_width="fill_parent" android:layout_height="wrap_content" android:scrollIndicators="none" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:gravity="end" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+            <LinearLayout android:orientation="horizontal" android:id="@id/btn_close" android:background="@drawable/bg_button_mapping" android:layout_width="@dimen/_75sdp" android:layout_height="@dimen/_28sdp" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_10sdp">
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/exit" android:textAllCaps="true" android:fontFamily="@font/sf_pro_light" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

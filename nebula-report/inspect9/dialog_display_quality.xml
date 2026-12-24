@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/displayQualityRoot" android:background="@drawable/bg_dialog_bottom" android:paddingTop="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bg_sheet_handle" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_4sdp" />
+    <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/anti_flash_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:text="@string/display_quality" android:fontFamily="@font/sf_pro_semibold" android:layout_marginHorizontal="@dimen/_10sdp" />
+    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/display_quality_hint" android:fontFamily="@font/sf_pro_light" android:layout_marginHorizontal="@dimen/_10sdp" />
+    <LinearLayout android:orientation="vertical" android:id="@id/displayQualityOptions" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:paddingVertical="@dimen/_5sdp" />
+</LinearLayout>

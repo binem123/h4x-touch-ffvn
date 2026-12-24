@@ -1,0 +1,287 @@
+apktool rc=0
+=== fragment_game.xml ===
+TextView id=- text=library_game (GAME LIBRARY) hint=-
+=== fragment_setting.xml ===
+TextView id=- text=activate_required (Activation required) hint=-
+TextView id=- text=PID hint=-
+TextView id=- text=00000 hint=-
+TextView id=- text=UID hint=-
+TextView id=- text=00000 hint=-
+TextView id=- text=version_binder (VER) hint=-
+TextView id=- text=0.0 hint=-
+TextView id=- text=base_setting (Basic Settings) hint=-
+TextView id=- text=manage_key_mapping (Manage Key Mapping) hint=-
+TextView id=- text=language (Language) hint=-
+TextView id=- text=country_selected (System Default) hint=-
+TextView id=- text=display_quality (Display Quality) hint=-
+TextView id=- text=additional_settings (Additional Settings) hint=-
+TextView id=- text=support_us (Support Us) hint=-
+TextView id=- text=whatsapp_channel (WhatsApp Channel) hint=-
+TextView id=- text=discord_server (Discord Server) hint=-
+TextView id=- text=official_tiktok (Official TikTok) hint=-
+=== fragment_game_space.xml ===
+TextView id=- text=game_space_graphics (Graphics) hint=-
+TextView id=- text=texture_filtering (Texture Filtering) hint=-
+TextView id=- text=sharp_pixels (Sharp Pixels) hint=-
+TextView id=- text=sharp_pixels_desc (Textures are shown without smoothing) hint=-
+com.google.android.material.button.MaterialButton id=- text=reset_normal (Reset to Normal) hint=-
+TextView id=- text=game_space (Game Space) hint=-
+=== fragment_account.xml ===
+
+=== fragment_activation.xml ===
+TextView id=- text=activation (Activation) hint=-
+=== fragment_main.xml ===
+TextView id=- text=header_game (Game) hint=-
+TextView id=- text=by_henpeex (By Henpeex) hint=-
+TextView id=- text=ID hint=-
+=== fragment_mapping_manager.xml ===
+TextView id=- text=managing_mapping (Managing Mapping) hint=-
+TextView id=- text=managing_mapping_desc (Export or import mappings to back up or share mappings with others) hint=-
+=== overlay_floating_menu.xml ===
+TextView id=- text=20:30 AM hint=-
+TextView id=- text=60 hint=-
+TextView id=- text=FPS hint=-
+TextView id=- text=60% hint=-
+TextView id=- text=CPU hint=-
+TextView id=- text=60% hint=-
+TextView id=- text=RAM hint=-
+TextView id=- text=edit_keymap (Edit keymap) hint=-
+TextView id=- text=general_settings (General settings) hint=-
+TextView id=- text=monitoring_info (Monitoring Info) hint=-
+TextView id=- text=crosshair_assistant (Crosshair Assistant) hint=-
+TextView id=- text=sensitivity_settings (Sensitivity Settings) hint=-
+TextView id=- text=resolution_scale (Resolution Scale) hint=-
+TextView id=- text=orientation_lock (Orientation Lock) hint=-
+TextView id=- text=show_coordinates (Show Coordinates) hint=-
+TextView id=- text=show_touches (Show Touches) hint=-
+TextView id=- text=Pembersih Ram hint=-
+TextView id=- text=return_to_app (Return to App) hint=-
+TextView id=- text=turn_off_app (Turn off App) hint=-
+TextView id=- text=-- hint=-
+TextView id=- text=-- hint=-
+TextView id=- text=-- hint=-
+TextView id=- text=-- hint=-
+=== overlay_settings_general.xml ===
+TextView id=- text=settings_key_map (Settings key map) hint=-
+TextView id=- text=settings_key_map_desc (Adjust the opacity and color of the key map that appears on your game screen.) hint=-
+TextView id=- text=example_of_indicator (Example of Indicator) hint=-
+TextView id=- text=alpha_indicator (Alpha Indicator) hint=-
+TextView id=- text=_100_0 (100,0) hint=-
+TextView id=- text=exit (exit) hint=-
+TextView id=- text=save (save) hint=-
+=== overlay_settings_sensitivity.xml ===
+TextView id=- text=konfigurasi_sensi1 (Sensitivity 1 Settings) hint=-
+TextView id=- text=desc_pengaturan_sensitivity (Adjusting sensitivity X and Y will turn the touch into a curve or move it further from the touch coordinate point) hint=-
+TextView id=- text=sensitivity_global (Sensitivity Global) hint=-
+TextView id=- text=left (Left) hint=-
+TextView id=- text=all (All) hint=-
+TextView id=- text=right (Right) hint=-
+TextView id=- text=custom (Custom) hint=-
+TextView id=- text=adjust_area (Adjust Area) hint=-
+TextView id=- text=sensitivity_y (Sensitivity Y:) hint=-
+TextView id=- text=_1_0 (1.00) hint=-
+TextView id=- text=sensitivity_x (Sensitivity X:) hint=-
+TextView id=- text=_1_0 (1.00) hint=-
+TextView id=- text=promote_vip_desc_sensitivity (If you want a higher value, please upgrade to VIP (min. 1.00 – max. 5.00)) hint=-
+TextView id=- text=touch_acceleration (Touch Acceleration) hint=-
+TextView id=- text=_1_0 (1.00) hint=-
+TextView id=- text=cancel (Cancel) hint=-
+TextView id=- text=save (save) hint=-
+=== overlay_settings_target.xml ===
+TextView id=- text=konfigurasi_target1 (Target 1 Settings) hint=-
+TextView id=- text=Tap hint=-
+TextView id=- text=Repeat Tap hint=-
+TextView id=- text=Double Tap hint=-
+TextView id=- text=Release Tap hint=-
+TextView id=- text=Tap tidak memiliki pengaturan hint=-
+TextView id=- text=interval_tap (Tap Interval:) hint=-
+TextView id=- text=_1_ms (1 ms) hint=-
+TextView id=- text=duration_tap (Tap Duration:) hint=-
+TextView id=- text=_1_ms (1 ms) hint=-
+TextView id=- text=promote_vip_desc_target (If you want a higher value, please upgrade to VIP ( min 0.1ms - max 1000ms )) hint=-
+TextView id=- text=BATAL hint=-
+TextView id=- text=SIMPAN hint=-
+=== overlay_settings_trigger.xml ===
+TextView id=- text=konfigurasi_trigger1 (Trigger 1 Settings) hint=-
+TextView id=- text=block_accidental_touches (Block accidental touch) hint=-
+TextView id=- text=triggers_sensitivity (Triggers sensitivity) hint=-
+TextView id=- text=hide_sensitivity_triggers (Hide sensitivity triggers) hint=-
+TextView id=- text=triggers_sensitivity_desc (This feature helps users who want sensitivity triggers and macro triggers to operate simultaneously.) hint=-
+TextView id=- text=total_target_0 (Total target: 0) hint=-
+TextView id=- text=not_have_target (Does not have a target) hint=-
+TextView id=- text=exit (exit) hint=-
+=== overlay_settings_crosshair.xml ===
+TextView id=- text=crosshair_assist (Crosshair Assist) hint=-
+TextView id=- text=crosshair_assist_desc (Custom styled crosshair with adjustable position and size for a more comfortable aiming experience) hint=-
+TextView id=- text=POSITION hint=-
+Button id=- text=reset_x (RESET X) hint=-
+Button id=- text=reset_y (RESET Y) hint=-
+TextView id=- text=X hint=-
+TextView id=- text=0 hint=-
+TextView id=- text=Y hint=-
+TextView id=- text=0 hint=-
+TextView id=- text=STYLE hint=-
+TextView id=- text=color (COLOR) hint=-
+TextView id=- text=size_crosshair (SIZE CROSSHAIR) hint=-
+TextView id=- text=20% hint=-
+Button id=- text=reset_size (RESET SIZE) hint=-
+TextView id=- text=exit (exit) hint=-
+=== overlay_settings_monitoring.xml ===
+TextView id=- text=monitoring_info (Monitoring Info) hint=-
+TextView id=- text=monitoring_info_desc (Monitor device performance in real-time with an adjustable refresh rate monitoring) hint=-
+TextView id=- text=level_refresh_rate (Level refresh rate) hint=-
+TextView id=- text=low (Low) hint=-
+TextView id=- text=balanced (Balanced) hint=-
+TextView id=- text=high (High) hint=-
+TextView id=- text=show_monitoring_cpu (Show CPU monitoring) hint=-
+TextView id=- text=show_monitoring_ram (Show RAM monitoring) hint=-
+TextView id=- text=show_monitoring_battery (Show Battery monitoring) hint=-
+TextView id=- text=show_monitoring_temp (Show Temperature monitoring) hint=-
+TextView id=- text=show_monitoring_fps (Show FPS monitoring) hint=-
+TextView id=- text=show_monitoring_time (Show Time monitoring) hint=-
+TextView id=- text=monitoring_info_guide (If your device has low performance, adjust the monitoring refresh rate to avoid placing a heavy load on the device) hint=-
+TextView id=- text=exit (exit) hint=-
+=== overlay_mapping_editor.xml ===
+TextView id=- text=Trigger 1 hint=-
+=== overlay_resolution_scale.xml ===
+TextView id=- text=resolution_scale (Resolution Scale) hint=-
+TextView id=- text=resolution_scale_desc (This setting will change the screen height and width, so exercise caution when using this feature.) hint=-
+TextView id=- text=resolution_changer (Resolution) hint=-
+EditText id=- text=- hint=width (Width)
+EditText id=- text=- hint=height (Height)
+TextView id=- text=density_changer (Dots per inch) hint=-
+EditText id=- text=- hint=hint_density (400–1100)
+TextView id=- text=use_density_recommendation (Use dots per inch recommendation) hint=-
+TextView id=- text=reset (RESET) hint=-
+TextView id=- text=exit (exit) hint=-
+TextView id=- text=save (save) hint=-
+=== overlay_resolution_confirm.xml ===
+TextView id=- text=resolution_confirm_title (Confirm changes) hint=-
+TextView id=- text=resolution_confirm_desc (If these changes are correct, press confirm to save them.) hint=-
+TextView id=- text=confirm (Confirm) hint=-
+=== dialog_open_game.xml ===
+TextView id=- text=game_mode (Game mode) hint=-
+TextView id=- text=credit_cost_competitive (5 Credits) hint=-
+TextView id=- text=competitive (Competitive) hint=-
+TextView id=- text=credit_cost_balance (1 Credits) hint=-
+TextView id=- text=balance (Balance) hint=-
+=== dialog_display_quality.xml ===
+TextView id=- text=display_quality (Display Quality) hint=-
+TextView id=- text=display_quality_hint (Lower the display quality if the app feels laggy on your device) hint=-
+=== dialog_additional_settings.xml ===
+TextView id=- text=additional_settings (Additional Settings) hint=-
+TextView id=- text=show_coordinate_touch (Show coordinate touch) hint=-
+TextView id=- text=show_touch (Show touch) hint=-
+TextView id=- text=additional_settings_hint (This additional setting is simply a shortcut to enable touch coordinates and show touches without needing to open Developer options.) hint=-
+=== dialog_recharge_credit.xml ===
+TextView id=- text=recharge_title (Recharge Credits) hint=-
+TextView id=- text=recharge_desc (Watch a short ad to recharge your credits. If no ad is available, you will still get credits.) hint=-
+com.google.android.material.button.MaterialButton id=- text=watch_credit_10_credit (Watch Ad) hint=-
+=== item_display_quality_option.xml ===
+
+=== item_game_space.xml ===
+
+=== item_game.xml ===
+TextView id=- text=tap_to_start_game (Tap to start) hint=-
+=== splits0.xml ===
+<?xml version="1.0" encoding="utf-8"?>
+<splits>
+    <module name="">
+        <language>
+            <entry key="af" split="config.af" />
+            <entry key="am" split="config.am" />
+            <entry key="ar" split="config.ar" />
+            <entry key="as" split="config.as" />
+            <entry key="az" split="config.az" />
+            <entry key="be" split="config.be" />
+            <entry key="bg" split="config.bg" />
+            <entry key="bn" split="config.bn" />
+            <entry key="bs" split="config.bs" />
+            <entry key="ca" split="config.ca" />
+            <entry key="cs" split="config.cs" />
+            <entry key="da" split="config.da" />
+            <entry key="de" split="config.de" />
+            <entry key="el" split="config.el" />
+            <entry key="en" split="config.en" />
+            <entry key="es" split="config.es" />
+            <entry key="et" split="config.et" />
+            <entry key="eu" split="config.eu" />
+            <entry key="fa" split="config.fa" />
+            <entry key="fi" split="config.fi" />
+            <entry key="fr" split="config.fr" />
+            <entry key="gl" split="config.gl" />
+            <entry key="gu" split="config.gu" />
+            <entry key="hi" split="config.hi" />
+            <entry key="hr" split="config.hr" />
+            <entry key="hu" split="config.hu" />
+            <entry key="hy" split="config.hy" />
+            <entry key="in" split="config.in" />
+            <entry key="is" split="config.is" />
+            <entry key="it" split="config.it" />
+            <entry key="iw" split="config.iw" />
+            <entry key="ja" split="config.ja" />
+            <entry key="ka" split="config.ka" />
+            <entry key="kk" split="config.kk" />
+            <entry key="km" split="config.km" />
+            <entry key="kn" split="config.kn" />
+            <entry key="ko" split="config.ko" />
+            <entry key="ky" split="config.ky" />
+            <entry key="lo" split="config.lo" />
+            <entry key="lt" split="config.lt" />
+            <entry key="lv" split="config.lv" />
+            <entry key="mk" split="config.mk" />
+            <entry key="ml" split="config.ml" />
+            <entry key="mn" split="config.mn" />
+            <entry key="mr" split="config.mr" />
+            <entry key="ms" split="config.ms" />
+            <entry key="my" split="config.my" />
+            <entry key="nb" split="config.nb" />
+            <entry key="ne" split="config.ne" />
+            <entry key="nl" split="config.nl" />
+            <entry key="or" split="config.or" />
+            <entry key="pa" split="config.pa" />
+            <entry key="pl" split="config.pl" />
+            <entry key="pt" split="config.pt" />
+            <entry key="ro" split="config.ro" />
+            <entry key="ru" split="config.ru" />
+            <entry key="si" split="config.si" />
+            <entry key="sk" split="config.sk" />
+            <entry key="sl" split="config.sl" />
+            <entry ke
+=== endpoint-like strings ===
+cn0.smali: /session/beat
+cn0.smali: /session/start
+com/nebula/hnx/activity/fragment/c.smali: / 
+com/nebula/hnx/adb/activation/AdbEnvironment.smali: /proc/net/tcp
+com/nebula/hnx/adb/activation/AdbEnvironment.smali: /proc/net/tcp6
+com/nebula/hnx/adb/server/binder/NebulaBinder.smali: /dev/null
+d3.smali: /credit/balance
+d3.smali: /credit/wait/start
+d6.smali: /Nebula
+f4.smali: /app/version
+fn2.smali: /proc/stat
+hr.smali: /credit/wait/claim
+ku2.smali: /data/misc/profiles/cur/0
+n21.smali: /data/misc/profiles/cur/0/
+n21.smali: /data/misc/profiles/ref/
+pr.smali: /credit/refund
+pr.smali: /credit/spend
+ti2.smali: / by zero
+u71.smali: /debug_ramdisk/su
+u71.smali: /sbin/su
+u71.smali: /su/bin/su
+u71.smali: /system/bin/su
+u71.smali: /system/sbin/su
+u71.smali: /system/xbin/su
+u71.smali: /vendor/bin/su
+va1.smali: /etc/security/cacerts
+yn1.smali: /apex/com.android.angle
+yn1.smali: /apex/com.google.android.angle
+yn1.smali: /product/lib64/libGLESv2_angle.so
+yn1.smali: /system/lib/libGLESv2_angle.so
+yn1.smali: /system/lib64/egl/libGLESv2_angle.so
+yn1.smali: /system/lib64/libEGL_angle.so
+yn1.smali: /system/lib64/libGLESv2_angle.so
+yn1.smali: /system_ext/lib64/libGLESv2_angle.so
+yn1.smali: /vendor/lib64/egl/libGLESv2_angle.so
+yn1.smali: /vendor/lib64/libGLESv2_angle.so

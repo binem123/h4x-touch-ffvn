@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/black_94" android:paddingTop="@dimen/_70sdp" android:fitsSystemWindows="false" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" android:overScrollMode="never"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/_130sdp" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:paddingVertical="@dimen/_4sdp" style="@style/HomeCard">
+            <LinearLayout android:id="@id/button_activate" android:minHeight="@dimen/_48sdp" style="@style/HomeRow">
+                <FrameLayout android:background="@drawable/bg_icon_box" android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp" android:layout_marginEnd="@dimen/_12sdp">
+                    <ImageView android:layout_gravity="center" android:id="@id/ic_status_binder" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_14sdp" android:src="@drawable/ic_warning_solid" android:importantForAccessibility="no" />
+                </FrameLayout>
+                <TextView android:id="@id/txt_status_binder" android:text="@string/activate_required" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/layout_user_service" android:paddingBottom="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:baselineAligned="false" android:paddingHorizontal="@dimen/_14sdp">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_tile" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingHorizontal="@dimen/_10sdp" android:paddingVertical="@dimen/_8sdp">
+                    <TextView android:text="PID" style="@style/HomeStatLabel" />
+                    <TextView android:id="@id/txt_pid_binder" android:text="00000" style="@style/HomeStatValue" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_tile" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginHorizontal="@dimen/_6sdp" android:paddingHorizontal="@dimen/_10sdp" android:paddingVertical="@dimen/_8sdp">
+                    <TextView android:text="UID" style="@style/HomeStatLabel" />
+                    <TextView android:id="@id/txt_uid_binder" android:text="00000" style="@style/HomeStatValue" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_tile" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingHorizontal="@dimen/_10sdp" android:paddingVertical="@dimen/_8sdp">
+                    <TextView android:ellipsize="end" android:text="@string/version_binder" android:maxLines="1" style="@style/HomeStatLabel" />
+                    <TextView android:id="@id/txt_version_binder" android:text="0.0" style="@style/HomeStatValue" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:text="@string/base_setting" style="@style/HomeSectionLabel" />
+        <LinearLayout android:paddingVertical="@dimen/_4sdp" style="@style/HomeCard">
+            <LinearLayout android:id="@id/btn_manage_keymap" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_setting_keymap" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/manage_key_mapping" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/btn_language" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_setting_language" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/language" style="@style/HomeRowTitle" />
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:id="@id/countrySelected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/country_selected" android:fontFamily="@font/sf_pro_light" android:layout_marginStart="@dimen/_8sdp" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/btn_display_quality" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_setting_display" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/display_quality" style="@style/HomeRowTitle" />
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/gray_dark" android:id="@id/displayQualitySelected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/sf_pro_light" android:layout_marginStart="@dimen/_8sdp" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/btn_additional_settings" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_setting_tune" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/additional_settings" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:text="@string/support_us" style="@style/HomeSectionLabel" />
+        <LinearLayout android:paddingVertical="@dimen/_4sdp" style="@style/HomeCard">
+            <LinearLayout android:id="@id/btn_whatsapp_channel" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_whatsapp" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/whatsapp_channel" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/btn_discord_server" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_discord" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/discord_server" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/btn_tiktok" style="@style/HomeRow">
+                <ImageView android:src="@drawable/ic_tiktok" style="@style/HomeRowIcon" />
+                <TextView android:text="@string/official_tiktok" style="@style/HomeRowTitle" />
+                <ImageView style="@style/HomeRowChevron" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
