@@ -1,402 +1,276 @@
-base exists: True
-libs: ['libadb.so', 'libinput_native.so', 'libint_core.so', 'libstarter.so']
-=== libstarter strings ===
-ELF
-/system/bin/linker
-Android
-r29
-14206865
-GNU
-`pm
-__libc_init
-__cxa_atexit
-__register_atfork
-strncmp
-getuid
-fprintf
-exit
-android_get_device_api_level
-printf
-fflush
-access
-popen
-pclose
-__android_log_print
-getpid
-__system_property_get
-kill
-__errno
-fgets
-fork
-setsid
-chdir
-dup2
-close
-__open_2
-setenv
-dirname
-malloc
-realloc
-strdup
-execvp
-__vsnprintf_chk
-puts
-fwrite
-memcmp
-stderr
-stdout
-setns
-opendir
-readdir
-atoi
-closedir
-__read_chk
-strlen
-dlopen
-dlsym
-sysconf
-free
-__write_chk
-__strlen_chk
-posix_memalign
-vfprintf
-vasprintf
-android_set_abort_message
-openlog
-syslog
-closelog
-abort
-__sF
-__aeabi_memcpy
-__aeabi_memmove
-__aeabi_memclr8
-calloc
-__stack_chk_guard
-__stack_chk_fail
-libdl.so
-LIBC
-libc.so
-LIBC_N
-LIBC_Q
-liblog.so
-libm.so
-com.nebula.hnx.adb.server.service.NebulaService
-false
-/system/lib64/libselinux.so
-info: use apk path from argv
-/proc
-info: killing old process...
-info: switch cgroup succeeded, cgroup in /acct
-libselinux.so
-info: selinux_check_access %s %s %s %s: %d
-info: switch cgroup succeeded, cgroup in /sys/fs/cgroup
-binder
-fatal: the su you are using does not allow app (u:r:untrusted_app:s0) to connect to su (%s) with binder.
-freecon
-/proc/self/attr/current
-SensiX
-child
-bad_alloc was thrown in -fno-exceptions mode
---apk=
-fatal: can't kill %d, please try to stop existing Shizuku from app first.
-info: starter begin
-libc++
-/dev/memcg/apps
-info: switching mount namespace to init...
-info: starting server...
-length_error was thrown in -fno-exceptions mode with message "%s"
-/acct
-fatal: run Shizuku from non root nor adb user (uid=%d).
-nebula_engine
-%s/lib/%s
-/system/bin
-setcon
-start_server
-/system/bin/app_process
-info: nebula_starter exit with 0
-/sys/fs/cgroup
--Djava.class.path=%s
---nice-name=%s
-/system/lib/libselinux.so
-/dev/cg2_bpf
-info: nebula_server pid is %d
-getcon
-package:
-ro.config.per_app_memcg
--Dnebula.library.path=%s
-warn: failed to kill %d (%s)
-CLASSPATH
-info: switch cgroup succeeded, cgroup in /dev/memcg/apps
-call
-arm
-u:r:untrusted_app:s0
-pm path com.nebula.hnx
-/proc/%d/ns/mnt
-fatal: can't fork
-exec app_process
-fatal: can't get path of manager
-fatal: can't access manager %s
-selinux_check_access
-basic_string
-transfer
-can't set CLASSPATH
-info: killed %d (%s)
-warn: can't switch cgroup
-info: switch cgroup succeeded, cgroup in /dev/cg2_bpf
-/proc/%d/cmdline
-info: apk path is %s
-/dev/null
-setfilecon
-%s/cgroup.procs
-0H-
-FxD
-F&hIF
-"0F
-!xD
-!xD
-!xD
-FyD
-IzDyD
-`(F
-I(FyD
-I(FyD
-IzDyD
-`(F
-IyD
-H!FxD
-HxD
-H"F
-IxDyD
-H!FxD
-HxD	
-H!FxD
-HxD
-HxD
-  !{D
- F "
-HxD
- (`
-I(hyD
-F(hyD
-*h C@
-HxD
-HxD
-HxD
-HxD
-HxD
-FPF
-!F8
-+::
-HFO
-R[F
-(F1F@
-iH1F
-"xD
- F	!
-aHxD
-`HxD!F2F
-UHxD
-MHNIxDyD
-Q F
- FO
-QJF
-X@F
-m	.C
-AE_
-IxDyD
- `pAE
-"yD F
-H!!
-"xD
-HxD
-QFxD
-HxD
-JyDzD
-"xD
-HxD
-0xD
-JyDzD
-HxD
-!xD
-H!F
-"xD
-@FO
-xKxI{DyD
-FsHxD
- 	0`{DHF
-FHF
-kK``HF{D
-QxD
-"yD
-HH!FxD
-FHxDb
-FHxD
-EHxD
- cJyDzD
-FEHxD
-F5HxD
-F/J
- yD
-azD
- h!F
-*H)FxD
-(HxD
-&H"F&IxDyD
-HyD+FxD
-!FzD
-H"F
-KxDyD
-V{D
-HxD
-"yD	h	h
-IyD	h	h
-IyD	h	h
-"cF
-IyD	h	h
-!xD
- )F
-F F1F*FO
-h F
-$.` F]
-m'K
-F'I
-{DyD	h	hG
-{D F
- FO
-F(F!FO
-F(F
- FO
-	IyD	h	h
-"yD	h	h
-IyD	h	h
-8FAF"F
-l``
-AF"F
- 8U(F
-F(F!F
-IxDyD
-HxD
-HxD
-!F*F
-"xD
-IyD
-D`G
-Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-aeabi
-C2.09
-.ARM.exidx
-.text
-.got
-.comment
-.note.android.ident
-.got.plt
-.rel.plt
-.bss
-.ARM.attributes
-.dynstr
-.gnu.version_r
-.interp
-.relr.dyn
-.rel.dyn
-.gnu.version
-.dynsym
-.gnu.hash
-.relro_padding
-__lcxx_override
-.note.gnu.build-id
-.dynamic
-.ARM.extab
-.shstrtab
-.tdata
-.rodata
-.data
-
-=== libstarter readelf ===
-ELF Header:
-  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
-  Class:                             ELF32
-  Data:                              2's complement, little endian
-  Version:                           1 (current)
-  OS/ABI:                            UNIX - System V
-  ABI Version:                       0
-  Type:                              DYN (Position-Independent Executable file)
-  Machine:                           ARM
-  Version:                           0x1
-  Entry point address:               0x236c
-  Start of program headers:          52 (bytes into file)
-  Start of section headers:          10784 (bytes into file)
-  Flags:                             0x5000200, Version5 EABI, soft-float ABI
-  Size of this header:               52 (bytes)
-  Size of program headers:           32 (bytes)
-  Number of program headers:         12
-  Size of section headers:           40 (bytes)
-  Number of section headers:         28
-  Section header string table index: 27
-
-Dynamic section at offset 0x24e0 contains 26 entries:
-  Tag        Type                         Name/Value
- 0x00000001 (NEEDED)                     Shared library: [liblog.so]
- 0x00000001 (NEEDED)                     Shared library: [libm.so]
- 0x00000001 (NEEDED)                     Shared library: [libdl.so]
- 0x00000001 (NEEDED)                     Shared library: [libc.so]
- 0x0000001e (FLAGS)                      BIND_NOW
- 0x6ffffffb (FLAGS_1)                    Flags: NOW PIE
- 0x00000015 (DEBUG)                      0x0
- 0x00000011 (REL)                        0xa48
- 0x00000012 (RELSZ)                      32 (bytes)
- 0x00000013 (RELENT)                     8 (bytes)
- 0x6fffe000 (Operating System specific: 6fffe000)        0xa68
- 0x6fffe001 (Operating System specific: 6fffe001)        0x10
- 0x6fffe003 (Operating System specific: 6fffe003)        0x4
- 0x00000017 (JMPREL)                     0xae0
- 0x00000002 (PLTRELSZ)                   488 (bytes)
- 0x00000003 (PLTGOT)                     0x45cc
- 0x00000014 (PLTREL)                     REL
- 0x00000006 (SYMTAB)                     0x284
- 0x0000000b (SYMENT)                     16 (bytes)
- 0x00000005 (STRTAB)                     0x7a0
- 0x0000000a (STRSZ)                      677 (bytes)
- 0x6ffffef5 (GNU_HASH)                   0x788
- 0x6ffffff0 (VERSYM)                     0x6a4
- 0x6ffffffe (VERNEED)                    0x728
- 0x6fffffff (VERNEEDNUM)                 2
- 0x00000000 (NULL)                       0x0
-
-=== libint_core.so filtered strings (11) ===
-Android
-android_set_abort_message
-deviceSig
-com/nebula/hnx/runtime/NebulaIntNative
-com/nebula/hnx/runtime/NebulaLicNative
-/base.apk
-APK Sig Block 42
-Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-.note.android.ident
-=== libadb.so filtered strings (11) ===
-Android
-__android_log_print
-sha2
-com/nebula/hnx/adb/activation/PairingContext
-sha1
-pGSHA256 block transform for ARMv4/NEON/ARMv8, CRYPTOGAMS by <appro@openssl.org>
-pGSHA512 block transform for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>
-Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)
-.note.android.ident
-apktool rc=0 exists=True
-dumped smali: com/nebula/hnx/runtime/NebulaIntNative.smali (112504 bytes)
-dumped smali: com/nebula/hnx/runtime/NebulaLicNative.smali (46989 bytes)
-dumped smali: com/nebula/hnx/adb/server/service/NebulaService.smali (205216 bytes)
-dumped smali: com/nebula/hnx/adb/server/binder/NebulaBinder.smali (2498339 bytes)
-dumped smali: be1.smali (460860 bytes)
-dumped smali: de1.smali (80107 bytes)
-dumped smali: eu.smali (1254689 bytes)
-dumped smali: cn0.smali (657241 bytes)
-dumped smali: com/nebula/hnx/runtime/NebulaNative.smali (218774 bytes)
-NebulaIntNative referenced by 4 smali files: ['c9.smali', 'com/nebula/hnx/runtime/NebulaIntNative.smali', 'com/nebula/hnx/adb/server/service/NebulaService.smali', 'com/nebula/hnx/adb/server/binder/NebulaBinder.smali']
+apktool rc=0
+dumped c9.smali 98424
+dumped ya0.smali 9548
+dumped ir.smali 61681
+dumped ab0.smali 549449
+dumped ai.smali 526277
+dumped com/nebula/hnx/adb/server/provider/NebulaProvider.smali 334595
+dumped com/nebula/hnx/adb/activation/AdbStarter.smali 1587915
+dumped com/nebula/hnx/activity/fragment/b.smali 342472
+dumped com/nebula/hnx/activity/fragment/a.smali 441776
+dumped com/nebula/hnx/activity/fragment/c.smali 420507
+dumped com/nebula/hnx/activity/fragment/d.smali 471403
+dumped com/nebula/hnx/activity/MainActivity.smali 126953
+dumped com/nebula/hnx/activity/service/MainForegroundService.smali 432869
+dumped com/nebula/hnx/adb/server/service/NebulaUserService.smali 1914362
+dumped com/nebula/hnx/adb/activation/AdbPairingService.smali 1662276
+dumped com/nebula/hnx/adb/activation/AdbPairingService$startConnectAndActivate$connectObserver$1$onChanged$1.smali 353027
+pr.j callers: ['ir.smali']
+account strings/invokes:
+ec0.smali: const-string p3, "com.google.android.gms.common.internal.IAccountAccessor"
+tk0.smali: const-string v0, "Attempted overwrite of a registered key manager for key type "
+tk0.smali: const-string v2, ") is already registered with "
+tk0.smali: const-string v0, ", cannot be re-registered with "
+tk0.smali: const-string p2, "Cannot register key manager: FIPS compatibility insufficient"
+qb0.smali: invoke-virtual {v0, v1}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+bk2.smali: invoke-direct/range {v16 .. v30}, Lec0;-><init>(IIILjava/lang/String;Landroid/os/IBinder;[Lcom/google/android/gms/common/api/Scope;Landroid/os/Bundle;Landroid/accounts/Account;[Ls30;[Ls30;ZIZLjava/lang/String;)V
+bk2.smali: invoke-direct {v0, v15, v3, v5, v4}, Lzj2;-><init>(ILandroid/accounts/Account;ILcom/google/android/gms/auth/api/signin/GoogleSignInAccount;)V
+dj2.smali: const-string p1, "common_google_play_services_invalid_account_text"
+dj2.smali: const-string p1, "common_google_play_services_invalid_account_title"
+mq0.smali: const-string v0, "Registering AES CMAC is not supported in FIPS mode"
+nz0.smali: const-string v4, "register(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V"
+nz0.smali: const-string v3, "register"
+xn2.smali: invoke-virtual {p1, p0}, Landroid/app/Activity;->unregisterComponentCallbacks(Landroid/content/ComponentCallbacks;)V
+hh0.smali: const-string v1, ", isGamRegisteredTestDevice="
+t5.smali: const-string p0, ". Registering an InstanceCreator or a TypeAdapter for this type, or adding a no-args constructor may fix this problem."
+lc.smali: invoke-interface {p0, p1}, Landroid/widget/Adapter;->registerDataSetObserver(Landroid/database/DataSetObserver;)V
+lc.smali: invoke-interface {p0, p1}, Landroid/widget/Adapter;->unregisterDataSetObserver(Landroid/database/DataSetObserver;)V
+jl2.smali: const-string p0, "Stream is already registered as active."
+s6.smali: const-string v0, "Registering XChaCha20Poly1305 is not supported in FIPS mode"
+s6.smali: const-string v0, "Registering KMS Envelope AEAD is not supported in FIPS mode"
+s6.smali: const-string v0, "Registering KMS AEAD is not supported in FIPS mode"
+s6.smali: const-string v0, "Registering ChaCha20Poly1305 is not supported in FIPS mode"
+s6.smali: const-string v0, "Registering AES GCM SIV is not supported in FIPS mode"
+s6.smali: const-string v0, "Registering AES EAX is not supported in FIPS mode"
+h50.smali: invoke-virtual {v2, v3}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+h50.smali: invoke-virtual {v4, v5}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+h50.smali: invoke-virtual {v2, v4}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+h50.smali: invoke-virtual {v0, v2}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+me1.smali: const-string v0, "Registering AES GCM SIV is not supported in FIPS mode"
+y11.smali: invoke-virtual {p0, p1}, Landroid/app/Activity;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ad0.smali: invoke-virtual {p1, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ad0.smali: invoke-virtual {p1, v0}, Landroid/app/Application;->registerComponentCallbacks(Landroid/content/ComponentCallbacks;)V
+fw1.smali: invoke-virtual {p1, p0, p2, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
+fw1.smali: invoke-virtual {p1, p0, p2}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+va1.smali: invoke-virtual/range {v1 .. v6}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+qp.smali: const-string v0, "Interfaces can\'t be instantiated! Register an InstanceCreator or a TypeAdapter for this type. Interface name: "
+qp.smali: const-string v1, "Abstract classes can\'t be instantiated! Adjust the R8 configuration or register an InstanceCreator or a TypeAdapter for this type. Class name: "
+qp.smali: const-string p1, "; Register an InstanceCreator or a TypeAdapter for this type."
+n61$a.smali: invoke-virtual {p0, v0}, Landroid/app/Activity;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+iz0.smali: const-string p1, "\' is already registered with a dispatcher"
+r62.smali: invoke-virtual {p0, p1, p2, p3}, Landroid/net/ConnectivityManager;->registerBestMatchingNetworkCallback(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
+od2.smali: const-string p0, ", accountName=null}"
+ap0.smali: invoke-interface {v1, v0}, Landroid/widget/Adapter;->unregisterDataSetObserver(Landroid/database/DataSetObserver;)V
+ap0.smali: invoke-interface {p1, v0}, Landroid/widget/Adapter;->registerDataSetObserver(Landroid/database/DataSetObserver;)V
+yr0.smali: invoke-virtual {p1, p2}, Landroid/content/Context;->registerComponentCallbacks(Landroid/content/ComponentCallbacks;)V
+e62.smali: const-string v0, "Query product details with developer specified account is not supported."
+c6.smali: const-string v1, "\' is not registered"
+h20.smali: const-string v0, "Attempt to register non-equal PrimitiveConstructor object for already existing object of type: "
+iw0.smali: const-string v1, "Attempt to register non-equal PrimitiveWrapper object or input class object for already existing object of type"
+dh.smali: invoke-direct/range {v3 .. v17}, Lec0;-><init>(IIILjava/lang/String;Landroid/os/IBinder;[Lcom/google/android/gms/common/api/Scope;Landroid/os/Bundle;Landroid/accounts/Account;[Ls30;[Ls30;ZIZLjava/lang/String;)V
+dh.smali: invoke-virtual {v1}, Ldh;->getAccount()Landroid/accounts/Account;
+dh.smali: const-string v2, "<<default account>>"
+dh.smali: invoke-direct {v0, v2, v4}, Landroid/accounts/Account;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+w40.smali: invoke-interface {v0, v2}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+w40.smali: invoke-virtual {v0, v2, v3}, Landroid/hardware/display/DisplayManager;->registerDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;Landroid/os/Handler;)V
+dl2.smali: const-string p0, "Stream is not registered as active."
+dl2.smali: const-string p0, "Stream is not registered as active."
+dl2.smali: const-string p0, "Stream is not registered as active."
+cw0.smali: invoke-virtual {p2, v1}, Landroid/os/RemoteCallbackList;->unregister(Landroid/os/IInterface;)Z
+cw0.smali: invoke-virtual {p4, v1, v4}, Landroid/os/RemoteCallbackList;->register(Landroid/os/IInterface;Ljava/lang/Object;)Z
+z72.smali: const-string v0, "accountName"
+l2.smali: invoke-static {p0}, Landroid/animation/ValueAnimator;->registerDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
+l2.smali: invoke-interface {p0, p1, p2}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
+l2.smali: invoke-interface {p0, v0, p1}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
+l2.smali: invoke-interface {p0, p1}, Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V
+l2.smali: invoke-static {p0}, Landroid/animation/ValueAnimator;->unregisterDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
+l2.smali: invoke-interface {p0, p1}, Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V
+cj2.smali: invoke-virtual {p1, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+cj2.smali: invoke-virtual/range {v0 .. v6}, Landroid/accounts/AccountManager;->getAuthToken(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;ZLandroid/accounts/AccountManagerCallback;Landroid/os/Handler;)Landroid/accounts/AccountManagerFuture;
+mh.smali: invoke-virtual {p0, v1, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+eu.smali: invoke-virtual/range {v2 .. v7}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+eu.smali: invoke-virtual {v2, v3, v4, p0, v6}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;)Landroid/content/Intent;
+eu.smali: invoke-virtual/range {v2 .. v7}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+md0.smali: const-string p0, "\nVerify that the adapter was registered for the correct type."
+vb1.smali: invoke-virtual {p0, v0}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+w4.smali: const-string v1, ". You must ensure the ActivityResultLauncher is registered before calling launch()."
+w4.smali: const-string v3, "Attempting to launch an unregistered ActivityResultLauncher with contract "
+en1.smali: const-string v0, "Attempted to deserialize a java.lang.Class. Forgot to register a type adapter?\nSee "
+en1.smali: const-string p2, ". Forgot to register a type adapter?\nSee "
+ti2.smali: const-string p2, "com.google.android.gms.signin.internal.clientRequestedAccount"
+h41.smali: const-string p0, "Cannot change whether this adapter has stable IDs while the adapter has registered observers."
+v5.smali: invoke-virtual {v2, p0, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+n70.smali: const-string p2, " is attempting to registerForActivityResult after being created. Fragments must call registerForActivityResult() before they are created (i.e. initialization, onAttach(), or onCreate())."
+rh.smali: invoke-virtual/range {v4 .. v9}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+rh.smali: invoke-virtual {v4, v5, v6, v7, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;)Landroid/content/Intent;
+rh.smali: const-string v10, "accountId"
+gj.smali: const-string v4, "registerSelectForReceive(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V"
+gj.smali: const-string v3, "registerSelectForReceive"
+x00.smali: invoke-direct {v0}, Lorg/chromium/net/RegistrationPolicyAlwaysRegister;-><init>()V
+l61.smali: invoke-virtual {p0, v0}, Landroid/app/Activity;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ob.smali: invoke-virtual {v1, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ob.smali: invoke-virtual {p0, v1, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+l50.smali: invoke-virtual {v1, v3}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+l50.smali: invoke-interface {v1, v3}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+kk.smali: const-string v2, "It\'s prohibited to register multiple handlers, tried to register "
+g40.smali: invoke-virtual {v0, v2}, Landroid/hardware/display/DisplayManager;->unregisterDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;)V
+g40.smali: invoke-interface {v0, v2}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+ck2.smali: const-string v1, "com.google.android.gms.common.internal.IAccountAccessor"
+lh.smali: invoke-virtual {p0, v1, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+dl1.smali: invoke-interface {p0, v0, p1}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
+dl1.smali: invoke-interface {p0, p1}, Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V
+f40.smali: invoke-virtual {v2, v14, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+f40.smali: invoke-virtual {v12, v1, v2, v8}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+f40.smali: invoke-virtual {v11, v2, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+f40.smali: invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+f40.smali: invoke-virtual {v0, v1, v15, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+f40.smali: invoke-virtual {v0, v1, v15, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+f40.smali: invoke-virtual {v0, v1, v15, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+gs0.smali: invoke-interface {v0, v1}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+gs0.smali: invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+bt0.smali: invoke-virtual {v4, v6}, Landroid/graphics/drawable/AnimatedVectorDrawable;->unregisterAnimationCallback(Landroid/graphics/drawable/Animatable2$AnimationCallback;)Z
+bt0.smali: invoke-virtual {v3, v2}, Landroid/graphics/drawable/AnimatedVectorDrawable;->registerAnimationCallback(Landroid/graphics/drawable/Animatable2$AnimationCallback;)V
+jj2.smali: const-string v1, "<<default account>>"
+jj2.smali: invoke-direct {v5, v1, v6}, Landroid/accounts/Account;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+jj2.smali: const-string v1, "defaultGoogleSignInAccount"
+jj2.smali: const-string v8, "googleSignInAccount:"
+jj2.smali: invoke-static {v1}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->a(Ljava/lang/String;)Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+jj2.smali: invoke-direct {v6, v8, v5, v7, v1}, Lzj2;-><init>(ILandroid/accounts/Account;ILcom/google/android/gms/auth/api/signin/GoogleSignInAccount;)V
+ln2.smali: invoke-virtual {p2, p3}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ln2.smali: invoke-virtual {p1, p2}, Landroid/app/Activity;->registerComponentCallbacks(Landroid/content/ComponentCallbacks;)V
+ln2.smali: invoke-virtual {v0, v1}, Landroid/app/Application;->unregisterActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ln2.smali: invoke-virtual {v2, v3}, Landroid/app/Application;->unregisterActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ln2.smali: invoke-virtual {v0, p0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+yq0.smali: invoke-virtual {v2, v3}, Landroid/content/Context;->unregisterComponentCallbacks(Landroid/content/ComponentCallbacks;)V
+xa.smali: const-string p0, "SavedStateProvider with the given key is already registered"
+m4.smali: invoke-direct/range {v9 .. v22}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;JLjava/lang/String;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;)V
+p40.smali: invoke-interface {v1, v0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+p40.smali: invoke-interface {v0, v1}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+p40.smali: invoke-interface {v0, v1}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+p40.smali: invoke-interface {v0, v1}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+p40.smali: invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+bv.smali: const-string p0, "Termination callback already registered"
+ai.smali: const-string v3, "obfuscatedAccountId"
+po.smali: const-string p2, " is attempting to register while current state is "
+po.smali: const-string p1, ". LifecycleOwners must call register before they are STARTED."
+v32.smali: const-string v10, "receiverRegisteredWithPermission_"
+v32.smali: const-string v11, "registerFailure_"
+kw0.smali: const-string v0, "Attempt to register non-equal parser for already existing object of type: "
+kw0.smali: const-string v1, "Attempt to register non-equal serializer for already existing object of type: "
+kw0.smali: const-string v0, "Attempt to register non-equal parser for already existing object of type: "
+kw0.smali: const-string v1, "Attempt to register non-equal serializer for already existing object of type: "
+zx0.smali: invoke-virtual {v1, p0}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+zx0.smali: invoke-virtual {v1, p0}, Landroid/net/ConnectivityManager;->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+eh1.smali: invoke-virtual {p0, v1, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+zs2.smali: invoke-interface {p1}, Landroid/accounts/AccountManagerFuture;->getResult()Ljava/lang/Object;
+zs2.smali: const-string p0, "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+zs2.smali: invoke-virtual/range {v5 .. v10}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+zs2.smali: invoke-interface {p1}, Landroid/accounts/AccountManagerFuture;->getResult()Ljava/lang/Object;
+zs2.smali: invoke-virtual/range {v5 .. v11}, Landroid/accounts/AccountManager;->getAuthToken(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;ZLandroid/accounts/AccountManagerCallback;Landroid/os/Handler;)Landroid/accounts/AccountManagerFuture;
+yi.smali: const-string v2, ": registering receiver"
+yi.smali: invoke-virtual {p0, v0, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+yi.smali: const-string v2, ": unregistering receiver"
+yi.smali: invoke-virtual {v0, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+d02.smali: const-string v4, "com.google.android.gms.common.internal.IAccountAccessor"
+d02.smali: const-string v1, "Sign-in succeeded with resolve account failure: "
+ads_mobile_sdk/ck.smali: invoke-virtual {v2, p1}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ads_mobile_sdk/ck.smali: invoke-virtual {p1, v2}, Landroid/hardware/display/DisplayManager;->unregisterDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;)V
+ads_mobile_sdk/ck.smali: invoke-virtual {p1, v2, v5}, Landroid/hardware/display/DisplayManager;->registerDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;Landroid/os/Handler;)V
+ads_mobile_sdk/ck.smali: invoke-virtual {p0, v2, p1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ads_mobile_sdk/ck.smali: invoke-virtual {v0, v2}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ads_mobile_sdk/ck.smali: invoke-virtual {p0, v0, p1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ads_mobile_sdk/tg2.smali: const-string p2, "RegisterOmidAdView"
+ads_mobile_sdk/ld2.smali: invoke-virtual {v5, p1}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+ads_mobile_sdk/ld2.smali: const-string v1, "Failed to register network callbacks."
+ads_mobile_sdk/x40.smali: invoke-interface {p1, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+ads_mobile_sdk/mz0.smali: invoke-virtual {v0, p0, v2}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;)V
+ads_mobile_sdk/kl3.smali: invoke-virtual {v0, p0, v2}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;)V
+ads_mobile_sdk/w53.smali: const-string v1, ", numberOfRegisteredWebViews="
+ads_mobile_sdk/i0.smali: invoke-virtual {p1, p0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+ads_mobile_sdk/bi1.smali: invoke-virtual {p1, p0, v3, v0, v4}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;II)Z
+ads_mobile_sdk/bi1.smali: invoke-virtual {p1, p0, v3, v0, v4}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;II)Z
+ads_mobile_sdk/ts1.smali: invoke-virtual {v5, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+ads_mobile_sdk/n90.smali: const-string v5, "CryptoUtil: AeadConfig.register()"
+ads_mobile_sdk/up2.smali: invoke-virtual {p0, v2}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+ads_mobile_sdk/up2.smali: invoke-virtual {p0, v2}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+ads_mobile_sdk/l91.smali: invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+ads_mobile_sdk/ej2.smali: const-string p1, "updateRegisteredAdView"
+ads_mobile_sdk/n91.smali: invoke-virtual {p0, v0, p1, v7}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+ads_mobile_sdk/n91.smali: invoke-virtual {p0, v0, p1, v2}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+ads_mobile_sdk/l94.smali: invoke-super {p0, p1, p2, p3, p4}, Landroid/webkit/WebViewClient;->onReceivedLoginRequest(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+ads_mobile_sdk/l94.smali: invoke-virtual {p0, p1, p2, p3, p4}, Landroid/webkit/WebViewClient;->onReceivedLoginRequest(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+ads_mobile_sdk/d61.smali: const-string v1, "Unable to register result listener. Did you forget to register the result GMSG handler?"
+ads_mobile_sdk/ca.smali: invoke-virtual {v1, v0}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+ads_mobile_sdk/ca.smali: invoke-virtual {v2, v3, v0, v1}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+org/chromium/net/RegistrationPolicyAlwaysRegister.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy;->register()V
+org/chromium/net/NetworkChangeNotifier.smali: invoke-direct {v1}, Lorg/chromium/net/RegistrationPolicyAlwaysRegister;-><init>()V
+org/chromium/net/NetworkChangeNotifier.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerDefaultNetworkCallbackFailed()Z
+org/chromium/net/NetworkChangeNotifier.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerNetworkCallbackFailed()Z
+org/chromium/net/ConnectivityManagerWrapper.smali: invoke-virtual {p0, p1, p2}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
+org/chromium/net/ConnectivityManagerWrapper.smali: invoke-virtual {p0, p1, p2, p3}, Landroid/net/ConnectivityManager;->registerNetworkCallback(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
+org/chromium/net/ConnectivityManagerWrapper.smali: invoke-virtual {p0, p1}, Landroid/net/ConnectivityManager;->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+org/chromium/net/e.smali: invoke-static {p2}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->-$$Nest$fgetmRegistered(Lorg/chromium/net/NetworkChangeNotifierAutoDetect;)Z
+org/chromium/net/e.smali: invoke-static {p2}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->-$$Nest$fgetmRegistered(Lorg/chromium/net/NetworkChangeNotifierAutoDetect;)Z
+org/chromium/net/e.smali: invoke-static {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->-$$Nest$fgetmRegistered(Lorg/chromium/net/NetworkChangeNotifierAutoDetect;)Z
+org/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy.smali: invoke-virtual {v0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerDefaultNetworkCallbackFailed()Z
+org/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerNetworkCallbackFailed()Z
+org/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->register()V
+org/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->unregister()V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: const-string v0, "Net.Android.NetworkChangeNotifier.RegisterDefaultNetworkCallbackResult"
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v5, v6, v7}, Lorg/chromium/net/ConnectivityManagerWrapper;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: const-string v0, "Net.Android.NetworkChangeNotifier.RegisterNetworkCallbackResult"
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v4, v5, v7, v9}, Lorg/chromium/net/ConnectivityManagerWrapper;->registerNetworkCallback(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerDefaultNetworkCallbackFailed()Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-direct {p0, v2}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerDefaultNetworkCallback(Z)Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v0, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerNetworkCallbackFailed()Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-direct {p0, v2}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerNetworkCallback(Z)Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->unregister()V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: const-string v0, "NetworkChangeNotifierAutoDetect.register"
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-direct {p0, v0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerDefaultNetworkCallback(Z)Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual/range {v3 .. v8}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-direct {v4, v0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect;->registerNetworkCallback(Z)Z
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v1, v2}, Lorg/chromium/net/ConnectivityManagerWrapper;->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v1, v2}, Lorg/chromium/net/ConnectivityManagerWrapper;->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+org/chromium/net/NetworkChangeNotifierAutoDetect.smali: invoke-virtual {v0, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+org/chromium/net/ProxyChangeListener.smali: invoke-virtual/range {v5 .. v10}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+org/chromium/net/ProxyChangeListener.smali: invoke-virtual/range {v2 .. v7}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+org/chromium/net/ProxyChangeListener.smali: invoke-virtual {v0, v1}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+org/chromium/net/ProxyChangeListener.smali: invoke-virtual {v1, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+org/chromium/net/ProxyChangeListener.smali: invoke-direct {p0}, Lorg/chromium/net/ProxyChangeListener;->registerBroadcastReceiver()V
+org/chromium/net/ProxyChangeListener.smali: invoke-direct {p0}, Lorg/chromium/net/ProxyChangeListener;->unregisterBroadcastReceiver()V
+org/chromium/net/HttpNegotiateAuthenticator.smali: invoke-virtual/range {v0 .. v8}, Landroid/accounts/AccountManager;->getAuthTokenByFeatures(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Landroid/app/Activity;Landroid/os/Bundle;Landroid/os/Bundle;Landroid/accounts/AccountManagerCallback;Landroid/os/Handler;)Landroid/accounts/AccountManagerFuture;
+org/chromium/net/HttpNegotiateAuthenticator.smali: invoke-virtual {p1, v0, p3, v1, p0}, Landroid/accounts/AccountManager;->getAccountsByTypeAndFeatures(Ljava/lang/String;[Ljava/lang/String;Landroid/accounts/AccountManagerCallback;Landroid/os/Handler;)Landroid/accounts/AccountManagerFuture;
+org/chromium/net/HttpNegotiateAuthenticator.smali: invoke-static {v0}, Landroid/accounts/AccountManager;->get(Landroid/content/Context;)Landroid/accounts/AccountManager;
+org/chromium/net/HttpNegotiateAuthenticator.smali: invoke-direct/range {v2 .. v7}, Llt2;-><init>(JLandroid/accounts/AccountManager;Landroid/os/Bundle;Ljava/lang/String;)V
+org/chromium/net/RegistrationPolicyApplicationStatus.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy;->unregister()V
+org/chromium/net/RegistrationPolicyApplicationStatus.smali: invoke-virtual {p0}, Lorg/chromium/net/NetworkChangeNotifierAutoDetect$RegistrationPolicy;->register()V
+androidx/lifecycle/ProcessLifecycleInitializer.smali: invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+androidx/lifecycle/ProcessLifecycleInitializer.smali: invoke-virtual {p1, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+androidx/savedstate/Recreator.smali: const-string p0, "Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner"
+androidx/recyclerview/widget/RecyclerView.smali: invoke-virtual {v1, v2}, Landroid/database/Observable;->unregisterObserver(Ljava/lang/Object;)V
+androidx/recyclerview/widget/RecyclerView.smali: invoke-virtual {v4, v2}, Landroid/database/Observable;->registerObserver(Ljava/lang/Object;)V
+androidx/viewpager2/adapter/a.smali: invoke-virtual {v1, p1}, Landroid/database/Observable;->registerObserver(Ljava/lang/Object;)V
+androidx/viewpager2/adapter/a.smali: invoke-virtual {v2, v1}, Landroid/database/Observable;->unregisterObserver(Ljava/lang/Object;)V
+androidx/viewpager2/widget/ViewPager2.smali: invoke-virtual {v2, v1}, Landroid/database/Observable;->unregisterObserver(Ljava/lang/Object;)V
+androidx/viewpager2/widget/ViewPager2.smali: invoke-virtual {v0, v1}, Landroid/database/Observable;->unregisterObserver(Ljava/lang/Object;)V
+androidx/viewpager2/widget/ViewPager2.smali: invoke-virtual {v0, p0}, Landroid/database/Observable;->registerObserver(Ljava/lang/Object;)V
+androidx/viewpager2/widget/ViewPager2.smali: invoke-virtual {p0, v1}, Landroid/database/Observable;->registerObserver(Ljava/lang/Object;)V
+com/google/android/gms/auth/api/signin/GoogleSignInAccount.smali: invoke-direct/range {v3 .. v16}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;JLjava/lang/String;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;)V
+com/android/billingclient/api/ProxyBillingActivity.smali: invoke-virtual {p0, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+com/nebula/hnx/adb/server/binder/BinderSender.smali: invoke-interface {v2, v1}, Landroid/app/IActivityManager;->registerProcessObserver(Landroid/app/IProcessObserver;)V
+com/nebula/hnx/adb/server/binder/BinderSender.smali: invoke-interface {v0, v2, v1, p0, v3}, Landroid/app/IActivityManager;->registerUidObserver(Landroid/app/IUidObserver;IILjava/lang/String;)V
+com/nebula/hnx/adb/server/binder/NebulaBinder.smali: invoke-interface {v2, v0}, Landroid/app/IActivityManager;->registerProcessObserver(Landroid/app/IProcessObserver;)V
+com/nebula/hnx/adb/server/binder/NebulaBinder.smali: invoke-interface {v1, v0}, Landroid/app/IActivityManager;->unregisterProcessObserver(Landroid/app/IProcessObserver;)V
+com/nebula/hnx/adb/server/service/NebulaService.smali: invoke-static {p0}, Lcom/nebula/hnx/adb/server/binder/BinderSender;->register(Lcom/nebula/hnx/INebulaBinder;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v6, v4}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v4, v6}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v4, v6}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v7, v6}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v3, v0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-interface {v0, v2}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/service/MainForegroundService.smali: invoke-virtual {v0, v2, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+com/nebula/hnx/activity/fragment/a.smali: invoke-direct {p2, p0}, Lcom/nebula/hnx/activity/fragment/AccountFragment$3;-><init>(Lcom/nebula/hnx/activity/fragment/a;)V
+com/nebula/hnx/activity/fragment/c.smali: invoke-interface {v0, v1}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
+com/nebula/hnx/activity/fragment/c.smali: invoke-interface {v1, v2}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 step_exit=0
