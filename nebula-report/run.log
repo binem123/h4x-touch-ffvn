@@ -1,9 +1,26 @@
-downloading jadx: https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip
-$ /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/jadx/bin/jadx -d /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/java --no-res --show-bad-code /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
-jadx rc 3
-java files 5874
-LICENSE_STATE files 28 hits 104
-BENEFIT_UI files 10 hits 37
-ADS files 6 hits 24
-dumped 125 files
-step_exit=0
+base exists: True
+libs: []
+Traceback (most recent call last):
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/step5.py", line 68, in <module>
+    rc, out = run(["apktool", "d", "-r", "-f", "-o", dec, base], timeout=1800)
+              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/step5.py", line 20, in run
+    p = subprocess.run([str(c) for c in cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, errors="replace", timeout=timeout)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'apktool'
+step_exit=1
