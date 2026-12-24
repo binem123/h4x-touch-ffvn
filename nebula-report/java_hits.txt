@@ -1,6 +1,1029 @@
-jadx missing
-jadx not available, trying download...
-$ bash -lc curl -s https://api.github.com/repos/skylot/jadx/releases/latest | grep browser_download_url | grep -E 'jadx-[0-9.]+\\.zip' | head -n1 | cut -d '"' -f4
+JADX RC=3 java_files=5874
 
-jadx url: 
-No jadx; abort
+== com/nebula/hnx java files ==
+sources/com/nebula/hnx/ICpuStatsCallback.java
+sources/com/nebula/hnx/IGameState.java
+sources/com/nebula/hnx/IGrabCallback.java
+sources/com/nebula/hnx/INebulaBinder.java
+sources/com/nebula/hnx/NebulaApplication.java
+sources/com/nebula/hnx/a.java
+sources/com/nebula/hnx/activity/ImportMappingActivity.java
+sources/com/nebula/hnx/activity/MainActivity.java
+sources/com/nebula/hnx/activity/fragment/a.java
+sources/com/nebula/hnx/activity/fragment/b.java
+sources/com/nebula/hnx/activity/fragment/c.java
+sources/com/nebula/hnx/activity/fragment/d.java
+sources/com/nebula/hnx/activity/service/MainForegroundService.java
+sources/com/nebula/hnx/adb/activation/AdbClient.java
+sources/com/nebula/hnx/adb/activation/AdbClientKt.java
+sources/com/nebula/hnx/adb/activation/AdbEnvironment.java
+sources/com/nebula/hnx/adb/activation/AdbException.java
+sources/com/nebula/hnx/adb/activation/AdbExceptionKt.java
+sources/com/nebula/hnx/adb/activation/AdbInvalidPairingCodeException.java
+sources/com/nebula/hnx/adb/activation/AdbKey.java
+sources/com/nebula/hnx/adb/activation/AdbKeyException.java
+sources/com/nebula/hnx/adb/activation/AdbKeyKt.java
+sources/com/nebula/hnx/adb/activation/AdbKeyStore.java
+sources/com/nebula/hnx/adb/activation/AdbMdns.java
+sources/com/nebula/hnx/adb/activation/AdbMessage.java
+sources/com/nebula/hnx/adb/activation/AdbPairingClient.java
+sources/com/nebula/hnx/adb/activation/AdbPairingClientKt.java
+sources/com/nebula/hnx/adb/activation/AdbPairingService$startConnectAndActivate$connectObserver$1$onChanged$1.java
+sources/com/nebula/hnx/adb/activation/AdbPairingService.java
+sources/com/nebula/hnx/adb/activation/AdbProtocol.java
+sources/com/nebula/hnx/adb/activation/AdbStarter.java
+sources/com/nebula/hnx/adb/activation/PairingContext.java
+sources/com/nebula/hnx/adb/activation/PairingPacketHeader.java
+sources/com/nebula/hnx/adb/activation/PeerInfo.java
+sources/com/nebula/hnx/adb/activation/PreferenceAdbKeyStore.java
+sources/com/nebula/hnx/adb/activation/b.java
+sources/com/nebula/hnx/adb/activation/core/EmptySharedPreferencesImpl.java
+sources/com/nebula/hnx/adb/activation/core/IContentProviderUtils.java
+sources/com/nebula/hnx/adb/activation/core/NebulaPreferences.java
+sources/com/nebula/hnx/adb/activation/core/OsUtils.java
+sources/com/nebula/hnx/adb/server/binder/BinderContainer.java
+sources/com/nebula/hnx/adb/server/binder/BinderSender.java
+sources/com/nebula/hnx/adb/server/binder/NebulaBinder.java
+sources/com/nebula/hnx/adb/server/binder/ProtocolBinder.java
+sources/com/nebula/hnx/adb/server/provider/NebulaProvider.java
+sources/com/nebula/hnx/adb/server/service/NebulaService.java
+sources/com/nebula/hnx/adb/server/service/NebulaUserService.java
+sources/com/nebula/hnx/adb/touch/InjectBridge.java
+sources/com/nebula/hnx/adb/touch/TouchPerformer.java
+sources/com/nebula/hnx/adb/zone/SensitivityZone.java
+sources/com/nebula/hnx/adb/zone/TargetZone.java
+sources/com/nebula/hnx/adb/zone/TriggerZone.java
+sources/com/nebula/hnx/b.java
+sources/com/nebula/hnx/c.java
+sources/com/nebula/hnx/client/mapping/widget/CircleFrameLayout.java
+sources/com/nebula/hnx/client/overlay/menu/view/InnerGlowFrameView.java
+sources/com/nebula/hnx/client/overlay/menu/view/PanelOutlineClipLayout.java
+sources/com/nebula/hnx/client/overlay/menu/view/ShapeHitFrameLayout.java
+sources/com/nebula/hnx/client/view/IndicatorView.java
+sources/com/nebula/hnx/client/widget/GlassFrameLayout.java
+sources/com/nebula/hnx/client/widget/LiquidGlassLayout.java
+sources/com/nebula/hnx/client/widget/NoScrollLinearLayoutManager.java
+sources/com/nebula/hnx/client/widget/SpaceBackgroundView.java
+sources/com/nebula/hnx/d.java
+sources/com/nebula/hnx/runtime/NebulaIntNative.java
+sources/com/nebula/hnx/runtime/NebulaLicNative.java
+sources/com/nebula/hnx/runtime/NebulaNative.java
+
+== top hit files ==
+
+==== sources/com/pairip/licensecheck/LicenseClient.java (187 hits, 40562 bytes)
+  1: package com.pairip.licensecheck;
+  28: public class LicenseClient implements ServiceConnection {
+  32: private static final String EXTRA_END_CUSTOM_TRIAL = "end_custom_trial";
+  36: private static final int LICENSED = 0;
+  39: private static final long MIN_TRIAL_END_INTERVAL_MILLIS = 3000;
+  40: private static final int NOT_LICENSED = 2;
+  41: private static final String PAYLOAD_PAYWALL = "PAYWALL_INTENT";
+  47: private static final String TAG = "LicenseClient";
+  48: private static final int TRANSACTION_CHECK_LICENSE_V2 = 2;
+  49: private static final int TRANSACTION_REPORT_SUCCESSFUL_LICENSE_CHECK = 3;
+  52: protected static volatile boolean customTrialEndTriggered = false;
+  55: protected static LicenseClient instance = null;
+  56: protected static long lastTrialEndElapsedRealtimeMillis = 0;
+  57: protected static String licensePubKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Rwgp5LiJKQ4DD9A7cvDW4Oc8n6SqiKE8Gm/SfQRau5TLWyCYjGub6BKeVVC/vtoeDq58jHd/BZXPk7EFdZhcyw0iMMP2tq4eR6qfqjslWnnZet/ZmNqTLv2qs+HhgAmnOAQNm1
+  67: protected static boolean trialSessionTrackingEnabled = false;
+  70: protected static Runnable exitAction = new Runnable() { // from class: com.pairip.licensecheck.LicenseClient.1
+  76: protected static volatile LicenseCheckState licenseCheckState = LicenseCheckState.CHECK_REQUIRED;
+  77: protected static ImmediateTaskExecutor backgroundRunner = new ImmediateTaskExecutor() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda5
+  78: @Override // com.pairip.licensecheck.LicenseClient.ImmediateTaskExecutor
+  98: public enum LicenseCheckState {
+  109: stateThreadRunner = new ImmediateTaskExecutor() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda6
+  110: @Override // com.pairip.licensecheck.LicenseClient.ImmediateTaskExecutor
+  112: LicenseClient.runOnStateThread(runnable);
+  115: serviceCallbackExecutor = new Executor() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda7
+  118: LicenseClient.postToStateThread(runnable);
+  122: mainThreadRunner = new ImmediateTaskExecutor() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda8
+  123: @Override // com.pairip.licensecheck.LicenseClient.ImmediateTaskExecutor
+  128: customTrialEndTriggered = false;
+  129: lastTrialEndElapsedRealtimeMillis = 0L;
+  132: private static synchronized LicenseClient getInstance(Context context) {
+  133: LicenseClient licenseClient;
+  134: licenseClient = instance;
+  135: if (licenseClient == null) {
+  136: licenseClient = new LicenseClient(context);
+  137: instance = licenseClient;
+  139: return licenseClient;
+  142: public static void checkLicense(final Context context) {
+  144: Log.w(TAG, "Cannot check license with null context.");
+  146: Log.i(TAG, "Skipping license check in isolated process.");
+  148: mainThreadRunner.run(new Runnable() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda11
+  151: LicenseClient.stateThreadRunner.run(new Runnable() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda0
+  154: LicenseClient.getInstance(context).initializeLicenseCheck();
+  162: static void stopTrial(final Context context) {
+  164: Log.w(TAG, "Cannot trigger trial end with null context.");
+  166: Log.i(TAG, "Skipping trial end in isolated process.");
+  168: mainThreadRunner.run(new Runnable() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda3
+  171: LicenseClient.stateThreadRunner.run(new Runnable() { // from class: com.pairip.licensecheck.LicenseClient$$ExternalSyntheticLambda14
+  174: LicenseClient.getInstance(context).handleTrialEnd();
+  182: static TrialStatus checkTrialStatus() {
+  184: Log.i(TAG, "Skipping trial status check in isolated process.");
+
+==== sources/com/android/billingclient/api/ProxyBillingActivityV2.java (136 hits, 37878 bytes)
+  1: package com.android.billingclient.api;
+  10: import com.android.billingclient.api.ProxyBillingActivityV2;
+  21: public class ProxyBillingActivityV2 extends ro {
+  70: public final /* synthetic */ ProxyBillingActivityV2 b;
+  80: ProxyBillingActivityV2 proxyBillingActivityV2 = this.b;
+  85: int i4 = z72.a(intent, "ProxyBillingActivityV2").a;
+  86: ResultReceiver resultReceiver = proxyBillingActivityV2.B;
+  91: proxyBillingActivityV2.finish();
+  95: int i6 = z72.a(intent2, "ProxyBillingActivityV2").a;
+  96: ResultReceiver resultReceiver2 = proxyBillingActivityV2.C;
+  101: proxyBillingActivityV2.finish();
+  115: int i10 = z72.a(intent3, "ProxyBillingActivityV2").a;
+  116: ResultReceiver resultReceiver3 = proxyBillingActivityV2.D;
+  120: proxyBillingActivityV2.finish();
+  134: int i13 = z72.a(intent4, "ProxyBillingActivityV2").a;
+  135: ResultReceiver resultReceiver4 = proxyBillingActivityV2.E;
+  139: proxyBillingActivityV2.finish();
+  143: int i14 = z72.a(intent5, "ProxyBillingActivityV2").a;
+  144: ResultReceiver resultReceiver5 = proxyBillingActivityV2.F;
+  149: proxyBillingActivityV2.finish();
+  153: int i16 = z72.a(intent6, "ProxyBillingActivityV2").a;
+  154: ResultReceiver resultReceiver6 = proxyBillingActivityV2.G;
+  159: proxyBillingActivityV2.finish();
+  166: public final /* synthetic */ ProxyBillingActivityV2 b;
+  176: ProxyBillingActivityV2 proxyBillingActivityV2 = this.b;
+  181: int i5 = z72.a(intent, "ProxyBillingActivityV2").a;
+  182: ResultReceiver resultReceiver = proxyBillingActivityV2.B;
+  187: proxyBillingActivityV2.finish();
+  191: int i7 = z72.a(intent2, "ProxyBillingActivityV2").a;
+  192: ResultReceiver resultReceiver2 = proxyBillingActivityV2.C;
+  197: proxyBillingActivityV2.finish();
+  211: int i11 = z72.a(intent3, "ProxyBillingActivityV2").a;
+  212: ResultReceiver resultReceiver3 = proxyBillingActivityV2.D;
+  216: proxyBillingActivityV2.finish();
+  230: int i14 = z72.a(intent4, "ProxyBillingActivityV2").a;
+  231: ResultReceiver resultReceiver4 = proxyBillingActivityV2.E;
+  235: proxyBillingActivityV2.finish();
+  239: int i15 = z72.a(intent5, "ProxyBillingActivityV2").a;
+  240: ResultReceiver resultReceiver5 = proxyBillingActivityV2.F;
+  245: proxyBillingActivityV2.finish();
+  249: int i17 = z72.a(intent6, "ProxyBillingActivityV2").a;
+  250: ResultReceiver resultReceiver6 = proxyBillingActivityV2.G;
+  255: proxyBillingActivityV2.finish();
+  262: public final /* synthetic */ ProxyBillingActivityV2 b;
+  272: ProxyBillingActivityV2 proxyBillingActivityV2 = this.b;
+  277: int i6 = z72.a(intent, "ProxyBillingActivityV2").a;
+  278: ResultReceiver resultReceiver = proxyBillingActivityV2.B;
+  283: proxyBillingActivityV2.finish();
+  287: int i8 = z72.a(intent2, "ProxyBillingActivityV2").a;
+  288: ResultReceiver resultReceiver2 = proxyBillingActivityV2.C;
+
+==== sources/org/chromium/net/R.java (62 hits, 411401 bytes)
+  4877: public static final int ic_benefit_check = 0x7f080123;
+  4979: public static final int ic_orientation_unlocked = 0x7f08015f;
+  5003: public static final int ic_recharge = 0x7f080167;
+  5689: public static final int btn_add_credit = 0x7f0a008c;
+  5707: public static final int btn_balance = 0x7f0a0092;
+  5809: public static final int btn_premium_elite = 0x7f0a00b4;
+  5812: public static final int btn_premium_plus = 0x7f0a00b5;
+  5815: public static final int btn_premium_starter = 0x7f0a00b6;
+  6064: public static final int content_credit = 0x7f0a0109;
+  6802: public static final int linear_credit_available = 0x7f0a01ff;
+  6805: public static final int linear_credit_infinite = 0x7f0a0200;
+  7189: public static final int paymentMethodPlan = 0x7f0a0280;
+  7282: public static final int rechargeRoot = 0x7f0a029f;
+  7456: public static final int shimmer_credit = 0x7f0a02d9;
+  7765: public static final int tab_refresh_balanced = 0x7f0a0340;
+  8035: public static final int txt_cost_balance = 0x7f0a039a;
+  8047: public static final int txt_credit_available = 0x7f0a039e;
+  8050: public static final int txt_credit_maximum = 0x7f0a039f;
+  8101: public static final int txt_price_elite = 0x7f0a03b0;
+  8107: public static final int txt_price_starter = 0x7f0a03b2;
+  8470: public static final int card_credit_info = 0x7f0d0021;
+  8476: public static final int card_premium = 0x7f0d0023;
+  8539: public static final int dialog_recharge_credit = 0x7f0d0045;
+  8875: public static final int ads_free = 0x7f12003a;
+  8902: public static final int balance = 0x7f120045;
+  8905: public static final int balanced = 0x7f120046;
+  8911: public static final int benefit_export_import_cloud = 0x7f120048;
+  8914: public static final int benefit_inter_dur_1ms = 0x7f120049;
+  8917: public static final int benefit_inter_dur_2ms = 0x7f12004a;
+  8920: public static final int benefit_macro_record = 0x7f12004b;
+  8923: public static final int benefit_no_ads = 0x7f12004c;
+  8926: public static final int benefit_opacity_setting = 0x7f12004d;
+  8929: public static final int benefit_optimize_touch = 0x7f12004e;
+  8932: public static final int benefit_sensitivity_elite = 0x7f12004f;
+  8935: public static final int benefit_sensitivity_plus = 0x7f120050;
+  8938: public static final int benefit_sensitivity_starter = 0x7f120051;
+  8941: public static final int benefit_upcoming_feature = 0x7f120052;
+  8944: public static final int billing_failed = 0x7f120053;
+  8947: public static final int billing_not_active = 0x7f120054;
+  8950: public static final int billing_not_ready = 0x7f120055;
+  8953: public static final int billing_pending = 0x7f120056;
+  8956: public static final int billing_retry_later = 0x7f120057;
+  8959: public static final int billing_sig_too_long = 0x7f120058;
+  8962: public static final int billing_token_used = 0x7f120059;
+  8965: public static final int billing_verify_failed = 0x7f12005a;
+  8968: public static final int billing_vip_active = 0x7f12005b;
+  9154: public static final int credit_cost_balance = 0x7f1200b0;
+  9157: public static final int credit_cost_competitive = 0x7f1200b1;
+  9160: public static final int credit_cost_format = 0x7f1200b2;
+  9163: public static final int credit_needed_format = 0x7f1200b3;
+
+==== sources/com/android/billingclient/api/ProxyBillingActivity.java (41 hits, 15160 bytes)
+  1: package com.android.billingclient.api;
+  30: public class ProxyBillingActivity extends Activity {
+  85: intentC.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
+  86: intentC.putExtra("billingClientTransactionId", j);
+  92: Intent intent = new Intent("com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED");
+  108: int i4 = z72.a(intent, "ProxyBillingActivity").a;
+  113: String string = intent.getExtras().getString("ALTERNATIVE_BILLING_USER_CHOICE_DATA");
+  115: Intent intent2 = new Intent("com.android.vending.billing.ALTERNATIVE_BILLING");
+  117: intent2.putExtra("ALTERNATIVE_BILLING_USER_CHOICE_DATA", string);
+  118: intent2.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
+  123: intentC.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
+  125: intentC.putExtra("billingClientTransactionId", this.g);
+  131: intentC.putExtra("IS_FIRST_PARTY_PURCHASE", true);
+  179: ProxyBillingActivity proxyBillingActivity;
+  215: IntentFilter intentFilter = new IntentFilter("com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION");
+  216: intentFilter.addAction("com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION");
+  217: eu.u(this, this.a, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", 2);
+  238: z72.g("ProxyBillingActivity", "Launching Play Store billing flow from savedInstanceState");
+  245: if (bundle.containsKey("billingClientTransactionId")) {
+  246: this.g = bundle.getLong("billingClientTransactionId");
+  254: z72.g("ProxyBillingActivity", "Launching Play Store billing flow");
+  269: if (getIntent().hasExtra("billingClientTransactionId")) {
+  270: this.g = getIntent().getLongExtra("billingClientTransactionId", 0L);
+  282: intentB.putExtra("IS_FIRST_PARTY_PURCHASE", true);
+  299: proxyBillingActivity = this;
+  300: proxyBillingActivity.startIntentSenderForResult(pendingIntent.getIntentSender(), this.f, new Intent(), 0, 0, 0, bundle2);
+  304: proxyBillingActivity.startIntentSenderForResult(pendingIntent.getIntentSender(), this.f, new Intent(), 0, 0, 0, bundle2);
+  308: ResultReceiver resultReceiver2 = proxyBillingActivity.b;
+  312: Intent intentB2 = proxyBillingActivity.b(proxyBillingActivity.g, 137, false);
+  313: if (proxyBillingActivity.e) {
+  314: intentB2.putExtra("IS_FIRST_PARTY_PURCHASE", true);
+  316: proxyBillingActivity.sendBroadcast(intentB2);
+  318: proxyBillingActivity.d = false;
+  319: proxyBillingActivity.finish();
+  323: proxyBillingActivity = this;
+  325: proxyBillingActivity = this;
+  351: intentC.putExtra("DEBUG_MESSAGE", "Billing dialog closed.");
+  354: intentC.putExtra("IS_FIRST_PARTY_PURCHASE", true);
+  358: intentC.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
+  359: intentC.putExtra("billingClientTransactionId", this.g);
+  375: bundle.putLong("billingClientTransactionId", this.g);
+
+==== sources/com/pairip/licensecheck/LicenseResponseHelper.java (34 hits, 5912 bytes)
+  1: package com.pairip.licensecheck;
+  18: public class LicenseResponseHelper {
+  20: private static final String PAYLOAD_LICENSE_DATA = "LICENSE_DATA";
+  27: public static void validateResponse(Bundle responsePayload, String packageName) throws LicenseCheckException {
+  29: String[] jwsPartsForLicenseData = getJwsPartsForLicenseData(responsePayload);
+  30: JSONObject jSONObjectBase64ToJson = base64ToJson(jwsPartsForLicenseData[0]);
+  31: JSONObject jSONObjectBase64ToJson2 = base64ToJson(jwsPartsForLicenseData[1]);
+  32: String str = jwsPartsForLicenseData[2];
+  33: String str2 = jwsPartsForLicenseData[0] + "." + jwsPartsForLicenseData[1];
+  35: throw new LicenseCheckException("Response must be signed with RS256 algorithm.");
+  39: throw new LicenseCheckException("Package name doesn't match.");
+  42: throw new LicenseCheckException("Could not decode json", e);
+  46: public static RepeatedCheckMetadata getRepeatedCheckMetadata(Bundle responsePayload) throws LicenseCheckException {
+  48: JSONObject jSONObjectBase64ToJson = base64ToJson(getJwsPartsForLicenseData(responsePayload)[1]);
+  54: throw new LicenseCheckException("Invalid repeated check payload", e);
+  56: throw new LicenseCheckException("Could not decode json", e2);
+  60: private static String[] getJwsPartsForLicenseData(Bundle responsePayload) throws LicenseCheckException {
+  61: String string = responsePayload.getString(PAYLOAD_LICENSE_DATA);
+  63: throw new LicenseCheckException("Invalid response");
+  69: throw new LicenseCheckException("Invalid response");
+  72: private static JSONObject base64ToJson(String input) throws LicenseCheckException {
+  76: throw new LicenseCheckException("Invalid response", e);
+  80: private static void verifySignature(String signedData, String signature, String signatureAlgorithm, PublicKey publicKey) throws LicenseCheckException {
+  87: throw new LicenseCheckException("Signature verification failed.");
+  90: throw new LicenseCheckException("Could not base64 decode returned signature", e);
+  92: throw new LicenseCheckException("Could not sign data with the public key", e2);
+  94: throw new LicenseCheckException(String.format("Could not find %s algorithm on the device", signatureAlgorithm), e3);
+  96: throw new LicenseCheckException("Could not parse returned signature.", e4);
+  100: private static PublicKey getPublicKey() throws LicenseCheckException {
+  102: return KeyFactory.getInstance(KEY_FACTORY_ALGORITHM).generatePublic(new X509EncodedKeySpec(Base64.decode(LicenseClient.getLicensePubKey(), 0)));
+  104: throw new LicenseCheckException("Could not decode public key", e);
+  106: throw new LicenseCheckException(String.format("%s algorithm not found on device", KEY_FACTORY_ALGORITHM), e2);
+  108: throw new LicenseCheckException("Could not create key specification from the public key", e3);
+  112: private LicenseResponseHelper() {
+
+==== sources/defpackage/rh.java (32 hits, 59081 bytes)
+  19: import com.android.billingclient.api.ProxyBillingActivity;
+  136: return (String) Class.forName("com.android.billingclient.ktx.BuildConfig").getField("VERSION_NAME").get(null);
+  173: z72.g("BillingClient", "Got unfetchedProduct: " + ko1Var);
+  245: IntentFilter intentFilter = new IntentFilter("com.android.vending.billing.PURCHASES_UPDATED");
+  246: IntentFilter intentFilter2 = new IntentFilter("com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED");
+  247: intentFilter2.addAction("com.android.vending.billing.ALTERNATIVE_BILLING");
+  263: context.registerReceiver(fw1Var, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, fw1Var.b ? 2 : 4);
+  265: context.registerReceiver(fw1Var, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
+  433: z72.g("BillingClient", "Already connected or not opted into auto reconnection.");
+  457: z72.g("BillingClient", "Reconnection succeeded with result: " + ciVar3.a);
+  631: ciVarC = ti2.c(5, "Both autoPayDetails and autoPayBalanceThreshold is required for constructing ProductDetailsParams for autopay.");
+  650: ciVarC = ti2.c(5, "OldProductId must not be one of the products to be purchased. Invalid old product id: " + str12 + ".");
+  708: bundle.putLong("billingClientTransactionId", j4);
+  726: bundle.putString("oldSkuPurchaseToken", str5);
+  731: bundle.putString("oldSkuPurchaseId", str5);
+  739: bundle.putString("paymentsPurchaseParams", str5);
+  742: bundle.putBoolean("enablePendingPurchases", true);
+  853: bundle.putIntegerArrayList("autoPayBalanceThresholdList", arrayList11);
+  856: bundle.putIntegerArrayList("autoPayBalanceThresholdDisplayUnitList", arrayList12);
+  1026: int i23 = z72.i(bundle2, "BillingClient");
+  1027: String strE = z72.e(bundle2, "BillingClient");
+  1029: Intent intent2 = new Intent(raVar, (Class<?>) ProxyBillingActivity.class);
+  1031: intent2.putExtra("billingClientTransactionId", j5);
+  1125: z72.g("BillingClient", "Service connection is valid. No need to re-initialize.");
+  1201: z72.g("BillingClient", sb.toString());
+  1327: z72.g("BillingClient", "Starting in-app billing setup.");
+  1336: Intent intent = new Intent("com.android.vending.billing.InAppBillingService.BIND");
+  1351: intent2.putExtra("playBillingLibraryVersion", this.c);
+  1363: z72.g("BillingClient", "Service was bonded successfully.");
+  1377: z72.g("BillingClient", "Billing service unavailable on device.");
+  1451: z72.g("BillingClient", "Already connected or not opted into auto reconnection.");
+  1475: z72.g("BillingClient", "Reconnection succeeded with result: " + ciVar2.a);
+
+==== sources/com/nebula/hnx/INebulaBinder.java (23 hits, 16496 bytes)
+  27: String[] beginLicense(long j) throws RemoteException;
+  55: long licenseEnt(String str) throws RemoteException;
+  57: long[] licenseState() throws RemoteException;
+  67: void resetLicense() throws RemoteException;
+  71: int restoreLicense(String str, String str2) throws RemoteException;
+  93: int submitLicense(String str, String str2) throws RemoteException;
+  104: static final int TRANSACTION_beginLicense = 30;
+  118: static final int TRANSACTION_licenseEnt = 34;
+  119: static final int TRANSACTION_licenseState = 33;
+  124: static final int TRANSACTION_resetLicense = 35;
+  126: static final int TRANSACTION_restoreLicense = 32;
+  137: static final int TRANSACTION_submitLicense = 31;
+  325: String[] strArrBeginLicense = beginLicense(parcel.readLong());
+  327: parcel2.writeStringArray(strArrBeginLicense);
+  330: int iSubmitLicense = submitLicense(parcel.readString(), parcel.readString());
+  332: parcel2.writeInt(iSubmitLicense);
+  335: int iRestoreLicense = restoreLicense(parcel.readString(), parcel.readString());
+  337: parcel2.writeInt(iRestoreLicense);
+  340: long[] jArrLicenseState = licenseState();
+  342: parcel2.writeLongArray(jArrLicenseState);
+  345: long jLicenseEnt = licenseEnt(parcel.readString());
+  347: parcel2.writeLong(jLicenseEnt);
+  350: resetLicense();
+
+==== sources/defpackage/e62.java (22 hits, 4951 bytes)
+  29: biVarA.c = "Google Play In-app Billing API version is less than 3";
+  33: biVarA2.c = "Google Play In-app Billing API version is less than 9";
+  35: b = ti2.c(3, "Billing service unavailable on device.");
+  36: c = ti2.c(2, "Billing service unavailable on device.");
+  37: d = ti2.c(5, "Client is already in the process of connecting to billing service.");
+  40: g = ti2.c(5, "Invalid purchase token.");
+  51: biVarA4.c = "Client does not support get purchase history.";
+  58: m = ti2.c(-2, "Client does not support multi-item purchases.");
+  60: o = ti2.c(-2, "Play Store version installed does not support gift code purchase.");
+  66: biVarA6.c = "Client does not support user choice billing.";
+  72: ti2.c(-2, "Play Store version installed does not support multi-item purchases with season pass in one cart.");
+  73: ti2.c(-2, "Play Store version installed does not support querying AutoPay plan purchase.");
+  74: ti2.c(-2, "Subscription purchase with multiple quantities is not supported.");
+  77: ti2.c(-2, "Play Store version installed does not support get billing config.");
+  85: biVarA9.c = "Item is unavailable for purchase.";
+  88: ti2.c(-2, "Play Store version installed does not support alternative billing only.");
+  89: r = ti2.c(5, "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.");
+  90: s = ti2.c(6, "An error occurred while retrieving billing override.");
+  91: ti2.c(-2, "Play Store version installed does not support the provided billing program.");
+  93: ti2.c(5, "A DeveloperProvidedBillingListener must be provided when initializing the BillingClient in order to use multiple payment options for this billing program.");
+  95: ti2.c(-2, "Play Store version installed does not support show billing program information dialog.");
+  96: ti2.c(-2, "Play Store version installed does not support get billing choice info.");
+
+==== sources/com/nebula/hnx/activity/fragment/a.java (20 hits, 29041 bytes)
+  82: Button button = (Button) view.findViewById(R.id.btn_premium_elite);
+  83: Button button2 = (Button) view.findViewById(R.id.btn_premium_plus);
+  84: Button button3 = (Button) view.findViewById(R.id.btn_premium_starter);
+  103: aVar.O(R.string.nebula_starter, "nebula_starter");
+  109: aVar.O(R.string.nebula_elite, "nebula_elite");
+  118: this.g0 = (TextView) view.findViewById(R.id.txt_price_starter);
+  120: this.i0 = (TextView) view.findViewById(R.id.txt_price_elite);
+  139: aVar.O(R.string.nebula_starter, "nebula_starter");
+  145: aVar.O(R.string.nebula_elite, "nebula_elite");
+  172: aVar.O(R.string.nebula_starter, "nebula_starter");
+  178: aVar.O(R.string.nebula_elite, "nebula_elite");
+  205: aVar.O(R.string.nebula_starter, "nebula_starter");
+  211: aVar.O(R.string.nebula_elite, "nebula_elite");
+  238: aVar.O(R.string.nebula_starter, "nebula_starter");
+  244: aVar.O(R.string.nebula_elite, "nebula_elite");
+  347: TextView textView = (TextView) ((si) idVar2.d).findViewById(R.id.paymentMethodPlan);
+  412: cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
+  509: cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
+  571: String strE = aiVarD.e("nebula_starter");
+  581: String strE3 = aiVarD.e("nebula_elite");
+
+==== sources/defpackage/cn0.java (19 hits, 13464 bytes)
+  67: int iSubmitLicense = binder.submitLicense(strOptString, strOptString2);
+  69: long[] jArrLicenseState = binder.licenseState();
+  70: if (jArrLicenseState != null && jArrLicenseState.length >= 2) {
+  71: m = (int) jArrLicenseState[0];
+  72: n = jArrLicenseState[1];
+  76: if (iSubmitLicense != 0) {
+  77: throw new SecurityException(yw1.k(iSubmitLicense, "License rejected: "));
+  87: JSONObject jSONObjectOptJSONObject = jSONObject2.optJSONObject("credits");
+  113: b(context, ((JSONObject) c12VarG.b).getJSONObject("license"));
+  131: String[] strArrBeginLicense = binder.beginLicense(j2);
+  132: if (strArrBeginLicense != null && strArrBeginLicense.length >= 2 && strArrBeginLicense[0] != null && strArrBeginLicense[1] != null) {
+  133: return strArrBeginLicense;
+  167: HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL("https://sensix-api.com/touch".concat(str)).openConnection();
+  293: b(context, ((JSONObject) c12VarG.b).getJSONObject("license"));
+  310: binder.restoreLicense(string, string2);
+  312: long[] jArrLicenseState = binder.licenseState();
+  313: if (jArrLicenseState != null && jArrLicenseState.length >= 2) {
+  314: m = (int) jArrLicenseState[0];
+  315: n = jArrLicenseState[1];
+
+==== sources/defpackage/yw1.java (18 hits, 10991 bytes)
+  286: return "LAUNCH_BILLING_FLOW";
+  288: return "ACKNOWLEDGE_PURCHASE";
+  300: return "QUERY_PURCHASES_ASYNC";
+  302: return "QUERY_PURCHASES";
+  304: return "QUERY_PURCHASE_HISTORY_ASYNC";
+  308: return "GET_BILLING_CONFIG_ASYNC";
+  310: return "IS_ALTERNATIVE_BILLING_ONLY_AVAILABLE_ASYNC";
+  312: return "CREATE_ALTERNATIVE_BILLING_ONLY_REPORTING_DETAILS_ASYNC";
+  314: return "SHOW_ALTERNATIVE_BILLING_ONLY_INFORMATION_DIALOG";
+  322: return "START_BILLING_OVERRIDE_SERVICE_CONNECTION";
+  324: return "END_BILLING_OVERRIDE_SERVICE_CONNECTION";
+  326: return "GET_BILLING_OVERRIDE";
+  328: return "GET_BILLING_CONFIG_DELEGATION_ASYNC";
+  334: return "PURCHASES_UPDATED_BROADCAST";
+  336: return "IS_BILLING_PROGRAM_AVAILABLE_ASYNC";
+  340: return "CREATE_BILLING_PROGRAM_REPORTING_DETAILS_ASYNC";
+  348: return "SHOW_BILLING_PROGRAM_INFORMATION_DIALOG";
+  350: return "GET_BILLING_CHOICE_INFO_ASYNC";
+
+==== sources/com/nebula/hnx/activity/fragment/b.java (18 hits, 41904 bytes)
+  23: import com.nebula.hnx.adb.activation.AdbStarter;
+  162: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  179: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  272: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  289: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  375: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  392: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  478: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  495: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  581: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  598: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  684: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  701: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  787: new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
+  804: AdbStarter.startAdbTcp(bVar.J(), new a4(bVar));
+  887: if (AdbStarter.isActivating()) {
+  891: this.W = AdbStarter.startAdbWireless(J(), new AdbStarter.Callback() { // from class: z3
+  892: @Override // com.nebula.hnx.adb.activation.AdbStarter.Callback
+
+==== sources/com/pairip/licensecheck/LicenseActivity.java (17 hits, 4958 bytes)
+  1: package com.pairip.licensecheck;
+  13: public class LicenseActivity extends Activity {
+  15: public static final String PAYWALL_INTENT_ARG_NAME = "paywallintent";
+  16: private static final String TAG = "LicenseActivity";
+  19: PAYWALL,
+  29: showPaywallAndCloseApp();
+  34: logAndShowErrorDialog("Couldn't process license activity correctly.", e);
+  38: private void showPaywallAndCloseApp() {
+  39: final PendingIntent pendingIntent = (PendingIntent) getIntent().getParcelableExtra(PAYWALL_INTENT_ARG_NAME);
+  41: logAndShowErrorDialog("Paywall intent is not provided.");
+  43: runOnUiThread(new Runnable() { // from class: com.pairip.licensecheck.LicenseActivity$$ExternalSyntheticLambda0
+  46: this.f$0.lambda$showPaywallAndCloseApp$0(pendingIntent);
+  53: public /* synthetic */ void lambda$showPaywallAndCloseApp$0(PendingIntent pendingIntent) {
+  62: logAndShowErrorDialog("Paywall intent unexpectedly cancelled.", e);
+  76: runOnUiThread(new Runnable() { // from class: com.pairip.licensecheck.LicenseActivity$$ExternalSyntheticLambda1
+  87: new AlertDialog.Builder(this).setTitle("Something went wrong").setMessage("Check that Google Play is enabled on your device and that you're using an up-to-date version before opening the app. If the problem persists try 
+  104: if (LicenseClient.gracefulShutdownEnabled) {
+
+==== sources/defpackage/l52.java (14 hits, 9548 bytes)
+  44: ob2Var.a = "billingOverrideService.getBillingOverride";
+  58: biVarA.c = "Billing Override Service connection is disconnected.";
+  76: ci ciVarC = ti2.c(iIntValue, "Billing override value was set by a license tester.");
+  101: z72.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
+  120: biVarA.c = "Billing Override Service connection is disconnected.";
+  124: z72.g("BillingClientTesting", "Starting Billing Override Service setup.");
+  126: Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
+  127: intent.setPackage("com.google.android.apps.play.billingtestcompanion");
+  136: if (Objects.equals(str, "com.google.android.apps.play.billingtestcompanion") && str2 != null) {
+  141: z72.g("BillingClientTesting", "Billing Override Service was bonded successfully.");
+  148: z72.g("BillingClientTesting", "Billing Override Service unavailable on device.");
+  152: biVarA2.c = "Billing Override Service unavailable on device.";
+  175: ob2Var.a = "billingOverrideService.getBillingOverride";
+  189: biVarA.c = "Billing Override Service connection is disconnected.";
+
+==== sources/defpackage/m52.java (13 hits, 14380 bytes)
+  76: int i10 = z72.i(bundleN, "BillingClient");
+  77: String strE = z72.e(bundleN, "BillingClient");
+  112: z72.g("BillingClient", "Querying owned items, item type: subs");
+  120: bundle2.putBoolean("enablePendingPurchases", true);
+  186: int i21 = z72.i(bundleP, "BillingClient");
+  187: ci ciVarC = ti2.c(i21, z72.e(bundleP, "BillingClient"));
+  190: } else if (bundleP.containsKey("INAPP_PURCHASE_ITEM_LIST") && bundleP.containsKey("INAPP_PURCHASE_DATA_LIST") && bundleP.containsKey("INAPP_DATA_SIGNATURE_LIST")) {
+  191: ArrayList<String> stringArrayList = bundleP.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
+  192: ArrayList<String> stringArrayList2 = bundleP.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
+  209: ArrayList<String> stringArrayList4 = bundleP.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
+  210: ArrayList<String> stringArrayList5 = bundleP.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
+  217: z72.g("BillingClient", "Product is owned: " + stringArrayList4.get(i22));
+  233: z72.g("BillingClient", "Continuation token: " + string);
+
+==== sources/com/nebula/hnx/adb/activation/AdbStarter.java (13 hits, 15547 bytes)
+  31: public final class AdbStarter {
+  35: private static final String TAG = "AdbStarter";
+  82: AdbStarter.sActivating.set(false);
+  86: AdbStarter.post(this.callback, result);
+  91: AdbStarter.sMainHandler.removeCallbacks(this.timeoutRunnable);
+  94: AdbStarter.sActivating.set(false);
+  100: finish(AdbStarter.startAdbClient(this.context, num.intValue()));
+  108: AdbStarter.sMainHandler.removeCallbacks(this.timeoutRunnable);
+  109: AdbStarter.sMainHandler.post(new b(this, 4));
+  110: AdbStarter.sExecutor.execute(new Runnable() { // from class: com.nebula.hnx.adb.activation.d
+  137: AdbStarter.sMainHandler.post(new b(this, 3));
+  150: AdbStarter.sMainHandler.postDelayed(this.timeoutRunnable, 5000L);
+  155: private AdbStarter() {
+
+==== sources/defpackage/sh2.java (12 hits, 6613 bytes)
+  31: private int billingApiVersion_;
+  32: private long billingClientSessionId_;
+  33: private long billingClientTransactionId_;
+  38: private String playBillingLibraryVersion_ = "";
+  39: private String playBillingLibraryWrapperVersion_ = "";
+  92: sh2Var.playBillingLibraryVersion_ = "9.2.1";
+  97: sh2Var.billingApiVersion_ = i2;
+  102: sh2Var.billingClientSessionId_ = j2;
+  136: sh2Var.billingClientTransactionId_ = j2;
+  143: sh2Var.playBillingLibraryWrapperVersion_ = str;
+  179: return this.billingApiVersion_;
+  198: return new kx1(DEFAULT_INSTANCE, "\u0004\u0010\u0000\u0001\u0001\u0010\u0010\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t\u000bဈ\n\fဈ\u00
+
+==== sources/defpackage/fw1.java (12 hits, 8094 bytes)
+  76: case "com.android.vending.billing.PURCHASES_UPDATED":
+  79: case "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED":
+  82: case "com.android.vending.billing.ALTERNATIVE_BILLING":
+  118: biVarA.a = z72.i(intent.getExtras(), "BillingBroadcastManager");
+  123: z72.g("BillingBroadcastManager", "getOnPurchasesUpdatedSubResponseCodeFromBundle() got null response code, assuming OK");
+  134: biVarA.c = z72.e(intent.getExtras(), "BillingBroadcastManager");
+  137: ciVarA = z72.a(intent, "BillingBroadcastManager");
+  139: long j = extras.getLong("billingClientTransactionId", 0L);
+  170: ArrayList<String> stringArrayList = extras.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
+  174: g31 g31VarB = z72.b(extras.getString("INAPP_PURCHASE_DATA"), extras.getString("INAPP_DATA_SIGNATURE"), qc2Var);
+  176: z72.g("BillingHelper", "Couldn't find single purchase data as well.");
+  192: z72.g("BillingHelper", "Found purchase list of " + stringArrayList.size() + " items");
+
+==== sources/defpackage/pr.java (12 hits, 9276 bytes)
+  44: JSONObject jSONObjectOptJSONObject = new JSONObject(str).optJSONObject("credits");
+  94: double dK = k(jSONObject.optDouble("adReward", 0.0d)) / 10.0d;
+  95: double dK2 = k(jSONObject.optDouble("noAdReward", 0.0d)) / 10.0d;
+  157: a("/credit/refund", new JSONObject().put("nonce", nrVar.c));
+  190: String str2 = i == 1 ? "competitive" : "balanced";
+  195: JSONObject jSONObjectA = a("/credit/spend", new JSONObject().put("gamePkg", str).put("challenge", strTicketChallenge).put("mode", str2));
+  197: if ("NO_CREDIT".equals(strOptString)) {
+  216: jSONObject.optString("mode", "balanced");
+  240: if (jSONObject.has("balance")) {
+  241: this.e = Math.max(0L, k(jSONObject.optDouble("balance", this.e / 10.0d)));
+  243: this.g = jSONObject.optBoolean("unlimited", this.g);
+  246: this.j = Math.max(1L, k(jSONObjectOptJSONObject.optDouble("balanced", this.j / 10.0d)));
+
+==== sources/com/pairip/licensecheck/ILicenseV2ResultListener.java (10 hits, 1819 bytes)
+  1: package com.pairip.licensecheck;
+  12: public interface ILicenseV2ResultListener extends IInterface {
+  13: public static final String DESCRIPTOR = "com.android.vending.licensing.ILicenseV2ResultListener";
+  15: void verifyLicense(int responseCode, Bundle responsePayload) throws RemoteException;
+  17: public static abstract class Stub extends Binder implements ILicenseV2ResultListener {
+  18: static final int TRANSACTION_VERIFY_LICENSE = 1;
+  26: attachInterface(this, ILicenseV2ResultListener.DESCRIPTOR);
+  32: data.enforceInterface(ILicenseV2ResultListener.DESCRIPTOR);
+  35: verifyLicense(data.readInt(), (Bundle) readTypedObject(data, Bundle.CREATOR));
+  39: reply.writeString(ILicenseV2ResultListener.DESCRIPTOR);
+
+==== sources/defpackage/rh2.java (9 hits, 31012 bytes)
+  245: bundle.putBoolean("enablePendingPurchases", true);
+  440: z72.g("BillingClient", "Billing service connected.");
+  451: IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
+  452: jz1Var = iInterfaceQueryLocalInterface instanceof f12 ? (f12) iInterfaceQueryLocalInterface : new jz1(iBinder, "com.android.vending.billing.IInAppBillingService", 0);
+  510: z72.g("BillingClient", "trying subs apiVersion: " + i8);
+  535: z72.g("BillingClient", "highestLevelSupportedForSubs: " + i8);
+  545: z72.g("BillingClient", "In-app billing API does not support subscription on this device.");
+  551: z72.g("BillingClient", "trying inapp apiVersion: " + i10);
+  577: z72.g("BillingClient", "mHighestLevelSupportedForInApp: " + rh2Var.f.l);
+
+==== sources/defpackage/f4.java (9 hits, 7644 bytes)
+  58: i = R.string.billing_not_ready;
+  61: i = R.string.billing_sig_too_long;
+  67: i = R.string.billing_pending;
+  70: i = R.string.billing_verify_failed;
+  73: i = R.string.billing_not_active;
+  76: i = R.string.billing_token_used;
+  79: i = R.string.billing_retry_later;
+  82: i = R.string.billing_failed;
+  167: jSONObjectB = ep1.b("https://sensix-api.com/touch".concat("/app/version"));
+
+==== sources/defpackage/v00.java (9 hits, 11516 bytes)
+  46: this.a.writeLock().unlock();
+  50: reentrantReadWriteLock.writeLock().unlock();
+  80: this.a.readLock().unlock();
+  95: this.a.writeLock().unlock();
+  99: this.a.writeLock().unlock();
+  108: this.a.writeLock().unlock();
+  120: this.a.writeLock().unlock();
+  123: this.a.writeLock().unlock();
+  297: this.a.writeLock().unlock();
+
+==== sources/com/nebula/hnx/activity/fragment/c.java (9 hits, 11178 bytes)
+  84: this.d0 = (ShimmerFrameLayout) view.findViewById(R.id.shimmer_credit);
+  85: this.e0 = view.findViewById(R.id.content_credit);
+  86: this.Y = (TextView) view.findViewById(R.id.txt_credit_available);
+  87: this.Z = (TextView) view.findViewById(R.id.txt_credit_maximum);
+  88: this.a0 = (LinearLayout) view.findViewById(R.id.btn_add_credit);
+  89: this.b0 = (LinearLayout) view.findViewById(R.id.linear_credit_available);
+  90: this.c0 = (LinearLayout) view.findViewById(R.id.linear_credit_infinite);
+  141: Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
+  177: Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
+
+==== sources/com/pairip/licensecheck/TrialClient.java (7 hits, 505 bytes)
+  1: package com.pairip.licensecheck;
+  7: public final class TrialClient {
+  8: public static void stopTrial(Context context) {
+  9: LicenseClient.stopTrial(context);
+  12: public static int checkTrialStatus(Context context) {
+  14: return LicenseClient.checkTrialStatus().getStatusCode();
+  17: private TrialClient() {
+
+==== sources/defpackage/d3.java (6 hits, 23178 bytes)
+  25: import com.nebula.hnx.adb.activation.AdbStarter;
+  102: strL = aVar.l(R.string.nebula_starter);
+  104: strL = i7 != 3 ? aVar.l(R.string.nebula_free) : aVar.l(R.string.nebula_elite);
+  125: AdbStarter.lambda$post$5((AdbStarter.Callback) this.b, (AdbStarter.Result) this.c);
+  149: prVar.a("/credit/balance", null);
+  167: JSONObject jSONObjectA = prVar2.a("/credit/wait/start", objG);
+
+==== sources/defpackage/hg2.java (6 hits, 3100 bytes)
+  25: z72.g("ProxyBillingReceiver", "Received intent action: " + intent.getAction());
+  26: if (Objects.equals(intent.getAction(), "com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION")) {
+  30: ((th2) s82Var).e(null, intent.getLongExtra("billingClientTransactionId", 0L));
+  46: ((th2) s82Var2).e(ciVarA, intent.getLongExtra("billingClientTransactionId", 0L));
+  51: if (!Objects.equals(intent.getAction(), "com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION")) {
+  58: long longExtra = intent.getLongExtra("billingClientTransactionId", 0L);
+
+==== sources/com/nebula/hnx/d.java (6 hits, 22793 bytes)
+  82: public final String[] beginLicense(long j) {
+  290: public final long licenseEnt(String str) {
+  306: public final long[] licenseState() {
+  383: public final void resetLicense() {
+  408: public final int restoreLicense(String str, String str2) {
+  583: public final int submitLicense(String str, String str2) {
+
+==== sources/com/nebula/hnx/adb/server/binder/NebulaBinder.java (6 hits, 42975 bytes)
+  630: public String[] beginLicense(long j) {
+  862: public long licenseEnt(String str) {
+  871: public long[] licenseState() {
+  915: public void resetLicense() {
+  932: public int restoreLicense(String str, String str2) {
+  1158: public int submitLicense(String str, String str2) {
+
+==== sources/defpackage/v32.java (5 hits, 3240 bytes)
+  18: private zg2 billingResultDetails_;
+  27: private lw1 purchase_ = xf2.e;
+  38: v32Var.details_ = "ProxyBillingBroadcastReceiver";
+  69: v32Var.billingResultDetails_ = zg2Var;
+  81: return new kx1(DEFAULT_INSTANCE, "\u0004\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004\bဉ\u0005", new Object[]{"bitField0_", "details_", "re
+
+==== sources/defpackage/ai.java (5 hits, 7262 bytes)
+  21: public static final List j = List.of("nebula_starter", "nebula_plus", "nebula_elite");
+  47: cw1.h("Please provide a valid listener for purchases updates.");
+  51: cw1.h("Pending purchases for one-time products must be supported.");
+  131: if (jSONObject.optInt("purchaseState", 1) == 4) {
+  138: if (jSONObject2.optInt("purchaseState", 1) != 4) {
+
+==== sources/defpackage/z72.java (5 hits, 5831 bytes)
+  32: g("BillingHelper", "Received a null purchase data.");
+  62: bundle.putBoolean("enablePendingPurchases", true);
+  113: bundle.putString("playBillingLibraryVersion", od2Var.a);
+  116: bundle.putString("playBillingLibraryWrapperVersion", str);
+  118: bundle.putLong("billingClientSessionId", od2Var.c);
+
+==== sources/defpackage/x5.java (5 hits, 945 bytes)
+  4: import com.nebula.hnx.adb.activation.AdbStarter;
+  11: public final /* synthetic */ AdbStarter.Callback c;
+  13: public /* synthetic */ x5(Context context, AdbStarter.Callback callback, int i) {
+  23: AdbStarter.lambda$startAdbTcp$2(this.b, this.c);
+  26: AdbStarter.lambda$stopAdbTcp$3(this.b, this.c);
+
+==== sources/defpackage/f21.java (5 hits, 5316 bytes)
+  24: jSONObject.optString("purchaseOptionId").getClass();
+  67: if (!jSONObjectOptJSONObject4.isNull("purchaseOptionMaximumQuantity")) {
+  68: jSONObjectOptJSONObject4.optInt("purchaseOptionMaximumQuantity");
+  69: if (!jSONObjectOptJSONObject4.isNull("purchaseOptionRemainingQuantity")) {
+  70: jSONObjectOptJSONObject4.optInt("purchaseOptionRemainingQuantity");
+
+==== sources/defpackage/r32.java (5 hits, 4024 bytes)
+  18: private int billingBroadcastAction_;
+  19: private zg2 billingResultDetails_;
+  71: r32Var.billingBroadcastAction_ = hz1Var.a;
+  89: r32Var.billingResultDetails_ = zg2Var;
+  101: return new kx1(DEFAULT_INSTANCE, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"apiDetails_", "apiDetailsCase_"
+
+==== sources/defpackage/sa0.java (5 hits, 17844 bytes)
+  82: ab0Var.q = (LinearLayout) ab0Var.j.findViewById(R.id.btn_balance);
+  89: TextView textView4 = (TextView) ab0Var.j.findViewById(R.id.txt_cost_balance);
+  91: textView3.setText(raVar.getString(R.string.credit_cost_format, ab0Var.o(1)));
+  94: textView4.setText(raVar.getString(R.string.credit_cost_format, ab0Var.o(2)));
+  212: Toast.makeText(raVar2, raVar2.getString(R.string.credit_needed_format, ab0Var2.o(i4)), 0).show();
+
+==== sources/defpackage/va1.java (5 hits, 19919 bytes)
+  382: p7Var.b = "PLAY_BILLING_LIBRARY";
+  449: reentrantReadWriteLock.readLock().unlock();
+  452: reentrantReadWriteLock.readLock().unlock();
+  470: reentrantReadWriteLock.writeLock().unlock();
+  473: reentrantReadWriteLock.readLock().unlock();
+
+==== sources/ads_mobile_sdk/fp0.java (5 hits, 4914 bytes)
+  35: if (!((Boolean) iz0Var.a("gads:available_memory_tier:enabled", bool, isVar)).booleanValue()) {
+  38: return (qo0) a(b().availMem, (List) iz0Var.a("gads:device_tier:available_memory_thresholds_gb", ln.j0(1, 2, 4, 6, 8, 12, 16), is.a$12), ln.j0(1L, 2L, 4L, 6L, 8L, 12L, 16L), ln.j0(qo0.d, qo0.e, qo0.f, qo0.g, qo0.h, qo0.i,
+  71: atomicReference.set((po0) a(j, (List) iz0Var.a("gads:device_tier:advertised_memory_thresholds_gb", listJ0, isVar), ln.j0(1L, 2L, 4L, 6L, 8L, 12L, 16L), ln.j0(po0.d, po0.e, po0.f, po0.g, po0.h, po0.i, po0.j), po0.c, po0.k
+  72: int iIntValue = ((Number) iz0Var.a("gads:device_tier:advertised_memory_granularity", 7, is.a$11)).intValue();
+  85: return (ro0) a(i, (List) this.a.a("gads:device_tier:available_processor_thresholds", ln.j0(2, 4, 6, 8, 10), is.a$12), ln.j0(2L, 4L, 6L, 8L, 10L), ln.j0(ro0.d, ro0.e, ro0.f, ro0.g, ro0.h), ro0.c, ro0.i, 1L);
+
+==== sources/androidx/room/a.java (5 hits, 3986 bytes)
+  57: closeLock.unlock();
+  61: closeLock.unlock();
+  65: closeLock.unlock();
+  94: closeLock.unlock();
+  100: closeLock.unlock();
+
+==== sources/com/pairip/licensecheck/TrialStatus.java (5 hits, 350 bytes)
+  1: package com.pairip.licensecheck;
+  4: public enum TrialStatus {
+  6: UNDER_TRIAL(1),
+  7: NOT_UNDER_TRIAL(2);
+  11: TrialStatus(int statusCode) {
+
+==== sources/defpackage/ew.java (4 hits, 1329 bytes)
+  7: @tc1("ad_mem_tier")
+  10: @tc1("avai_mem_tier")
+  13: @tc1("avai_proc_tier")
+  43: return "DeviceTierSignals(advertisedMemoryTier=" + this.a + ", availableMemoryTier=" + this.b + ", availableProcessorsTier=" + this.c + ")";
+
+==== sources/defpackage/p22.java (4 hits, 19207 bytes)
+  127: bundle.putString("playBillingLibraryVersion", r1.c);
+  232: z72.g("BillingClient", "Got product details: " + i21Var4);
+  260: int i13 = z72.i(bundleK, "BillingClient");
+  261: String strE = z72.e(bundleK, "BillingClient");
+
+==== sources/com/pairip/licensecheck/LicenseCheckException.java (4 hits, 326 bytes)
+  1: package com.pairip.licensecheck;
+  4: public final class LicenseCheckException extends Exception {
+  5: public LicenseCheckException(String message) {
+  9: public LicenseCheckException(String message, Throwable cause) {
+
+==== sources/defpackage/z62.java (3 hits, 2302 bytes)
+  15: private int billingBroadcastAction_;
+  32: z62Var.billingBroadcastAction_ = hz1Var.a;
+  56: return new kx1(DEFAULT_INSTANCE, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"apiDetails_", "apiDetailsCase_", "bitField0_
+
+==== sources/defpackage/sc2.java (3 hits, 1613 bytes)
+  9: private zg2 billingResultDetails_;
+  26: sc2Var.billingResultDetails_ = zg2Var;
+  38: return new kx1(DEFAULT_INSTANCE, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"bitField0_", "billingResultDetails_", "connectionEstablishmentDurationMs_"});
+
+==== sources/defpackage/wh.java (3 hits, 6183 bytes)
+  61: iN = on2.N(new JSONObject().put("token", str3).put("packageName", packageName).put("userId", str).put("productId", str2).put("purchaseToken", strB).put("orderId", strOptString));
+  82: iN = on2.N(new JSONObject().put("token", str3).put("packageName", packageName).put("userId", str).put("productId", str2).put("purchaseToken", strB).put("orderId", strOptString));
+  109: cw1.h("Purchase token must be set");
+
+==== sources/defpackage/ai0.java (3 hits, 5839 bytes)
+  104: closeLock.unlock();
+  143: closeLock.unlock();
+  145: closeLock.unlock();
+
+==== sources/defpackage/y02.java (3 hits, 7406 bytes)
+  20: super("com.android.vending.billing.IInAppBillingInitializeCallback", 1);
+  76: if (!bundle.containsKey("BILLING_API_VERSION_KEY")) {
+  87: int i11 = bundle.getInt("BILLING_API_VERSION_KEY");
+
+==== sources/defpackage/zg2.java (3 hits, 2672 bytes)
+  17: private int onPurchasesUpdatedSubResponseCode_;
+  49: zg2Var.onPurchasesUpdatedSubResponseCode_ = i;
+  72: return new kx1(DEFAULT_INSTANCE, "\u0004\u0006\u0000\u0001\u0001\b\u0006\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004\bင\u0005", new Object[]{"bitField0_", "responseCode_", "debugMes
+
+==== sources/defpackage/q42.java (3 hits, 1833 bytes)
+  21: z72.g("BillingClientTesting", "Billing Override Service connected.");
+  27: IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
+  28: rb2Var = iInterfaceQueryLocalInterface instanceof sd2 ? (sd2) iInterfaceQueryLocalInterface : new rb2(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", 0);
+
+==== sources/defpackage/a4.java (3 hits, 862 bytes)
+  5: import com.nebula.hnx.adb.activation.AdbStarter;
+  9: public final /* synthetic */ class a4 implements AdbStarter.Callback {
+  16: @Override // com.nebula.hnx.adb.activation.AdbStarter.Callback
+
+==== sources/ads_mobile_sdk/fu.java (3 hits, 26241 bytes)
+  62: c0("ad_mem_tier"),
+  177: n2("avai_mem_tier"),
+  178: o2("avai_proc_tier"),
+
+==== sources/com/pairip/licensecheck/LicenseContentProvider.java (3 hits, 1478 bytes)
+  1: package com.pairip.licensecheck;
+  9: public class LicenseContentProvider extends ContentProvider {
+  12: LicenseClient.checkLicense(getContext());
+
+==== sources/com/pairip/licensecheck/LicenseClient$$ExternalSyntheticLambda19.java (3 hits, 399 bytes)
+  1: package com.pairip.licensecheck;
+  5: public final /* synthetic */ class LicenseClient$$ExternalSyntheticLambda19 implements Runnable {
+  6: public final /* synthetic */ LicenseClient f$0;
+
+==== sources/com/nebula/hnx/adb/activation/b.java (3 hits, 1133 bytes)
+  7: public final /* synthetic */ AdbStarter.WirelessSession b;
+  9: public /* synthetic */ b(AdbStarter.WirelessSession wirelessSession, int i) {
+  17: AdbStarter.WirelessSession wirelessSession = this.b;
+
+==== sources/defpackage/xe2.java (2 hits, 1563 bytes)
+  12: private lw1 purchaseExtractionResults_ = xf2.e;
+  34: return new kx1(DEFAULT_INSTANCE, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"bitField0_", "purchaseExtractionResults_", vd2.class, "additionalDetail
+
+==== sources/defpackage/h21.java (2 hits, 2437 bytes)
+  35: jSONObjectOptJSONObject3.optString("billingPeriod");
+  40: jSONObjectOptJSONObject3.optInt("billingCycleCount");
+
+==== sources/defpackage/l0.java (2 hits, 1232 bytes)
+  3: import com.nebula.hnx.adb.activation.AdbStarter;
+  24: return AdbStarter.lambda$startAdbClient$4((StringBuilder) obj2, (byte[]) obj);
+
+==== sources/defpackage/qi2.java (2 hits, 1276 bytes)
+  11: private int purchaseState_;
+  25: return new kx1(DEFAULT_INSTANCE, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"bitField0_", "productId_", "purchaseState_", "packageName_"});
+
+==== sources/defpackage/g31.java (2 hits, 3738 bytes)
+  80: return jSONObject.optString("token", jSONObject.optString("purchaseToken"));
+  99: return "Purchase. Json: " + this.a;
+
+==== sources/defpackage/se2.java (2 hits, 1499 bytes)
+  18: z72.g("BillingClient", "Reconnection finished with result: " + ciVar.a);
+  37: z72.g("BillingClient", "Reconnection attempt failed.");
+
+==== sources/defpackage/l5.java (2 hits, 2361 bytes)
+  54: public void loadRewardedAd(zt0 zt0Var, nt0 nt0Var) {
+  60: public void loadRewardedInterstitialAd(zt0 zt0Var, nt0 nt0Var) {
+
+==== sources/defpackage/jj2.java (2 hits, 5539 bytes)
+  89: reentrantLock2.unlock();
+  103: reentrantLock2.unlock();
+
+==== sources/defpackage/cx.java (2 hits, 6411 bytes)
+  177: siVar.setContentView(R.layout.dialog_recharge_credit);
+  205: k(R.string.maximum_credit);
+
+==== sources/defpackage/q00.java (2 hits, 1227 bytes)
+  34: v00Var2.a.writeLock().unlock();
+  37: v00Var2.a.writeLock().unlock();
+
+==== sources/defpackage/sa2.java (2 hits, 2182 bytes)
+  42: StringBuilder sb = new StringBuilder("BillingLoggerParams{billingApiVersion=");
+  44: sb.append(", billingClientTransactionId=");
+
+==== sources/defpackage/r52.java (2 hits, 2821 bytes)
+  16: private int billingApiVersion_;
+  68: return new kx1(DEFAULT_INSTANCE, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004\u0006င\u0005\u0007᠌\u0006", new Object[]{"bitField0_", "bill
+
+==== sources/defpackage/v5.java (2 hits, 4889 bytes)
+  15: import com.nebula.hnx.adb.activation.AdbStarter;
+  43: return AdbStarter.lambda$startAdbTcp$1((Context) obj);
+
+==== sources/defpackage/g21.java (2 hits, 597 bytes)
+  11: jSONObject.optString("billingPeriod");
+  16: jSONObject.optInt("billingCycleCount");
+
+==== sources/defpackage/bc.java (2 hits, 33358 bytes)
+  280: reentrantReadWriteLock.writeLock().unlock();
+  282: reentrantReadWriteLock.writeLock().unlock();
+
+==== sources/defpackage/zw.java (2 hits, 3111 bytes)
+  69: textView.setText(activity.getString(R.string.credit_cost_format, pr.b(d)));
+  70: textView2.setText(activity.getString(R.string.credit_cost_format, pr.b(d2)));
+
+==== sources/defpackage/i21.java (2 hits, 3568 bytes)
+  54: JSONObject jSONObjectOptJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+  55: JSONArray jSONArrayOptJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+
+==== sources/defpackage/w5.java (2 hits, 6961 bytes)
+  6: import com.nebula.hnx.adb.activation.AdbStarter;
+  23: AdbStarter.lambda$startAdbWireless$0();
+
+==== sources/ads_mobile_sdk/ac3.java (2 hits, 2884 bytes)
+  64: l5Var.loadRewardedInterstitialAd(new zt0(), new jz1(ky3Var, 4));
+  81: l5Var.loadRewardedAd(new zt0(), new jz1(ky3Var, 4));
+
+==== sources/ads_mobile_sdk/ou.java (2 hits, 2216 bytes)
+  25: private float executionCredit_;
+  50: return new c63(DEFAULT_INSTANCE, "\u0001\u000b\u0000\u0001\u0001\u000b\u000b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ဂ\u0002\u0004င\u0005\u0005င\u0006\u0006င\u0007\u0007ဂ\u0003\bခ\u0004\tဇ\b\nဉ\n\u000bဇ\t", new 
+
+==== sources/androidx/savedstate/Recreator.java (2 hits, 3730 bytes)
+  38: Bundle bundleC = qa1Var.a().c("androidx.savedstate.Restarter");
+  44: cw1.t("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+
+==== sources/com/pairip/application/Application.java (2 hits, 447 bytes)
+  5: import com.pairip.licensecheck.LicenseClient;
+  11: LicenseClient.checkLicense(context);
+
+==== sources/com/google/android/gms/ads/mediation/rtb/RtbAdapter.java (2 hits, 1971 bytes)
+  58: loadRewardedAd(zt0Var, nt0Var);
+  64: loadRewardedInterstitialAd(zt0Var, nt0Var);
+
+==== sources/defpackage/y21.java (1 hits, 2544 bytes)
+  26: cw1.h("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+
+==== sources/defpackage/dp.java (1 hits, 4659 bytes)
+  60: return "LICENSE_CHECK_FAILED";
+
+==== sources/defpackage/hr.java (1 hits, 4578 bytes)
+  35: JSONObject jSONObjectA = prVar.a("/credit/wait/claim", new JSONObject().put("nonce", str).put("noAd", z));
+
+==== sources/defpackage/xh.java (1 hits, 1742 bytes)
+  43: Toast.makeText(aVar.J(), R.string.billing_vip_active, 0).show();
+
+==== sources/defpackage/vh.java (1 hits, 1148 bytes)
+  33: if (g31Var.c.optInt("purchaseState", 1) != 4) {
+
+==== sources/defpackage/jw.java (1 hits, 8375 bytes)
+  133: View viewFindViewById3 = siVar.findViewById(R.id.rechargeRoot);
+
+==== sources/defpackage/eu.java (1 hits, 23329 bytes)
+  349: sbP.append(new File(context.getApplicationInfo().nativeLibraryDir, "libstarter.so").getAbsolutePath());
+
+==== sources/defpackage/pa.java (1 hits, 1154 bytes)
+  17: xaVar.e("androidx.savedstate.Restarter", this);
+
+==== sources/defpackage/s82.java (1 hits, 2618 bytes)
+  7: m62.a(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", hz1.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", hz1.d, "com.android.vending.billing.ALTERNATIVE_BILLING", hz1.e});
+
+==== sources/defpackage/qh.java (1 hits, 789 bytes)
+  20: return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+
+==== sources/defpackage/ik.java (1 hits, 4082 bytes)
+  26: cw1.t("Restarter must be created only during owner's initialization stage");
+
+==== sources/defpackage/ab0.java (1 hits, 8218 bytes)
+  188: textView.setText(this.c.getString(z ? R.string.competitive : R.string.balance));
+
+==== sources/defpackage/r42.java (1 hits, 937 bytes)
+  12: super("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback", 1);
+
+==== sources/defpackage/fp2.java (1 hits, 28774 bytes)
+  106: cw1.h("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+
+==== sources/defpackage/dw.java (1 hits, 2467 bytes)
+  16: @tc1("device_tier")
+
+==== sources/defpackage/d02.java (1 hits, 18229 bytes)
+  62: ci ciVarC = ti2.c(iIntValue, "Billing override value was set by a license tester.");
+
+==== sources/defpackage/ne.java (1 hits, 1031 bytes)
+  13: public static final t30 h = t30.a("qosTier");
+
+==== sources/defpackage/ui0.java (1 hits, 1302 bytes)
+  29: threadNewThread.setName("PlayBillingLibrary-" + atomicInteger.getAndIncrement());
+
+==== sources/defpackage/od2.java (1 hits, 1093 bytes)
+  34: return "BillingRequestContext{libraryVersion='" + this.a + "', libraryWrapperVersion='" + this.b + "', billingClientSessionId=" + this.c + ", accountName=null}";
+
+==== sources/defpackage/b5.java (1 hits, 33734 bytes)
+  493: return "BALANCED_POWER_ACCURACY";
+
+==== sources/defpackage/jf.java (1 hits, 2399 bytes)
+  72: return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + h31.a + "}";
+
+==== sources/defpackage/on2.java (1 hits, 59541 bytes)
+  337: HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL("https://sensix-api.com/touch/billing/verify").openConnection();
+
+==== sources/defpackage/v42.java (1 hits, 7169 bytes)
+  208: cw1.h("mergeFrom(MessageLite) can only merge messages of the same type.");
+
+==== sources/defpackage/gr.java (1 hits, 1872 bytes)
+  30: Toast.makeText(raVar, raVar.getString(R.string.credit_needed_format, ab0Var.o(ya0Var.b)), 0).show();
+
+==== sources/defpackage/d4.java (1 hits, 8784 bytes)
+  114: Toast.makeText(activity2, R.string.maximum_credit, 0).show();
+
+==== sources/defpackage/ch1.java (1 hits, 878 bytes)
+  25: reentrantLock.unlock();
+
+==== sources/ads_mobile_sdk/qm0.java (1 hits, 266541 bytes)
+  51: public static final Uri q = Uri.parse("https://support.google.com/dfp_premium/answer/7160685#push");
+
+==== sources/ads_mobile_sdk/z11.java (1 hits, 16787 bytes)
+  298: cw1.h("mergeFrom(MessageLite) can only merge messages of the same type.");
+
+==== sources/ads_mobile_sdk/sa.java (1 hits, 25059 bytes)
+  348: if (((Boolean) iz0Var.a("gads:available_processors_tier:enabled", Boolean.FALSE, is.a)).booleanValue()) {
+
+==== sources/ads_mobile_sdk/hp0.java (1 hits, 1342 bytes)
+  44: return "DeviceTierSignal(advertisedMemoryTier=" + this.a + ", availableMemoryTier=" + this.b + ", availableProcessorsTier=" + this.c + ")";
+
+==== sources/ads_mobile_sdk/si3.java (1 hits, 1091 bytes)
+  33: d.a$1.a((WebView) eaVar.b.get(), "setDeviceLockState", z3 ? "locked" : "unlocked");
+
+==== sources/androidx/room/RoomDatabase.java (1 hits, 7224 bytes)
+  83: writeLock.unlock();
+
+==== sources/com/pairip/licensecheck/RepeatedCheckMetadata.java (1 hits, 861 bytes)
+  1: package com.pairip.licensecheck;
+
+==== sources/com/nebula/hnx/adb/activation/AdbPairingService.java (1 hits, 24555 bytes)
+  107: AdbKey adbKey = new AdbKey(new PreferenceAdbKeyStore(preferences), AdbStarter.KEY_NAME);
+
+==== sources/com/nebula/hnx/activity/service/MainForegroundService.java (1 hits, 59431 bytes)
+  990: o50Var2.l = new TextView[]{(TextView) o50Var2.d.findViewById(R.id.tab_refresh_low), (TextView) o50Var2.d.findViewById(R.id.tab_refresh_balanced), (TextView) o50Var2.d.findViewById(R.id.tab_refresh_high)};

@@ -1,0 +1,98 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class e62 {
+    public static final ci a;
+    public static final ci b;
+    public static final ci c;
+    public static final ci d;
+    public static final ci e;
+    public static final ci f;
+    public static final ci g;
+    public static final ci h;
+    public static final ci i;
+    public static final ci j;
+    public static final ci k;
+    public static final ci l;
+    public static final ci m;
+    public static final ci n;
+    public static final ci o;
+    public static final ci p;
+    public static final ci q;
+    public static final ci r;
+    public static final ci s;
+
+    static {
+        bi biVarA = ci.a();
+        biVarA.a = 3;
+        biVarA.c = "Google Play In-app Billing API version is less than 3";
+        biVarA.a();
+        bi biVarA2 = ci.a();
+        biVarA2.a = 3;
+        biVarA2.c = "Google Play In-app Billing API version is less than 9";
+        a = biVarA2.a();
+        b = ti2.c(3, "Billing service unavailable on device.");
+        c = ti2.c(2, "Billing service unavailable on device.");
+        d = ti2.c(5, "Client is already in the process of connecting to billing service.");
+        e = ti2.c(5, "Product type can't be empty.");
+        f = ti2.c(-2, "Client does not support extra params.");
+        g = ti2.c(5, "Invalid purchase token.");
+        h = ti2.c(6, "An internal error occurred.");
+        bi biVarA3 = ci.a();
+        biVarA3.a = 0;
+        i = biVarA3.a();
+        j = ti2.c(-1, "Service connection is disconnected.");
+        k = ti2.c(2, "Timeout communicating with service.");
+        l = ti2.c(-2, "Client does not support subscriptions.");
+        ti2.c(-2, "Client does not support subscriptions update.");
+        bi biVarA4 = ci.a();
+        biVarA4.a = -2;
+        biVarA4.c = "Client does not support get purchase history.";
+        biVarA4.a();
+        bi biVarA5 = ci.a();
+        biVarA5.a = -2;
+        biVarA5.c = "Client does not support price change confirmation.";
+        biVarA5.a();
+        ti2.c(-2, "Play Store version installed does not support cross selling products.");
+        m = ti2.c(-2, "Client does not support multi-item purchases.");
+        n = ti2.c(-2, "Client does not support offer_id_token.");
+        o = ti2.c(-2, "Play Store version installed does not support gift code purchase.");
+        p = ti2.c(-2, "Client does not support ProductDetails.");
+        ti2.c(-2, "Client does not support launching subscription management action flow.");
+        ti2.c(-2, "Client does not support in-app messages.");
+        bi biVarA6 = ci.a();
+        biVarA6.a = -2;
+        biVarA6.c = "Client does not support user choice billing.";
+        biVarA6.a();
+        bi biVarA7 = ci.a();
+        biVarA7.a = -2;
+        biVarA7.c = "Play Store version installed does not support external offer.";
+        biVarA7.a();
+        ti2.c(-2, "Play Store version installed does not support multi-item purchases with season pass in one cart.");
+        ti2.c(-2, "Play Store version installed does not support querying AutoPay plan purchase.");
+        ti2.c(-2, "Subscription purchase with multiple quantities is not supported.");
+        ti2.c(-2, "Play Store version installed does not support including suspended subscriptions.");
+        ti2.c(5, "Unknown feature");
+        ti2.c(-2, "Play Store version installed does not support get billing config.");
+        ti2.c(-2, "Query product details with serialized docid is not supported.");
+        bi biVarA8 = ci.a();
+        biVarA8.a = -2;
+        biVarA8.c = "Play Store version installed does not support launching external offer flow.";
+        biVarA8.a();
+        bi biVarA9 = ci.a();
+        biVarA9.a = 4;
+        biVarA9.c = "Item is unavailable for purchase.";
+        q = biVarA9.a();
+        ti2.c(-2, "Query product details with developer specified account is not supported.");
+        ti2.c(-2, "Play Store version installed does not support alternative billing only.");
+        r = ti2.c(5, "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.");
+        s = ti2.c(6, "An error occurred while retrieving billing override.");
+        ti2.c(-2, "Play Store version installed does not support the provided billing program.");
+        ti2.c(-2, "Play Store version installed does not support launching external links.");
+        ti2.c(5, "A DeveloperProvidedBillingListener must be provided when initializing the BillingClient in order to use multiple payment options for this billing program.");
+        ti2.c(5, "A listener must be provided calling this method.");
+        ti2.c(-2, "Play Store version installed does not support show billing program information dialog.");
+        ti2.c(-2, "Play Store version installed does not support get billing choice info.");
+    }
+}
