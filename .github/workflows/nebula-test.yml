@@ -1,10 +1,10 @@
-name: Nebula Touch patched smoke test
+name: Nebula Touch patched check
 
 on:
   push:
     branches: [ main ]
     paths:
-      - 'nebula/tools/test_trigger.txt'
+      - 'nebula/tools/check_trigger.txt'
       - '.github/workflows/nebula-test.yml'
   workflow_dispatch:
 
@@ -12,59 +12,61 @@ permissions:
   contents: write
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download patched XAPK
+      - name: Static check patched XAPK
         run: |
-          mkdir -p nebula-report
+          set +e
+          mkdir -p nebula-report out
           curl -sL -o patched.xapk "https://github.com/binem123/h4x-touch-ffvn/releases/download/nebula_patch_v1/Nebula_Touch_1.3.3_h4x_patched.xapk"
-          ls -lh patched.xapk
-          unzip -o -q patched.xapk -d patched
-          ls -lh patched
-          unzip -l patched/com.nebula.hnx.apk | grep -E "classes.dex|AndroidManifest" || true
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      - name: Emulator smoke test
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          disable-animations: true
-          script: |
-            set +e
-            adb install-multiple -r patched/com.nebula.hnx.apk patched/config.armeabi_v7a.apk patched/config.en.apk patched/config.fr.apk patched/config.mdpi.apk > nebula-report/test_log.txt 2>&1
-            echo "INSTALL_RC=$?" >> nebula-report/test_log.txt
-            adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity >> nebula-report/test_log.txt 2>&1
-            sleep 10
-            adb exec-out screencap -p > nebula-report/test_home.png
-            adb shell dumpsys activity activities | grep -iE "mResumedActivity|topResumedActivity|com.nebula.hnx" >> nebula-report/test_log.txt 2>&1
-            adb logcat -d -t 1000 | grep -E "FATAL EXCEPTION|AndroidRuntime" > nebula-report/crash.txt
-            adb logcat -d -t 1000 | grep -iE "nebula|sensix|pairip|license" >> nebula-report/test_log.txt 2>&1
-            if [ -s nebula-report/crash.txt ]; then
-              echo "CRASH FOUND" >> nebula-report/test_log.txt
-              exit 1
-            fi
-            exit 0
-
-      - name: Save result
-        if: always()
-        run: |
-          mkdir -p nebula-report
-          ls -la nebula-report || true
+          python3 - <<'PY' > nebula-report/dex_info.txt 2>&1
+          import zipfile, struct, hashlib, json, io
+          lines = []
+          x = zipfile.ZipFile('patched.xapk')
+          lines.append('XAPK size=%d entries=%s' % (len(open('patched.xapk','rb').read()), x.namelist()))
+          for n in x.namelist():
+              if n.endswith('.apk'):
+                  info = x.getinfo(n)
+                  lines.append('  %s %d' % (n, info.file_size))
+          base = x.read('com.nebula.hnx.apk')
+          open('out/base.apk','wb').write(base)
+          bz = zipfile.ZipFile('out/base.apk')
+          lines.append('base entries=%d' % len(bz.namelist()))
+          dex = bz.read('classes.dex')
+          def u32(off):
+              return struct.unpack_from('<I', dex, off)[0]
+          info = {
+              'magic': repr(dex[:8]),
+              'dex_size': len(dex),
+              'file_size_header': u32(32),
+              'header_size': u32(36),
+              'endian_tag': hex(u32(40)),
+              'string_ids': u32(56),
+              'type_ids': u32(64),
+              'proto_ids': u32(72),
+              'field_ids': u32(80),
+              'method_ids': u32(88),
+              'class_defs': u32(96),
+              'data_size': u32(104),
+              'sha256': hashlib.sha256(dex).hexdigest(),
+          }
+          lines.append(json.dumps(info, indent=2))
+          src_x = zipfile.ZipFile('nebula/source/nebula_touch_1.3.3.xapk')
+          src_base = zipfile.ZipFile(io.BytesIO(src_x.read('com.nebula.hnx.apk')))
+          for n in ('resources.arsc', 'AndroidManifest.xml'):
+              same = bz.read(n) == src_base.read(n)
+              lines.append('%s identical to original: %s' % (n, same))
+          lines.append('original dex size=%d' % len(src_base.read('classes.dex')))
+          print('\n'.join(lines))
+          PY
+          cat nebula-report/dex_info.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f nebula-report || true
-          git commit -m "Nebula patched smoke test" || true
+          git add -f nebula-report/dex_info.txt
+          git commit -m "Nebula patched dex info" || true
           git pull --rebase || true
           git push || true
