@@ -116,8 +116,8 @@ def main():
         return 1
 
     adb("logcat", "-c")
-    # bubble ở lp x=42,y=368 (toạ độ màn hình + thanh trạng thái ~63px)
-    adb("shell", "input", "swipe", 120, 475, 120, 475, 900)
+    # nút AUTO ở lp x=42.., y=368..455; giữ trong nút (dịch 4px < ngưỡng kéo)
+    adb("shell", "input", "swipe", 120, 410, 124, 410, 900)
     time.sleep(1.2)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- H4XAutoClick logs after hold ----")
