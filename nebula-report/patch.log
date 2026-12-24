@@ -1,5 +1,6 @@
 base apk: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/xapk/com.nebula.hnx.apk 9821252
 $ apktool d -f -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/xapk/com.nebula.hnx.apk
+Picked up _JAVA_OPTIONS: -Xmx4g
 I: Using Apktool 2.7.0-dirty on com.nebula.hnx.apk
 I: Loading resource table...
 I: Sparse type flags detected: animator
@@ -82,93 +83,52 @@ PATCH: License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)
 PATCH: Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit
 PATCH: Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
 $ apktool b /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/built.apk
+Picked up _JAVA_OPTIONS: -Xmx4g
 I: Using Apktool 2.7.0-dirty
 I: Checking whether sources has changed...
 I: Smaling smali folder into classes.dex...
-Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
-	at java.base/java.util.ArrayList.grow(ArrayList.java:239)
-	at java.base/java.util.ArrayList.grow(ArrayList.java:244)
-	at java.base/java.util.ArrayList.add(ArrayList.java:454)
-	at java.base/java.util.ArrayList.add(ArrayList.java:467)
-	at org.antlr.runtime.tree.BaseTree.addChild(BaseTree.java:127)
-	at org.antlr.runtime.tree.BaseTreeAdaptor.addChild(BaseTreeAdaptor.java:112)
-	at org.jf.smali.smaliParser.debug_directive(smaliParser.java:9169)
-	at org.jf.smali.smaliParser.ordered_method_item(smaliParser.java:2209)
-	at org.jf.smali.smaliParser.statements_and_directives(smaliParser.java:1915)
-	at org.jf.smali.smaliParser.method(smaliParser.java:1711)
-	at org.jf.smali.smaliParser.smali_file(smaliParser.java:624)
-	at brut.androlib.mod.SmaliMod.assembleSmaliFile(SmaliMod.java:63)
-	at brut.androlib.src.SmaliBuilder.buildFile(SmaliBuilder.java:71)
-	at brut.androlib.src.SmaliBuilder.build(SmaliBuilder.java:56)
-	at brut.androlib.src.SmaliBuilder.build(SmaliBuilder.java:37)
-	at brut.androlib.Androlib.buildSourcesSmali(Androlib.java:437)
-	at brut.androlib.Androlib.buildSources(Androlib.java:368)
-	at brut.androlib.Androlib.build(Androlib.java:320)
-	at brut.androlib.Androlib.build(Androlib.java:287)
-	at brut.apktool.Main.cmdBuild(Main.java:263)
-	at brut.apktool.Main.main(Main.java:82)
+I: Checking whether resources has changed...
+I: Building resources...
+W: aapt: brut.common.BrutException: brut.common.BrutException: Could not extract resource: /prebuilt/linux/aapt_64 (defaulting to $PATH binary)
+W: res/drawable/$avd_hide_password__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$avd_hide_password__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$avd_hide_password__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$avd_show_password__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$avd_show_password__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$avd_show_password__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_content_bottom_accent__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_content_top__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_fps_top__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_fps_top__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_fps_top__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_fps_top__3.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$bg_floating_fps_top__4.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_checked_unchecked__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_checked_unchecked__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_checked_unchecked__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_checked_indeterminate__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_checked_unchecked__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_checked_unchecked__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_checked_unchecked__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_indeterminate_checked__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_indeterminate_unchecked__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_indeterminate_unchecked__1.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_indeterminate_unchecked__2.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/drawable/$mtrl_checkbox_button_icon_unchecked_checked__0.xml: Invalid file name: must contain only [a-z0-9_.]
+W: res/d
+... [truncated] ...
+moji2_emoji2-views-helper.version, -0, META-INF/androidx.emoji2_emoji2.version, -0, META-INF/androidx.fragment_fragment-ktx.version, -0, META-INF/androidx.fragment_fragment.version, -0, META-INF/androidx.graphics_graphics-shapes.version, -0, META-INF/androidx.interpolator_interpolator.version, -0, META-INF/androidx.javascriptengine_javascriptengine.version, -0, META-INF/androidx.loader_loader.version, -0, META-INF/androidx.navigationevent_navigationevent.version, -0, META-INF/androidx.profileinstaller_profileinstaller.version, -0, META-INF/androidx.recyclerview_recyclerview.version, -0, META-INF/androidx.room_room-runtime.version, -0, META-INF/androidx.savedstate_savedstate-ktx.version, -0, META-INF/androidx.savedstate_savedstate.version, -0, META-INF/androidx.sqlite_sqlite-framework.version, -0, META-INF/androidx.sqlite_sqlite.version, -0, META-INF/androidx.startup_startup-runtime.version, -0, META-INF/androidx.tracing_tracing.version, -0, META-INF/androidx.transition_transition.version, -0, META-INF/androidx.vectordrawable_vectordrawable-animated.version, -0, META-INF/androidx.vectordrawable_vectordrawable.version, -0, META-INF/androidx.versionedparcelable_versionedparcelable.version, -0, META-INF/androidx.viewpager2_viewpager2.version, -0, META-INF/androidx.viewpager_viewpager.version, -0, META-INF/androidx.webkit_webkit.version, -0, META-INF/androidx.work_work-runtime.version, -0, META-INF/com.google.android.material_material.version, -0, META-INF/kotlinx_coroutines_android.version, -0, META-INF/kotlinx_coroutines_core.version, -0, META-INF/kotlinx_coroutines_guava.version, -0, META-INF/services/s9, -0, META-INF/services/uq, -0, assets/dexopt/baseline.prof, -0, assets/dexopt/baseline.profm, -0, png, -0, webp, -0, ogg, -0, mp4, -0, arsc, -I, /home/runner/.local/share/apktool/framework/1.apk, -S, /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec/res, -M, /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec/AndroidManifest.xml]
 
 apktool build failed (rc=1); trying smali assembler fallback
 $ /usr/bin/smali assemble /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec/smali -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/classes.dex
+Picked up _JAVA_OPTIONS: -Xmx4g
 nebula-work-patch/dec/smali/com/nebula/hnx/adb/touch/InjectBridge.smali[3413,4] Cannot read field "format" because "opcode" is null
 
 Traceback (most recent call last):
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 419, in <module>
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 423, in <module>
     code = main()
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 330, in main
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 334, in main
     raise RuntimeError("could not build patched classes.dex (apktool build failed)")
 RuntimeError: could not build patched classes.dex (apktool build failed)
 
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 421, in <module>
-    import traceback
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
-    @dataclass(frozen=True, kw_only=True)
-  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
-    return _process_class(cls, init, repr, eq, order, unsafe_hash,
-  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
-    text_sig = str(inspect.signature(
-AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
-Error in sys.excepthook:
-Traceback (most recent call last):
-  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
-    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
-  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 70, in apport_excepthook
-    import traceback
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
-    @dataclass(frozen=True, kw_only=True)
-  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
-    return _process_class(cls, init, repr, eq, order, unsafe_hash,
-  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
-    text_sig = str(inspect.signature(
-AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
-
-Original exception was:
-Traceback (most recent call last):
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 419, in <module>
-    code = main()
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 330, in main
-    raise RuntimeError("could not build patched classes.dex (apktool build failed)")
-RuntimeError: could not build patched classes.dex (apktool build failed)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 421, in <module>
-    import traceback
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
-    @dataclass(frozen=True, kw_only=True)
-  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
-    return _process_class(cls, init, repr, eq, order, unsafe_hash,
-  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
-    text_sig = str(inspect.signature(
-AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
 patch_exit=1
