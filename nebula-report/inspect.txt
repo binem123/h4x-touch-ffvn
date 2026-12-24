@@ -1,0 +1,541 @@
+======================================================================
+ZIP SUMMARY: xapk size= 10016341
+entries: 7 total uncompressed: 10015471
+-- top 40 largest entries --
+   9821252  com.nebula.hnx.apk
+    115140  config.armeabi_v7a.apk
+     32293  config.mdpi.apk
+     24786  config.en.apk
+     20690  config.fr.apk
+      1310  manifest.json
+         0  icon.png
+-- extensions --
+     5  .apk
+     1  .png
+     1  .json
+-- lib files --
+-- assets (top level) --
+-- dex --
+======================================================================
+extracted xapk:
+   9821252  com.nebula.hnx.apk
+    115140  config.armeabi_v7a.apk
+     24786  config.en.apk
+     20690  config.fr.apk
+     32293  config.mdpi.apk
+         0  icon.png
+      1310  manifest.json
+-- manifest.json --
+{"xapk_version":2,"package_name":"com.nebula.hnx","name":"Nebula Touch","version_code":"133","version_name":"1.3.3","min_sdk_version":"32","target_sdk_version":"36","permissions":["android.permission.POST_NOTIFICATIONS","android.permission.VIBRATE","moe.shizuku.manager.permission.API_V23","android.permission.WRITE_SETTINGS","com.nebula.hnx.permission.MANAGER","android.permission.INTERNET","android.permission.ACCESS_NETWORK_STATE","android.permission.ACCESS_WIFI_STATE","android.permission.FOREGROUND_SERVICE","android.permission.FOREGROUND_SERVICE_SPECIAL_USE","android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS","android.permission.QUERY_ALL_PACKAGES","android.permission.SYSTEM_ALERT_WINDOW","com.google.android.gms.permission.AD_ID","android.permission.READ_BASIC_PHONE_STATE","com.android.vending.BILLING","android.permission.WAKE_LOCK","com.nebula.hnx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION","com.android.vending.CHECK_LICENSE"],"split_configs":["config.armeabi_v7a","config.en","config.fr","config.mdpi"],"total_size":10014161,"icon":"icon.png","split_apks":[{"file":"com.nebula.hnx.apk","id":"base"},{"file":"config.armeabi_v7a.apk","id":"config.armeabi_v7a"},{"file":"config.en.apk","id":"config.en"},{"file":"config.fr.apk","id":"config.fr"},{"file":"config.mdpi.apk","id":"config.mdpi"}]}
+======================================================================
+ZIP SUMMARY: config.armeabi_v7a.apk size= 115140
+entries: 6 total uncompressed: 165132
+-- top 40 largest entries --
+     62120  lib/armeabi-v7a/libadb.so
+     58404  lib/armeabi-v7a/libinput_native.so
+     31500  lib/armeabi-v7a/libint_core.so
+     11904  lib/armeabi-v7a/libstarter.so
+      1172  AndroidManifest.xml
+        32  stamp-cert-sha256
+-- extensions --
+     4  .so
+     1  .xml
+     1  (none)
+-- lib files --
+     62120  lib/armeabi-v7a/libadb.so
+     58404  lib/armeabi-v7a/libinput_native.so
+     31500  lib/armeabi-v7a/libint_core.so
+     11904  lib/armeabi-v7a/libstarter.so
+-- assets (top level) --
+-- dex --
+======================================================================
+ZIP SUMMARY: config.en.apk size= 24786
+entries: 3 total uncompressed: 16752
+-- top 40 largest entries --
+     15584  resources.arsc
+      1136  AndroidManifest.xml
+        32  stamp-cert-sha256
+-- extensions --
+     1  .xml
+     1  .arsc
+     1  (none)
+-- lib files --
+-- assets (top level) --
+-- dex --
+======================================================================
+ZIP SUMMARY: config.fr.apk size= 20690
+entries: 3 total uncompressed: 10868
+-- top 40 largest entries --
+      9700  resources.arsc
+      1136  AndroidManifest.xml
+        32  stamp-cert-sha256
+-- extensions --
+     1  .xml
+     1  .arsc
+     1  (none)
+-- lib files --
+-- assets (top level) --
+-- dex --
+======================================================================
+ZIP SUMMARY: config.mdpi.apk size= 32293
+entries: 36 total uncompressed: 16930
+-- top 40 largest entries --
+      5724  resources.arsc
+      1164  AndroidManifest.xml
+       825  res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png
+       776  res/drawable-mdpi-v4/abc_popup_background_mtrl_mult.9.png
+       754  res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png
+       681  res/drawable-hdpi-v4/common_full_open_on_phone.png
+       541  res/drawable-mdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png
+       395  res/drawable-mdpi-v4/abc_switch_track_mtrl_alpha.9.png
+       356  res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_015.png
+       327  res/drawable-mdpi-v4/abc_spinner_mtrl_am_alpha.9.png
+       324  res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_000.png
+       321  res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_015.png
+       318  res/drawable-ldrtl-mdpi-v17/abc_spinner_mtrl_am_alpha.9.png
+       310  res/drawable-mdpi-v4/abc_text_select_handle_middle_mtrl.png
+       267  res/drawable-mdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png
+       222  res/drawable-mdpi-v4/abc_list_focused_holo.9.png
+       217  res/drawable-mdpi-v4/abc_list_selector_disabled_holo_light.9.png
+       216  res/drawable-mdpi-v4/abc_cab_background_top_mtrl_alpha.9.png
+       214  res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_000.png
+       211  res/drawable-mdpi-v4/abc_list_longpressed_holo.9.png
+       207  res/drawable-mdpi-v4/abc_list_pressed_holo_light.9.png
+       203  res/drawable-mdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png
+       203  res/drawable-mdpi-v4/abc_text_select_handle_left_mtrl.png
+       197  res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png
+       194  res/drawable-mdpi-v4/abc_scrubber_track_mtrl_alpha.9.png
+       186  res/drawable-mdpi-v4/abc_tab_indicator_mtrl_alpha.9.png
+       186  res/drawable-mdpi-v4/abc_text_select_handle_right_mtrl.png
+       181  res/drawable-mdpi-v4/abc_textfield_activated_mtrl_alpha.9.png
+       178  res/drawable-mdpi-v4/abc_textfield_default_mtrl_alpha.9.png
+       178  res/drawable-mdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png
+       178  res/drawable-mdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png
+       173  res/drawable-mdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png
+       167  res/drawable-mdpi-v4/abc_list_divider_mtrl_alpha.9.png
+       159  res/drawable-mdpi-v4/abc_scrubber_control_off_mtrl_alpha.png
+       145  res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png
+        32  stamp-cert-sha256
+-- extensions --
+    33  .png
+     1  .xml
+     1  .arsc
+     1  (none)
+-- lib files --
+-- assets (top level) --
+-- dex --
+======================================================================
+ZIP SUMMARY: com.nebula.hnx.apk size= 9821252
+entries: 702 total uncompressed: 11446968
+-- top 40 largest entries --
+   5803288  classes.dex
+   1327248  res/font/time_bold_upright.ttf
+    752652  org/bouncycastle/pqc/legacy/picnic/lowmcL5.bin.properties
+    698835  res/raw/nebula_transition_land.mp4
+    353988  resources.arsc
+    350101  org/bouncycastle/pqc/legacy/picnic/lowmcL3.bin.properties
+    342656  res/font/sf_pro_semibold.otf
+    329540  res/font/sf_pro_light.otf
+    119688  res/drawable/ic_info_ram.xml
+    118306  org/bouncycastle/pqc/legacy/picnic/lowmcL1.bin.properties
+     49608  org/bouncycastle/pkix/CertPathReviewerMessages_de.properties
+     49608  org/bouncycastle/x509/CertPathReviewerMessages_de.properties
+     49084  res/font/condensed.ttf
+     46964  res/font/gflight.ttf
+     46556  org/bouncycastle/pkix/CertPathReviewerMessages.properties
+     46556  org/bouncycastle/x509/CertPathReviewerMessages.properties
+     45280  res/font/gfbold.ttf
+     41394  okhttp3/internal/publicsuffix/publicsuffixes.gz
+     29399  kotlin/kotlin.kotlin_builtins
+     23712  AndroidManifest.xml
+     23344  res/layout/overlay_floating_menu.xml
+     13196  res/drawable/bg_space_card.xml
+     12992  res/layout/overlay_settings_crosshair.xml
+     12332  res/layout/fragment_game_space.xml
+     12088  res/layout/overlay_settings_sensitivity.xml
+     10250  res/mipmap-xxxhdpi-v4/ic_launcher.webp
+     10250  res/mipmap-xxxhdpi-v4/ic_launcher_round.webp
+     10175  META-INF/androidx/annotation/annotation/LICENSE.txt
+     10175  META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt
+      9588  res/xml/splits0.xml
+      8376  res/layout/overlay_settings_target.xml
+      8308  kotlin/collections/collections.kotlin_builtins
+      7788  res/layout/overlay_mapping_editor.xml
+      7686  res/mipmap-xxhdpi-v4/ic_launcher.webp
+      7686  res/mipmap-xxhdpi-v4/ic_launcher_round.webp
+      7672  res/layout/overlay_settings_monitoring.xml
+      7458  res/raw/nebula_selected.ogg
+      7136  res/layout/fragment_setting.xml
+      7040  res/layout/dialog_open_game.xml
+      6812  res/layout/overlay_settings_trigger.xml
+-- extensions --
+   572  .xml
+    59  .version
+    31  .properties
+    10  .webp
+     8  .kotlin_builtins
+     4  (none)
+     4  .ttf
+     2  .txt
+     2  .otf
+     1  .bin
+     1  .textproto
+     1  .prof
+     1  .profm
+     1  .dex
+     1  .gz
+     1  .png
+     1  .ogg
+     1  .mp4
+     1  .arsc
+-- lib files --
+-- assets (top level) --
+   assets/dexopt/baseline.prof
+   assets/dexopt/baseline.profm
+-- dex --
+   5803288  classes.dex
+$ bash -lc command -v aapt2 || true
+/usr/bin/aapt2
+
+$ /usr/bin/aapt2 dump badging /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
+package: name='com.nebula.hnx' versionCode='133' versionName='1.3.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'32'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='moe.shizuku.manager.permission.API_V23'
+uses-permission: name='android.permission.WRITE_SETTINGS'
+uses-permission: name='com.nebula.hnx.permission.MANAGER'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
+uses-permission: name='android.permission.QUERY_ALL_PACKAGES'
+uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
+uses-permission: name='com.google.android.gms.permission.AD_ID'
+uses-permission: name='android.permission.READ_BASIC_PHONE_STATE'
+uses-permission: name='com.android.vending.BILLING'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='com.nebula.hnx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Nebula Touch'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65535:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application: label='Nebula Touch' icon='res/mipmap-anydpi-v26/ic_launcher.xml'
+launchable-activity: name='com.nebula.hnx.activity.MainActivity'  label='' icon=''
+uses-permission: name='com.android.vending.CHECK_LICENSE'
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.wifi'
+  uses-implied-feature: name='android.hardware.wifi' reason='requested android.permission.ACCESS_WIFI_STATE permission'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '240' '320' '480' '640' '65534' '65535'
+
+$ bash -lc command -v aapt || true
+/usr/bin/aapt
+
+$ /usr/bin/aapt dump badging /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
+package: name='com.nebula.hnx' versionCode='133' versionName='1.3.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'32'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='moe.shizuku.manager.permission.API_V23'
+uses-permission: name='android.permission.WRITE_SETTINGS'
+uses-permission: name='com.nebula.hnx.permission.MANAGER'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
+uses-permission: name='android.permission.QUERY_ALL_PACKAGES'
+uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
+uses-permission: name='com.google.android.gms.permission.AD_ID'
+uses-permission: name='android.permission.READ_BASIC_PHONE_STATE'
+uses-permission: name='com.android.vending.BILLING'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='com.nebula.hnx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Nebula Touch'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65535:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application: label='Nebula Touch' icon='res/mipmap-anydpi-v26/ic_launcher.xml'
+launchable-activity: name='com.nebula.hnx.activity.MainActivity'  label='' icon=''
+uses-permission: name='com.android.vending.CHECK_LICENSE'
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.wifi'
+  uses-implied-feature: name='android.hardware.wifi' reason='requested android.permission.ACCESS_WIFI_STATE permission'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '240' '320' '480' '640' '65534' '65535'
+
+$ apktool d -f -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/base_dec /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
+I: Using Apktool 2.7.0-dirty on com.nebula.hnx.apk
+I: Loading resource table...
+I: Sparse type flags detected: animator
+I: Sparse type flags detected: attr
+I: Sparse type flags detected: bool
+I: Sparse type flags detected: bool
+I: Sparse type flags detected: color
+I: Sparse type flags detected: color
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: layout
+I: Sparse type flags detected: layout
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Decoding AndroidManifest.xml with resources...
+I: Loading resource table from file: /home/runner/.local/share/apktool/framework/1.apk
+I: Regular manifest package...
+I: Decoding file-resources...
+I: Decoding values */* XMLs...
+I: Baksmaling classes.dex...
+I: Copying assets and libs...
+I: Copying unknown files...
+I: Copying original files...
+I: Copying META-INF/services directory
+
+decoded tree top:
+   AndroidManifest.xml
+   META-INF
+   apktool.yml
+   assets
+   kotlin
+   original
+   res
+   smali
+   unknown
+-- apktool.yml --
+!!brut.androlib.meta.MetaInfo
+apkFileName: com.nebula.hnx.apk
+compressionType: false
+doNotCompress:
+- classes.dex
+- resources.arsc
+- META-INF/androidx.activity_activity-ktx.version
+- META-INF/androidx.activity_activity.version
+- META-INF/androidx.annotation_annotation-experimental.version
+- META-INF/androidx.appcompat_appcompat-resources.version
+- META-INF/androidx.appcompat_appcompat.version
+- META-INF/androidx.browser_browser.version
+- META-INF/androidx.cardview_cardview.version
+- META-INF/androidx.compose.runtime_runtime-annotation.version
+- META-INF/androidx.constraintlayout_constraintlayout.version
+- META-INF/androidx.coordinatorlayout_coordinatorlayout.version
+- META-INF/androidx.core_core-ktx.version
+- META-INF/androidx.core_core-viewtree.version
+- META-INF/androidx.core_core.version
+- META-INF/androidx.cursoradapter_cursoradapter.version
+- META-INF/androidx.customview_customview.version
+- META-INF/androidx.datastore_datastore.version
+- META-INF/androidx.drawerlayout_drawerlayout.version
+- META-INF/androidx.dynamicanimation_dynamicanimation.version
+- META-INF/androidx.emoji2_emoji2-views-helper.version
+- META-INF/androidx.emoji2_emoji2.version
+- META-INF/androidx.fragment_fragment-ktx.version
+- META-INF/androidx.fragment_fragment.version
+- META-INF/androidx.graphics_graphics-shapes.version
+- META-INF/androidx.interpolator_interpolator.version
+- META-INF/androidx.javascriptengine_javascriptengine.version
+- META-INF/androidx.loader_loader.version
+- META-INF/androidx.navigationevent_navigationevent.version
+- META-INF/androidx.profileinstaller_profileinstaller.version
+- META-INF/androidx.recyclerview_recyclerview.version
+- META-INF/androidx.room_room-runtime.version
+- META-INF/androidx.savedstate_savedstate-ktx.version
+- META-INF/androidx.savedstate_savedstate.version
+- META-INF/androidx.sqlite_sqlite-framework.version
+- META-INF/androidx.sqlite_sqlite.version
+- META-INF/androidx.startup_startup-runtime.version
+- META-INF/androidx.tracing_tracing.version
+- META-I
+manifest saved, len= 13726
+MAN: <?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:requiredSplitTypes="base__abi,base__den
+MAN: <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/backup_ru
+MAN: <provider android:authorities="com.nebula.hnx.nebula" android:enabled="true" android:exported="true" android:multiprocess="false" android:name="com.nebula.hnx.adb.server.provider.NebulaProvider" android:permission="android.permission.INTERA
+MAN: <provider android:authorities="com.nebula.hnx.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:name="rikka.shizuku.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FUL
+MAN: <service android:enabled="true" android:exported="false" android:foregroundServiceType="" android:name="com.nebula.hnx.adb.activation.AdbPairingService"/>
+MAN: <activity android:exported="true" android:name="com.nebula.hnx.activity.MainActivity">
+MAN: <service android:enabled="true" android:exported="false" android:foregroundServiceType="" android:name="com.nebula.hnx.activity.service.MainForegroundService"/>
+MAN: <activity android:excludeFromRecents="true" android:exported="true" android:label="Import Mapping" android:name="com.nebula.hnx.activity.ImportMappingActivity">
+MAN: <data android:mimeType="application/json"/>
+MAN: <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="false" android:name="com.google.android.libraries.ads.mobile.sdk.common.AdActivity" android:theme="@st
+MAN: <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:name="com.android.billingclient.api.ProxyBillingActivity" android:theme="@android:style/Theme.Translucent.NoTitle
+MAN: <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:name="com.android.billingclient.api.ProxyBillingActivityV2" android:theme="@android:style/Theme.Translucent.NoTit
+MAN: <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTop" android:name="com.google.android.play.core.hsdp.service.HsdpShimA
+MAN: <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+MAN: <provider android:authorities="com.nebula.hnx.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+MAN: <service android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"/>
+MAN: <service android:directBootAware="false" android:enabled="@bool/enable_system_job_service_default" android:exported="true" android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_J
+MAN: <service android:directBootAware="false" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
+MAN: <service android:exported="false" android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery">
+MAN: <service android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+MAN: <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+MAN: <activity android:exported="false" android:name="com.pairip.licensecheck.LicenseActivity"/>
+MAN: </application>
+decoded assets count: 2
+  A: assets/dexopt/baseline.prof
+  A: assets/dexopt/baseline.profm
+======================================================================
+strings hits: 45 -> nebula-report/strings.txt
+======================================================================
+grep smali: files with hits: 208 total hits: 851
+-- top 80 files by hits --
+  85  smali/com/android/billingclient/api/ProxyBillingActivity.smali
+  54  smali/com/android/billingclient/api/ProxyBillingActivityV2.smali
+  47  smali/rh.smali
+  33  smali/ads_mobile_sdk/fu.smali
+  25  smali/e62.smali
+  20  smali/yw1.smali
+  19  smali/m52.smali
+  18  smali/sh2.smali
+  18  smali/l52.smali
+  15  smali/gg2.smali
+  14  smali/z72.smali
+  13  smali/fw1.smali
+  13  smali/j.smali
+  11  smali/v00.smali
+  11  smali/qa2.smali
+   9  smali/i21.smali
+   9  smali/com/pairip/licensecheck/LicenseClient.smali
+   8  smali/b0.smali
+   8  smali/ads_mobile_sdk/ma3.smali
+   8  smali/com/pairip/licensecheck/LicenseActivity.smali
+   7  smali/v32.smali
+   7  smali/com/google/android/gms/ads/mediation/rtb/RtbAdapter.smali
+   6  smali/jh1.smali
+   6  smali/r32.smali
+   6  smali/l5.smali
+   6  smali/va1.smali
+   6  smali/p22.smali
+   6  smali/ads_mobile_sdk/l2.smali
+   6  smali/ads_mobile_sdk/en.smali
+   6  smali/ads_mobile_sdk/im.smali
+   5  smali/rh2.smali
+   5  smali/hz1.smali
+   5  smali/ae2.smali
+   5  smali/qi2.smali
+   5  smali/ti2.smali
+   5  smali/androidx/room/a.smali
+   4  smali/s82.smali
+   4  smali/g31.smali
+   4  smali/hg2.smali
+   4  smali/x12.smali
+   4  smali/h21.smali
+   4  smali/gf.smali
+   4  smali/po2.smali
+   4  smali/ai.smali
+   4  smali/pr.smali
+   4  smali/gv0.smali
+   4  smali/y02.smali
+   4  smali/kb0.smali
+   4  smali/ads_mobile_sdk/x31.smali
+   4  smali/ads_mobile_sdk/bi1.smali
+   4  smali/ads_mobile_sdk/tr1.smali
+   4  smali/ads_mobile_sdk/wp2.smali
+   4  smali/ads_mobile_sdk/i02.smali
+   4  smali/com/pairip/licensecheck/LicenseActivity$ActivityType.smali
+   3  smali/qb0.smali
+   3  smali/zg2.smali
+   3  smali/bc.smali
+   3  smali/z62.smali
+   3  smali/q.smali
+   3  smali/f21.smali
+   3  smali/iw1.smali
+   3  smali/i82.smali
+   3  smali/ai0.smali
+   3  smali/xf0.smali
+   3  smali/b22.smali
+   3  smali/q42.smali
+   3  smali/jz1.smali
+   3  smali/xe2.smali
+   3  smali/wh.smali
+   3  smali/ev1.smali
+   3  smali/sc2.smali
+   3  smali/ads_mobile_sdk/tk0.smali
+   3  smali/ads_mobile_sdk/pc0.smali
+   3  smali/ads_mobile_sdk/zt.smali
+   3  smali/ads_mobile_sdk/vu2.smali
+   3  smali/ads_mobile_sdk/mf1.smali
+   3  smali/ads_mobile_sdk/qm0.smali
+   3  smali/ads_mobile_sdk/f41.smali
+   3  smali/com/google/android/gms/ads/mediation/MediationInterstitialAdapter.smali
+   2  smali/k40.smali
+wrote nebula-report/hits.txt
+inspect_exit=0

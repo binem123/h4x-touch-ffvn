@@ -1,0 +1,1054 @@
+==== smali/com/android/billingclient/api/ProxyBillingActivity.smali (85 hits)
+  1: .class public Lcom/android/billingclient/api/ProxyBillingActivity;
+  7911: invoke-virtual {p0}, Lcom/android/billingclient/api/ProxyBillingActivity;->c()Landroid/content/Intent;
+  7931: iget-object v3, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  7987: iget-object p4, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  8140: const-string p4, "LAUNCH_BILLING_FLOW"
+  8149: const-string p3, "billingClientTransactionId"
+  8158: iget-boolean p0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->h:Z
+  11270: const-string v1, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  14501: iget-object p2, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  14549: const-string v0, "ProxyBillingActivity"
+  14582: invoke-static {p3, p2}, Lcom/android/billingclient/api/ProxyBillingActivity;->a(Landroid/content/Intent;I)I
+  14605: invoke-static {p3, p2}, Lcom/android/billingclient/api/ProxyBillingActivity;->a(Landroid/content/Intent;I)I
+  14613: iget-wide v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  14632: invoke-virtual {p0, v5, v6, p2, p3}, Lcom/android/billingclient/api/ProxyBillingActivity;->b(JIZ)Landroid/content/Intent;
+  14652: const-string v0, "ALTERNATIVE_BILLING_USER_CHOICE_DATA"
+  14664: const-string v5, "LAUNCH_BILLING_FLOW"
+  14680: const-string v7, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  14727: invoke-virtual {p0}, Lcom/android/billingclient/api/ProxyBillingActivity;->c()Landroid/content/Intent;
+  14754: iget-wide v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  14758: const-string p3, "billingClientTransactionId"
+  14767: iget-boolean p3, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->h:Z
+  14785: const-string p1, "IS_FIRST_PARTY_PURCHASE"
+  14802: iput-boolean v3, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+  14806: iget-object p1, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  17978: iget-object v4, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->c:Lth2;
+  18125: iput-object v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->c:Lth2;
+  18141: iget-object v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->c:Lth2;
+  18150: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  18158: const-string v5, "com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  18167: const-string v5, "com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+  18176: iget-object v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  18180: const-string v6, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST"
+  18214: iput-object v3, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  18224: iget-object v5, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->c:Lth2;
+  18356: const-string p1, "ProxyBillingActivity"
+  18360: const-string v4, "Launching Play Store billing flow"
+  18369: iput v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  18469: iput-boolean v2, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->e:Z
+  18477: iput v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  18557: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  18565: iput v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  18586: const-string v4, "billingClientTransactionId"
+  18610: const-string v4, "billingClientTransactionId"
+  18626: iput-wide v4, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  18675: iput-boolean v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->h:Z
+  18684: iget-object p1, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  18705: iget-wide v3, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  18709: invoke-virtual {p0, v3, v4, p1, v1}, Lcom/android/billingclient/api/ProxyBillingActivity;->b(JIZ)Landroid/content/Intent;
+  18717: iget-boolean v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->e:Z
+  18725: const-string v0, "IS_FIRST_PARTY_PURCHASE"
+  18751: iput-boolean v2, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+  18854: iget v6, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  18899: iget-object p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  18920: iget-wide v5, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  18924: invoke-virtual {v4, v5, v6, p0, v1}, Lcom/android/billingclient/api/ProxyBillingActivity;->b(JIZ)Landroid/content/Intent;
+  18932: iget-boolean p1, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->e:Z
+  18940: const-string p1, "IS_FIRST_PARTY_PURCHASE"
+  18956: iput-boolean v1, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+  18972: const-string p0, "ProxyBillingActivity"
+  18976: const-string v2, "Launching Play Store billing flow from savedInstanceState"
+  18997: iput-boolean p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+  19033: iput-object p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  19050: iput-boolean p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->e:Z
+  19066: iput p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  19070: const-string p0, "billingClientTransactionId"
+  19086: const-string p0, "billingClientTransactionId"
+  19098: iput-wide v0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  19131: iput-boolean p0, v4, Lcom/android/billingclient/api/ProxyBillingActivity;->h:Z
+  20793: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->a:Lhg2;
+  20845: iget-boolean v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+  20858: invoke-virtual {p0}, Lcom/android/billingclient/api/ProxyBillingActivity;->c()Landroid/content/Intent;
+  20908: const-string v1, "Billing dialog closed."
+  20918: iget-boolean v1, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->e:Z
+  20926: const-string v1, "IS_FIRST_PARTY_PURCHASE"
+  20936: iget v1, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->f:I
+  20961: const-string v2, "LAUNCH_BILLING_FLOW"
+  20970: iget-wide v1, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->g:J
+  20974: const-string v3, "billingClientTransactionId"
+  24030: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->b:Landroid/os/ResultReceiver;
+  24048: iget-boolean v0, p0, Lcom/android/billingclient/api/ProxyBillingActivity;->d:Z
+==== smali/com/android/billingclient/api/ProxyBillingActivityV2.smali (54 hits)
+  1: .class public Lcom/android/billingclient/api/ProxyBillingActivityV2;
+  6395: invoke-direct {v2, p0, v3}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6412: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->v:Lw4;
+  6432: invoke-direct {v2, p0, v4}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6449: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->w:Lw4;
+  6469: invoke-direct {v2, p0, v4}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6486: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->x:Lw4;
+  6506: invoke-direct {v2, p0, v4}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6523: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->y:Lw4;
+  6543: invoke-direct {v2, p0, v4}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6560: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->z:Lw4;
+  6577: invoke-direct {v2, p0, v1}, Lqa2;-><init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  6594: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->A:Lw4;
+  6598: const-string v0, "subscription_management_action_result_receiver"
+  6602: const-string v1, "billing_program_information_dialog_result_receiver"
+  6618: const-string v6, "alternative_billing_only_dialog_result_receiver"
+  6626: const-string p1, "ProxyBillingActivityV2"
+  6630: const-string v7, "Launching Play Store billing dialog"
+  6647: const-string v7, "ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT"
+  6706: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->B:Landroid/os/ResultReceiver;
+  6710: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->v:Lw4;
+  6741: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  6822: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->C:Landroid/os/ResultReceiver;
+  6826: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->w:Lw4;
+  6857: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  6938: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->D:Landroid/os/ResultReceiver;
+  6942: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->x:Lw4;
+  6973: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  7054: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->E:Landroid/os/ResultReceiver;
+  7058: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->y:Lw4;
+  7089: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  7114: const-string v2, "billing_program_information_dialog_pending_intent"
+  7170: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->F:Landroid/os/ResultReceiver;
+  7174: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->z:Lw4;
+  7205: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  7230: const-string v1, "SUBSCRIPTION_MANAGEMENT_INTENT"
+  7286: iput-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->G:Landroid/os/ResultReceiver;
+  7290: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->A:Lw4;
+  7321: invoke-static {}, Lcom/android/billingclient/api/ProxyBillingActivityV2;->j()Lv71;
+  7362: iput-object v3, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->B:Landroid/os/ResultReceiver;
+  7391: iput-object v3, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->C:Landroid/os/ResultReceiver;
+  7420: iput-object v3, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->D:Landroid/os/ResultReceiver;
+  7449: iput-object v2, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->E:Landroid/os/ResultReceiver;
+  7478: iput-object v1, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->F:Landroid/os/ResultReceiver;
+  7507: iput-object p1, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->G:Landroid/os/ResultReceiver;
+  9198: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->B:Landroid/os/ResultReceiver;
+  9206: const-string v1, "alternative_billing_only_dialog_result_receiver"
+  9216: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->C:Landroid/os/ResultReceiver;
+  9234: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->D:Landroid/os/ResultReceiver;
+  9252: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->E:Landroid/os/ResultReceiver;
+  9270: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->F:Landroid/os/ResultReceiver;
+  9278: const-string v1, "billing_program_information_dialog_result_receiver"
+  9288: iget-object p0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->G:Landroid/os/ResultReceiver;
+  9296: const-string v0, "subscription_management_action_result_receiver"
+==== smali/rh.smali (47 hits)
+  3084: const-string v1, "com.android.billingclient.ktx.BuildConfig"
+  6317: const-string v3, "BillingClient"
+  6379: const-string v6, "subs"
+  6456: const-string v5, "productId"
+  21624: const-string p1, "com.android.vending.billing.PURCHASES_UPDATED"
+  21637: const-string v4, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  21646: const-string v4, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  21714: const-string v7, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST"
+  42345: const-string v4, "BillingClient"
+  42946: const-string v11, "subs"
+  43357: const-string v10, "play_pass_subs"
+  43552: const-string v6, "inapp"
+  43600: const-string v1, "offerToken is required for constructing ProductDetailsParams for subscriptions. Missing value for product id: "
+  43655: const-string v0, "ProductId can not be duplicated. Invalid product id: "
+  43867: const-string v1, "OldProductId must not be one of the products to be purchased. Invalid old product id: "
+  44027: const-string v0, "Subscription update parameters are not allowed with one-time products."
+  44290: const-string v0, "billingClientTransactionId"
+  44434: const-string v11, "skusToReplace"
+  44482: const-string v0, "oldSkuPurchaseToken"
+  44530: const-string v0, "oldSkuPurchaseId"
+  44600: const-string v0, "paymentsPurchaseParams"
+  44614: const-string v0, "enablePendingPurchases"
+  44743: const-string v3, "subscriptionProductReplacementParamsList"
+  44891: const-string v3, "skuDetailsTokens"
+  44968: const-string v10, "additionalSkus"
+  44977: const-string v0, "additionalSkuTypes"
+  45488: const-string v2, "SKU_OFFER_ID_TOKEN_LIST"
+  45553: const-string v2, "skuDetailsTokens"
+  45579: const-string v2, "SKU_SERIALIZED_DOCID_LIST"
+  45601: const-string v2, "additionalSkus"
+  45610: const-string v0, "additionalSkuTypes"
+  45621: const-string v0, "SKU_OFFER_ID_TOKEN_LIST"
+  45735: const-string v2, "skuPackageName"
+  46190: const-string v2, "BillingClient"
+  46202: const-string v3, "BillingClient"
+  46389: const-class v3, Lcom/android/billingclient/api/ProxyBillingActivity;
+  46427: const-string v0, "billingClientTransactionId"
+  59510: const-string v0, "BillingClient"
+  69971: const-string v2, "BillingClient"
+  87205: const-string v1, "BillingClient"
+  87209: const-string v4, "Starting in-app billing setup."
+  87296: const-string v3, "com.android.vending.billing.InAppBillingService.BIND"
+  87432: const-string v7, "playBillingLibraryVersion"
+  87557: const-string p0, "BillingClient"
+  87604: const-string v0, "BillingClient"
+  87608: const-string v1, "Billing service unavailable on device."
+  107814: const-string v11, "BillingClient"
+==== smali/ads_mobile_sdk/fu.smali (33 hits)
+  3984: const-string v2, "admob_cost"
+  3990: const-string v3, "ADMOB_COST"
+  4001: const-string v2, "admob_max_cost"
+  4007: const-string v3, "ADMOB_MAX_COST"
+  4018: const-string v2, "admob_sp"
+  4024: const-string v3, "ADMOB_SMART_PRICING_SCORE"
+  4035: const-string v2, "admob_cust_params"
+  4041: const-string v3, "ADMOB_TARGETING_CRITERIA"
+  4364: const-string v3, "AFMC_PREMIUM"
+  5061: const-string v2, "admob_appcc"
+  6459: const-string v2, "cap_noiap"
+  6465: const-string v3, "CAP_NOIAP"
+  8867: const-string v3, "DFP_INTERSTITIAL_ENABLED"
+  12742: const-string v3, "INTERSTITIAL_FORMAT_SETTINGS"
+  12759: const-string v3, "INTERSTITIAL_MIN_SINCE_LAST_IMPRESSION"
+  12776: const-string v3, "INTERSTITIALS_ENABLED"
+  13252: const-string v3, "IS_DFP_PIGGYBACKED_INTERSTITIAL"
+  13800: const-string v3, "IS_REWARDED_INTERSTITIAL"
+  13817: const-string v3, "IS_REWARDED_REQUEST"
+  13828: const-string v2, "rsku"
+  13830: const-string v3, "is_rewarded_sku_request"
+  13836: const-string v3, "IS_REWARDED_SKU_REQUEST"
+  14006: const-string v3, "IS_SWIPEABLE_INTERSTITIAL"
+  14805: const-string v3, "MANAGED_REWARDED_FORMAT_SETTING"
+  14822: const-string v3, "MANAGED_REWARDED_FORMAT_SETTINGS"
+  16240: const-string v3, "OCTAGON_INTERSTITIAL_REQUEST"
+  16642: const-string v2, "original_admob_site_id"
+  16648: const-string v3, "ORIGINAL_ADMOB_SITE_ID"
+  17621: const-string v3, "PARTNERSOLD_BILLING_DATA"
+  19148: const-string v3, "PURCHASED_TRAFFIC_TYPE"
+  20157: const-string v3, "REWARDED_MIN_SINCE_LAST_IMPRESSION"
+  20174: const-string v3, "REWARDED_NATIVE"
+  20191: const-string v3, "REWARDED_REQUESTS"
+==== smali/e62.smali (25 hits)
+  66: const-string v2, "Google Play In-app Billing API version is less than 3"
+  91: const-string v2, "Google Play In-app Billing API version is less than 9"
+  111: const-string v0, "Billing service unavailable on device."
+  142: const-string v0, "Client is already in the process of connecting to billing service."
+  196: const-string v0, "Invalid purchase token."
+  293: const-string v0, "Client does not support subscriptions."
+  309: const-string v0, "Client does not support subscriptions update."
+  330: const-string v1, "Client does not support get purchase history."
+  377: const-string v0, "Client does not support multi-item purchases."
+  409: const-string v0, "Play Store version installed does not support gift code purchase."
+  441: const-string v0, "Client does not support launching subscription management action flow."
+  471: const-string v1, "Client does not support user choice billing."
+  509: const-string v0, "Play Store version installed does not support multi-item purchases with season pass in one cart."
+  518: const-string v0, "Play Store version installed does not support querying AutoPay plan purchase."
+  527: const-string v0, "Subscription purchase with multiple quantities is not supported."
+  536: const-string v0, "Play Store version installed does not support including suspended subscriptions."
+  554: const-string v0, "Play Store version installed does not support get billing config."
+  612: const-string v1, "Item is unavailable for purchase."
+  641: const-string v0, "Play Store version installed does not support alternative billing only."
+  650: const-string v0, "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient."
+  666: const-string v0, "An error occurred while retrieving billing override."
+  682: const-string v0, "Play Store version installed does not support the provided billing program."
+  700: const-string v0, "A DeveloperProvidedBillingListener must be provided when initializing the BillingClient in order to use multiple payment options for this billing program."
+  718: const-string v0, "Play Store version installed does not support show billing program information dialog."
+  727: const-string v0, "Play Store version installed does not support get billing choice info."
+==== smali/yw1.smali (20 hits)
+  53388: const-string p0, "GET_BILLING_CHOICE_INFO_ASYNC"
+  53396: const-string p0, "SHOW_BILLING_PROGRAM_INFORMATION_DIALOG"
+  53404: const-string p0, "LAUNCH_SUBSCRIPTION_MANAGEMENT_ACTION_FLOW"
+  53428: const-string p0, "CREATE_BILLING_PROGRAM_REPORTING_DETAILS_ASYNC"
+  53444: const-string p0, "IS_BILLING_PROGRAM_AVAILABLE_ASYNC"
+  53452: const-string p0, "PURCHASES_UPDATED_BROADCAST"
+  53476: const-string p0, "GET_BILLING_CONFIG_DELEGATION_ASYNC"
+  53484: const-string p0, "GET_BILLING_OVERRIDE"
+  53492: const-string p0, "END_BILLING_OVERRIDE_SERVICE_CONNECTION"
+  53500: const-string p0, "START_BILLING_OVERRIDE_SERVICE_CONNECTION"
+  53532: const-string p0, "SHOW_ALTERNATIVE_BILLING_ONLY_INFORMATION_DIALOG"
+  53540: const-string p0, "CREATE_ALTERNATIVE_BILLING_ONLY_REPORTING_DETAILS_ASYNC"
+  53548: const-string p0, "IS_ALTERNATIVE_BILLING_ONLY_AVAILABLE_ASYNC"
+  53556: const-string p0, "GET_BILLING_CONFIG_ASYNC"
+  53572: const-string p0, "QUERY_PURCHASE_HISTORY_ASYNC"
+  53580: const-string p0, "QUERY_PURCHASES"
+  53588: const-string p0, "QUERY_PURCHASES_ASYNC"
+  53596: const-string p0, "QUERY_SKU_DETAILS_ASYNC"
+  53636: const-string p0, "ACKNOWLEDGE_PURCHASE"
+  53644: const-string p0, "LAUNCH_BILLING_FLOW"
+==== smali/m52.smali (19 hits)
+  3368: const-string v0, "subs"
+  3434: const-string v0, "Querying owned items, item type: subs"
+  3438: const-string v7, "BillingClient"
+  3512: const-string v7, "enablePendingPurchases"
+  3718: const-string v8, "BillingClient"
+  3800: const-string v8, "INAPP_PURCHASE_ITEM_LIST"
+  3816: const-string v8, "INAPP_PURCHASE_DATA_LIST"
+  3832: const-string v8, "INAPP_DATA_SIGNATURE_LIST"
+  3852: const-string v8, "INAPP_PURCHASE_ITEM_LIST"
+  3864: const-string v13, "INAPP_PURCHASE_DATA_LIST"
+  3876: const-string v14, "INAPP_DATA_SIGNATURE_LIST"
+  4016: const-string v8, "INAPP_PURCHASE_ITEM_LIST"
+  4028: const-string v12, "INAPP_PURCHASE_DATA_LIST"
+  4040: const-string v13, "INAPP_DATA_SIGNATURE_LIST"
+  4145: const-string v5, "BillingClient"
+  4260: const-string v2, "INAPP_CONTINUATION_TOKEN"
+  4298: const-string v4, "BillingClient"
+  4746: const-string v1, "BillingClient"
+  4758: const-string v2, "BillingClient"
+==== smali/sh2.smali (18 hits)
+  49: .field private billingApiVersion_:I
+  51: .field private billingClientSessionId_:J
+  53: .field private billingClientTransactionId_:J
+  73: .field private playBillingLibraryVersion_:Ljava/lang/String;
+  75: .field private playBillingLibraryWrapperVersion_:Ljava/lang/String;
+  3233: iput-object v0, p0, Lsh2;->playBillingLibraryVersion_:Ljava/lang/String;
+  3237: iput-object v0, p0, Lsh2;->playBillingLibraryWrapperVersion_:Ljava/lang/String;
+  28157: iput-object v0, p0, Lsh2;->playBillingLibraryVersion_:Ljava/lang/String;
+  30418: iput p1, p0, Lsh2;->billingApiVersion_:I
+  35110: iput-wide p1, p0, Lsh2;->billingClientSessionId_:J
+  58426: iput-wide p1, p0, Lsh2;->billingClientTransactionId_:J
+  63128: iput-object p1, p0, Lsh2;->playBillingLibraryWrapperVersion_:Ljava/lang/String;
+  73251: iget p0, p0, Lsh2;->billingApiVersion_:I
+  85923: const-string v2, "playBillingLibraryVersion_"
+  85931: const-string v4, "billingApiVersion_"
+  85935: const-string v5, "billingClientSessionId_"
+  85939: const-string v6, "playBillingLibraryWrapperVersion_"
+  85943: const-string v7, "billingClientTransactionId_"
+==== smali/l52.smali (18 hits)
+  2533: const-string v4, "Billing Override Service connection is disconnected."
+  2624: const-string v0, "billingOverrideService.getBillingOverride"
+  2801: const-string p1, "Billing override value was set by a license tester."
+  12093: const-string v0, "BillingClientTesting"
+  12097: const-string v3, "Billing Override Service connection is valid. No need to re-initialize."
+  12214: const-string v0, "Billing Override Service connection is disconnected."
+  12270: const-string v0, "BillingClientTesting"
+  12274: const-string v4, "Starting Billing Override Service setup."
+  12300: const-string v4, "com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"
+  12309: const-string v4, "com.google.android.apps.play.billingtestcompanion"
+  12382: const-string v6, "com.google.android.apps.play.billingtestcompanion"
+  12449: const-string v0, "BillingClientTesting"
+  12453: const-string v1, "Billing Override Service was bonded successfully."
+  12486: const-string v0, "BillingClientTesting"
+  12490: const-string v4, "Billing Override Service unavailable on device."
+  12499: const-string v0, "Billing Override Service unavailable on device."
+  14621: const-string v2, "Billing Override Service connection is disconnected."
+  14716: const-string v0, "billingOverrideService.getBillingOverride"
+==== smali/gg2.smali (15 hits)
+  2496: const-string v6, "inapp"
+  2789: const-string v10, "BillingClient"
+  2802: const-string v13, "trying subs apiVersion: "
+  2833: const-string v10, "subs"
+  2909: const-string v10, "subs"
+  2988: const-string v12, "BillingClient"
+  3001: const-string v14, "highestLevelSupportedForSubs: "
+  3072: const-string v8, "BillingClient"
+  3076: const-string v12, "In-app billing API does not support subscription on this device."
+  3101: const-string v10, "BillingClient"
+  3114: const-string v13, "trying inapp apiVersion: "
+  3145: const-string v10, "inapp"
+  3210: const-string v10, "inapp"
+  3297: const-string p0, "BillingClient"
+  3310: const-string v4, "mHighestLevelSupportedForInApp: "
+==== smali/z72.smali (14 hits)
+  7952: const-string p0, "BillingHelper"
+  7956: const-string p1, "Received a null purchase data."
+  15883: const-string p0, "enablePendingPurchases"
+  15895: const-string p0, "SKU_DETAILS_RESPONSE_FORMAT"
+  15912: const-string v1, "subs"
+  15916: const-string v2, "inapp"
+  16146: const-string p1, "SKU_OFFER_ID_TOKEN_LIST"
+  16168: const-string p0, "SKU_SERIALIZED_DOCID_LIST"
+  16182: const-string p0, "SKU_DYNAMIC_PRODUCT_TOKEN_LIST"
+  23985: const-string v1, "playBillingLibraryVersion"
+  24002: const-string v1, "playBillingLibraryWrapperVersion"
+  24016: const-string p1, "billingClientSessionId"
+  28783: invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  28788: invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/fw1.smali (13 hits)
+  10796: const-string v5, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  10823: const-string v5, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  10850: const-string v5, "com.android.vending.billing.PURCHASES_UPDATED"
+  11061: const-string v9, "BillingBroadcastManager"
+  11137: const-string v10, "getOnPurchasesUpdatedSubResponseCodeFromBundle() got null response code, assuming OK"
+  11252: const-string v9, "billingClientTransactionId"
+  11539: const-string v3, "INAPP_PURCHASE_DATA_LIST"
+  11551: const-string v9, "INAPP_DATA_SIGNATURE_LIST"
+  11572: const-string v14, "BillingHelper"
+  11592: const-string v15, "Found purchase list of "
+  11712: const-string v3, "INAPP_PURCHASE_DATA"
+  11724: const-string v8, "INAPP_DATA_SIGNATURE"
+  11748: const-string v2, "Couldn\'t find single purchase data as well."
+==== smali/j.smali (13 hits)
+  2366: invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  2447: invoke-virtual {v1, v6, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  2455: invoke-virtual {v1, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  2472: invoke-virtual {p0, v6, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  2500: invoke-virtual {v1, v6, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  2523: invoke-virtual {v1, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  2559: invoke-virtual {v1, v6, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  43375: invoke-virtual {v0, v4, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  43828: invoke-virtual {v0, v4, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  43846: invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  43885: invoke-virtual {v0, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  43907: invoke-virtual {v0, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  43925: invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/v00.smali (11 hits)
+  3341: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  3359: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  8762: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  8786: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  11976: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  12004: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  12069: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  15196: invoke-interface {v1}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  15242: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  21198: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  21219: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+==== smali/qa2.smali (11 hits)
+  12: .field public final synthetic b:Lcom/android/billingclient/api/ProxyBillingActivityV2;
+  16: .method public synthetic constructor <init>(Lcom/android/billingclient/api/ProxyBillingActivityV2;I)V
+  24: iput-object p1, p0, Lqa2;->b:Lcom/android/billingclient/api/ProxyBillingActivityV2;
+  4734: const-string v6, "ProxyBillingActivityV2"
+  4738: iget-object p0, p0, Lqa2;->b:Lcom/android/billingclient/api/ProxyBillingActivityV2;
+  4767: iget-object v2, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->G:Landroid/os/ResultReceiver;
+  4827: iget-object v2, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->F:Landroid/os/ResultReceiver;
+  4970: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->E:Landroid/os/ResultReceiver;
+  5092: iget-object v0, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->D:Landroid/os/ResultReceiver;
+  5131: iget-object v2, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->C:Landroid/os/ResultReceiver;
+  5191: iget-object v2, p0, Lcom/android/billingclient/api/ProxyBillingActivityV2;->B:Landroid/os/ResultReceiver;
+==== smali/i21.smali (9 hits)
+  53: const-string p1, "productId"
+  164: const-string p1, "skuDetailsToken"
+  196: const-string p1, "subscriptionOfferDetails"
+  278: const-string p1, "subs"
+  294: const-string p1, "play_pass_subs"
+  341: const-string v1, "oneTimePurchaseOfferDetails"
+  357: const-string v3, "oneTimePurchaseOfferDetailsList"
+  11140: const-string v1, ", productId=\'"
+  11212: const-string v1, "\', subscriptionOfferDetails="
+==== smali/com/pairip/licensecheck/LicenseClient.smali (9 hits)
+  45: .field private static final PAYLOAD_PAYWALL:Ljava/lang/String; = "PAYWALL_INTENT"
+  264: invoke-direct {p0, p1}, Lcom/pairip/licensecheck/LicenseClient;->lambda$startPaywallActivity$0(Landroid/app/PendingIntent;)V
+  1906: .method private synthetic lambda$startPaywallActivity$0(Landroid/app/PendingIntent;)V
+  1915: const-string v1, "paywallintent"
+  1922: sget-object v1, Lcom/pairip/licensecheck/LicenseActivity$ActivityType;->PAYWALL:Lcom/pairip/licensecheck/LicenseActivity$ActivityType;
+  2385: const-string p1, "PAYWALL_INTENT"
+  2394: invoke-direct {p0, p1}, Lcom/pairip/licensecheck/LicenseClient;->startPaywallActivity(Landroid/app/PendingIntent;)V
+  2749: .method private startPaywallActivity(Landroid/app/PendingIntent;)V
+  2756: "paywallIntent"
+==== smali/b0.smali (8 hits)
+  26689: invoke-virtual {p0, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26713: invoke-virtual {p0, v5, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26803: invoke-virtual {p0, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26829: invoke-virtual {p0, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26847: invoke-virtual {p0, v3, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26876: invoke-virtual {p0, v5, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26898: invoke-virtual {p0, v3, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  26920: invoke-virtual {p0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ads_mobile_sdk/ma3.smali (8 hits)
+  143: const-string v5, "INTERSTITIAL"
+  147: const-string v6, "interstitial"
+  191: const-string v7, "REWARDED"
+  195: const-string v8, "rewarded"
+  215: const-string v8, "REWARDED_INTERSTITIAL"
+  219: const-string v9, "rewarded_interstitial"
+  260: const-string v12, "SWIPEABLE_INTERSTITIAL"
+  264: const-string v13, "swipeable_interstitial"
+==== smali/com/pairip/licensecheck/LicenseActivity.smali (8 hits)
+  17: .field public static final PAYWALL_INTENT_ARG_NAME:Ljava/lang/String; = "paywallintent"
+  42: invoke-direct {p0, p1}, Lcom/pairip/licensecheck/LicenseActivity;->lambda$showPaywallAndCloseApp$0(Landroid/app/PendingIntent;)V
+  162: .method private synthetic lambda$showPaywallAndCloseApp$0(Landroid/app/PendingIntent;)V
+  211: const-string v0, "Paywall intent unexpectedly cancelled."
+  293: .method private showPaywallAndCloseApp()V
+  301: const-string v1, "paywallintent"
+  312: const-string v0, "Paywall intent is not provided."
+  464: invoke-direct {p0}, Lcom/pairip/licensecheck/LicenseActivity;->showPaywallAndCloseApp()V
+==== smali/v32.smali (7 hits)
+  35: .field private billingResultDetails_:Lzg2;
+  47: .field private purchase_:Llw1;
+  3241: iput-object v0, p0, Lv32;->purchase_:Llw1;
+  6378: const-string v0, "ProxyBillingBroadcastReceiver"
+  22743: iput-object p1, p0, Lv32;->billingResultDetails_:Lzg2;
+  30709: const-string v6, "purchase_"
+  30717: const-string v8, "billingResultDetails_"
+==== smali/com/google/android/gms/ads/mediation/rtb/RtbAdapter.smali (7 hits)
+  17239: .method public loadRtbInterstitialAd(Lvt0;Lnt0;)V
+  17261: invoke-virtual {p0, p1, p2}, Ll5;->loadInterstitialAd(Lvt0;Lnt0;)V
+  31333: .method public loadRtbRewardedAd(Lzt0;Lnt0;)V
+  31355: invoke-virtual {p0, p1, p2}, Ll5;->loadRewardedAd(Lzt0;Lnt0;)V
+  36031: .method public loadRtbRewardedInterstitialAd(Lzt0;Lnt0;)V
+  36053: invoke-virtual {p0, p1, p2}, Ll5;->loadRewardedInterstitialAd(Lzt0;Lnt0;)V
+  40729: .method public loadRtbSwipeableInterstitialAd(Lau0;Lnt0;)V
+==== smali/jh1.smali (6 hits)
+  17720: invoke-virtual {p1, v6, p2}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+  17794: invoke-virtual {p1, v6, p0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+  17959: invoke-virtual {p1, v1, v0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+  21070: invoke-virtual {p0, p1, p2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  24309: invoke-virtual {p1, v0, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  29138: invoke-virtual {p0, v3, v0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/r32.smali (6 hits)
+  29: .field private billingBroadcastAction_:I
+  31: .field private billingResultDetails_:Lzg2;
+  13432: iput p1, p0, Lr32;->billingBroadcastAction_:I
+  27508: iput-object p1, p0, Lr32;->billingResultDetails_:Lzg2;
+  35474: const-string v5, "billingResultDetails_"
+  35482: const-string v7, "billingBroadcastAction_"
+==== smali/l5.smali (6 hits)
+  17322: .method public loadInterstitialAd(Lvt0;Lnt0;)V
+  17364: const-string v0, " does not support interstitial ads."
+  31456: .method public loadRewardedAd(Lzt0;Lnt0;)V
+  31498: const-string v0, " does not support rewarded ads."
+  36172: .method public loadRewardedInterstitialAd(Lzt0;Lnt0;)V
+  36214: const-string v0, " does not support rewarded interstitial ads."
+==== smali/va1.smali (6 hits)
+  64968: const-string v1, "PLAY_BILLING_LIBRARY"
+  79734: invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->unlock()V
+  79845: invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$WriteLock;->unlock()V
+  79862: invoke-virtual {p1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$WriteLock;->unlock()V
+  79911: invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->unlock()V
+  79928: invoke-virtual {p1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->unlock()V
+==== smali/p22.smali (6 hits)
+  3161: const-string v13, "playBillingLibraryVersion"
+  3512: const-string v0, "BillingClient"
+  3524: const-string v4, "BillingClient"
+  3722: const-string v8, "BillingClient"
+  3754: const-string v2, "Error trying to decode SkuDetails."
+  3864: const-string v2, "Error trying to decode SkuDetails."
+==== smali/ads_mobile_sdk/l2.smali (6 hits)
+  14582: const-string v6, "SWIPEABLE_INTERSTITIAL"
+  14590: const-string v6, "REWARDED_INTERSTITIAL"
+  14606: const-string v6, "REWARDED"
+  14622: const-string v6, "INTERSTITIAL"
+  15097: const-string v6, ", interstitialOrientation="
+  15722: const-string v0, ", swipeableInterstitialAdConfig="
+==== smali/ads_mobile_sdk/en.smali (6 hits)
+  92: .field private admobSignalAdapterConfigs_:Lads_mobile_sdk/vx1;
+  3357: iput-object v0, p0, Lads_mobile_sdk/en;->admobSignalAdapterConfigs_:Lads_mobile_sdk/vx1;
+  38122: iget-object p0, p0, Lads_mobile_sdk/en;->admobSignalAdapterConfigs_:Lads_mobile_sdk/vx1;
+  61238: iput-object p1, p0, Lads_mobile_sdk/en;->admobSignalAdapterConfigs_:Lads_mobile_sdk/vx1;
+  61269: iget-object p0, p0, Lads_mobile_sdk/en;->admobSignalAdapterConfigs_:Lads_mobile_sdk/vx1;
+  70949: const-string v19, "admobSignalAdapterConfigs_"
+==== smali/ads_mobile_sdk/im.smali (6 hits)
+  1880: const-string v0, "RtbRendererInterstitial"
+  3194: const-string v0, "RtbRendererRewarded"
+  4457: const-string v5, "FirstPartyRendererAppOpenInterstitial"
+  4466: const-string v2, "ThirdPartyRendererAppOpenInterstitial"
+  4475: const-string v0, "RtbRendererAppOpenInterstitial"
+  4484: const-string v0, "RecursiveRendererAppOpenInterstitial"
+==== smali/rh2.smali (5 hits)
+  13099: const-string v2, "enablePendingPurchases"
+  27041: const-string p1, "BillingClient"
+  27045: const-string v0, "Billing service connected."
+  27117: const-string v1, "com.android.vending.billing.IInAppBillingService"
+  27152: const-string v2, "com.android.vending.billing.IInAppBillingService"
+==== smali/hz1.smali (5 hits)
+  58: const-string v3, "PURCHASES_UPDATED_ACTION"
+  78: const-string v4, "LOCAL_PURCHASES_UPDATED_ACTION"
+  98: const-string v5, "ALTERNATIVE_BILLING_ACTION"
+  118: const-string v6, "IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  138: const-string v7, "PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+==== smali/ae2.smali (5 hits)
+  13: .field private subscriptionProductReplacementParams_:Llw1;
+  3177: iput-object v0, p0, Lae2;->subscriptionProductReplacementParams_:Llw1;
+  6305: iget-object v0, p0, Lae2;->subscriptionProductReplacementParams_:Llw1;
+  6344: iput-object v0, p0, Lae2;->subscriptionProductReplacementParams_:Llw1;
+  14375: const-string p0, "subscriptionProductReplacementParams_"
+==== smali/qi2.smali (5 hits)
+  21: .field private productId_:Llw1;
+  29: .field private purchaseState_:I
+  3187: iput-object v0, p0, Lqi2;->productId_:Llw1;
+  6425: const-string p0, "purchaseState_"
+  6437: const-string v1, "productId_"
+==== smali/ti2.smali (5 hits)
+  8017: const-string v2, "INTERSTITIAL"
+  8063: const-string v2, "REWARDED"
+  8106: const-string v1, "REWARDED_INTERSTITIAL"
+  8129: const-string v1, "SWIPEABLE_INTERSTITIAL"
+  58930: invoke-virtual {v0, v2, p0}, Ljava/lang/StringBuilder;->substring(II)Ljava/lang/String;
+==== smali/androidx/room/a.smali (5 hits)
+  5530: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  5570: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  5604: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  5744: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  5753: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+==== smali/s82.smali (4 hits)
+  11: const-string v4, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  19: const-string v0, "com.android.vending.billing.PURCHASES_UPDATED"
+  27: const-string v2, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  3270: invoke-virtual {p0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/g31.smali (4 hits)
+  4736: const-string v2, "productIds"
+  4801: const-string v2, "productId"
+  8078: const-string v0, "purchaseToken"
+  16663: const-string v1, "Purchase. Json: "
+==== smali/hg2.smali (4 hits)
+  2333: const-string v0, "ProxyBillingReceiver"
+  2350: const-string v0, "com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  2362: const-string v0, "billingClientTransactionId"
+  2519: const-string v3, "com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+==== smali/x12.smali (4 hits)
+  3505: invoke-virtual {v9, v13}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  3613: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3769: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3851: invoke-virtual {v9, v8, v13}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/h21.smali (4 hits)
+  135: const-string v1, "subsequentCommitmentPaymentsCount"
+  165: const-string v1, "productId"
+  226: const-string v0, "billingPeriod"
+  271: const-string v0, "billingCycleCount"
+==== smali/gf.smali (4 hits)
+  33924: invoke-virtual {v2, v9}, Ljava/math/BigInteger;->isProbablePrime(I)Z
+  33936: invoke-virtual {v3, v9}, Ljava/math/BigInteger;->isProbablePrime(I)Z
+  37361: invoke-virtual {v2, v9}, Ljava/math/BigInteger;->isProbablePrime(I)Z
+  37373: invoke-virtual {v3, v9}, Ljava/math/BigInteger;->isProbablePrime(I)Z
+==== smali/po2.smali (4 hits)
+  11006: invoke-virtual {v9, v13}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  11114: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11270: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11347: invoke-virtual {v9, v8, v13}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ai.smali (4 hits)
+  3515: const-string p0, "Pending purchases for one-time products must be supported."
+  3528: const-string p0, "Please provide a valid listener for purchases updates."
+  18965: const-string v2, "purchaseState"
+  29453: const-string v5, "subs"
+==== smali/pr.smali (4 hits)
+  198: const-string p1, "credits"
+  25052: const-string v3, "/credit/refund"
+  30616: const-string v5, "/credit/spend"
+  30644: const-string v6, "NO_CREDIT"
+==== smali/gv0.smali (4 hits)
+  10907: invoke-virtual {v9, v13}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  11015: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11171: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11253: invoke-virtual {v9, v8, v13}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/y02.smali (4 hits)
+  25: const-string p1, "com.android.vending.billing.IInAppBillingInitializeCallback"
+  2818: const-string p2, "BILLING_API_VERSION_KEY"
+  2892: const-string p2, "BILLING_API_VERSION_KEY"
+  3164: const-string p2, "ENABLED_SUBSCRIPTION_CLIENT_ACTIONS_KEY"
+==== smali/kb0.smali (4 hits)
+  6: .implements Landroid/media/MediaPlayer$OnPreparedListener;
+  2278: .method public final onPrepared(Landroid/media/MediaPlayer;)V
+  2282: invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoWidth()I
+  2290: invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoHeight()I
+==== smali/ads_mobile_sdk/x31.smali (4 hits)
+  88: const-string v3, "FORMAT_INTERSTITIAL"
+  108: const-string v4, "FORMAT_REWARDED"
+  128: const-string v5, "FORMAT_REWARDED_INTERSTITIAL"
+  208: const-string v9, "FORMAT_SWIPEABLE_INTERSTITIAL"
+==== smali/ads_mobile_sdk/bi1.smali (4 hits)
+  166: const-string v2, "Ad inspector cannot be opened because the device is not in test mode. See https://developers.google.com/admob/android/test-ads#enable_test_devices for more information."
+  4078: const-string v15, "https://admob-gmats.uc.r.appspot.com/"
+  4098: const-string v3, "Ad inspector cannot be opened because the device is not in test mode. See https://developers.google.com/admob/android/test-ads#enable_test_devices for more information."
+  44080: const-string v10, "adMobAppId"
+==== smali/ads_mobile_sdk/tr1.smali (4 hits)
+  1377: instance-of p3, p0, Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+  1401: const-class p2, Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+  1583: check-cast v0, Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+  1616: invoke-interface/range {v0 .. v5}, Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;->requestInterstitialAd(Landroid/content/Context;Lwt0;Landroid/os/Bundle;Lot0;Landroid/os/Bundle;)V
+==== smali/ads_mobile_sdk/wp2.smali (4 hits)
+  7627: const-string p1, "gads:pc:max_swipeable_interstitial_ads"
+  7647: const-string p1, "gads:pc:max_rewarded_interstitial_ads"
+  7667: const-string p1, "gads:pc:max_rewarded_ads"
+  7707: const-string p1, "gads:pc:max_interstitial_ads"
+==== smali/ads_mobile_sdk/i02.smali (4 hits)
+  3564: invoke-virtual {v9, v13}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  3672: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3828: invoke-virtual {v9, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3910: invoke-virtual {v9, v8, v13}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/com/pairip/licensecheck/LicenseActivity$ActivityType.smali (4 hits)
+  30: .field public static final enum PAYWALL:Lcom/pairip/licensecheck/LicenseActivity$ActivityType;
+  38: sget-object v0, Lcom/pairip/licensecheck/LicenseActivity$ActivityType;->PAYWALL:Lcom/pairip/licensecheck/LicenseActivity$ActivityType;
+  55: const-string v1, "PAYWALL"
+  61: sput-object v0, Lcom/pairip/licensecheck/LicenseActivity$ActivityType;->PAYWALL:Lcom/pairip/licensecheck/LicenseActivity$ActivityType;
+==== smali/qb0.smali (3 hits)
+  16228: invoke-virtual {v1, v2}, Landroid/widget/VideoView;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
+  16246: invoke-virtual {v1, v2}, Landroid/widget/VideoView;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
+  16264: invoke-virtual {v1, v2}, Landroid/widget/VideoView;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
+==== smali/zg2.smali (3 hits)
+  31: .field private onPurchasesUpdatedSubResponseCode_:I
+  20421: iput p1, p0, Lzg2;->onPurchasesUpdatedSubResponseCode_:I
+  37738: const-string v6, "onPurchasesUpdatedSubResponseCode_"
+==== smali/bc.smali (3 hits)
+  38952: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  38972: invoke-interface {p1}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  109238: invoke-virtual {v1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/z62.smali (3 hits)
+  27: .field private billingBroadcastAction_:I
+  11022: iput p1, p0, Lz62;->billingBroadcastAction_:I
+  28342: const-string v8, "billingBroadcastAction_"
+==== smali/q.smali (3 hits)
+  12596: invoke-virtual {p1, p2, p3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  39947: invoke-virtual {p1, v3, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  40017: invoke-virtual {p1, v3, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/f21.smali (3 hits)
+  105: const-string v0, "purchaseOptionId"
+  470: const-string v3, "purchaseOptionMaximumQuantity"
+  495: const-string v3, "purchaseOptionRemainingQuantity"
+==== smali/iw1.smali (3 hits)
+  60458: invoke-virtual {p1, v8, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  60517: invoke-virtual {p1, v1, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  68756: invoke-virtual {p0, v3, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/i82.smali (3 hits)
+  40745: invoke-virtual {p0, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  40774: invoke-virtual {p0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  40795: invoke-virtual {p0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ai0.smali (3 hits)
+  13806: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  14045: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  14090: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+==== smali/xf0.smali (3 hits)
+  7035: invoke-virtual {v1, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  11765: invoke-virtual {p1, p0, p2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11843: invoke-virtual {p1, p0, p2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/b22.smali (3 hits)
+  116: invoke-virtual {v0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  152: invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  24469: const-string v0, "com.google.android.gms.appset.internal.IAppSetService"
+==== smali/q42.smali (3 hits)
+  2282: const-string p1, "BillingClientTesting"
+  2286: const-string v0, "Billing Override Service connected."
+  2314: const-string v0, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService"
+==== smali/jz1.smali (3 hits)
+  41: const-string p1, "subs"
+  2539: const-string p1, "subs"
+  12266: const-string p1, "subs"
+==== smali/xe2.smali (3 hits)
+  21: .field private purchaseExtractionResults_:Llw1;
+  3187: iput-object v0, p0, Lxe2;->purchaseExtractionResults_:Llw1;
+  14262: const-string v1, "purchaseExtractionResults_"
+==== smali/wh.smali (3 hits)
+  1577: const-string v14, "productId"
+  1589: const-string v14, "purchaseToken"
+  1921: const-string v0, "Purchase token must be set"
+==== smali/ev1.smali (3 hits)
+  3329: invoke-virtual {v15, v12, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3578: invoke-virtual {v11, v3, v15}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3651: invoke-virtual {v11, v15, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/sc2.smali (3 hits)
+  15: .field private billingResultDetails_:Lzg2;
+  7865: iput-object p1, p0, Lsc2;->billingResultDetails_:Lzg2;
+  15799: const-string p0, "billingResultDetails_"
+==== smali/ads_mobile_sdk/tk0.smali (3 hits)
+  1741: const-string v6, "trackingPingMonitorAsRewardedEventListener"
+  1751: const-string v6, "provideDelegatingAdEventListenerAsRewardedEventListener"
+  3272: const-string v2, "/setInterstitialProperties"
+==== smali/ads_mobile_sdk/pc0.smali (3 hits)
+  133: .field private interstitialInteractions_:Lfc2;
+  3510: iput-object v1, p0, Lads_mobile_sdk/pc0;->interstitialInteractions_:Lfc2;
+  16933: const-string v37, "interstitialInteractions_"
+==== smali/ads_mobile_sdk/zt.smali (3 hits)
+  3480: invoke-virtual {p1, v1, p5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3552: invoke-virtual {p1, v5, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  3583: invoke-virtual {p1, p5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ads_mobile_sdk/vu2.smali (3 hits)
+  835: const-string v3, "gads:rewarded_interstitial_ad_close_timeout"
+  885: const-string v3, "gads:rewarded_ad_close_timeout"
+  935: const-string v3, "gads:interstitial_ad_close_timeout"
+==== smali/ads_mobile_sdk/mf1.smali (3 hits)
+  2373: const-string v2, "rewarded_interstitial"
+  2440: const-string v2, "interstitial"
+  2467: const-string v2, "rewarded"
+==== smali/ads_mobile_sdk/qm0.smali (3 hits)
+  49: const-string v0, "https://support.google.com/dfp_premium/answer/7160685#push"
+  16236: invoke-virtual {p2, p1, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  16534: const-string v15, "https://www.google.com/dfp/inAppPreview"
+==== smali/ads_mobile_sdk/f41.smali (3 hits)
+  383: .field private swipeableInterstitialSettleData_:Lads_mobile_sdk/vx3;
+  171881: const-string v85, "swipeableInterstitialSettleData_"
+  176674: iput-object p1, p0, Lads_mobile_sdk/f41;->swipeableInterstitialSettleData_:Lads_mobile_sdk/vx3;
+==== smali/com/google/android/gms/ads/mediation/MediationInterstitialAdapter.smali (3 hits)
+  1: .class public interface abstract Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+  19: .method public abstract requestInterstitialAd(Landroid/content/Context;Lwt0;Landroid/os/Bundle;Lot0;Landroid/os/Bundle;)V
+  22: .method public abstract showInterstitial()V
+==== smali/k40.smali (2 hits)
+  773: invoke-virtual {v2, v4, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  798: invoke-virtual {v2, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ku2.smali (2 hits)
+  121869: invoke-virtual {p1, v0, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  121992: invoke-virtual {p1, p2, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ko1.smali (2 hits)
+  39: const-string p1, "productId"
+  7769: const-string v1, "UnfetchedProduct{productId=\'"
+==== smali/sa2.smali (2 hits)
+  7806: const-string v1, "BillingLoggerParams{billingApiVersion="
+  7824: const-string v1, ", billingClientTransactionId="
+==== smali/jj2.smali (2 hits)
+  9907: invoke-virtual {v6}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  9997: invoke-virtual {v6}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+==== smali/q00.smali (2 hits)
+  4683: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  4732: invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+==== smali/ch1.smali (2 hits)
+  5465: invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  5477: invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+==== smali/g21.smali (2 hits)
+  20: const-string v0, "billingPeriod"
+  72: const-string p0, "billingCycleCount"
+==== smali/r52.smali (2 hits)
+  29: .field private billingApiVersion_:I
+  32179: const-string v1, "billingApiVersion_"
+==== smali/hq2.smali (2 hits)
+  22: const-string p0, "com.google.android.gms.appset.internal.IAppSetService"
+  8561: const-string p0, "com.google.android.gms.appset.internal.IAppSetService"
+==== smali/ro1.smali (2 hits)
+  31961: .method public final subSequence(II)Ljava/lang/CharSequence;
+  31969: invoke-interface {p0, p1, p2}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/mb.smali (2 hits)
+  8018: invoke-virtual {v1, v5}, Landroid/location/LocationManager;->isProviderEnabled(Ljava/lang/String;)Z
+  8070: invoke-virtual {v1, v0}, Landroid/location/LocationManager;->isProviderEnabled(Ljava/lang/String;)Z
+==== smali/fv1.smali (2 hits)
+  4874: invoke-virtual {v0, v2, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  4894: invoke-virtual {v0, v2, v8}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/d32.smali (2 hits)
+  3325: const-string p0, "interstitialAd"
+  3485: const-string p0, "rewardedAd"
+==== smali/on2.smali (2 hits)
+  40837: const-string v2, "https://sensix-api.com/touch/billing/verify"
+  54104: invoke-virtual {v5, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/od2.smali (2 hits)
+  7759: const-string v1, "BillingRequestContext{libraryVersion=\'"
+  7795: const-string v1, "\', billingClientSessionId="
+==== smali/s42.smali (2 hits)
+  86403: invoke-virtual {v0, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  86654: invoke-virtual {v5, v10, v12}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/mb0.smali (2 hits)
+  6: .implements Landroid/media/MediaPlayer$OnErrorListener;
+  2278: .method public final onError(Landroid/media/MediaPlayer;II)Z
+==== smali/f31.smali (2 hits)
+  42: const-string v0, "productId"
+  7797: const-string v1, "Product: { productId: "
+==== smali/se2.smali (2 hits)
+  4742: const-string v1, "BillingClient"
+  7036: const-string v0, "BillingClient"
+==== smali/lb0.smali (2 hits)
+  6: .implements Landroid/media/MediaPlayer$OnCompletionListener;
+  2278: .method public final onCompletion(Landroid/media/MediaPlayer;)V
+==== smali/d3.smali (2 hits)
+  5542: const-string v0, "/credit/wait/start"
+  5945: const-string v0, "/credit/balance"
+==== smali/sw1.smali (2 hits)
+  3369: const-string p0, "interstitialAd"
+  3425: const-string p0, "rewardedAd"
+==== smali/rk1.smali (2 hits)
+  98: invoke-virtual {p1, v2, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  141: invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/w51.smali (2 hits)
+  7985: invoke-virtual {p2, v0, v2}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+  8052: invoke-virtual {p2, v0, p0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/ads_mobile_sdk/b3.smali (2 hits)
+  14132: const-string v1, "Invoking function [onRewardedVideoStart] asynchronously on listener ["
+  14357: const-string v1, "Invoking function [onRewardedVideoComplete] asynchronously on listener ["
+==== smali/ads_mobile_sdk/ml0.smali (2 hits)
+  3963: const-string v7, "trackingPingMonitorAsRewardedEventListener"
+  3980: const-string v4, "provideDelegatingAdEventListenerAsRewardedEventListener"
+==== smali/ads_mobile_sdk/e22.smali (2 hits)
+  9975: const-string p1, "gad:mraid:url_interstitial"
+  9978: const-string p2, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_interstitial.js"
+==== smali/ads_mobile_sdk/ou.smali (2 hits)
+  43: .field private executionCredit_:F
+  6467: const-string v8, "executionCredit_"
+==== smali/ads_mobile_sdk/kw0.smali (2 hits)
+  4111: const-string v8, "gad:interstitial_notify_publisher_without_delay"
+  10889: const-string v0, "Fullscreen ads that show when your app is in the background are a violation of AdMob policies and may lead to blocked ad serving. To learn more, visit  https://goo.gle/admob-interstitial-policies"
+==== smali/ads_mobile_sdk/q.smali (2 hits)
+  48435: invoke-virtual {p0, v5, v0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+  48697: invoke-virtual {p0, v5, v0}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/ads_mobile_sdk/hd3.smali (2 hits)
+  1018: invoke-virtual {p3, v0, p0}, Lcom/google/android/gms/ads/mediation/rtb/RtbAdapter;->loadRtbRewardedInterstitialAd(Lzt0;Lnt0;)V
+  1113: invoke-virtual {p3, v0, p0}, Lcom/google/android/gms/ads/mediation/rtb/RtbAdapter;->loadRtbRewardedAd(Lzt0;Lnt0;)V
+==== smali/ads_mobile_sdk/t41.smali (2 hits)
+  11339: invoke-virtual {p1, v0, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  11371: invoke-virtual {p1, v3, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ads_mobile_sdk/da0.smali (2 hits)
+  81: .field private isHighRiskUser_:Z
+  6603: const-string v16, "isHighRiskUser_"
+==== smali/ads_mobile_sdk/t14.smali (2 hits)
+  2393: const-string v0, "INTERSTITIAL"
+  2410: const-string v0, "REWARDED"
+==== smali/ads_mobile_sdk/ac3.smali (2 hits)
+  1019: invoke-virtual {p2, p3, p0}, Ll5;->loadRewardedInterstitialAd(Lzt0;Lnt0;)V
+  1119: invoke-virtual {p2, p3, p0}, Ll5;->loadRewardedAd(Lzt0;Lnt0;)V
+==== smali/ads_mobile_sdk/c11.smali (2 hits)
+  3827: const-string v9, "gad:interstitial_notify_publisher_without_delay"
+  5101: const-string v13, "gad:interstitial:close_button_padding_dip"
+==== smali/ads_mobile_sdk/dn2.smali (2 hits)
+  7839: const-string v16, "GMSG_INTERSTITIAL_PROPERTIES"
+  8415: const-string v6, ", swipeableInterstitialSettleData="
+==== smali/ads_mobile_sdk/gb0.smali (2 hits)
+  27: .field private securityInterstitialInteraction_:I
+  3276: const-string v1, "securityInterstitialInteraction_"
+==== smali/ads_mobile_sdk/eg.smali (2 hits)
+  69: const-string v0, "com.google.ads.mediation.admob.AdMobAdapter"
+  73: const-string v1, "com.google.ads.mediation.admob.AdMobCustomTabsAdapter"
+==== smali/ads_mobile_sdk/ia1.smali (2 hits)
+  8166: invoke-virtual {p0, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  8221: invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/androidx/room/RoomDatabase.smali (2 hits)
+  15891: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+  15903: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+==== smali/androidx/viewpager2/adapter/a.smali (2 hits)
+  40739: invoke-virtual {v3, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  40874: invoke-virtual {v3, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/org/chromium/net/MimeTypeFilter.smali (2 hits)
+  181: invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  257: invoke-virtual {v0, v3, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/com/google/android/material/focus/FocusRingDrawable.smali (2 hits)
+  42405: .method public final isProjected()Z
+  42421: invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->isProjected()Z
+==== smali/v02.smali (1 hits)
+  134: instance-of v0, p1, Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+==== smali/r42.smali (1 hits)
+  15: const-string v0, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback"
+==== smali/iy0.smali (1 hits)
+  4814: invoke-interface {p0, v0, v1}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/d02.smali (1 hits)
+  5893: const-string v3, "Billing override value was set by a license tester."
+==== smali/rf1.smali (1 hits)
+  51883: .method public final subSequence(II)Ljava/lang/CharSequence;
+==== smali/r2.smali (1 hits)
+  15214: invoke-static {v10, v6, v11}, Landroid/text/TextUtils;->substring(Ljava/lang/CharSequence;II)Ljava/lang/String;
+==== smali/c80.smali (1 hits)
+  54700: invoke-virtual {v3, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/p51.smali (1 hits)
+  12778: invoke-virtual {p0, p1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/qh.smali (1 hits)
+  2329: const-string v1, "com.google.android.play.billingclient.enableBillingOverridesTesting"
+==== smali/gm.smali (1 hits)
+  5726: invoke-virtual {v0, p0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/c10.smali (1 hits)
+  2402: invoke-interface {p1, p2, p3}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/qy.smali (1 hits)
+  10224: invoke-virtual {p1, v1, p2}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/ui0.smali (1 hits)
+  3232: const-string v0, "PlayBillingLibrary-"
+==== smali/vf.smali (1 hits)
+  7164: invoke-virtual {v0, p1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/c7.smali (1 hits)
+  8682: invoke-interface {p1, p2, p3}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/jp1.smali (1 hits)
+  8433: invoke-virtual {v2, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/fo0.smali (1 hits)
+  5559: invoke-interface {p0, v1, v0}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/yl0.smali (1 hits)
+  5476: invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/uj.smali (1 hits)
+  7949: invoke-virtual {v0, p0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ji1.smali (1 hits)
+  7913: invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/du0.smali (1 hits)
+  139: invoke-virtual {v4, v2, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/pn0.smali (1 hits)
+  8030: invoke-virtual {v5, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/gq0.smali (1 hits)
+  5494: invoke-virtual {p0, v0, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/fh1.smali (1 hits)
+  5413: .method public final subSequence(II)Ljava/lang/CharSequence;
+==== smali/a62.smali (1 hits)
+  2286: const-string v0, "pscIACG5LxbrSez2HLKtXYCVnwhKIjPBI4un2vi5kcH5htDGGGGmIR0QiLWZVmlW1K4+9ETzgRVcX6Bya94tUyhIMk8heAcZsIsqAyVvaWZsPQlcS3xnTUXRjWxwEn6kacFqI6/YrDqnVd0ppU+KkLrDL+XOX17UOgPa13CHw1xZYOw4Qe3EqwlWsnKHW9/qtDxrQw0t+YYwK+bsFh1JconEPTCs1erIDYFcsblUTwc4L+WNE3
+==== smali/kh1.smali (1 hits)
+  504: invoke-virtual {v3, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/p20.smali (1 hits)
+  9088: invoke-virtual {v14, v11}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/vz0.smali (1 hits)
+  3745: invoke-virtual {v1, v2, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/yg.smali (1 hits)
+  33669: invoke-interface {p1, p0, v0}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/s62.smali (1 hits)
+  20229: invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/mu1.smali (1 hits)
+  3858: invoke-virtual {v5, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/cn0.smali (1 hits)
+  6715: const-string p1, "credits"
+==== smali/yw.smali (1 hits)
+  5336: const-string p0, "Please provide old purchase information(token/id) or original external transaction id, not both."
+==== smali/b5.smali (1 hits)
+  50282: invoke-virtual {p1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/xq0.smali (1 hits)
+  53583: invoke-virtual {v6, v11}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ao.smali (1 hits)
+  3348: invoke-virtual {v3, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/hr.smali (1 hits)
+  2899: const-string v7, "/credit/wait/claim"
+==== smali/vh.smali (1 hits)
+  7061: const-string v1, "purchaseState"
+==== smali/a92.smali (1 hits)
+  35556: const-string v2, "swipeable_interstitial_ad_config"
+==== smali/m40.smali (1 hits)
+  3353: invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/zf1.smali (1 hits)
+  4941: invoke-interface {v5, v0, v1}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+==== smali/le2.smali (1 hits)
+  19: const-string p0, "interstitialAd"
+==== smali/cw0.smali (1 hits)
+  57: const-string p1, "com.google.android.gms.appset.internal.IAppSetIdCallback"
+==== smali/qs1.smali (1 hits)
+  401: const-string v1, "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL"
+==== smali/cg0.smali (1 hits)
+  49208: invoke-virtual {p0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/dq2.smali (1 hits)
+  37: invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/c72.smali (1 hits)
+  165: const-string v12, "BILLING_UNAVAILABLE"
+==== smali/ads_mobile_sdk/fw0.smali (1 hits)
+  12954: const-string v2, "Fullscreen ads that show when your app is in the background are a violation of AdMob policies and may lead to blocked ad serving. To learn more, visit  https://goo.gle/admob-interstitial-policies"
+==== smali/ads_mobile_sdk/wf0.smali (1 hits)
+  3115: const-string v3, "/setInterstitialProperties"
+==== smali/ads_mobile_sdk/x40.smali (1 hits)
+  75389: invoke-virtual {v8, v6, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ads_mobile_sdk/a73.smali (1 hits)
+  804: const-string p2, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/d61.smali (1 hits)
+  450: invoke-virtual {p1, p2}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
+==== smali/ads_mobile_sdk/s63.smali (1 hits)
+  819: const-string v0, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/xw3.smali (1 hits)
+  7980: const-string v1, "SwipeableInterstitialAdConfig(requiredScreenHoldSec="
+==== smali/ads_mobile_sdk/at2.smali (1 hits)
+  76: const-string v2, "CARTER_SB_CHROME_INTERSTITIAL"
+==== smali/ads_mobile_sdk/uq1.smali (1 hits)
+  8888: const-string v1, "SCAR_REQUEST_TYPE_ADMOB"
+==== smali/ads_mobile_sdk/rv3.smali (1 hits)
+  6311: const-string v4, "Please set theme of AdActivity to @style/Theme.GoogleMobileAds to enable\n      transparent background interstitial ads."
+==== smali/ads_mobile_sdk/c20.smali (1 hits)
+  9044: const-string v0, "admob_appcc"
+==== smali/ads_mobile_sdk/fj0.smali (1 hits)
+  3100: const-string v3, "/setInterstitialProperties"
+==== smali/ads_mobile_sdk/rr1.smali (1 hits)
+  1413: invoke-virtual {p1, p0, p2}, Ll5;->loadInterstitialAd(Lvt0;Lnt0;)V
+==== smali/ads_mobile_sdk/fk3.smali (1 hits)
+  23: const-string v1, "getServerSideVerificationOptions()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/ServerSideVerificationOptions;"
+==== smali/ads_mobile_sdk/si3.smali (1 hits)
+  3344: const-string v3, "unlocked"
+==== smali/ads_mobile_sdk/jf2.smali (1 hits)
+  3195: const-string v0, "AdMobOfflineBufferedPings.db"
+==== smali/ads_mobile_sdk/ul.smali (1 hits)
+  2595: const-string v4, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/m02.smali (1 hits)
+  406: const-string p0, "SMz6DwDkh9FeygaxoGkEU8gKapcLBk6Pjdsu8Z2K2tERHAMOKitcjU/NnpTah54mGODZKI8kv08uPEcKTRbQwNMwSrbCsfANL+rH1f7F6w94K51K8vohXiG97TzKhqXL2Oo0OSYbqOtrKaUlDcq+QcizXID9R1fl8L3WRG7ggv3CA6j5YGE/CKhF3xn6cg4HJco3V1oSEpIkPX0d8IgmpSNFTrG1A87zn4Yzyud2PJMC65L38v
+==== smali/ads_mobile_sdk/v63.smali (1 hits)
+  442: const-string v3, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/zb.smali (1 hits)
+  7418: const-string v12, "interstitial_mb"
+==== smali/ads_mobile_sdk/ls1.smali (1 hits)
+  1412: invoke-virtual {p0, v2, p1}, Lcom/google/android/gms/ads/mediation/rtb/RtbAdapter;->loadRtbInterstitialAd(Lvt0;Lnt0;)V
+==== smali/ads_mobile_sdk/ko.smali (1 hits)
+  4093: const-string v14, "admob"
+==== smali/ads_mobile_sdk/i11.smali (1 hits)
+  3572: const-string v7, "gad:interstitial_notify_publisher_without_delay"
+==== smali/ads_mobile_sdk/z22.smali (1 hits)
+  3727: invoke-virtual {v8, v15}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+==== smali/ads_mobile_sdk/p63.smali (1 hits)
+  454: const-string v3, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/a.smali (1 hits)
+  2855: invoke-virtual {p2, v4, p3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ads_mobile_sdk/z82.smali (1 hits)
+  2575: const-string v14, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/iv0.smali (1 hits)
+  6208: const-string v8, "gad:interstitial_notify_publisher_without_delay"
+==== smali/ads_mobile_sdk/xb3.smali (1 hits)
+  27: const-string v1, "getAdEventCallback()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/RewardedAdEventCallback;"
+==== smali/ads_mobile_sdk/fz2.smali (1 hits)
+  2612: invoke-virtual {p1, v5, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/ads_mobile_sdk/m93.smali (1 hits)
+  4366: const-string v2, "interstitial_mb"
+==== smali/ads_mobile_sdk/l63.smali (1 hits)
+  804: const-string p2, "com.google.ads.mediation.admob.AdMobAdapter"
+==== smali/ads_mobile_sdk/o92.smali (1 hits)
+  5821: const-string v10, "https://imasdk.googleapis.com/admob/sdkloader/native_video.html"
+==== smali/org/chromium/net/NetStringUtil.smali (1 hits)
+  12549: .method private static convertToUnicodeWithSubstitutions(Ljava/nio/ByteBuffer;Ljava/lang/String;)Ljava/lang/String;
+==== smali/org/chromium/support_lib_boundary/SafeBrowsingResponseBoundaryInterface.smali (1 hits)
+  13: .method public abstract showInterstitial(Z)V
+==== smali/com/google/android/material/textfield/TextInputLayout.smali (1 hits)
+  52440: invoke-virtual {p1, v11, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+==== smali/com/nebula/hnx/adb/server/service/NebulaService.smali (1 hits)
+  3240: invoke-virtual {p0, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
