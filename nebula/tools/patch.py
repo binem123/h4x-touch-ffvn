@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Patch Nebula Touch 1.3.3 (XAPK): remove ads, remove credits gating, unlock full (Elite) features, bypass PairIP.
+
+Only smali code inside classes.dex is changed. Resources, manifest, native libs and split configs
+stay byte-for-byte as shipped; config splits are re-signed with the same key as the patched base APK.
+"""
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path.cwd()
+XAPK = ROOT / "nebula" / "source" / "nebula_touch_1.3.3.xapk"
+WORK = ROOT / "nebula-work-patch"
+OUTDIR = ROOT / "nebula-out"
+REPORT = ROOT / "nebula-report"
+REPORT.mkdir(parents=True, exist_ok=True)
+OUTDIR.mkdir(parents=True, exist_ok=True)
+if WORK.exists():
+    shutil.rmtree(WORK)
+WORK.mkdir(parents=True)
+
+ELITE_EXPIRY_MS = 4102444800000  # 2100-01-01T00:00:00Z
+KEY_ALIAS = "h4x"
+KEY_PASS = "h4xnebula"
+
+LOG = []
+CHANGES = []
+
+
+def log(*a):
+    s = " ".join(str(x) for x in a)
+    print(s)
+    LOG.append(s)
+
+
+def change(msg):
+    log("PATCH:", msg)
+    CHANGES.append(msg)
+
+
+def run(cmd, timeout=1800):
+    log("$", " ".join(str(c) for c in cmd))
+    p = subprocess.run([str(c) for c in cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, errors="replace", timeout=timeout)
+    out = p.stdout or ""
+    if len(out) > 6000:
+        log(out[:3000])
+        log("... [truncated] ...")
+        log(out[-2000:])
+    elif out:
+        log(out)
+    return p.returncode, out
+
+
+def find_tool(name, extra_globs=()):
+    p = shutil.which(name)
+    if p:
+        return p
+    for pat in extra_globs:
+        for c in sorted(Path("/").glob(pat)) if False else []:
+            pass
+    import glob
+    for pat in extra_globs:
+        for c in glob.glob(pat, recursive=True):
+            if os.path.isfile(c) and os.access(c, os.X_OK):
+                return c
+    return None
+
+
+def find_android_build_tool(name):
+    import glob
+    cands = []
+    for base in (os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"),
+                 "/usr/local/lib/android/sdk", "/opt/android-sdk", "/usr/lib/android-sdk",
+                 "/usr/local/lib/android"):
+        if base:
+            cands += glob.glob(os.path.join(base, "**", "build-tools", "*", name), recursive=True)
+            cands += glob.glob(os.path.join(base, "build-tools", "*", name))
+    cands += glob.glob("/usr/local/lib/android/**/build-tools/*/" + name, recursive=True)
+    for c in sorted(cands, reverse=True):
+        if os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+# ---------------- smali helpers ----------------
+
+def find_method_block(lines, name_desc):
+    target = re.compile(r"^\.method\s+.*\s" + re.escape(name_desc) + r"\s*$")
+    start = None
+    for i, l in enumerate(lines):
+        if target.match(l.strip()):
+            start = i
+            break
+    if start is None:
+        raise RuntimeError("method not found: " + name_desc)
+    end = None
+    for j in range(start + 1, len(lines)):
+        if lines[j].strip() == ".end method":
+            end = j
+            break
+    if end is None:
+        raise RuntimeError("method end not found: " + name_desc)
+    return start, end
+
+
+def replace_method(text, name_desc, body_lines):
+    lines = text.splitlines()
+    start, end = find_method_block(lines, name_desc)
+    header = lines[start]
+    lines[start:end + 1] = [header] + ["    " + b if b and not b.startswith(".") and not b.startswith(":") else ("    " + b if b.endswith(":") else b) for b in body_lines] + [".end method"]
+    return "\n".join(lines) + "\n"
+
+
+def replace_method_raw(text, name_desc, body_lines):
+    lines = text.splitlines()
+    start, end = find_method_block(lines, name_desc)
+    header = lines[start]
+    block = [header] + ["    " + b for b in body_lines] + [".end method"]
+    lines[start:end + 1] = block
+    return "\n".join(lines) + "\n"
+
+
+def stub_void(text, name_desc):
+    return replace_method_raw(text, name_desc, [".locals 0", "return-void"])
+
+
+def stub_int(text, name_desc, value):
+    return replace_method_raw(text, name_desc, [".locals 1", "const/4 v0, 0x%x" % value, "return v0"])
+
+
+def stub_long(text, name_desc, value):
+    return replace_method_raw(text, name_desc, [".locals 2", "const-wide v0, 0x%xL" % value, "return-wide v0"])
+
+
+def patch_cl_init(text):
+    lines = text.splitlines()
+    start, end = find_method_block(lines, "<clinit>()V")
+    block = lines[start:end + 1]
+    out = []
+    done_m = False
+    done_n = False
+    for l in block:
+        st = l.strip()
+        if st == "sput v3, Lcn0;->m:I" and not done_m:
+            out.append("    const/4 v3, 0x3")
+            out.append(l)
+            done_m = True
+        elif st == "sput-wide v1, Lcn0;->n:J" and not done_n:
+            out.append("    const-wide v1, 0x%xL" % ELITE_EXPIRY_MS)
+            out.append(l)
+            done_n = True
+        else:
+            out.append(l)
+    if not done_m or not done_n:
+        raise RuntimeError("cn0 clinit patch points not found (m=%s n=%s)" % (done_m, done_n))
+    lines[start:end + 1] = out
+    return "\n".join(lines) + "\n"
+
+
+def edit_smali(dec, rel, func):
+    p = dec / rel
+    if not p.exists():
+        raise RuntimeError("missing smali file: " + rel)
+    before = p.read_text(encoding="utf-8")
+    after = func(before)
+    if after == before:
+        raise RuntimeError("no change applied to " + rel)
+    p.write_text(after, encoding="utf-8")
+
+
+# ---------------- apk helpers ----------------
+
+def is_root_sig_entry(name):
+    if not name.startswith("META-INF/"):
+        return False
+    rest = name[len("META-INF/"):]
+    if "/" in rest:
+        return False
+    up = rest.upper()
+    return up in ("MANIFEST.MF",) or up.endswith((".SF", ".RSA", ".DSA", ".EC"))
+
+
+def rewrite_zip_without_sigs(src, dst):
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w") as zout:
+        for item in zin.infolist():
+            if item.is_dir():
+                continue
+            if is_root_sig_entry(item.filename):
+                continue
+            data = zin.read(item.filename)
+            ni = zipfile.ZipInfo(item.filename, date_time=item.date_time)
+            ni.compress_type = item.compress_type
+            ni.external_attr = item.external_attr
+            zout.writestr(ni, data)
+
+
+def rebuild_base_apk(orig_apk, new_dex, out_apk):
+    with zipfile.ZipFile(orig_apk) as zin, zipfile.ZipFile(out_apk, "w") as zout:
+        for item in zin.infolist():
+            if item.is_dir():
+                continue
+            name = item.filename
+            if name == "classes.dex" or is_root_sig_entry(name):
+                continue
+            data = zin.read(name)
+            ni = zipfile.ZipInfo(name, date_time=item.date_time)
+            ni.compress_type = item.compress_type
+            ni.external_attr = item.external_attr
+            zout.writestr(ni, data)
+        ni = zipfile.ZipInfo("classes.dex", date_time=(2026, 1, 1, 0, 0, 0))
+        ni.compress_type = zipfile.ZIP_DEFLATED
+        zout.writestr(ni, new_dex)
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    for stale in ("patch_ok.txt", "patch_changes.txt"):
+        p = REPORT / stale
+        if p.exists():
+            p.unlink()
+    if not XAPK.exists():
+        raise RuntimeError("XAPK not found: " + str(XAPK))
+    xdir = WORK / "xapk"
+    xdir.mkdir(parents=True)
+    with zipfile.ZipFile(XAPK) as z:
+        z.extractall(xdir)
+    base_apk = xdir / "com.nebula.hnx.apk"
+    if not base_apk.exists():
+        raise RuntimeError("base apk not found in XAPK")
+    log("base apk:", base_apk, base_apk.stat().st_size)
+
+    dec = WORK / "dec"
+    rc, out = run(["apktool", "d", "-f", "-o", dec, base_apk])
+    if rc != 0 or not (dec / "smali").exists():
+        raise RuntimeError("apktool decode failed")
+
+    # --- 1) PairIP license check off ---
+    edit_smali(dec, "smali/com/pairip/licensecheck/LicenseClient.smali",
+               lambda t: stub_void(t, "checkLicense(Landroid/content/Context;)V"))
+    change("PairIP: LicenseClient.checkLicense() -> no-op (bỏ kiểm tra license Google Play)")
+
+    # --- 2) Native binder: license state = ELITE, expiry 2100, no rejection ---
+    nb = "smali/com/nebula/hnx/adb/server/binder/NebulaBinder.smali"
+
+    def patch_binder(text):
+        text = replace_method_raw(text, "licenseState()[J", [
+            ".locals 5",
+            "const/4 v4, 0x2",
+            "new-array v0, v4, [J",
+            "const/4 v4, 0x0",
+            "const-wide/16 v2, 0x3",
+            "aput-wide v2, v0, v4",
+            "const/4 v4, 0x1",
+            "const-wide v2, 0x%xL" % ELITE_EXPIRY_MS,
+            "aput-wide v2, v0, v4",
+            "return-object v0",
+        ])
+        text = stub_int(text, "submitLicense(Ljava/lang/String;Ljava/lang/String;)I", 0)
+        text = stub_int(text, "restoreLicense(Ljava/lang/String;Ljava/lang/String;)I", 0)
+        text = stub_long(text, "licenseEnt(Ljava/lang/String;)J", 0x7FFFFFFFFFFFFFFF)
+        return text
+
+    edit_smali(dec, nb, patch_binder)
+    change("License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE")
+
+    # --- 3) default license state in cn0 (works even without binder/session) ---
+    edit_smali(dec, "smali/cn0.smali", patch_cl_init)
+    change("License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)")
+
+    # --- 4) remove credit spend/ticket when opening games ---
+    def patch_pr(text):
+        return replace_method_raw(text, "j(Ljava/lang/String;ILjava/util/ArrayList;)I", [
+            ".locals 1",
+            "const/4 v0, 0x0",
+            "if-eqz p2, :h4x_ret",
+            "const/4 v0, 0x1",
+            ":h4x_ret",
+            "return v0",
+        ])
+    edit_smali(dec, "smali/pr.smali", patch_pr)
+    change("Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit")
+
+    # --- 5) ads off: never init / load reward ad ---
+    def patch_q71(text):
+        text = stub_void(text, "a(Landroid/content/Context;)V")
+        text = stub_void(text, "b()V")
+        text = stub_void(text, "c(Landroid/content/Context;)V")
+        return text
+    edit_smali(dec, "smali/q71.smali", patch_q71)
+    change("Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)")
+
+    (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
+
+    # --- build APK to get patched classes.dex ---
+    built = WORK / "built.apk"
+    rc, out = run(["apktool", "b", dec, "-o", built])
+    new_dex = None
+    if built.exists():
+        try:
+            with zipfile.ZipFile(built) as bz:
+                names = bz.namelist()
+                dex_names = [n for n in names if re.match(r"classes\d*\.dex$", n)]
+                log("built apk dex entries:", dex_names)
+                if "classes.dex" in dex_names:
+                    new_dex = bz.read("classes.dex")
+        except Exception as e:
+            log("read built apk error:", e)
+    if new_dex is None:
+        log("apktool build failed (rc=%s); trying smali assembler fallback" % rc)
+        smali_bin = find_tool("smali")
+        if smali_bin:
+            dex_out = WORK / "classes.dex"
+            rc2, out2 = run([smali_bin, "assemble", dec / "smali", "-o", dex_out])
+            if rc2 == 0 and dex_out.exists():
+                new_dex = dex_out.read_bytes()
+    if not new_dex:
+        raise RuntimeError("could not build patched classes.dex (apktool build failed)")
+    log("new classes.dex size:", len(new_dex))
+
+    # --- inject classes.dex into original base APK (resources untouched) ---
+    apks_dir = WORK / "apks"
+    apks_dir.mkdir(parents=True)
+    patched_base = apks_dir / "com.nebula.hnx.apk"
+    rebuild_base_apk(base_apk, new_dex, patched_base)
+    split_names = []
+    for p in sorted(xdir.glob("*.apk")):
+        if p.name == "com.nebula.hnx.apk":
+            continue
+        split_names.append(p.name)
+        rewrite_zip_without_sigs(p, apks_dir / p.name)
+    log("apks to sign:", ["com.nebula.hnx.apk"] + split_names)
+
+    # --- keystore ---
+    ks = WORK / "h4x.p12"
+    keytool = find_tool("keytool")
+    if not keytool:
+        raise RuntimeError("keytool not found")
+    rc, out = run([keytool, "-genkeypair", "-keystore", ks, "-storetype", "PKCS12",
+                   "-storepass", KEY_PASS, "-keypass", KEY_PASS, "-alias", KEY_ALIAS,
+                   "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+                   "-dname", "CN=h4x_v1, O=h4x_v1, C=VN"])
+    if not ks.exists():
+        raise RuntimeError("keytool failed")
+
+    apksigner = find_android_build_tool("apksigner") or find_tool("apksigner")
+    zipalign = find_android_build_tool("zipalign") or find_tool("zipalign")
+    log("apksigner:", apksigner, "| zipalign:", zipalign)
+    if not apksigner:
+        raise RuntimeError("apksigner not found")
+
+    aligned_dir = WORK / "aligned"
+    signed_dir = WORK / "signed"
+    aligned_dir.mkdir()
+    signed_dir.mkdir()
+    for name in ["com.nebula.hnx.apk"] + split_names:
+        src = apks_dir / name
+        aligned = aligned_dir / name
+        signed = signed_dir / name
+        if zipalign:
+            rc, out = run([zipalign, "-f", "-p", "4", src, aligned])
+            if rc != 0 or not aligned.exists():
+                raise RuntimeError("zipalign failed for " + name)
+        else:
+            shutil.copyfile(src, aligned)
+        rc, out = run([apksigner, "sign", "--ks", ks, "--ks-key-alias", KEY_ALIAS,
+                       "--ks-pass", "pass:" + KEY_PASS, "--key-pass", "pass:" + KEY_PASS,
+                       "--v1-signing-enabled", "true", "--v2-signing-enabled", "true",
+                       "--v3-signing-enabled", "true", "--min-sdk-version", "32",
+                       "--out", signed, aligned])
+        if rc != 0 or not signed.exists():
+            raise RuntimeError("apksigner sign failed for " + name)
+        rc, out = run([apksigner, "verify", "--verbose", "--print-certs", "--min-sdk-version", "32", signed])
+        if rc != 0:
+            raise RuntimeError("apksigner verify failed for " + name)
+
+    # --- assemble patched XAPK ---
+    out_xapk = OUTDIR / "Nebula_Touch_1.3.3_h4x_patched.xapk"
+    if out_xapk.exists():
+        out_xapk.unlink()
+    with zipfile.ZipFile(out_xapk, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name in ("manifest.json", "icon.png"):
+            p = xdir / name
+            if p.exists():
+                zout.write(p, name)
+        for name in ["com.nebula.hnx.apk"] + split_names:
+            zout.write(signed_dir / name, name)
+    log("XAPK output:", out_xapk, out_xapk.stat().st_size, "sha256=" + sha256_file(out_xapk))
+
+    # --- badging check on patched base ---
+    aapt2 = find_android_build_tool("aapt2") or find_tool("aapt2")
+    if aapt2:
+        rc, out = run([aapt2, "dump", "badging", signed_dir / "com.nebula.hnx.apk"])
+        log("badging rc:", rc)
+
+    (REPORT / "patch_ok.txt").write_text(
+        "OK\noutput=%s\nsize=%d\nsha256=%s\n\n%s\n" % (
+            out_xapk.name, out_xapk.stat().st_size, sha256_file(out_xapk), "\n".join(CHANGES)),
+        encoding="utf-8")
+    (REPORT / "patch.log").write_text("\n".join(LOG) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    code = 0
+    try:
+        code = main()
+    except Exception:
+        import traceback
+        log(traceback.format_exc())
+        code = 1
+    (REPORT / "patch.log").write_text("\n".join(LOG) + "\n", encoding="utf-8")
+    sys.exit(code)

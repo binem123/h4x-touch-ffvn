@@ -1,0 +1,77 @@
+name: Nebula Touch patch (no ads, no credits, full)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'nebula/tools/patch.py'
+      - '.github/workflows/nebula-patch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apktool || true
+          sudo apt-get install -y -qq apksigner || true
+          sudo apt-get install -y -qq zipalign || true
+          sudo apt-get install -y -qq smali || true
+          command -v apktool || true
+          command -v apksigner || true
+          command -v zipalign || true
+          command -v smali || true
+          ls /usr/local/lib/android/sdk/build-tools 2>/dev/null || true
+
+      - name: Patch and build XAPK
+        run: |
+          set +e
+          python3 nebula/tools/patch.py > nebula-report-run.log 2>&1
+          code=$?
+          tail -n 120 nebula-report-run.log
+          mkdir -p nebula-report
+          cp nebula-report-run.log nebula-report/patch.log
+          echo "patch_exit=$code" >> nebula-report/patch.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f nebula-report
+          git commit -m "Nebula patch log" || true
+          git pull --rebase || true
+          git push || true
+          exit $code
+
+      - name: Create patched release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nebula_patch_v1
+          name: Nebula Touch 1.3.3 — H4X Patched (No Ads • No Credits • Full)
+          body: |
+            **Nebula Touch 1.3.3 (com.nebula.hnx) — H4X patch**
+
+            Giữ nguyên mọi thứ khác; chỉ sửa code:
+            - Bỏ quảng cáo: không khởi tạo / không tải quảng cáo AdMob.
+            - Bỏ credit: không trừ credit, không cần credit/ticket khi mở game.
+            - Mở full: license Elite (cấp 3) + hạn 2100, mở giới hạn độ nhạy / target / phản hồi chạm...
+            - Bypass PairIP license check (chạy được khi cài ngoài Google Play).
+
+            Cài đặt: gỡ Nebula Touch gốc (nếu đang cài) rồi cài file `.xapk` bằng APKPure / SAI / ZArchiver.
+            File ký bằng khoá riêng của H4X nên không cài đè trực tiếp lên bản gốc Play Store.
+          prerelease: false
+          files: |
+            nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk
+            nebula-report/patch_changes.txt
+            nebula-report/patch.log
