@@ -1,0 +1,25 @@
+XAPK size=7107590 entries=['manifest.json', 'icon.png', 'com.nebula.hnx.apk', 'config.armeabi_v7a.apk', 'config.en.apk', 'config.fr.apk', 'config.mdpi.apk']
+  com.nebula.hnx.apk 7421122
+  config.armeabi_v7a.apk 115266
+  config.en.apk 24912
+  config.fr.apk 16720
+  config.mdpi.apk 32419
+base entries=704
+{
+  "magic": "b'dex\\n039\\x00'",
+  "dex_size": 80487548,
+  "file_size_header": 80487548,
+  "header_size": 112,
+  "endian_tag": "0x12345678",
+  "string_ids": 32285,
+  "type_ids": 7599,
+  "proto_ids": 8635,
+  "field_ids": 29239,
+  "method_ids": 34278,
+  "class_defs": 6176,
+  "data_size": 79518512,
+  "sha256": "0011a9248f61160e9fb0c4b121d8ede0984a94607871fe01822e4affe3464738"
+}
+resources.arsc identical to original: True
+AndroidManifest.xml identical to original: True
+original dex size=5803288
