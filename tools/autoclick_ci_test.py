@@ -84,7 +84,113 @@ def wait_connected():
     return False
 
 
+def find_touchscreen():
+    rc, out = adb("shell", "getevent", "-pl")
+    if rc != 0 or not out.strip():
+        print("getevent failed:", rc, out[:500])
+        return None
+    blocks = re.split(r"(?m)^add device \d+: ", out)
+    candidates = []
+    for b in blocks[1:]:
+        lines = b.splitlines()
+        if not lines:
+            continue
+        path = lines[0].strip()
+        dev = {"path": path, "name": "", "max_x": 0, "max_y": 0,
+               "slot": False, "tracking": False, "btn": False,
+               "pressure": False, "pressure_max": 0, "direct": False}
+        for ln in lines:
+            if "name:" in ln:
+                dev["name"] = ln.split("name:", 1)[1].strip().strip('"')
+            if "INPUT_PROP_DIRECT" in ln:
+                dev["direct"] = True
+            if "ABS_MT_POSITION_X" in ln:
+                m = re.search(r"max (\d+)", ln)
+                if m:
+                    dev["max_x"] = int(m.group(1))
+            if "ABS_MT_POSITION_Y" in ln:
+                m = re.search(r"max (\d+)", ln)
+                if m:
+                    dev["max_y"] = int(m.group(1))
+            if "ABS_MT_SLOT" in ln:
+                dev["slot"] = True
+            if "ABS_MT_TRACKING_ID" in ln:
+                dev["tracking"] = True
+            if "BTN_TOUCH" in ln:
+                dev["btn"] = True
+            if "ABS_MT_PRESSURE" in ln:
+                dev["pressure"] = True
+                m = re.search(r"max (\d+)", ln)
+                if m:
+                    dev["pressure_max"] = int(m.group(1))
+        if dev["max_x"] > 0 and dev["max_y"] > 0:
+            candidates.append(dev)
+    print("touch candidates:", [(c["path"], c["name"], c["max_x"], c["max_y"], c["direct"])
+                                for c in candidates])
+    for c in candidates:
+        if c["direct"] and "touch" in c["name"].lower():
+            return c
+    for c in candidates:
+        if "touch" in c["name"].lower():
+            return c
+    return candidates[0] if candidates else None
+
+
+def screen_size():
+    rc, out = adb("shell", "wm", "size")
+    sizes = re.findall(r"(\d+)x(\d+)", out)
+    if not sizes:
+        return 1080, 2400
+    w, h = sizes[-1]
+    return int(w), int(h)
+
+
+def send_raw(dev, events):
+    script = "; ".join("sendevent %s %d %d %d" % (dev["path"], t, c, v)
+                       for (t, c, v) in events)
+    rc, out = adb("shell", script)
+    if rc != 0 or out.strip():
+        print("sendevent result:", rc, out.strip())
+
+
+def raw_down(dev, x, y):
+    sw, sh = screen_size()
+    rx = int(round(x * dev["max_x"] / float(sw)))
+    ry = int(round(y * dev["max_y"] / float(sh)))
+    ev = []
+    if dev["slot"]:
+        ev.append((3, 47, 0))
+    if dev["tracking"]:
+        ev.append((3, 57, 1))
+    ev.append((3, 53, rx))
+    ev.append((3, 54, ry))
+    if dev["pressure"] and dev["pressure_max"] > 0:
+        ev.append((3, 58, dev["pressure_max"] // 2))
+    if dev["btn"]:
+        ev.append((1, 330, 1))
+    ev.append((0, 0, 0))
+    print("raw touch down screen=%s,%s raw=%s,%s dev=%s" % (x, y, rx, ry, dev["path"]))
+    send_raw(dev, ev)
+
+
+def raw_up(dev):
+    ev = []
+    if dev["tracking"]:
+        ev.append((3, 57, -1))
+    if dev["btn"]:
+        ev.append((1, 330, 0))
+    ev.append((0, 0, 0))
+    print("raw touch up")
+    send_raw(dev, ev)
+
+
 def main():
+    adb("root")
+    time.sleep(1.5)
+    adb("wait-for-device")
+    _, uid = adb("shell", "id")
+    print("adb id:", uid.strip())
+
     adb("shell", "am", "start", "-n", PKG + "/.AutoClickActivity")
     time.sleep(2)
     if not wait_connected():
@@ -121,7 +227,14 @@ def main():
     else:
         hold_x, hold_y = 120, 445
     print("holding AUTO at", (hold_x, hold_y))
-    adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
+    dev = find_touchscreen()
+    if dev:
+        raw_down(dev, hold_x, hold_y)
+        time.sleep(0.9)
+        raw_up(dev)
+    else:
+        print("no raw touchscreen; falling back to input swipe")
+        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
     time.sleep(1.2)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- H4XAutoClick logs after hold ----")
@@ -129,14 +242,14 @@ def main():
     starts = re.findall(r"start target=(-?\d+),(-?\d+) duration=([0-9.]+) interval=([0-9.]+) toggle=(\w+)", logs)
     stops = re.findall(r"stop done=(\d+) cancel=(\d+)", logs)
     ups = re.findall(r"bubble up moved=false action=(\d+)", logs)
+    has_touch_end = "touch end" in logs
     ok = False
     if starts and stops:
         done, cancel = int(stops[-1][0]), int(stops[-1][1])
-        print("starts=%s stops=%s bubble_up=%s" % (starts, stops, ups))
-        ok = done + cancel > 0 and done > 0
-        if ups and ups[-1] != "1":
-            print("FAIL: bubble touch was cancelled while holding, not released")
-            ok = False
+        print("starts=%s stops=%s bubble_up=%s touch_end=%s" % (starts, stops, ups, has_touch_end))
+        ok = done + cancel > 0 and done > 0 and has_touch_end
+        if not has_touch_end:
+            print("FAIL: release was not detected (no touch end event)")
     adb("logcat", "-c")
     time.sleep(1.0)
     _, logs2 = adb("logcat", "-d", "-s", "H4XAutoClick:D")
