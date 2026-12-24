@@ -4,3 +4,4 @@ Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK g
 License/Account: cn0 m=3 (Elite), n=2100-01-01; cn0.k() luôn Elite + phát thông báo UI, không gọi server/không cần đăng nhập hay lic_cache
 Credits/Account: pr.j() trả mode trực tiếp (0 balanced, 1 competitive), không trừ credit/ticket; pr.a() trả JSON local (balance/unlimited + credit wait/claim) — không cần server hay đăng nhập
 Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
+Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo, giữ nút AUTO để spam hoặc bật/tắt, 0.001–100ms, vẫn kéo tâm
