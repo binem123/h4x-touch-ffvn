@@ -1,0 +1,258 @@
+apktool rc=0
+=== XML hits (35) ===
+values-land/dimens.xml: <dimen name="mtrl_calendar_header_height_fullscreen">96.0dip</dimen>
+values-land/styles.xml: <style name="Widget.MaterialComponents.MaterialCalendar.HeaderSelection.Fullscreen" parent="@style/Widget.MaterialComponents.MaterialCalendar.HeaderSelection">
+xml/splits0.xml: <module name="">
+xml/splits0.xml: </module>
+xml/backup_rules.xml: <full-backup-content />
+values/strings.xml: <string name="display_quality_high_desc">Full glass effect: blur, refraction and lens</string>
+values/ids.xml: <item type="id" name="fullscreen_header" />
+values/ids.xml: <item type="id" name="mtrl_picker_fullscreen" />
+values/attrs.xml: <attr name="materialCalendarFullscreenTheme" format="reference" />
+values/public.xml: <public type="attr" name="materialCalendarFullscreenTheme" id="0x7f04036d" />
+values/public.xml: <public type="dimen" name="mtrl_calendar_header_height_fullscreen" id="0x7f070669" />
+values/public.xml: <public type="id" name="fullscreen_header" id="0x7f0a017d" />
+values/public.xml: <public type="id" name="mtrl_picker_fullscreen" id="0x7f0a023b" />
+values/public.xml: <public type="style" name="ShapeAppearance.M3.Sys.Shape.Corner.Full" id="0x7f1301cd" />
+values/public.xml: <public type="style" name="ShapeAppearanceOverlay.MaterialComponents.MaterialCalendar.Window.Fullscreen" id="0x7f1301fd" />
+values/public.xml: <public type="style" name="ThemeOverlay.MaterialComponents.MaterialCalendar.Fullscreen" id="0x7f130419" />
+values/public.xml: <public type="style" name="Widget.MaterialComponents.MaterialCalendar.Fullscreen" id="0x7f1305db" />
+values/public.xml: <public type="style" name="Widget.MaterialComponents.MaterialCalendar.HeaderLayout.Fullscreen" id="0x7f1305e0" />
+values/public.xml: <public type="style" name="Widget.MaterialComponents.MaterialCalendar.HeaderSelection.Fullscreen" id="0x7f1305e2" />
+values/dimens.xml: <dimen name="mtrl_calendar_header_height_fullscreen">128.0dip</dimen>
+values/styles.xml: <item name="materialCalendarFullscreenTheme">@style/ThemeOverlay.MaterialComponents.MaterialCalendar.Fullscreen</item>
+values/styles.xml: <style name="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" parent="@style/ShapeAppearance.M3.Sys.Shape.Corner.Full" />
+values/styles.xml: <style name="ShapeAppearance.M3.Sys.Shape.Corner.Full" parent="">
+values/styles.xml: <style name="ShapeAppearanceOverlay.MaterialComponents.MaterialCalendar.Window.Fullscreen" parent="">
+values/styles.xml: <style name="ThemeOverlay.MaterialComponents.MaterialCalendar.Fullscreen" parent="@style/ThemeOverlay.MaterialComponents.MaterialCalendar">
+values/styles.xml: <item name="materialCalendarHeaderLayout">@style/Widget.MaterialComponents.MaterialCalendar.HeaderLayout.Fullscreen</item>
+values/styles.xml: <item name="materialCalendarHeaderSelection">@style/Widget.MaterialComponents.MaterialCalendar.HeaderSelection.Fullscreen</item>
+values/styles.xml: <item name="materialCalendarStyle">@style/Widget.MaterialComponents.MaterialCalendar.Fullscreen</item>
+values/styles.xml: <item name="android:windowFullscreen">false</item>
+values/styles.xml: <style name="Widget.MaterialComponents.MaterialCalendar.Fullscreen" parent="@style/Widget.MaterialComponents.MaterialCalendar">
+values/styles.xml: <item name="android:windowFullscreen">true</item>
+values/styles.xml: <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MaterialComponents.MaterialCalendar.Window.Fullscreen</item>
+values/styles.xml: <style name="Widget.MaterialComponents.MaterialCalendar.HeaderLayout.Fullscreen" parent="@style/Widget.MaterialComponents.MaterialCalendar.HeaderLayout">
+values/styles.xml: <item name="android:layout_height">@dimen/mtrl_calendar_header_height_fullscreen</item>
+values/styles.xml: <style name="Widget.MaterialComponents.MaterialCalendar.HeaderSelection.Fullscreen" parent="@style/Widget.MaterialComponents.MaterialCalendar.HeaderSelection">
+=== layouts (105) ===
+abc_action_bar_title_item.xml
+abc_action_menu_item_layout.xml
+abc_action_menu_layout.xml
+abc_action_mode_bar.xml
+abc_action_mode_close_item_material.xml
+abc_alert_dialog_button_bar_material.xml
+abc_alert_dialog_material.xml
+abc_alert_dialog_title_material.xml
+abc_cascading_menu_item_layout.xml
+abc_dialog_title_material.xml
+abc_expanded_menu_layout.xml
+abc_list_menu_item_checkbox.xml
+abc_list_menu_item_icon.xml
+abc_list_menu_item_layout.xml
+abc_list_menu_item_radio.xml
+abc_popup_menu_header_item_layout.xml
+abc_popup_menu_item_layout.xml
+abc_screen_content_include.xml
+abc_screen_simple.xml
+abc_screen_simple_overlay_action_mode.xml
+abc_screen_toolbar.xml
+abc_search_dropdown_item_icons_2line.xml
+abc_search_view.xml
+abc_select_dialog_material.xml
+activity_main.xml
+card_adb_limited.xml
+card_add_game.xml
+card_credit_info.xml
+card_empty_game.xml
+card_premium.xml
+card_profile_user.xml
+card_root.xml
+card_shizuku.xml
+card_tcp_mode.xml
+card_wireless_debugging.xml
+design_bottom_sheet_dialog.xml
+design_text_input_end_icon.xml
+design_text_input_start_icon.xml
+dialog_additional_settings.xml
+dialog_claim_rewards.xml
+dialog_display_quality.xml
+dialog_language.xml
+dialog_loading.xml
+dialog_no_internet.xml
+dialog_open_game.xml
+dialog_package_picker.xml
+dialog_payment_method.xml
+dialog_permission_floating.xml
+dialog_permission_notification.xml
+dialog_permission_write_settings.xml
+dialog_recharge_credit.xml
+dialog_stop_binder.xml
+dialog_update.xml
+floating_clear_ram.xml
+floating_crosshair.xml
+floating_monitoring_info.xml
+fragment_account.xml
+fragment_activation.xml
+fragment_add_game.xml
+fragment_eula.xml
+fragment_game.xml
+fragment_game_space.xml
+fragment_main.xml
+fragment_mapping_manager.xml
+fragment_setting.xml
+fragment_splash.xml
+hsdp_service_prism_with_loading_indicator.xml
+hsdp_shim_activity.xml
+item_add_game.xml
+item_display_quality_option.xml
+item_game.xml
+item_game_space.xml
+item_language.xml
+item_mapping_manager.xml
+item_package_picker.xml
+item_target_list.xml
+mtrl_alert_dialog.xml
+mtrl_alert_dialog_actions.xml
+mtrl_alert_dialog_title.xml
+mtrl_alert_select_dialog_item.xml
+mtrl_alert_select_dialog_multichoice.xml
+mtrl_alert_select_dialog_singlechoice.xml
+mtrl_auto_complete_simple_item.xml
+overlay_floating_button.xml
+overlay_floating_menu.xml
+overlay_mapping_editor.xml
+overlay_resolution_confirm.xml
+overlay_resolution_scale.xml
+overlay_sensitivity_area_editor.xml
+overlay_settings_crosshair.xml
+overlay_settings_general.xml
+overlay_settings_monitoring.xml
+overlay_settings_sensitivity.xml
+overlay_settings_target.xml
+overlay_settings_trigger.xml
+overlay_zone_sensitivity.xml
+overlay_zone_trigger.xml
+overlay_zone_trigger_target.xml
+sdk_loading_panel.xml
+select_dialog_item_material.xml
+select_dialog_multichoice_material.xml
+select_dialog_singlechoice_material.xml
+support_simple_spinner_dropdown_item.xml
+view_glass_sheet.xml
+view_sensitivity_phone_preview.xml
+=== layout texts (52) ===
+abc_action_mode_close_item_material.xml: ?actionModeCloseContentDescription
+card_root.xml: Start
+card_shizuku.xml: Start
+card_wireless_debugging.xml: Instruksi
+card_wireless_debugging.xml: Pairing
+card_wireless_debugging.xml: Start
+dialog_update.xml: -Added Sensivity Optimize
+floating_clear_ram.xml: Membersihkan
+floating_clear_ram.xml: Menyiapkan…
+floating_clear_ram.xml: 0 GB
+floating_monitoring_info.xml: 10%
+floating_monitoring_info.xml: 10%
+floating_monitoring_info.xml: 100 %
+floating_monitoring_info.xml: 10 °C
+floating_monitoring_info.xml: 60
+floating_monitoring_info.xml: 00:00:00
+fragment_main.xml: ID
+fragment_setting.xml: PID
+fragment_setting.xml: 00000
+fragment_setting.xml: UID
+fragment_setting.xml: 00000
+fragment_setting.xml: 0.0
+item_add_game.xml: App Name
+item_target_list.xml: Name Target
+item_target_list.xml: Target subtitle
+overlay_floating_menu.xml: 20:30 AM
+overlay_floating_menu.xml: 60
+overlay_floating_menu.xml: FPS
+overlay_floating_menu.xml: 60%
+overlay_floating_menu.xml: CPU
+overlay_floating_menu.xml: 60%
+overlay_floating_menu.xml: RAM
+overlay_floating_menu.xml: Pembersih Ram
+overlay_floating_menu.xml: --
+overlay_floating_menu.xml: --
+overlay_floating_menu.xml: --
+overlay_floating_menu.xml: --
+overlay_mapping_editor.xml: Trigger 1
+overlay_settings_crosshair.xml: POSITION
+overlay_settings_crosshair.xml: X
+overlay_settings_crosshair.xml: 0
+overlay_settings_crosshair.xml: Y
+overlay_settings_crosshair.xml: 0
+overlay_settings_crosshair.xml: STYLE
+overlay_settings_crosshair.xml: 20%
+overlay_settings_target.xml: Tap
+overlay_settings_target.xml: Repeat Tap
+overlay_settings_target.xml: Double Tap
+overlay_settings_target.xml: Release Tap
+overlay_settings_target.xml: Tap tidak memiliki pengaturan
+overlay_settings_target.xml: BATAL
+overlay_settings_target.xml: SIMPAN
+=== smali const-string hits (61) ===
+z81.smali: const-string p0, "-bit modulus)"
+v00.smali: const-string v3, "EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundle
+g81.smali: const-string p0, "-bit modulus)"
+z51.smali: const-string p0, "Cannot use AES-CMAC in FIPS-mode, as BoringCrypto module is not available"
+qr.smali: const-string p1, "ByteBuffer is already full."
+ye2.smali: const-string v1, "Full runtime messages are not supported by this schema factory: "
+d81.smali: const-string v0, "modulusSizeInBits_"
+r2.smali: const-string v9, "FULL"
+er2.smali: const-string p0, "ByteBuffer is already full."
+n91.smali: const-string p0, "Can not use RSA PSS in FIPS-mode, as BoringCrypto module is not available."
+f91.smali: const-string p0, "Can not use RSA PSS in FIPS-mode, as BoringCrypto module is not available."
+p51.smali: const-string v0, "to module com.google.gson"
+p51.smali: const-string p0, "reflection-inaccessible-to-module-gson"
+m91.smali: const-string p0, "Cannot use RSA SSA PSS in FIPS-mode, as BoringCrypto module is not available."
+ql.smali: const-string v4, "Invoking function [onAdFailedToShowFullScreenContent] asynchronously on listener ["
+k90.smali: const-string v1, "FullScreenContentError(code="
+t81.smali: const-string p0, "Can not use RSA-PKCS1.5 in FIPS-mode, as BoringCrypto module is not available."
+oz.smali: const-string p0, "Cannot use RSA PSS in FIPS-mode, as BoringCrypto module is not available."
+b22.smali: const-string p0, "com.google.android.gms.dynamite.descriptors.com.google.android.gms.cronet_dynamite.ModuleDescriptor"
+b22.smali: const-string p1, "MODULE_ID"
+b22.smali: const-string v2, "MODULE_VERSION"
+b22.smali: const-string p1, "Failed to load module descriptor class: "
+yy.smali: const-string v0, "No acceptable module com.google.android.gms.cronet_dynamite found. Local version is "
+yy.smali: const-string v3, "Failed to get module context"
+yy.smali: const-string v3, "Failed to load remote module."
+yy.smali: const-string v4, "Failed to load remote module."
+yy.smali: const-string v4, "Failed to load remote module."
+yy.smali: const-string v0, "Failed to connect to dynamite module ContentResolver."
+mq0.smali: const-string v0, "Can not use HMAC in FIPS-mode, as BoringCrypto module is not available."
+j8.smali: const-string p0, "Can not use AES-CTR in FIPS-mode, as BoringCrypto module is not available."
+j8.smali: const-string p0, "Can not use AES-GCM in FIPS-mode, as BoringCrypto module is not available."
+gf.smali: const-string p0, "Prime p times prime q is not equal to the public key\'s modulus"
+gf.smali: const-string p0, "Prime p times prime q is not equal to the public key\'s modulus"
+qq0.smali: const-string v0, "Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. \'kotlinx-coroutines-android\' and ensure it has the same version as \'kotlinx-coroutines-core\'"
+r81.smali: const-string p0, "Can not use RSA PKCS1.5 in FIPS-mode, as BoringCrypto module is not available."
+kz.smali: const-string p0, "Can not use HMAC in FIPS-mode, as BoringCrypto module is not available."
+fp2.smali: const-string v1, "Full runtime messages are not supported by this schema factory: "
+s42.smali: const-string v3, "gads:fullscreen_on_show_trigger"
+f00.smali: const-string v0, "Cannot convert given bytes to extended projective coordinates. No square root exists for modulo 2^255-19"
+tg.smali: const-string v5, "getModule"
+tg.smali: const-string v6, "java.lang.Module"
+tg.smali: const-string v7, "java.lang.module.ModuleDescriptor"
+s6.smali: const-string v0, "Can not use AES-GCM in FIPS-mode, as BoringCrypto module is not available."
+s6.smali: const-string v0, "Can not use AES-CTR-HMAC in FIPS-mode, as BoringCrypto module is not available."
+id.smali: const-string v1, "Got modulus size "
+id.smali: const-string v2, ", but parameters requires modulus size "
+id.smali: const-string p0, "Cannot build without modulus"
+id.smali: const-string v1, "Got modulus size "
+id.smali: const-string v2, ", but parameters requires modulus size "
+id.smali: const-string p0, "Cannot build without modulus"
+me1.smali: const-string v0, "Can not use RSA SSA PSS in FIPS-mode, as BoringCrypto module is not available."
+me1.smali: const-string v0, "Can not use RSA SSA PKCS1 in FIPS-mode, as BoringCrypto module is not available."
+me1.smali: const-string v0, "Can not use ECDSA in FIPS-mode, as BoringCrypto module is not available."
+qp1.smali: const-string v1, "Modulus size is %d; only modulus size of 2048- or 3072-bit is supported in FIPS mode."
+qp1.smali: const-string v1, "Modulus size is %d; only modulus size >= 2048-bit is supported"
+gs.smali: const-string p1, "ByteBuffer is already full."
+d3.smali: const-string v12, "FULL"
+hr.smali: const-string v7, "FULL"
+w81.smali: const-string v0, "modulusSizeInBits_"
+u32.smali: const-string p0, "Can not use HMAC in FIPS-mode, as BoringCrypto module is not available."
+androidx/work/impl/WorkDatabase_Impl.smali: const-string v1, "PRAGMA wal_checkpoint(FULL)"
