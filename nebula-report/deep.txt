@@ -1,0 +1,1124 @@
+$ apktool d -f -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/base_dec /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
+string resource ids parsed: 403
+interesting string names: 81
+  ad_unavailable_reward = 0x7f120025
+  additional_settings = 0x7f120037
+  additional_settings_hint = 0x7f120038
+  ads_free = 0x7f12003a
+  base_setting = 0x7f120047
+  benefit_export_import_cloud = 0x7f120048
+  benefit_inter_dur_1ms = 0x7f120049
+  benefit_inter_dur_2ms = 0x7f12004a
+  benefit_macro_record = 0x7f12004b
+  benefit_no_ads = 0x7f12004c
+  benefit_opacity_setting = 0x7f12004d
+  benefit_optimize_touch = 0x7f12004e
+  benefit_sensitivity_elite = 0x7f12004f
+  benefit_sensitivity_plus = 0x7f120050
+  benefit_sensitivity_starter = 0x7f120051
+  benefit_upcoming_feature = 0x7f120052
+  billing_failed = 0x7f120053
+  billing_not_active = 0x7f120054
+  billing_not_ready = 0x7f120055
+  billing_pending = 0x7f120056
+  billing_retry_later = 0x7f120057
+  billing_sig_too_long = 0x7f120058
+  billing_token_used = 0x7f120059
+  billing_verify_failed = 0x7f12005a
+  billing_vip_active = 0x7f12005b
+  claim_ad_unavailable_title = 0x7f120078
+  claim_if_ad_failed = 0x7f12007b
+  claim_if_ad_shown = 0x7f12007c
+  competitive = 0x7f12009b
+  credit_cost_balance = 0x7f1200b0
+  credit_cost_competitive = 0x7f1200b1
+  credit_cost_format = 0x7f1200b2
+  credit_needed_format = 0x7f1200b3
+  desc_dialog_write_settings = 0x7f1200c3
+  desc_pengaturan_sensitivity = 0x7f1200c4
+  exported_to_downloads = 0x7f1200e9
+  failed_export_mapping = 0x7f1200ed
+  failed_import_mapping = 0x7f1200ee
+  failed_read_file = 0x7f1200ef
+  failed_to_load_status = 0x7f1200f0
+  general_settings = 0x7f1200fb
+  get_premium_elite = 0x7f1200fc
+  get_premium_plus = 0x7f1200fd
+  get_premium_starter = 0x7f1200fe
+  header_setting = 0x7f120101
+  hide_sensitivity_triggers = 0x7f120104
+  konfigurasi_target = 0x7f120113
+  konfigurasi_target1 = 0x7f120114
+  manage_key_mapping = 0x7f120131
+  managing_mapping = 0x7f120132
+  managing_mapping_desc = 0x7f120133
+  mapping_deleted = 0x7f120134
+  maximum_credit = 0x7f120150
+  not_have_target = 0x7f1201b3
+  payment_google_play = 0x7f1201cd
+  payment_google_play_desc = 0x7f1201ce
+  payment_method = 0x7f1201cf
+  payment_web = 0x7f1201d0
+  payment_web_desc = 0x7f1201d1
+  promote_vip_desc_sensitivity = 0x7f1201df
+  promote_vip_desc_target = 0x7f1201e0
+  recharge_desc = 0x7f1201e2
+  recharge_title = 0x7f1201e3
+  sensitivity_global = 0x7f1201fc
+  sensitivity_global_not_supported = 0x7f1201fd
+  sensitivity_settings = 0x7f1201fe
+  sensitivity_x = 0x7f1201ff
+  sensitivity_y = 0x7f120200
+  sensitivity_zone_not_found = 0x7f120201
+  settings_key_map = 0x7f120205
+  settings_key_map_desc = 0x7f120206
+  successfully_exported_mapping = 0x7f12021d
+  successfully_imported_mapping = 0x7f12021e
+  tab_setting = 0x7f120224
+  title_dialog_write_settings = 0x7f120231
+  total_target_0 = 0x7f120233
+  total_target_d = 0x7f120234
+  triggers_sensitivity = 0x7f120236
+  triggers_sensitivity_desc = 0x7f120237
+  watch_credit_10_credit = 0x7f120245
+  your_credit = 0x7f12024b
+smali files: 6176
+smali top-2 packages (count 29):
+   android/net
+   android/support
+   android/window
+   androidx/activity
+   androidx/annotation
+   androidx/appcompat
+   androidx/coordinatorlayout
+   androidx/core
+   androidx/emoji2
+   androidx/fragment
+   androidx/lifecycle
+   androidx/profileinstaller
+   androidx/recyclerview
+   androidx/room
+   androidx/savedstate
+   androidx/startup
+   androidx/versionedparcelable
+   androidx/viewpager2
+   androidx/work
+   com/android
+   com/facebook
+   com/google
+   com/nebula
+   com/pairip
+   internal/J
+   moe/shizuku
+   org/chromium
+   rikka/lifecycle
+   rikka/shizuku
+com/nebula/hnx smali files: 108
+  APP: smali/com/nebula/hnx/ICpuStatsCallback$Stub.smali 162375
+  APP: smali/com/nebula/hnx/ICpuStatsCallback.smali 705
+  APP: smali/com/nebula/hnx/IGameState$Stub.smali 162827
+  APP: smali/com/nebula/hnx/IGameState.smali 912
+  APP: smali/com/nebula/hnx/IGrabCallback$Stub.smali 162506
+  APP: smali/com/nebula/hnx/IGrabCallback.smali 694
+  APP: smali/com/nebula/hnx/INebulaBinder$Stub.smali 180590
+  APP: smali/com/nebula/hnx/INebulaBinder.smali 8586
+  APP: smali/com/nebula/hnx/NebulaApplication.smali 93208
+  APP: smali/com/nebula/hnx/a.smali 79776
+  APP: smali/com/nebula/hnx/activity/ImportMappingActivity.smali 173483
+  APP: smali/com/nebula/hnx/activity/MainActivity.smali 126953
+  APP: smali/com/nebula/hnx/activity/fragment/AccountFragment$3.smali 104339
+  APP: smali/com/nebula/hnx/activity/fragment/ActivationFragment$3.smali 167365
+  APP: smali/com/nebula/hnx/activity/fragment/GameFragment$4.smali 101377
+  APP: smali/com/nebula/hnx/activity/fragment/MainFragment$4.smali 99538
+  APP: smali/com/nebula/hnx/activity/fragment/a.smali 441776
+  APP: smali/com/nebula/hnx/activity/fragment/b.smali 342472
+  APP: smali/com/nebula/hnx/activity/fragment/c.smali 420507
+  APP: smali/com/nebula/hnx/activity/fragment/d.smali 471403
+  APP: smali/com/nebula/hnx/activity/service/MainForegroundService.smali 432869
+  APP: smali/com/nebula/hnx/adb/activation/AdbClient.smali 478558
+  APP: smali/com/nebula/hnx/adb/activation/AdbClientKt.smali 258
+  APP: smali/com/nebula/hnx/adb/activation/AdbEnvironment.smali 254206
+  APP: smali/com/nebula/hnx/adb/activation/AdbException.smali 70241
+  APP: smali/com/nebula/hnx/adb/activation/AdbExceptionKt.smali 33329
+  APP: smali/com/nebula/hnx/adb/activation/AdbInvalidPairingCodeException.smali 46168
+  APP: smali/com/nebula/hnx/adb/activation/AdbKey$Companion.smali 33450
+  APP: smali/com/nebula/hnx/adb/activation/AdbKey$keyManager$1.smali 335065
+  APP: smali/com/nebula/hnx/adb/activation/AdbKey$trustManager$1.smali 231532
+  APP: smali/com/nebula/hnx/adb/activation/AdbKey.smali 863666
+  APP: smali/com/nebula/hnx/adb/activation/AdbKeyException.smali 33178
+  APP: smali/com/nebula/hnx/adb/activation/AdbKeyKt.smali 176914
+  APP: smali/com/nebula/hnx/adb/activation/AdbKeyStore.smali 298
+  APP: smali/com/nebula/hnx/adb/activation/AdbMdns$Companion.smali 33453
+  APP: smali/com/nebula/hnx/adb/activation/AdbMdns$DiscoveryListener.smali 304897
+  APP: smali/com/nebula/hnx/adb/activation/AdbMdns$ResolveListener.smali 136099
+  APP: smali/com/nebula/hnx/adb/activation/AdbMdns.smali 691764
+  APP: smali/com/nebula/hnx/adb/activation/AdbMessage$Companion.smali 135944
+  APP: smali/com/nebula/hnx/adb/activation/AdbMessage.smali 724174
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingClient$Companion.smali 79449
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingClient$State.smali 290551
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingClient.smali 515387
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingClientKt.smali 784
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService$Companion$ActivationCallback.smali 681
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService$Companion.smali 366384
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService$onInput$1.smali 214240
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService$startConnectAndActivate$connectObserver$1$onChanged$1.smali 353027
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService$startConnectAndActivate$connectObserver$1.smali 105506
+  APP: smali/com/nebula/hnx/adb/activation/AdbPairingService.smali 1662276
+  APP: smali/com/nebula/hnx/adb/activation/AdbProtocol.smali 93034
+  APP: smali/com/nebula/hnx/adb/activation/AdbStarter$Callback.smali 537
+  APP: smali/com/nebula/hnx/adb/activation/AdbStarter$Result.smali 136003
+  APP: smali/com/nebula/hnx/adb/activation/AdbStarter$WirelessSession.smali 643525
+  APP: smali/com/nebula/hnx/adb/activation/AdbStarter.smali 1587915
+  APP: smali/com/nebula/hnx/adb/activation/PairingContext$Companion.smali 136117
+  APP: smali/com/nebula/hnx/adb/activation/PairingContext.smali 340830
+  APP: smali/com/nebula/hnx/adb/activation/PairingPacketHeader$Companion.smali 67798
+  APP: smali/com/nebula/hnx/adb/activation/PairingPacketHeader$Type.smali 313555
+  APP: smali/com/nebula/hnx/adb/activation/PairingPacketHeader.smali 358880
+  APP: smali/com/nebula/hnx/adb/activation/PeerInfo$Companion.smali 66724
+  APP: smali/com/nebula/hnx/adb/activation/PeerInfo$Type.smali 313214
+  APP: smali/com/nebula/hnx/adb/activation/PeerInfo.smali 334585
+  APP: smali/com/nebula/hnx/adb/activation/PreferenceAdbKeyStore.smali 114261
+  APP: smali/com/nebula/hnx/adb/activation/a.smali 66350
+  APP: smali/com/nebula/hnx/adb/activation/b.smali 116832
+  APP: smali/com/nebula/hnx/adb/activation/c.smali 66454
+  APP: smali/com/nebula/hnx/adb/activation/core/EmptySharedPreferencesImpl$EditorImpl.smali 619501
+  APP: smali/com/nebula/hnx/adb/activation/core/EmptySharedPreferencesImpl.smali 652431
+  APP: smali/com/nebula/hnx/adb/activation/core/IContentProviderUtils.smali 64704
+  APP: smali/com/nebula/hnx/adb/activation/core/NebulaPreferences$1.smali 103151
+  APP: smali/com/nebula/hnx/adb/activation/core/NebulaPreferences.smali 238591
+  APP: smali/com/nebula/hnx/adb/activation/core/OsUtils.smali 230528
+  APP: smali/com/nebula/hnx/adb/activation/d.smali 116126
+  APP: smali/com/nebula/hnx/adb/server/binder/BinderContainer$1.smali 113187
+  APP: smali/com/nebula/hnx/adb/server/binder/BinderContainer.smali 195736
+  APP: smali/com/nebula/hnx/adb/server/binder/BinderSender$ProcessObserver.smali 248624
+  APP: smali/com/nebula/hnx/adb/server/binder/BinderSender$UidObserver.smali 391369
+  APP: smali/com/nebula/hnx/adb/server/binder/BinderSender.smali 316267
+  APP: smali/com/nebula/hnx/adb/server/binder/NebulaBinder$1.smali 292184
+  APP: smali/com/nebula/hnx/adb/server/binder/NebulaBinder.smali 2498339
+  APP: smali/com/nebula/hnx/adb/server/binder/ProtocolBinder.smali 46165
+  APP: smali/com/nebula/hnx/adb/server/provider/NebulaProvider.smali 334595
+  APP: smali/com/nebula/hnx/adb/server/service/NebulaService.smali 205216
+  APP: smali/com/nebula/hnx/adb/server/service/NebulaUserService$1.smali 66845
+  APP: smali/com/nebula/hnx/adb/server/service/NebulaUserService$ConnectionServiceListener.smali 632
+  APP: smali/com/nebula/hnx/adb/server/service/NebulaUserService$GrabResultCallback.smali 561
+  APP: smali/com/nebula/hnx/adb/server/service/NebulaUserService.smali 1914362
+  APP: smali/com/nebula/hnx/adb/touch/InjectBridge.smali 98721
+  APP: smali/com/nebula/hnx/adb/touch/TouchPerformer.smali 97510
+  APP: smali/com/nebula/hnx/adb/zone/SensitivityZone.smali 198001
+  APP: smali/com/nebula/hnx/adb/zone/TargetZone.smali 200040
+  APP: smali/com/nebula/hnx/adb/zone/TriggerZone.smali 196977
+  APP: smali/com/nebula/hnx/b.smali 113937
+  APP: smali/com/nebula/hnx/c.smali 80046
+  APP: smali/com/nebula/hnx/client/mapping/widget/CircleFrameLayout.smali 103306
+  APP: smali/com/nebula/hnx/client/overlay/menu/view/InnerGlowFrameView.smali 211500
+  APP: smali/com/nebula/hnx/client/overlay/menu/view/PanelOutlineClipLayout.smali 217112
+  APP: smali/com/nebula/hnx/client/overlay/menu/view/ShapeHitFrameLayout.smali 393243
+  APP: smali/com/nebula/hnx/client/view/IndicatorView.smali 683151
+  APP: smali/com/nebula/hnx/client/widget/GlassFrameLayout.smali 298306
+  APP: smali/com/nebula/hnx/client/widget/LiquidGlassLayout.smali 692962
+  APP: smali/com/nebula/hnx/client/widget/NoScrollLinearLayoutManager.smali 125166
+  APP: smali/com/nebula/hnx/client/widget/SpaceBackgroundView.smali 346795
+  APP: smali/com/nebula/hnx/d.smali 1754849
+  APP: smali/com/nebula/hnx/runtime/NebulaIntNative.smali 112504
+  APP: smali/com/nebula/hnx/runtime/NebulaLicNative.smali 46989
+  APP: smali/com/nebula/hnx/runtime/NebulaNative.smali 218774
+
+==== RESOURCE-ID REFERENCES (21 files) ====
+
+-- smali/f4.smali (8)
+  4080: [billing_failed] const v6, 0x7f120053
+  4089: [billing_retry_later] const v6, 0x7f120057
+  4098: [billing_token_used] const v6, 0x7f120059
+  4107: [billing_not_active] const v6, 0x7f120054
+  4116: [billing_verify_failed] const v6, 0x7f12005a
+  4125: [billing_pending] const v6, 0x7f120056
+  4141: [billing_sig_too_long] const v6, 0x7f120058
+  4150: [billing_not_ready] const v6, 0x7f120055
+
+-- smali/cx.smali (3)
+  6589: [claim_ad_unavailable_title] const v0, 0x7f120078
+  6626: [ad_unavailable_reward] const v3, 0x7f120025
+  31186: [maximum_credit] const p1, 0x7f120150
+
+-- smali/hm1.smali (2)
+  667: [sensitivity_global_not_supported] const p0, 0x7f1201fd
+  697: [sensitivity_zone_not_found] const p0, 0x7f120201
+
+-- smali/c6.smali (2)
+  3568: [exported_to_downloads] const v4, 0x7f1200e9
+  3622: [failed_export_mapping] const v4, 0x7f1200ed
+
+-- smali/im1.smali (2)
+  2489: [sensitivity_global_not_supported] const p0, 0x7f1201fd
+  2519: [sensitivity_zone_not_found] const p0, 0x7f120201
+
+-- smali/og0.smali (2)
+  2481: [successfully_imported_mapping] const v2, 0x7f12021e
+  2629: [failed_import_mapping] const v3, 0x7f1200ee
+
+-- smali/d3.smali (2)
+  3506: [successfully_exported_mapping] const v1, 0x7f12021d
+  3552: [failed_export_mapping] const v3, 0x7f1200ed
+
+-- smali/ic1.smali (1)
+  27809: [sensitivity_global] const v1, 0x7f1201fc
+
+-- smali/d4.smali (1)
+  5534: [maximum_credit] const p1, 0x7f120150
+
+-- smali/db0.smali (1)
+  4819: [maximum_credit] const p1, 0x7f120150
+
+-- smali/sa0.smali (1)
+  3699: [credit_cost_format] const v12, 0x7f1200b2
+
+-- smali/xh.smali (1)
+  4835: [billing_vip_active] const v4, 0x7f12005b
+
+-- smali/jm1.smali (1)
+  996: [total_target_d] const v1, 0x7f120234
+
+-- smali/gr.smali (1)
+  2493: [credit_needed_format] const v3, 0x7f1200b3
+
+-- smali/sj1.smali (1)
+  3754: [konfigurasi_target] const v9, 0x7f120113
+
+-- smali/mg0.smali (1)
+  4763: [failed_read_file] const v0, 0x7f1200ef
+
+-- smali/zw.smali (1)
+  5131: [credit_cost_format] const v7, 0x7f1200b2
+
+-- smali/bs0.smali (1)
+  3369: [mapping_deleted] const p1, 0x7f120134
+
+-- smali/wa0.smali (1)
+  5290: [credit_needed_format] const v4, 0x7f1200b3
+
+-- smali/ab0.smali (1)
+  29476: [competitive] const v0, 0x7f12009b
+
+-- smali/com/nebula/hnx/activity/fragment/d.smali (1)
+  42: [header_setting] const v1, 0x7f120101
+
+
+==== ENDPOINT STRINGS (60 files) ====
+
+-- smali/ads_mobile_sdk/a9.smali
+  8107: const-string v1, "https://googleads.g.doubleclick.net"
+  8111: const-string v2, "https://pubads.g.doubleclick.net"
+
+-- smali/ads_mobile_sdk/ab4.smali
+  6859: const-string v6, "https://mediation.goog/mads/static/sdk/native/sdk-core-v40.html"
+  6888: const-string v6, "https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-android.html"
+
+-- smali/ads_mobile_sdk/ap0.smali
+  4756: const-string v1, "https://play.google.com/d"
+
+-- smali/ads_mobile_sdk/bc4.smali
+  12906: const-string v0, "https://pagead2.googlesyndication.com/omsdk/releases/live/omid_session_bin.js"
+  12910: const-string v3, "https://www.googletagservices.com/activeview/js/current/lidar.js?cache=r20110914"
+  12914: const-string v4, "https://pagead2.googlesyndication.com/omsdk/releases/live/omsdk-v1.js"
+
+-- smali/ads_mobile_sdk/bi1.smali
+  166: const-string v2, "Ad inspector cannot be opened because the device is not in test mode. See https://developers.google.com/admob/android/test-ads#enable_test_devices for more information."
+  4078: const-string v15, "https://admob-gmats.uc.r.appspot.com/"
+  4098: const-string v3, "Ad inspector cannot be opened because the device is not in test mode. See https://developers.google.com/admob/android/test-ads#enable_test_devices for more information."
+  10452: const-string v12, "https://www.google.com/dfp/debugSignals"
+
+-- smali/ads_mobile_sdk/c20.smali
+  8782: const-string p2, "https://mediation.goog"
+  8788: const-string p2, "https://googleads.g.doubleclick.net"
+
+-- smali/ads_mobile_sdk/cn0.smali
+  2668: const-string v0, "https://www.google.com/dfp/sendDebugData"
+
+-- smali/ads_mobile_sdk/e03.smali
+  3230: const-string v0, "https://pagead2.googlesyndication.com/mads/asp"
+
+-- smali/ads_mobile_sdk/e22.smali
+  9948: const-string p2, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_expanded_banner.js"
+  9978: const-string p2, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_interstitial.js"
+  9996: const-string p2, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_banner.js"
+
+-- smali/ads_mobile_sdk/e93.smali
+  2639: const-string v5, "https://pagead2.googlesyndication.com/pagead/ping?e=2&f=1"
+
+-- smali/ads_mobile_sdk/ec.smali
+  17817: const-string v14, "https://pagead2.googlesyndication.com/pagead/ping?e=2&f=1"
+  19372: const-string v5, "https://pagead2.googlesyndication.com/mads/asp"
+
+-- smali/ads_mobile_sdk/fk3.smali
+  23: const-string v1, "getServerSideVerificationOptions()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/ServerSideVerificationOptions;"
+
+-- smali/ads_mobile_sdk/fw0.smali
+  12954: const-string v2, "Fullscreen ads that show when your app is in the background are a violation of AdMob policies and may lead to blocked ad serving. To learn more, visit  https://goo.gle/admob-interstitial-policies"
+
+-- smali/ads_mobile_sdk/g33.smali
+  47: const-string v1, "getRefreshCallback()Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRefreshCallback;"
+
+-- smali/ads_mobile_sdk/gc4.smali
+  11960: const-string v15, "https://www.googletagservices.com"
+  11964: const-string v16, "https://www.gstatic.com"
+  11968: const-string v4, "https://fonts.googleapis.com"
+  11972: const-string v5, "https://googleads.g.doubleclick.net"
+  11976: const-string v6, "https://lh3.googleusercontent.com"
+  11980: const-string v7, "https://pagead2.googlesyndication.com"
+  11984: const-string v8, "https://pubads.g.doubleclick.net"
+  11988: const-string v9, "https://redirector.gvt1.com"
+  11992: const-string v10, "https://redirector.gvt1-cn.com"
+  11996: const-string v11, "https://static.doubleclick.net"
+  12000: const-string v12, "https://s0.2mdn.net"
+  12004: const-string v13, "https://s1.2mdn.net"
+  12008: const-string v14, "https://tpc.googlesyndication.com"
+  12152: const-string v15, "https://www.googletagservices.com"
+  12156: const-string v16, "https://www.gstatic.com"
+  12160: const-string v4, "https://fonts.googleapis.com"
+  12164: const-string v5, "https://googleads.g.doubleclick.net"
+  12168: const-string v6, "https://lh3.googleusercontent.com"
+  12172: const-string v7, "https://pagead2.googlesyndication.com"
+  12176: const-string v8, "https://pubads.g.doubleclick.net"
+  12180: const-string v9, "https://redirector.gvt1.com"
+  12184: const-string v10, "https://redirector.gvt1-cn.com"
+  12188: const-string v11, "https://static.doubleclick.net"
+  12192: const-string v12, "https://s0.2mdn.net"
+  12196: const-string v13, "https://s1.2mdn.net"
+  12200: const-string v14, "https://tpc.googlesyndication.com"
+
+-- smali/ads_mobile_sdk/ix1.smali
+  3181: const-string v0, "https://pagead2.googlesyndication.com/pagead/ping?e=2&f=1"
+
+-- smali/ads_mobile_sdk/kd0.smali
+  1190: const-string v5, "https://csi.gstatic.com/csi"
+
+-- smali/ads_mobile_sdk/ko0.smali
+  23: const-string v1, "getThirdPartyEventEmitter()Lcom/google/android/libraries/ads/mobile/sdk/internal/event/ThirdPartyEventEmitter;"
+
+-- smali/ads_mobile_sdk/kw0.smali
+  10889: const-string v0, "Fullscreen ads that show when your app is in the background are a violation of AdMob policies and may lead to blocked ad serving. To learn more, visit  https://goo.gle/admob-interstitial-policies"
+
+-- smali/ads_mobile_sdk/m93.smali
+  156: const-string p1, "https://googleads.g.doubleclick.net/mads/gma"
+
+-- smali/ads_mobile_sdk/nk.smali
+  12728: const-string v5, "https://pagead2.googlesyndication.com/pagead/ping?e=2&f=1"
+
+-- smali/ads_mobile_sdk/o7.smali
+  14498: const-string v8, "https://googlemobileads.com/warmup"
+
+-- smali/ads_mobile_sdk/o92.smali
+  5821: const-string v10, "https://imasdk.googleapis.com/admob/sdkloader/native_video.html"
+
+-- smali/ads_mobile_sdk/o93.smali
+  23: const-string v1, "getRequestConfiguration()Lcom/google/android/libraries/ads/mobile/sdk/common/RequestConfiguration;"
+
+-- smali/ads_mobile_sdk/qm0.smali
+  49: const-string v0, "https://support.google.com/dfp_premium/answer/7160685#push"
+  3606: const-string v7, "https://www.google.com/dfp/sendDebugData"
+  16534: const-string v15, "https://www.google.com/dfp/inAppPreview"
+  17514: const-string v1, "https://www.google.com/dfp/linkDevice"
+
+-- smali/ads_mobile_sdk/rv3.smali
+  5721: const-string v10, "http://www.google.com"
+
+-- smali/ads_mobile_sdk/s61.smali
+  87: const-string v3, "getEncounteredError()Lcom/google/android/libraries/ads/mobile/sdk/internal/util/GmaResult$WebError;"
+  135: const-string v6, "getAdEventEmitter()Lcom/google/android/libraries/ads/mobile/sdk/internal/event/InternalAdEventListener;"
+  151: const-string v7, "getOnJavascriptReadyListener()Lcom/google/android/libraries/ads/mobile/sdk/internal/webview/JavascriptReadyListener;"
+  29887: const-string v0, "https://googlemobileads.com/warmup"
+
+-- smali/ads_mobile_sdk/tk0.smali
+  3312: const-string v2, "/reward"
+
+-- smali/ads_mobile_sdk/uh3.smali
+  40259: const-string v3, "https://mediation.goog/mads/static/sdk/native/sdk-core-android-jse.js"
+  40278: const-string v3, "https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-android-jse.js"
+
+-- smali/ads_mobile_sdk/vs3.smali
+  930: const-string v8, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/native_ads.html"
+
+-- smali/ads_mobile_sdk/x40.smali
+  48672: const-string v0, "https://googleads.g.doubleclick.net"
+  75194: const-string v2, "https://googleads.g.doubleclick.net"
+  117293: const-string v0, "https://googleads.g.doubleclick.net"
+
+-- smali/ads_mobile_sdk/xb3.smali
+  27: const-string v1, "getAdEventCallback()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/RewardedAdEventCallback;"
+
+-- smali/ads_mobile_sdk/y42.smali
+  15: const-string v1, "getAdEventCallback()Lcom/google/android/libraries/ads/mobile/sdk/nativead/NativeAdEventCallback;"
+
+-- smali/ads_mobile_sdk/zw.smali
+  8585: const-string v3, "^[^?]*(/mads/gma|/gampad/ads|/pagead/ads).*"
+
+-- smali/c4.smali
+  4787: const-string p1, "https://www.youtube.com/watch?v=fSML-FKWhhg&t=2s"
+
+-- smali/ck0.smali
+  23259: const-string p1, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+  25602: const-string p0, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+
+-- smali/cn0.smali
+  22386: const-string v3, "https://sensix-api.com/touch"
+
+-- smali/d3.smali
+  5542: const-string v0, "/credit/wait/start"
+  5945: const-string v0, "/credit/balance"
+
+-- smali/dq1.smali
+  39155: const-string v12, "http://schemas.android.com/apk/res/android"
+
+-- smali/dx.smali
+  4729: const-string p1, "https://whatsapp.com/channel/0029VaPT9RuGE56jWEdnKN28"
+
+-- smali/e60.smali
+  4907: const-string p0, "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542"
+
+-- smali/en1.smali
+  3154: const-string v0, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+  5469: const-string v0, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+
+-- smali/f4.smali
+  3332: const-string v4, "https://sensix-api.com/touch"
+
+-- smali/gf.smali
+  1251: const-string v11, "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/native_ads.html"
+
+-- smali/hr.smali
+  2899: const-string v7, "/credit/wait/claim"
+
+-- smali/jw0.smali
+  73: const-string v0, "Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980"
+
+-- smali/on2.smali
+  40837: const-string v2, "https://sensix-api.com/touch/billing/verify"
+
+-- smali/or2.smali
+  2613: const-string p2, "It\'s not necessary to set Accept-Encoding on requests - cronet will do this automatically for you, and setting it yourself has no effect. See https://crbug.com/581399 for details."
+
+-- smali/org/chromium/support_lib_boundary/PrefetchOperationCallbackBoundaryInterface.smali
+  35: const-string v0, "http://crbug.com/483041824 Replaced by onResult."
+
+-- smali/p51.smali
+  17384: const-string v0, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+
+-- smali/pr.smali
+  25052: const-string v3, "/credit/refund"
+  30616: const-string v5, "/credit/spend"
+
+-- smali/qp.smali
+  7180: const-string v1, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+
+-- smali/tk0.smali
+  3359: const-string p2, ", see https://developers.google.com/tink/faq/registration_errors"
+
+-- smali/uk2.smali
+  2279: const-string v0, "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps"
+
+-- smali/v11.smali
+  2372: const-string v0, " available, see https://developers.google.com/tink/faq/registration_errors"
+
+-- smali/v51.smali
+  751: const-string p1, "https://github.com/google/gson/blob/main/Troubleshooting.md#"
+
+-- smali/wg2.smali
+  5527: const-string v0, "http://schemas.android.com/apk/res/android"
+  6206: const-string v0, "http://schemas.android.com/apk/res/android"
+
+-- smali/yb.smali
+  5074: const-string v7, "http://schemas.android.com/apk/res/android"
+
+-- smali/yw.smali
+  4846: const-string p1, "https://sociabuzz.com/henpeex/shop"
+  4855: const-string p1, "https://henpeex.com/buy.php"
+
+-- smali/zc1.smali
+  5945: const-string v1, "https://tiktok.com/@hendicorporation"
+  5966: const-string v1, "https://discord.gg/Pu5BNJEJAZ"
+  5987: const-string v1, "https://whatsapp.com/channel/0029VaPT9RuGE56jWEdnKN28"
+
+
+==== KEYWORD STRINGS (99 files) ====
+
+-- smali/rh.smali (34)
+  3084: const-string v1, "com.android.billingclient.ktx.BuildConfig"
+  6317: const-string v3, "BillingClient"
+  21624: const-string p1, "com.android.vending.billing.PURCHASES_UPDATED"
+  21637: const-string v4, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  21646: const-string v4, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  21714: const-string v7, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST"
+  42345: const-string v4, "BillingClient"
+  44290: const-string v0, "billingClientTransactionId"
+  44434: const-string v11, "skusToReplace"
+  44482: const-string v0, "oldSkuPurchaseToken"
+  44530: const-string v0, "oldSkuPurchaseId"
+  44891: const-string v3, "skuDetailsTokens"
+  44968: const-string v10, "additionalSkus"
+  44977: const-string v0, "additionalSkuTypes"
+  45488: const-string v2, "SKU_OFFER_ID_TOKEN_LIST"
+  45553: const-string v2, "skuDetailsTokens"
+  45579: const-string v2, "SKU_SERIALIZED_DOCID_LIST"
+  45601: const-string v2, "additionalSkus"
+  45610: const-string v0, "additionalSkuTypes"
+  45621: const-string v0, "SKU_OFFER_ID_TOKEN_LIST"
+  45735: const-string v2, "skuPackageName"
+  46190: const-string v2, "BillingClient"
+  46202: const-string v3, "BillingClient"
+  46427: const-string v0, "billingClientTransactionId"
+  59510: const-string v0, "BillingClient"
+  69971: const-string v2, "BillingClient"
+  87205: const-string v1, "BillingClient"
+  87209: const-string v4, "Starting in-app billing setup."
+  87296: const-string v3, "com.android.vending.billing.InAppBillingService.BIND"
+  87432: const-string v7, "playBillingLibraryVersion"
+  87557: const-string p0, "BillingClient"
+  87604: const-string v0, "BillingClient"
+  87608: const-string v1, "Billing service unavailable on device."
+  107814: const-string v11, "BillingClient"
+
+-- smali/com/android/billingclient/api/ProxyBillingActivity.smali (23)
+  8140: const-string p4, "LAUNCH_BILLING_FLOW"
+  8149: const-string p3, "billingClientTransactionId"
+  11270: const-string v1, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  14549: const-string v0, "ProxyBillingActivity"
+  14652: const-string v0, "ALTERNATIVE_BILLING_USER_CHOICE_DATA"
+  14664: const-string v5, "LAUNCH_BILLING_FLOW"
+  14680: const-string v7, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  14758: const-string p3, "billingClientTransactionId"
+  18158: const-string v5, "com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  18167: const-string v5, "com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+  18180: const-string v6, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST"
+  18356: const-string p1, "ProxyBillingActivity"
+  18360: const-string v4, "Launching Play Store billing flow"
+  18586: const-string v4, "billingClientTransactionId"
+  18610: const-string v4, "billingClientTransactionId"
+  18972: const-string p0, "ProxyBillingActivity"
+  18976: const-string v2, "Launching Play Store billing flow from savedInstanceState"
+  19070: const-string p0, "billingClientTransactionId"
+  19086: const-string p0, "billingClientTransactionId"
+  20908: const-string v1, "Billing dialog closed."
+  20961: const-string v2, "LAUNCH_BILLING_FLOW"
+  20974: const-string v3, "billingClientTransactionId"
+  24091: const-string v2, "billingClientTransactionId"
+
+-- smali/ads_mobile_sdk/fu.smali (21)
+  3644: const-string v2, "ad_mem_tier"
+  3650: const-string v3, "AD_MEM_TIER"
+  4364: const-string v3, "AFMC_PREMIUM"
+  5513: const-string v3, "ATV_OPERATOR_TIER"
+  5609: const-string v2, "avai_mem_tier"
+  5615: const-string v3, "AVAI_MEM_TIER"
+  5626: const-string v2, "avai_proc_tier"
+  5632: const-string v3, "AVAI_PROC_TIER"
+  7981: const-string v3, "CPU_PERFORMANCE_TIER"
+  12230: const-string v3, "HOST_TIERS"
+  13800: const-string v3, "IS_REWARDED_INTERSTITIAL"
+  13817: const-string v3, "IS_REWARDED_REQUEST"
+  13828: const-string v2, "rsku"
+  13830: const-string v3, "is_rewarded_sku_request"
+  13836: const-string v3, "IS_REWARDED_SKU_REQUEST"
+  14805: const-string v3, "MANAGED_REWARDED_FORMAT_SETTING"
+  14822: const-string v3, "MANAGED_REWARDED_FORMAT_SETTINGS"
+  17621: const-string v3, "PARTNERSOLD_BILLING_DATA"
+  20157: const-string v3, "REWARDED_MIN_SINCE_LAST_IMPRESSION"
+  20174: const-string v3, "REWARDED_NATIVE"
+  20191: const-string v3, "REWARDED_REQUESTS"
+
+-- smali/l52.smali (18)
+  2533: const-string v4, "Billing Override Service connection is disconnected."
+  2624: const-string v0, "billingOverrideService.getBillingOverride"
+  2801: const-string p1, "Billing override value was set by a license tester."
+  12093: const-string v0, "BillingClientTesting"
+  12097: const-string v3, "Billing Override Service connection is valid. No need to re-initialize."
+  12214: const-string v0, "Billing Override Service connection is disconnected."
+  12270: const-string v0, "BillingClientTesting"
+  12274: const-string v4, "Starting Billing Override Service setup."
+  12300: const-string v4, "com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"
+  12309: const-string v4, "com.google.android.apps.play.billingtestcompanion"
+  12382: const-string v6, "com.google.android.apps.play.billingtestcompanion"
+  12449: const-string v0, "BillingClientTesting"
+  12453: const-string v1, "Billing Override Service was bonded successfully."
+  12486: const-string v0, "BillingClientTesting"
+  12490: const-string v4, "Billing Override Service unavailable on device."
+  12499: const-string v0, "Billing Override Service unavailable on device."
+  14621: const-string v2, "Billing Override Service connection is disconnected."
+  14716: const-string v0, "billingOverrideService.getBillingOverride"
+
+-- smali/yw1.smali (15)
+  53388: const-string p0, "GET_BILLING_CHOICE_INFO_ASYNC"
+  53396: const-string p0, "SHOW_BILLING_PROGRAM_INFORMATION_DIALOG"
+  53428: const-string p0, "CREATE_BILLING_PROGRAM_REPORTING_DETAILS_ASYNC"
+  53444: const-string p0, "IS_BILLING_PROGRAM_AVAILABLE_ASYNC"
+  53476: const-string p0, "GET_BILLING_CONFIG_DELEGATION_ASYNC"
+  53484: const-string p0, "GET_BILLING_OVERRIDE"
+  53492: const-string p0, "END_BILLING_OVERRIDE_SERVICE_CONNECTION"
+  53500: const-string p0, "START_BILLING_OVERRIDE_SERVICE_CONNECTION"
+  53532: const-string p0, "SHOW_ALTERNATIVE_BILLING_ONLY_INFORMATION_DIALOG"
+  53540: const-string p0, "CREATE_ALTERNATIVE_BILLING_ONLY_REPORTING_DETAILS_ASYNC"
+  53548: const-string p0, "IS_ALTERNATIVE_BILLING_ONLY_AVAILABLE_ASYNC"
+  53556: const-string p0, "GET_BILLING_CONFIG_ASYNC"
+  53596: const-string p0, "QUERY_SKU_DETAILS_ASYNC"
+  53644: const-string p0, "LAUNCH_BILLING_FLOW"
+  58263: const-string p0, "REWARD"
+
+-- smali/e62.smali (14)
+  66: const-string v2, "Google Play In-app Billing API version is less than 3"
+  91: const-string v2, "Google Play In-app Billing API version is less than 9"
+  111: const-string v0, "Billing service unavailable on device."
+  142: const-string v0, "Client is already in the process of connecting to billing service."
+  471: const-string v1, "Client does not support user choice billing."
+  518: const-string v0, "Play Store version installed does not support querying AutoPay plan purchase."
+  554: const-string v0, "Play Store version installed does not support get billing config."
+  641: const-string v0, "Play Store version installed does not support alternative billing only."
+  650: const-string v0, "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient."
+  666: const-string v0, "An error occurred while retrieving billing override."
+  682: const-string v0, "Play Store version installed does not support the provided billing program."
+  700: const-string v0, "A DeveloperProvidedBillingListener must be provided when initializing the BillingClient in order to use multiple payment options for this billing program."
+  718: const-string v0, "Play Store version installed does not support show billing program information dialog."
+  727: const-string v0, "Play Store version installed does not support get billing choice info."
+
+-- smali/ads_mobile_sdk/qo0.smali (11)
+  48: const-string v1, "AVAILABLE_MEMORY_TIER_UNKNOWN"
+  68: const-string v2, "AVAILABLE_MEMORY_TIER_INVALID_DATA_SOURCE"
+  88: const-string v3, "AVAILABLE_MEMORY_TIER_EXTREME_LOW"
+  108: const-string v4, "AVAILABLE_MEMORY_TIER_VERY_LOW"
+  128: const-string v5, "AVAILABLE_MEMORY_TIER_LOW"
+  148: const-string v6, "AVAILABLE_MEMORY_TIER_MID"
+  168: const-string v7, "AVAILABLE_MEMORY_TIER_MID_PLUS"
+  188: const-string v8, "AVAILABLE_MEMORY_TIER_HIGH"
+  208: const-string v9, "AVAILABLE_MEMORY_TIER_VERY_HIGH"
+  229: const-string v10, "AVAILABLE_MEMORY_TIER_EXTREME_HIGH"
+  258: const-string v13, "AVAILABLE_MEMORY_TIER_UNPARSABLE"
+
+-- smali/ads_mobile_sdk/po0.smali (11)
+  48: const-string v1, "TIER_UNKNOWN"
+  68: const-string v2, "TIER_INVALID_DATA_SOURCE"
+  88: const-string v3, "TIER_EXTREME_LOW"
+  108: const-string v4, "TIER_VERY_LOW"
+  128: const-string v5, "TIER_LOW"
+  148: const-string v6, "TIER_MID"
+  168: const-string v7, "TIER_MID_PLUS"
+  188: const-string v8, "TIER_HIGH"
+  208: const-string v9, "TIER_VERY_HIGH"
+  229: const-string v10, "TIER_EXTREME_HIGH"
+  258: const-string v13, "TIER_UNPARSABLE"
+
+-- smali/ads_mobile_sdk/ro0.smali (9)
+  44: const-string v1, "PROCESSOR_TIER_UNKNOWN"
+  64: const-string v2, "PROCESSOR_TIER_INVALID_DATA_SOURCE"
+  84: const-string v3, "PROCESSOR_TIER_EXTREME_LOW"
+  104: const-string v4, "PROCESSOR_TIER_LOW"
+  124: const-string v5, "PROCESSOR_TIER_MID"
+  144: const-string v6, "PROCESSOR_TIER_MID_PLUS"
+  164: const-string v7, "PROCESSOR_TIER_HIGH"
+  184: const-string v8, "PROCESSOR_TIER_EXTREME_HIGH"
+  212: const-string v11, "PROCESSOR_TIER_UNPARSABLE"
+
+-- smali/z72.smali (8)
+  7952: const-string p0, "BillingHelper"
+  15895: const-string p0, "SKU_DETAILS_RESPONSE_FORMAT"
+  16146: const-string p1, "SKU_OFFER_ID_TOKEN_LIST"
+  16168: const-string p0, "SKU_SERIALIZED_DOCID_LIST"
+  16182: const-string p0, "SKU_DYNAMIC_PRODUCT_TOKEN_LIST"
+  23985: const-string v1, "playBillingLibraryVersion"
+  24002: const-string v1, "playBillingLibraryWrapperVersion"
+  24016: const-string p1, "billingClientSessionId"
+
+-- smali/ads_mobile_sdk/l2.smali (8)
+  14590: const-string v6, "REWARDED_INTERSTITIAL"
+  14606: const-string v6, "REWARDED"
+  15448: const-string v6, ", rewardGrantedUrls="
+  15470: const-string v0, ", rewardTransactionId="
+  15488: const-string v0, ", rewardValidFromTimestamp="
+  15506: const-string v0, ", rewardVideoCompleteUrls="
+  15524: const-string v0, ", rewardVideoStartUrls="
+  15542: const-string v0, ", rewardItem="
+
+-- smali/com/android/billingclient/api/ProxyBillingActivityV2.smali (8)
+  6602: const-string v1, "billing_program_information_dialog_result_receiver"
+  6618: const-string v6, "alternative_billing_only_dialog_result_receiver"
+  6626: const-string p1, "ProxyBillingActivityV2"
+  6630: const-string v7, "Launching Play Store billing dialog"
+  6647: const-string v7, "ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT"
+  7114: const-string v2, "billing_program_information_dialog_pending_intent"
+  9206: const-string v1, "alternative_billing_only_dialog_result_receiver"
+  9278: const-string v1, "billing_program_information_dialog_result_receiver"
+
+-- smali/m52.smali (6)
+  3438: const-string v7, "BillingClient"
+  3718: const-string v8, "BillingClient"
+  4145: const-string v5, "BillingClient"
+  4298: const-string v4, "BillingClient"
+  4746: const-string v1, "BillingClient"
+  4758: const-string v2, "BillingClient"
+
+-- smali/gg2.smali (6)
+  2789: const-string v10, "BillingClient"
+  2988: const-string v12, "BillingClient"
+  3072: const-string v8, "BillingClient"
+  3076: const-string v12, "In-app billing API does not support subscription on this device."
+  3101: const-string v10, "BillingClient"
+  3297: const-string p0, "BillingClient"
+
+-- smali/fw1.smali (6)
+  10796: const-string v5, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  10823: const-string v5, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+  10850: const-string v5, "com.android.vending.billing.PURCHASES_UPDATED"
+  11061: const-string v9, "BillingBroadcastManager"
+  11252: const-string v9, "billingClientTransactionId"
+  11572: const-string v14, "BillingHelper"
+
+-- smali/pr.smali (6)
+  198: const-string p1, "credits"
+  9332: const-string v0, "adReward"
+  9366: const-string v9, "noAdReward"
+  25052: const-string v3, "/credit/refund"
+  30616: const-string v5, "/credit/spend"
+  30644: const-string v6, "NO_CREDIT"
+
+-- smali/p22.smali (6)
+  3161: const-string v13, "playBillingLibraryVersion"
+  3512: const-string v0, "BillingClient"
+  3524: const-string v4, "BillingClient"
+  3722: const-string v8, "BillingClient"
+  3754: const-string v2, "Error trying to decode SkuDetails."
+  3864: const-string v2, "Error trying to decode SkuDetails."
+
+-- smali/ads_mobile_sdk/fp0.smali (6)
+  8041: const-string v3, "gads:available_memory_tier:enabled"
+  8189: const-string v1, "gads:device_tier:available_memory_thresholds_gb"
+  11382: const-string v3, "gads:device_tier:available_processor_thresholds"
+  11538: const-string v2, "DeviceTierManager.getMemoryInfo"
+  14871: const-string v8, "gads:device_tier:advertised_memory_thresholds_gb"
+  15079: const-string v3, "gads:device_tier:advertised_memory_granularity"
+
+-- smali/sh2.smali (5)
+  85923: const-string v2, "playBillingLibraryVersion_"
+  85931: const-string v4, "billingApiVersion_"
+  85935: const-string v5, "billingClientSessionId_"
+  85939: const-string v6, "playBillingLibraryWrapperVersion_"
+  85943: const-string v7, "billingClientTransactionId_"
+
+-- smali/h21.smali (5)
+  24: const-string v0, "basePlanId"
+  106: const-string p0, "installmentPlanDetails"
+  145: const-string p0, "transitionPlanDetails"
+  226: const-string v0, "billingPeriod"
+  271: const-string v0, "billingCycleCount"
+
+-- smali/rh2.smali (4)
+  27041: const-string p1, "BillingClient"
+  27045: const-string v0, "Billing service connected."
+  27117: const-string v1, "com.android.vending.billing.IInAppBillingService"
+  27152: const-string v2, "com.android.vending.billing.IInAppBillingService"
+
+-- smali/hg2.smali (4)
+  2333: const-string v0, "ProxyBillingReceiver"
+  2350: const-string v0, "com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  2362: const-string v0, "billingClientTransactionId"
+  2519: const-string v3, "com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+
+-- smali/ads_mobile_sdk/ma3.smali (4)
+  191: const-string v7, "REWARDED"
+  195: const-string v8, "rewarded"
+  215: const-string v8, "REWARDED_INTERSTITIAL"
+  219: const-string v9, "rewarded_interstitial"
+
+-- smali/ads_mobile_sdk/t61.smali (4)
+  7880: const-string v1, "Attempting to remove ad from its container, this should not be done unless the ad is destroyed."
+  14177: const-string v0, "Attempting to remove ad from its container, this should not be done unless the ad is destroyed."
+  16445: const-string v1, "Attempting to remove ad from its container, this should not be done unless the ad is destroyed."
+  20977: const-string v1, "Attempting to remove ad from its container, this should not be done unless the ad is destroyed."
+
+-- smali/hz1.smali (3)
+  98: const-string v5, "ALTERNATIVE_BILLING_ACTION"
+  118: const-string v6, "IN_APP_BILLING_RESULT_UPDATE_ACTION"
+  138: const-string v7, "PLAY_BILLING_ACTIVITY_CREATED_ACTION"
+
+-- smali/ew.smali (3)
+  7824: const-string v3, "DeviceTierSignals(advertisedMemoryTier="
+  7838: const-string v0, ", availableMemoryTier="
+  7852: const-string v0, ", availableProcessorsTier="
+
+-- smali/s82.smali (3)
+  11: const-string v4, "com.android.vending.billing.ALTERNATIVE_BILLING"
+  19: const-string v0, "com.android.vending.billing.PURCHASES_UPDATED"
+  27: const-string v2, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED"
+
+-- smali/q42.smali (3)
+  2282: const-string p1, "BillingClientTesting"
+  2286: const-string v0, "Billing Override Service connected."
+  2314: const-string v0, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService"
+
+-- smali/y02.smali (3)
+  25: const-string p1, "com.android.vending.billing.IInAppBillingInitializeCallback"
+  2818: const-string p2, "BILLING_API_VERSION_KEY"
+  2892: const-string p2, "BILLING_API_VERSION_KEY"
+
+-- smali/ads_mobile_sdk/tk0.smali (3)
+  1741: const-string v6, "trackingPingMonitorAsRewardedEventListener"
+  1751: const-string v6, "provideDelegatingAdEventListenerAsRewardedEventListener"
+  3312: const-string v2, "/reward"
+
+-- smali/ads_mobile_sdk/i31.smali (3)
+  92678: const-string v50, "deviceAdvertisedMemTier_"
+  92682: const-string v51, "deviceAvailableProcessorTier_"
+  92702: const-string v56, "deviceAvailableMemoryTier_"
+
+-- smali/ads_mobile_sdk/hp0.smali (3)
+  11012: const-string v1, "DeviceTierSignal(advertisedMemoryTier="
+  11030: const-string v1, ", availableMemoryTier="
+  11048: const-string v1, ", availableProcessorsTier="
+
+-- smali/ads_mobile_sdk/f41.smali (3)
+  171853: const-string v78, "deviceAdvertisedMemTier_"
+  171857: const-string v79, "deviceAvailableProcessorTier_"
+  171909: const-string v92, "deviceAvailableMemoryTier_"
+
+-- smali/sa2.smali (2)
+  7806: const-string v1, "BillingLoggerParams{billingApiVersion="
+  7824: const-string v1, ", billingClientTransactionId="
+
+-- smali/r32.smali (2)
+  35474: const-string v5, "billingResultDetails_"
+  35482: const-string v7, "billingBroadcastAction_"
+
+-- smali/v32.smali (2)
+  6378: const-string v0, "ProxyBillingBroadcastReceiver"
+  30717: const-string v8, "billingResultDetails_"
+
+-- smali/g21.smali (2)
+  20: const-string v0, "billingPeriod"
+  72: const-string p0, "billingCycleCount"
+
+-- smali/n01.smali (2)
+  6337: const-string v1, ", videoRewardsUrls="
+  6407: const-string v1, ", rewardsBundles="
+
+-- smali/l5.smali (2)
+  31498: const-string v0, " does not support rewarded ads."
+  36214: const-string v0, " does not support rewarded interstitial ads."
+
+-- smali/od2.smali (2)
+  7759: const-string v1, "BillingRequestContext{libraryVersion=\'"
+  7795: const-string v1, "\', billingClientSessionId="
+
+-- smali/cn0.smali (2)
+  6715: const-string p1, "credits"
+  22386: const-string v3, "https://sensix-api.com/touch"
+
+-- smali/se2.smali (2)
+  4742: const-string v1, "BillingClient"
+  7036: const-string v0, "BillingClient"
+
+-- smali/d3.smali (2)
+  5542: const-string v0, "/credit/wait/start"
+  5945: const-string v0, "/credit/balance"
+
+-- smali/a92.smali (2)
+  31493: const-string v4, "video_reward_urls"
+  32179: const-string v2, "rewards"
+
+-- smali/ti2.smali (2)
+  8063: const-string v2, "REWARDED"
+  8106: const-string v1, "REWARDED_INTERSTITIAL"
+
+-- smali/ads_mobile_sdk/x31.smali (2)
+  108: const-string v4, "FORMAT_REWARDED"
+  128: const-string v5, "FORMAT_REWARDED_INTERSTITIAL"
+
+-- smali/ads_mobile_sdk/b3.smali (2)
+  14132: const-string v1, "Invoking function [onRewardedVideoStart] asynchronously on listener ["
+  14357: const-string v1, "Invoking function [onRewardedVideoComplete] asynchronously on listener ["
+
+-- smali/ads_mobile_sdk/ml0.smali (2)
+  3963: const-string v7, "trackingPingMonitorAsRewardedEventListener"
+  3980: const-string v4, "provideDelegatingAdEventListenerAsRewardedEventListener"
+
+-- smali/ads_mobile_sdk/vu2.smali (2)
+  835: const-string v3, "gads:rewarded_interstitial_ad_close_timeout"
+  885: const-string v3, "gads:rewarded_ad_close_timeout"
+
+-- smali/ads_mobile_sdk/mf1.smali (2)
+  2373: const-string v2, "rewarded_interstitial"
+  2467: const-string v2, "rewarded"
+
+-- smali/ads_mobile_sdk/wp2.smali (2)
+  7647: const-string p1, "gads:pc:max_rewarded_interstitial_ads"
+  7667: const-string p1, "gads:pc:max_rewarded_ads"
+
+-- smali/ads_mobile_sdk/iu0.smali (2)
+  2585: const-string v5, "reward_type"
+  2615: const-string v5, "reward_value"
+
+-- smali/ne.smali (1)
+  141: const-string v0, "qosTier"
+
+-- smali/r42.smali (1)
+  15: const-string v0, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback"
+
+-- smali/d02.smali (1)
+  5893: const-string v3, "Billing override value was set by a license tester."
+
+-- smali/qh.smali (1)
+  2329: const-string v1, "com.google.android.play.billingclient.enableBillingOverridesTesting"
+
+-- smali/jf.smali (1)
+  6922: const-string p0, ", qosTier="
+
+-- smali/z62.smali (1)
+  28342: const-string v8, "billingBroadcastAction_"
+
+-- smali/ui0.smali (1)
+  3232: const-string v0, "PlayBillingLibrary-"
+
+-- smali/ql.smali (1)
+  53283: const-string v4, "Invoking function [onRewardGranted] asynchronously on listener ["
+
+-- smali/dw.smali (1)
+  8102: const-string v0, ", deviceTierSignals="
+
+-- smali/r52.smali (1)
+  32179: const-string v1, "billingApiVersion_"
+
+-- smali/m72.smali (1)
+  3400: const-string v3, "As part of the planned removal, sun.misc.Unsafe is available in the current environment but configured to throw on use. Protobuf will continue without using it, but with slightly reduced performance. --
+
+-- smali/i21.smali (1)
+  164: const-string p1, "skuDetailsToken"
+
+-- smali/a62.smali (1)
+  2286: const-string v0, "pscIACG5LxbrSez2HLKtXYCVnwhKIjPBI4un2vi5kcH5htDGGGGmIR0QiLWZVmlW1K4+9ETzgRVcX6Bya94tUyhIMk8heAcZsIsqAyVvaWZsPQlcS3xnTUXRjWxwEn6kacFqI6/YrDqnVd0ppU+KkLrDL+XOX17UOgPa13CHw1xZYOw4Qe3EqwlWsnKHW9/qtDxrQw0t+Y
+
+-- smali/qa2.smali (1)
+  4734: const-string v6, "ProxyBillingActivityV2"
+
+-- smali/f4.smali (1)
+  3332: const-string v4, "https://sensix-api.com/touch"
+
+-- smali/d32.smali (1)
+  3485: const-string p0, "rewardedAd"
+
+-- smali/on2.smali (1)
+  40837: const-string v2, "https://sensix-api.com/touch/billing/verify"
+
+-- smali/xp2.smali (1)
+  17624: const-string v3, "As part of the planned removal, sun.misc.Unsafe is available in the current environment but configured to throw on use. Protobuf will continue without using it, but with slightly reduced performance. --
+
+-- smali/va1.smali (1)
+  64968: const-string v1, "PLAY_BILLING_LIBRARY"
+
+-- smali/y91.smali (1)
+  4949: const-string p2, "\' has been detected.\n                Emissions from \'catch\' blocks are prohibited in order to avoid unspecified behaviour, \'Flow.catch\' operator can be used instead.\n                For a more de
+
+-- smali/sw1.smali (1)
+  3425: const-string p0, "rewardedAd"
+
+-- smali/hr.smali (1)
+  2899: const-string v7, "/credit/wait/claim"
+
+-- smali/sc2.smali (1)
+  15799: const-string p0, "billingResultDetails_"
+
+-- smali/c72.smali (1)
+  165: const-string v12, "BILLING_UNAVAILABLE"
+
+-- smali/ads_mobile_sdk/p64.smali (1)
+  11025: const-string v3, "As part of the planned removal, sun.misc.Unsafe is available in the current environment but configured to throw on use. Protobuf will continue without using it, but with slightly reduced performance. --
+
+-- smali/ads_mobile_sdk/of.smali (1)
+  7726: const-string p1, "Invoking function [onRewardGranted] serially on listener ["
+
+-- smali/ads_mobile_sdk/sa.smali (1)
+  24180: const-string v5, "gads:available_processors_tier:enabled"
+
+-- smali/ads_mobile_sdk/d41.smali (1)
+  725: const-string v2, "DEVICE_TIER"
+
+-- smali/ads_mobile_sdk/ou.smali (1)
+  6467: const-string v8, "executionCredit_"
+
+-- smali/ads_mobile_sdk/gq.smali (1)
+  436: const-string v2, "No AdSize available for banner mediation. This may happen when a server-to-server ad response triggers mediation but no AdSize was provided in the signal request."
+
+-- smali/ads_mobile_sdk/ar.smali (1)
+  860: const-string p3, "No AdSize available for banner mediation. This may happen when a server-to-server ad response triggers mediation but no AdSize was provided in the signal request."
+
+-- smali/ads_mobile_sdk/el2.smali (1)
+  1574: const-string v9, "serverSideVerificationRewardString"
+
+-- smali/ads_mobile_sdk/da0.smali (1)
+  6603: const-string v16, "isHighRiskUser_"
+
+-- smali/ads_mobile_sdk/fk3.smali (1)
+  23: const-string v1, "getServerSideVerificationOptions()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/ServerSideVerificationOptions;"
+
+-- smali/ads_mobile_sdk/si3.smali (1)
+  3344: const-string v3, "unlocked"
+
+-- smali/ads_mobile_sdk/m02.smali (1)
+  406: const-string p0, "SMz6DwDkh9FeygaxoGkEU8gKapcLBk6Pjdsu8Z2K2tERHAMOKitcjU/NnpTah54mGODZKI8kv08uPEcKTRbQwNMwSrbCsfANL+rH1f7F6w94K51K8vohXiG97TzKhqXL2Oo0OSYbqOtrKaUlDcq+QcizXID9R1fl8L3WRG7ggv3CA6j5YGE/CKhF3xn6cg4HJco3V1oSEp
+
+-- smali/ads_mobile_sdk/qm0.smali (1)
+  49: const-string v0, "https://support.google.com/dfp_premium/answer/7160685#push"
+
+-- smali/ads_mobile_sdk/t14.smali (1)
+  2410: const-string v0, "REWARDED"
+
+-- smali/ads_mobile_sdk/zp.smali (1)
+  860: const-string p3, "No AdSize available for banner mediation. This may happen when a server-to-server ad response triggers mediation but no AdSize was provided in the signal request."
+
+-- smali/ads_mobile_sdk/yw1.smali (1)
+  2797: const-string v2, "CUI_NAME_REWARD_GRANTED"
+
+-- smali/ads_mobile_sdk/kb3.smali (1)
+  4923: const-string v2, "Unable to parse reward amount: "
+
+-- smali/ads_mobile_sdk/dn2.smali (1)
+  7804: const-string v16, "GMSG_REWARD"
+
+-- smali/ads_mobile_sdk/im.smali (1)
+  3194: const-string v0, "RtbRendererRewarded"
+
+-- smali/ads_mobile_sdk/w31.smali (1)
+  2621: const-string v2, "CUI_NAME_REWARD_GRANTED"
+
+-- smali/ads_mobile_sdk/ob3.smali (1)
+  16429: const-string v1, "RewardItemImpl(amount="
+
+-- smali/ads_mobile_sdk/tm.smali (1)
+  4874: const-string v2, "gads:initialize_device_tier_manager_in_cronet_provider:enabled"
+
+-- smali/ads_mobile_sdk/xb3.smali (1)
+  27: const-string v1, "getAdEventCallback()Lcom/google/android/libraries/ads/mobile/sdk/rewarded/RewardedAdEventCallback;"
+
+
+==== PAIRIP REFS (0 files) ====
+
+
+==== APP PREFS REFS (9 files) ====
+
+-- smali/com/nebula/hnx/activity/fragment/c.smali
+
+-- smali/com/nebula/hnx/activity/service/MainForegroundService.smali
+  const-string v4, "ui_config"
+  const-string v3, "com.nebula.hnx.action.SETTINGS_CROSSHAIR"
+  const-string v0, "ui_config"
+  const-string v2, "com.nebula.hnx.action.SETTINGS_MONITORING"
+
+-- smali/com/nebula/hnx/adb/activation/AdbPairingService$onInput$1.smali
+
+-- smali/com/nebula/hnx/adb/activation/AdbStarter.smali
+  const-string v1, "android.permission.WRITE_SECURE_SETTINGS"
+
+-- smali/com/nebula/hnx/adb/activation/PreferenceAdbKeyStore.smali
+
+-- smali/com/nebula/hnx/adb/activation/core/EmptySharedPreferencesImpl$EditorImpl.smali
+
+-- smali/com/nebula/hnx/adb/activation/core/EmptySharedPreferencesImpl.smali
+
+-- smali/com/nebula/hnx/adb/activation/core/NebulaPreferences$1.smali
+
+-- smali/com/nebula/hnx/adb/activation/core/NebulaPreferences.smali
+  const-string v0, "settings"
