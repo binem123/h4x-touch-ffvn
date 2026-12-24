@@ -5,8 +5,8 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import defpackage.m4;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class TriggerZone implements Parcelable {
     public static final Parcelable.Creator<TriggerZone> CREATOR = new m4(18);
     public boolean blockTouch;
@@ -15,17 +15,11 @@ public class TriggerZone implements Parcelable {
     public Rect rect;
 
     public TriggerZone(Parcel parcel) {
-        boolean z;
         this.blockTouch = true;
         this.mergeWithActiveSensitivity = false;
         this.id = parcel.readInt();
         this.rect = (Rect) parcel.readParcelable(Rect.class.getClassLoader());
-        if (parcel.readByte() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.blockTouch = z;
+        this.blockTouch = parcel.readByte() != 0;
         this.mergeWithActiveSensitivity = parcel.readByte() != 0;
     }
 

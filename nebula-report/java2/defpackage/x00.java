@@ -8,7 +8,6 @@ import ads_mobile_sdk.sa;
 import ads_mobile_sdk.sd;
 import ads_mobile_sdk.si3;
 import ads_mobile_sdk.vm;
-import ads_mobile_sdk.wg2;
 import ads_mobile_sdk.wz0;
 import ads_mobile_sdk.yh2;
 import ads_mobile_sdk.z34;
@@ -32,8 +31,8 @@ import org.chromium.net.RegistrationPolicyAlwaysRegister;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class x00 implements Runnable {
     public final /* synthetic */ int a;
 
@@ -41,37 +40,38 @@ public final class x00 implements Runnable {
         this.a = i;
     }
 
+    /* JADX WARN: Code duplicated, block: B:100:0x01db A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:101:0x01dd  */
+    /* JADX WARN: Code duplicated, block: B:185:0x01b4 A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:186:0x01c2 A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:187:0x01bc A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:189:0x019f A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:90:0x0190  */
+    /* JADX WARN: Code duplicated, block: B:92:0x01a1  */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x01db  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0190  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        boolean z;
         Point point;
-        HashMap hashMap;
-        HashSet hashSet;
-        sd sdVar;
+        HashMap map;
         KeyguardManager keyguardManager;
         Activity activity;
-        boolean z2;
         Boolean bool;
         WeakHashMap weakHashMap;
-        HashSet hashSet2;
+        HashSet hashSet;
         String str;
+        ArrayList arrayList;
+        int size;
+        int i;
+        wz0 wz0Var;
+        View view;
+        rd rdVar;
         switch (this.a) {
             case 0:
                 try {
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
                     if (v00.k != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
                         v00.a().c();
+                        break;
                     }
                     return;
                 } finally {
@@ -94,245 +94,243 @@ public final class x00 implements Runnable {
             case 3:
                 z34 z34Var = z34.g;
                 z34Var.getClass();
-                ArrayList arrayList = z34Var.a;
+                ArrayList arrayList2 = z34Var.a;
                 vm vmVar = z34Var.c;
                 vm vmVar2 = z34Var.e;
                 ha haVar = (ha) vmVar2.b;
-                sd sdVar2 = z34Var.d;
-                HashMap hashMap2 = sdVar2.a;
-                HashSet hashSet3 = sdVar2.d;
-                HashSet hashSet4 = sdVar2.h;
-                HashMap hashMap3 = sdVar2.b;
-                HashMap hashMap4 = sdVar2.c;
-                HashMap hashMap5 = sdVar2.g;
-                HashSet hashSet5 = sdVar2.e;
-                HashSet hashSet6 = sdVar2.f;
+                sd sdVar = z34Var.d;
+                HashMap map2 = sdVar.a;
+                HashSet hashSet2 = sdVar.d;
+                HashSet hashSet3 = sdVar.h;
+                HashMap map3 = sdVar.b;
+                HashMap map4 = sdVar.c;
+                HashMap map5 = sdVar.g;
+                HashSet hashSet4 = sdVar.e;
+                HashSet<String> hashSet5 = sdVar.f;
                 z34Var.b.clear();
                 Iterator it = Collections.unmodifiableCollection(da.c.b).iterator();
                 while (it.hasNext()) {
                     ((ca) it.next()).getClass();
                 }
                 System.nanoTime();
-                WeakHashMap weakHashMap2 = sdVar2.i;
+                WeakHashMap weakHashMap2 = sdVar.i;
                 da daVar = da.c;
                 if (daVar != null) {
                     Iterator it2 = Collections.unmodifiableCollection(daVar.b).iterator();
                     while (it2.hasNext()) {
-                        ArrayList arrayList2 = arrayList;
+                        arrayList2 = arrayList2;
                         ca caVar = (ca) it2.next();
-                        Iterator it3 = it2;
+                        it2 = it2;
                         ky1 ky1Var = caVar.c;
                         String str2 = caVar.g;
-                        sd sdVar3 = sdVar2;
-                        View view = (View) ky1Var.get();
-                        z34 z34Var2 = z34Var;
+                        sdVar = sdVar;
+                        View view2 = (View) ky1Var.get();
+                        z34Var = z34Var;
                         if (caVar.e && !caVar.f) {
-                            if (view != null) {
-                                Context context = view.getContext();
+                            if (view2 != null) {
+                                Context context = view2.getContext();
                                 vm vmVar3 = vmVar2;
                                 while (true) {
-                                    if (context instanceof ContextWrapper) {
-                                        if (context instanceof Activity) {
-                                            activity = (Activity) context;
-                                        } else {
-                                            context = ((ContextWrapper) context).getBaseContext();
-                                        }
-                                    } else {
+                                    if (!(context instanceof ContextWrapper)) {
                                         activity = null;
+                                    } else if (context instanceof Activity) {
+                                        activity = (Activity) context;
+                                    } else {
+                                        context = ((ContextWrapper) context).getBaseContext();
                                     }
                                 }
-                                if (activity != null) {
-                                    z2 = activity.isInPictureInPictureMode();
-                                } else {
-                                    z2 = false;
+                                boolean zIsInPictureInPictureMode = activity != null ? activity.isInPictureInPictureMode() : false;
+                                if (zIsInPictureInPictureMode) {
+                                    hashSet3.add(str2);
                                 }
-                                if (z2) {
-                                    hashSet4.add(str2);
-                                }
-                                boolean z3 = z2;
-                                if (!view.isAttachedToWindow()) {
-                                    str = "notAttached";
-                                    weakHashMap = weakHashMap2;
-                                } else {
-                                    if (view.hasWindowFocus()) {
-                                        weakHashMap2.remove(view);
+                                boolean z = zIsInPictureInPictureMode;
+                                if (view2.isAttachedToWindow()) {
+                                    if (view2.hasWindowFocus()) {
+                                        weakHashMap2.remove(view2);
                                         bool = Boolean.FALSE;
-                                    } else if (weakHashMap2.containsKey(view)) {
-                                        bool = (Boolean) weakHashMap2.get(view);
+                                    } else if (weakHashMap2.containsKey(view2)) {
+                                        bool = (Boolean) weakHashMap2.get(view2);
                                     } else {
                                         bool = Boolean.FALSE;
-                                        weakHashMap2.put(view, bool);
+                                        weakHashMap2.put(view2, bool);
                                     }
-                                    if (bool.booleanValue() && !z3) {
+                                    if (!bool.booleanValue() || z) {
+                                        HashSet hashSet6 = new HashSet();
                                         weakHashMap = weakHashMap2;
-                                        str = "noWindowFocus";
-                                    } else {
-                                        HashSet hashSet7 = new HashSet();
-                                        weakHashMap = weakHashMap2;
-                                        View view2 = view;
-                                        while (view2 != null) {
-                                            String l = b5.l(view2);
-                                            if (l != null) {
-                                                str = l;
+                                        View view3 = view2;
+                                        while (true) {
+                                            if (view3 == null) {
+                                                hashSet = hashSet3;
+                                                hashSet2.addAll(hashSet6);
+                                                str = null;
                                             } else {
-                                                hashSet7.add(view2);
-                                                Object parent = view2.getParent();
-                                                HashSet hashSet8 = hashSet4;
-                                                if (parent instanceof View) {
-                                                    view2 = (View) parent;
-                                                    hashSet4 = hashSet8;
+                                                String strL = b5.l(view3);
+                                                if (strL != null) {
+                                                    str = strL;
                                                 } else {
-                                                    hashSet4 = hashSet8;
-                                                    view2 = null;
+                                                    hashSet6.add(view3);
+                                                    Object parent = view3.getParent();
+                                                    hashSet3 = hashSet3;
+                                                    view3 = parent instanceof View ? (View) parent : null;
                                                 }
                                             }
                                         }
-                                        hashSet2 = hashSet4;
-                                        hashSet3.addAll(hashSet7);
-                                        str = null;
-                                        if (str != null) {
-                                            hashSet5.add(str2);
-                                            hashMap2.put(view, str2);
-                                            ArrayList arrayList3 = caVar.b.a;
-                                            int size = arrayList3.size();
-                                            int i = 0;
+                                        if (str == null) {
+                                            hashSet4.add(str2);
+                                            map2.put(view2, str2);
+                                            arrayList = caVar.b.a;
+                                            size = arrayList.size();
+                                            i = 0;
                                             while (i < size) {
-                                                Object obj = arrayList3.get(i);
+                                                Object obj = arrayList.get(i);
                                                 i++;
-                                                wz0 wz0Var = (wz0) obj;
-                                                View view3 = (View) wz0Var.a.get();
-                                                if (view3 != null) {
-                                                    rd rdVar = (rd) hashMap3.get(view3);
+                                                wz0Var = (wz0) obj;
+                                                view = (View) wz0Var.a.get();
+                                                if (view != null) {
+                                                    rdVar = (rd) map3.get(view);
                                                     if (rdVar != null) {
                                                         rdVar.b.add(str2);
                                                     } else {
-                                                        hashMap3.put(view3, new rd(wz0Var, str2));
+                                                        map3.put(view, new rd(wz0Var, str2));
                                                     }
                                                 }
                                             }
                                         } else if (str != "noWindowFocus") {
-                                            hashSet6.add(str2);
-                                            hashMap4.put(str2, view);
-                                            hashMap5.put(str2, str);
+                                            hashSet5.add(str2);
+                                            map4.put(str2, view2);
+                                            map5.put(str2, str);
                                         }
-                                        it2 = it3;
-                                        arrayList = arrayList2;
-                                        z34Var = z34Var2;
-                                        sdVar2 = sdVar3;
                                         vmVar2 = vmVar3;
                                         weakHashMap2 = weakHashMap;
-                                        hashSet4 = hashSet2;
+                                        hashSet3 = hashSet;
+                                    } else {
+                                        weakHashMap = weakHashMap2;
+                                        str = "noWindowFocus";
                                     }
+                                } else {
+                                    str = "notAttached";
+                                    weakHashMap = weakHashMap2;
                                 }
-                                hashSet2 = hashSet4;
-                                if (str != null) {
+                                hashSet = hashSet3;
+                                if (str == null) {
+                                    hashSet4.add(str2);
+                                    map2.put(view2, str2);
+                                    arrayList = caVar.b.a;
+                                    size = arrayList.size();
+                                    i = 0;
+                                    while (i < size) {
+                                        Object obj2 = arrayList.get(i);
+                                        i++;
+                                        wz0Var = (wz0) obj2;
+                                        view = (View) wz0Var.a.get();
+                                        if (view != null) {
+                                            rdVar = (rd) map3.get(view);
+                                            if (rdVar != null) {
+                                                rdVar.b.add(str2);
+                                            } else {
+                                                map3.put(view, new rd(wz0Var, str2));
+                                            }
+                                        }
+                                    }
+                                } else if (str != "noWindowFocus") {
+                                    hashSet5.add(str2);
+                                    map4.put(str2, view2);
+                                    map5.put(str2, str);
                                 }
-                                it2 = it3;
-                                arrayList = arrayList2;
-                                z34Var = z34Var2;
-                                sdVar2 = sdVar3;
                                 vmVar2 = vmVar3;
                                 weakHashMap2 = weakHashMap;
-                                hashSet4 = hashSet2;
+                                hashSet3 = hashSet;
                             } else {
-                                hashSet6.add(str2);
-                                hashMap5.put(str2, "noAdView");
+                                hashSet5.add(str2);
+                                map5.put(str2, "noAdView");
                             }
                         }
-                        it2 = it3;
-                        arrayList = arrayList2;
-                        z34Var = z34Var2;
-                        sdVar2 = sdVar3;
                     }
                 }
-                ArrayList arrayList4 = arrayList;
-                sd sdVar4 = sdVar2;
-                z34 z34Var3 = z34Var;
-                HashSet hashSet9 = hashSet4;
+                ArrayList arrayList3 = arrayList2;
+                sd sdVar2 = sdVar;
+                z34 z34Var2 = z34Var;
+                HashSet hashSet7 = hashSet3;
                 vm vmVar4 = vmVar2;
-                long nanoTime = System.nanoTime();
+                long jNanoTime = System.nanoTime();
                 sa saVar = (sa) vmVar.b;
-                if (hashSet6.size() > 0) {
-                    Iterator it4 = hashSet6.iterator();
-                    while (it4.hasNext()) {
-                        String str3 = (String) it4.next();
-                        JSONObject a = saVar.a((View) null);
-                        View view4 = (View) hashMap4.get(str3);
-                        long j = nanoTime;
+                if (hashSet5.size() > 0) {
+                    for (String str3 : hashSet5) {
+                        JSONObject jSONObjectA = saVar.a((View) null);
+                        View view4 = (View) map4.get(str3);
+                        long j = jNanoTime;
                         sa saVar2 = (sa) vmVar.a;
-                        String str4 = (String) hashMap5.get(str3);
+                        String str4 = (String) map5.get(str3);
                         if (str4 != null) {
-                            JSONObject a2 = saVar2.a(view4);
+                            JSONObject jSONObjectA2 = saVar2.a(view4);
                             try {
-                                a2.put("adSessionId", str3);
+                                jSONObjectA2.put("adSessionId", str3);
+                                break;
                             } catch (JSONException unused) {
                             }
                             try {
-                                a2.put("notVisibleReason", str4);
+                                jSONObjectA2.put("notVisibleReason", str4);
+                                break;
                             } catch (JSONException unused2) {
                             }
-                            yh2.a(a, a2);
+                            yh2.a(jSONObjectA, jSONObjectA2);
                         }
-                        yh2.b(a);
-                        HashMap hashMap6 = hashMap3;
-                        HashSet hashSet10 = new HashSet();
-                        hashSet10.add(str3);
+                        yh2.b(jSONObjectA);
+                        HashMap map6 = map3;
+                        HashSet hashSet8 = new HashSet();
+                        hashSet8.add(str3);
                         vm vmVar5 = vmVar4;
-                        haVar.a(new tz1(vmVar5, hashSet10, a, j, 0));
-                        hashMap4 = hashMap4;
-                        hashSet6 = hashSet6;
-                        hashMap3 = hashMap6;
-                        nanoTime = j;
-                        hashMap5 = hashMap5;
+                        haVar.a(new tz1(vmVar5, hashSet8, jSONObjectA, j, 0));
+                        map4 = map4;
                         hashSet5 = hashSet5;
+                        map3 = map6;
+                        jNanoTime = j;
+                        map5 = map5;
+                        hashSet4 = hashSet4;
                         vmVar4 = vmVar5;
                     }
                 }
-                HashMap hashMap7 = hashMap5;
-                HashSet hashSet11 = hashSet6;
-                long j2 = nanoTime;
-                HashMap hashMap8 = hashMap3;
-                HashMap hashMap9 = hashMap4;
+                HashMap map7 = map5;
+                HashSet hashSet9 = hashSet5;
+                long j2 = jNanoTime;
+                HashMap map8 = map3;
+                HashMap map9 = map4;
                 vm vmVar6 = vmVar4;
-                HashSet hashSet12 = hashSet5;
-                if (hashSet12.size() > 0) {
-                    JSONObject a3 = saVar.a((View) null);
-                    hashMap = hashMap2;
-                    hashSet = hashSet3;
-                    sdVar = sdVar4;
-                    saVar.a(null, a3, z34Var3, true, false);
-                    yh2.b(a3);
-                    haVar.a(new tz1(vmVar6, hashSet12, a3, j2, 1));
+                HashSet hashSet10 = hashSet4;
+                if (hashSet10.size() > 0) {
+                    JSONObject jSONObjectA3 = saVar.a((View) null);
+                    map = map2;
+                    saVar.a(null, jSONObjectA3, z34Var2, true, false);
+                    yh2.b(jSONObjectA3);
+                    haVar.a(new tz1(vmVar6, hashSet10, jSONObjectA3, j2, 1));
                 } else {
-                    hashMap = hashMap2;
-                    hashSet = hashSet3;
-                    sdVar = sdVar4;
-                    haVar.a(new wg2(vmVar6));
+                    map = map2;
+                    haVar.a(new uw1(vmVar6));
                 }
-                hashMap.clear();
-                hashMap8.clear();
-                hashMap9.clear();
-                hashSet.clear();
-                hashSet12.clear();
-                hashSet11.clear();
-                hashMap7.clear();
-                sdVar.j = false;
+                map.clear();
+                map8.clear();
+                map9.clear();
+                hashSet2.clear();
+                hashSet10.clear();
                 hashSet9.clear();
+                map7.clear();
+                sdVar2.j = false;
+                hashSet7.clear();
                 System.nanoTime();
-                if (arrayList4.size() > 0) {
-                    Iterator it5 = arrayList4.iterator();
-                    if (it5.hasNext()) {
-                        throw yw1.i(it5);
+                if (arrayList3.size() > 0) {
+                    Iterator it3 = arrayList3.iterator();
+                    if (it3.hasNext()) {
+                        throw yw1.i(it3);
                     }
                 }
                 si3 si3Var = si3.d;
                 Context context2 = (Context) si3Var.a.get();
-                if (context2 != null && (keyguardManager = (KeyguardManager) context2.getSystemService("keyguard")) != null) {
-                    boolean isDeviceLocked = keyguardManager.isDeviceLocked();
-                    si3Var.a(si3Var.b, isDeviceLocked);
-                    si3Var.c = isDeviceLocked;
+                if (context2 == null || (keyguardManager = (KeyguardManager) context2.getSystemService("keyguard")) == null) {
                     return;
                 }
+                boolean zIsDeviceLocked = keyguardManager.isDeviceLocked();
+                si3Var.a(si3Var.b, zIsDeviceLocked);
+                si3Var.c = zIsDeviceLocked;
                 return;
             case 4:
                 Handler handler = z34.i;
@@ -350,21 +348,43 @@ public final class x00 implements Runnable {
                     NetworkChangeNotifier.init();
                     NetworkChangeNotifier.setAutoDetectConnectivityState(new RegistrationPolicyAlwaysRegister());
                     ds.a();
-                    int A = bw1.A();
+                    int iA = bw1.A();
                     dq2.a("CronetLibraryLoader#initializeOnInitThread waiting on library load");
                     try {
                         tr.g.block();
                         Trace.endSection();
                         dq2.a("CronetLibraryLoader#ensureInitialized calling cronetInitOnInitThread");
                         try {
-                            N.MROCxiBo(A);
+                            N.MROCxiBo(iA);
+                            Trace.endSection();
                             Trace.endSection();
                             return;
-                        } finally {
+                        } catch (Throwable th) {
+                            try {
+                                Trace.endSection();
+                                throw th;
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                                throw th;
+                            }
                         }
-                    } finally {
+                    } catch (Throwable th3) {
+                        try {
+                            Trace.endSection();
+                            throw th3;
+                        } catch (Throwable th4) {
+                            th3.addSuppressed(th4);
+                            throw th3;
+                        }
                     }
-                } finally {
+                } catch (Throwable th5) {
+                    try {
+                        Trace.endSection();
+                        throw th5;
+                    } catch (Throwable th6) {
+                        th5.addSuppressed(th6);
+                        throw th5;
+                    }
                 }
         }
     }

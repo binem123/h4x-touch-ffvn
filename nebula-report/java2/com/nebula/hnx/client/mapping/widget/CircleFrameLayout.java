@@ -6,8 +6,8 @@ import android.graphics.Path;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class CircleFrameLayout extends FrameLayout {
     public final Path a;
 
@@ -18,10 +18,10 @@ public class CircleFrameLayout extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
+        int iSave = canvas.save();
         canvas.clipPath(this.a);
         super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
+        canvas.restoreToCount(iSave);
     }
 
     @Override // android.view.View

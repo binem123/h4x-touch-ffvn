@@ -15,8 +15,8 @@ import android.util.AttributeSet;
 import android.view.View;
 import defpackage.yv;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class SpaceBackgroundView extends View {
     public static final /* synthetic */ int k = 0;
     public final Paint a;
@@ -43,63 +43,34 @@ public class SpaceBackgroundView extends View {
     }
 
     public static void a(int[] iArr, int[] iArr2, int i, boolean z) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        if (z) {
-            i2 = 64;
-        } else {
-            i2 = i;
-        }
+        int i2 = z ? 64 : i;
         if (!z) {
             i = 64;
         }
-        for (int i7 = 0; i7 < i; i7++) {
-            int i8 = 0;
-            int i9 = 0;
-            int i10 = 0;
-            int i11 = 0;
-            for (int i12 = -4; i12 <= 4; i12++) {
-                int max = Math.max(0, Math.min(i2 - 1, i12));
-                if (z) {
-                    i6 = (i7 * 64) + max;
-                } else {
-                    i6 = (max * 64) + i7;
-                }
-                int i13 = iArr[i6];
-                i8 += i13 >>> 24;
-                i9 += (i13 >> 16) & 255;
-                i10 += (i13 >> 8) & 255;
-                i11 += i13 & 255;
+        for (int i3 = 0; i3 < i; i3++) {
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            int i7 = 0;
+            for (int i8 = -4; i8 <= 4; i8++) {
+                int iMax = Math.max(0, Math.min(i2 - 1, i8));
+                int i9 = iArr[z ? (i3 * 64) + iMax : (iMax * 64) + i3];
+                i4 += i9 >>> 24;
+                i5 += (i9 >> 16) & 255;
+                i6 += (i9 >> 8) & 255;
+                i7 += i9 & 255;
             }
-            for (int i14 = 0; i14 < i2; i14++) {
-                if (z) {
-                    i3 = (i7 * 64) + i14;
-                } else {
-                    i3 = (i14 * 64) + i7;
-                }
-                iArr2[i3] = ((i8 / 9) << 24) | ((i9 / 9) << 16) | ((i10 / 9) << 8) | (i11 / 9);
-                int i15 = i2 - 1;
-                int max2 = Math.max(0, Math.min(i15, i14 + 5));
-                if (z) {
-                    i4 = (i7 * 64) + max2;
-                } else {
-                    i4 = (max2 * 64) + i7;
-                }
-                int i16 = iArr[i4];
-                int max3 = Math.max(0, Math.min(i15, i14 - 4));
-                if (z) {
-                    i5 = (i7 * 64) + max3;
-                } else {
-                    i5 = (max3 * 64) + i7;
-                }
-                int i17 = iArr[i5];
-                i8 += (i16 >>> 24) - (i17 >>> 24);
-                i9 += ((i16 >> 16) & 255) - ((i17 >> 16) & 255);
-                i10 += ((i16 >> 8) & 255) - ((i17 >> 8) & 255);
-                i11 += (i16 & 255) - (i17 & 255);
+            for (int i10 = 0; i10 < i2; i10++) {
+                iArr2[z ? (i3 * 64) + i10 : (i10 * 64) + i3] = ((i4 / 9) << 24) | ((i5 / 9) << 16) | ((i6 / 9) << 8) | (i7 / 9);
+                int i11 = i2 - 1;
+                int iMax2 = Math.max(0, Math.min(i11, i10 + 5));
+                int i12 = iArr[z ? (i3 * 64) + iMax2 : (iMax2 * 64) + i3];
+                int iMax3 = Math.max(0, Math.min(i11, i10 - 4));
+                int i13 = iArr[z ? (i3 * 64) + iMax3 : (iMax3 * 64) + i3];
+                i4 += (i12 >>> 24) - (i13 >>> 24);
+                i5 += ((i12 >> 16) & 255) - ((i13 >> 16) & 255);
+                i6 += ((i12 >> 8) & 255) - ((i13 >> 8) & 255);
+                i7 += (i12 & 255) - (i13 & 255);
             }
         }
     }
@@ -108,10 +79,10 @@ public class SpaceBackgroundView extends View {
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
         Rect rect = this.c;
-        float width = rect.width() / bitmap.getWidth();
-        float height = rect.height() / bitmap.getHeight();
+        float fWidth = rect.width() / bitmap.getWidth();
+        float fHeight = rect.height() / bitmap.getHeight();
         Matrix matrix = this.e;
-        matrix.setScale(width, height);
+        matrix.setScale(fWidth, fHeight);
         bitmapShader.setLocalMatrix(matrix);
         Paint paint = this.a;
         paint.setShader(bitmapShader);
@@ -121,29 +92,29 @@ public class SpaceBackgroundView extends View {
     }
 
     public final Bitmap c(int i, int i2) {
-        if (this.f != null && i != 0 && i2 != 0) {
-            int max = Math.max(1, Math.round((i2 * 64) / i));
-            Bitmap createBitmap = Bitmap.createBitmap(64, max, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            int round = Math.round(Math.max(64, max) * 1.2f);
-            int i3 = (64 - round) / 2;
-            int i4 = (max - round) / 2;
-            Rect rect = new Rect(this.f.getBounds());
-            this.f.setBounds(i3, i4, i3 + round, round + i4);
-            this.f.draw(canvas);
-            this.f.setBounds(rect);
-            int i5 = max * 64;
-            int[] iArr = new int[i5];
-            createBitmap.getPixels(iArr, 0, 64, 0, 0, 64, max);
-            int[] iArr2 = new int[i5];
-            for (int i6 = 0; i6 < 3; i6++) {
-                a(iArr, iArr2, max, true);
-                a(iArr2, iArr, max, false);
-            }
-            createBitmap.setPixels(iArr, 0, 64, 0, 0, 64, max);
-            return createBitmap;
+        if (this.f == null || i == 0 || i2 == 0) {
+            return null;
         }
-        return null;
+        int iMax = Math.max(1, Math.round((i2 * 64) / i));
+        Bitmap bitmapCreateBitmap = Bitmap.createBitmap(64, iMax, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmapCreateBitmap);
+        int iRound = Math.round(Math.max(64, iMax) * 1.2f);
+        int i3 = (64 - iRound) / 2;
+        int i4 = (iMax - iRound) / 2;
+        Rect rect = new Rect(this.f.getBounds());
+        this.f.setBounds(i3, i4, i3 + iRound, iRound + i4);
+        this.f.draw(canvas);
+        this.f.setBounds(rect);
+        int i5 = iMax * 64;
+        int[] iArr = new int[i5];
+        bitmapCreateBitmap.getPixels(iArr, 0, 64, 0, 0, 64, iMax);
+        int[] iArr2 = new int[i5];
+        for (int i6 = 0; i6 < 3; i6++) {
+            a(iArr, iArr2, iMax, true);
+            a(iArr2, iArr, iMax, false);
+        }
+        bitmapCreateBitmap.setPixels(iArr, 0, 64, 0, 0, 64, iMax);
+        return bitmapCreateBitmap;
     }
 
     @Override // android.view.View
@@ -176,11 +147,11 @@ public class SpaceBackgroundView extends View {
         float f4 = height * 2.0f;
         canvas.drawRect(f, f2, f3, f4, this.d);
         Bitmap bitmap = this.h;
-        if (bitmap != null && this.j < 1.0f) {
+        if (bitmap == null || this.j >= 1.0f) {
             spaceBackgroundView = this;
-            spaceBackgroundView.b(canvas, bitmap, 255, width, height);
         } else {
             spaceBackgroundView = this;
+            spaceBackgroundView.b(canvas, bitmap, 255, width, height);
         }
         Bitmap bitmap2 = spaceBackgroundView.g;
         if (bitmap2 != null) {
@@ -194,21 +165,21 @@ public class SpaceBackgroundView extends View {
         super.onSizeChanged(i, i2, i3, i4);
         this.c.set(0, 0, i, i2);
         this.b.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i2, new int[]{-1728053248, 1493172224, -1509949440}, (float[]) null, Shader.TileMode.CLAMP));
-        Bitmap c = c(i, i2);
-        if (c != null) {
+        Bitmap bitmapC = c(i, i2);
+        if (bitmapC != null) {
             Bitmap bitmap = this.g;
             if (bitmap != null) {
                 bitmap.recycle();
             }
-            this.g = c;
+            this.g = bitmapC;
             this.j = 1.0f;
         }
     }
 
     public void setIcon(Drawable drawable) {
         this.f = drawable;
-        Bitmap c = c(getWidth(), getHeight());
-        if (c == null) {
+        Bitmap bitmapC = c(getWidth(), getHeight());
+        if (bitmapC == null) {
             return;
         }
         Bitmap bitmap = this.h;
@@ -216,7 +187,7 @@ public class SpaceBackgroundView extends View {
             bitmap.recycle();
         }
         this.h = this.g;
-        this.g = c;
+        this.g = bitmapC;
         ValueAnimator valueAnimator = this.i;
         if (valueAnimator != null) {
             valueAnimator.cancel();

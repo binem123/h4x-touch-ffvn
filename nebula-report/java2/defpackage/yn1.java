@@ -23,6 +23,8 @@ import java.lang.reflect.WildcardType;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -37,8 +39,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public abstract class yn1 {
     public static final String[] a = {"/apex/com.android.angle", "/apex/com.google.android.angle", "/system/lib64/libGLESv2_angle.so", "/system/lib64/libEGL_angle.so", "/system/lib64/egl/libGLESv2_angle.so", "/system/lib/libGLESv2_angle.so", "/system_ext/lib64/libGLESv2_angle.so", "/product/lib64/libGLESv2_angle.so", "/vendor/lib64/egl/libGLESv2_angle.so", "/vendor/lib64/libGLESv2_angle.so"};
     public static final String[] b = {"com.android.angle", "com.google.android.angle"};
@@ -79,48 +81,40 @@ public abstract class yn1 {
         }
     }
 
-    public static void E(Context context, String str, JSONObject jSONObject) {
+    public static void E(Context context, String str, JSONObject jSONObject) throws JSONException, zr0 {
         boolean z;
-        boolean z2;
-        boolean z3;
-        String str2;
-        ArrayList arrayList;
-        String optString = jSONObject.optString("sig", null);
+        String strOptString = jSONObject.optString("sig", null);
         try {
-            String q = q(jSONObject);
-            if (optString != null && q != null && optString.length() == q.length()) {
-                int i2 = 0;
-                for (int i3 = 0; i3 < optString.length(); i3++) {
-                    i2 |= optString.charAt(i3) ^ q.charAt(i3);
+            String strQ = q(jSONObject);
+            if (strOptString != null && strQ != null && strOptString.length() == strQ.length()) {
+                int iCharAt = 0;
+                for (int i2 = 0; i2 < strOptString.length(); i2++) {
+                    iCharAt |= strOptString.charAt(i2) ^ strQ.charAt(i2);
                 }
-                if (i2 == 0) {
-                    boolean z4 = true;
-                    if (jSONObject.optInt("version", 1) < 3) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    JSONArray optJSONArray = jSONObject.optJSONArray("triggers");
-                    String str3 = "bs";
-                    String str4 = "by";
-                    String str5 = "bx";
-                    String str6 = "id";
-                    if (optJSONArray != null) {
-                        int i4 = 0;
-                        while (i4 < optJSONArray.length()) {
-                            JSONObject jSONObject2 = optJSONArray.getJSONObject(i4);
+                if (iCharAt == 0) {
+                    boolean z2 = true;
+                    boolean z3 = jSONObject.optInt("version", 1) < 3;
+                    ArrayList arrayList = new ArrayList();
+                    JSONArray jSONArrayOptJSONArray = jSONObject.optJSONArray("triggers");
+                    String str2 = "bs";
+                    String str3 = "by";
+                    String str4 = "bx";
+                    String str5 = "id";
+                    if (jSONArrayOptJSONArray != null) {
+                        int i3 = 0;
+                        while (i3 < jSONArrayOptJSONArray.length()) {
+                            JSONObject jSONObject2 = jSONArrayOptJSONArray.getJSONObject(i3);
                             gm1 gm1Var = new gm1();
                             gm1Var.a = jSONObject2.getInt("id");
                             gm1Var.b = jSONObject2.getInt("bx");
                             gm1Var.c = jSONObject2.getInt("by");
                             gm1Var.d = jSONObject2.getInt("bs");
-                            gm1Var.f = jSONObject2.optBoolean("bt", z4);
-                            JSONArray optJSONArray2 = jSONObject2.optJSONArray("targets");
-                            if (optJSONArray2 != null) {
-                                int i5 = 0;
-                                while (i5 < optJSONArray2.length()) {
-                                    JSONObject jSONObject3 = optJSONArray2.getJSONObject(i5);
+                            gm1Var.f = jSONObject2.optBoolean("bt", z2);
+                            JSONArray jSONArrayOptJSONArray2 = jSONObject2.optJSONArray("targets");
+                            if (jSONArrayOptJSONArray2 != null) {
+                                int i4 = 0;
+                                while (i4 < jSONArrayOptJSONArray2.length()) {
+                                    JSONObject jSONObject3 = jSONArrayOptJSONArray2.getJSONObject(i4);
                                     jj1 jj1Var = new jj1();
                                     jj1Var.a = jSONObject3.getInt("id");
                                     jj1Var.b = jSONObject3.getInt("tx");
@@ -132,132 +126,118 @@ public abstract class yn1 {
                                     jj1Var.h = jSONObject3.optInt("dj", 10);
                                     jj1Var.i = jSONObject3.optInt("ij", 10);
                                     gm1Var.g.add(jj1Var);
-                                    i5++;
-                                    i4 = i4;
-                                    z = z;
-                                    optJSONArray = optJSONArray;
-                                    optJSONArray2 = optJSONArray2;
+                                    i4++;
+                                    i3 = i3;
+                                    z3 = z3;
+                                    jSONArrayOptJSONArray = jSONArrayOptJSONArray;
+                                    jSONArrayOptJSONArray2 = jSONArrayOptJSONArray2;
                                 }
                             }
-                            arrayList2.add(gm1Var);
-                            i4++;
-                            z = z;
-                            optJSONArray = optJSONArray;
-                            z4 = true;
+                            arrayList.add(gm1Var);
+                            i3++;
+                            z3 = z3;
+                            jSONArrayOptJSONArray = jSONArrayOptJSONArray;
+                            z2 = true;
                         }
                     }
-                    boolean z5 = z;
-                    ArrayList arrayList3 = new ArrayList();
-                    JSONArray optJSONArray3 = jSONObject.optJSONArray("sensitivities");
-                    if (optJSONArray3 != null) {
-                        int i6 = 0;
-                        while (i6 < optJSONArray3.length()) {
-                            JSONObject jSONObject4 = optJSONArray3.getJSONObject(i6);
+                    boolean z4 = z3;
+                    ArrayList arrayList2 = new ArrayList();
+                    JSONArray jSONArrayOptJSONArray3 = jSONObject.optJSONArray("sensitivities");
+                    if (jSONArrayOptJSONArray3 != null) {
+                        int i5 = 0;
+                        while (i5 < jSONArrayOptJSONArray3.length()) {
+                            JSONObject jSONObject4 = jSONArrayOptJSONArray3.getJSONObject(i5);
                             zb1 zb1Var = new zb1();
-                            zb1Var.a = jSONObject4.getInt(str6);
-                            zb1Var.b = jSONObject4.getInt(str5);
-                            zb1Var.c = jSONObject4.getInt(str4);
-                            zb1Var.d = jSONObject4.getInt(str3);
+                            zb1Var.a = jSONObject4.getInt(str5);
+                            zb1Var.b = jSONObject4.getInt(str4);
+                            zb1Var.c = jSONObject4.getInt(str3);
+                            zb1Var.d = jSONObject4.getInt(str2);
+                            String str6 = str2;
                             String str7 = str3;
                             String str8 = str4;
                             String str9 = str5;
-                            String str10 = str6;
                             zb1Var.e = (float) jSONObject4.optDouble("smx", 1.2d);
                             zb1Var.f = (float) jSONObject4.optDouble("smy", 1.2d);
-                            if (z5) {
+                            if (z4) {
                                 zb1Var.g = 7.0f;
                                 zb1Var.i = false;
-                                str2 = str7;
-                                arrayList = arrayList2;
                             } else {
-                                str2 = str7;
-                                arrayList = arrayList2;
                                 zb1Var.g = (float) jSONObject4.optDouble("acc", 7.0d);
                                 zb1Var.i = jSONObject4.optBoolean("accEn", false);
                             }
-                            arrayList3.add(zb1Var);
-                            i6++;
-                            arrayList2 = arrayList;
+                            arrayList2.add(zb1Var);
+                            i5++;
+                            arrayList = arrayList;
+                            str3 = str7;
                             str4 = str8;
                             str5 = str9;
-                            str6 = str10;
-                            str3 = str2;
+                            str2 = str6;
                         }
                     }
-                    ArrayList arrayList4 = arrayList2;
+                    ArrayList arrayList3 = arrayList;
                     ac1 ac1Var = new ac1();
-                    JSONObject optJSONObject = jSONObject.optJSONObject("global");
-                    if (optJSONObject != null) {
-                        ac1Var.a = optJSONObject.optBoolean("en", false);
-                        z2 = true;
-                        ac1Var.b = optJSONObject.optInt("area", 1);
-                        ac1Var.c = (float) optJSONObject.optDouble("smx", 1.2d);
-                        ac1Var.d = (float) optJSONObject.optDouble("smy", 1.2d);
-                        if (z5) {
+                    JSONObject jSONObjectOptJSONObject = jSONObject.optJSONObject("global");
+                    if (jSONObjectOptJSONObject != null) {
+                        ac1Var.a = jSONObjectOptJSONObject.optBoolean("en", false);
+                        z = true;
+                        ac1Var.b = jSONObjectOptJSONObject.optInt("area", 1);
+                        ac1Var.c = (float) jSONObjectOptJSONObject.optDouble("smx", 1.2d);
+                        ac1Var.d = (float) jSONObjectOptJSONObject.optDouble("smy", 1.2d);
+                        if (z4) {
                             ac1Var.e = 7.0f;
                             ac1Var.f = false;
                         } else {
-                            ac1Var.e = (float) optJSONObject.optDouble("acc", 7.0d);
-                            ac1Var.f = optJSONObject.optBoolean("accEn", false);
+                            ac1Var.e = (float) jSONObjectOptJSONObject.optDouble("acc", 7.0d);
+                            ac1Var.f = jSONObjectOptJSONObject.optBoolean("accEn", false);
                         }
-                        ac1Var.g = (float) optJSONObject.optDouble("cl", ac1Var.g);
-                        ac1Var.h = (float) optJSONObject.optDouble("ct", ac1Var.h);
-                        ac1Var.i = (float) optJSONObject.optDouble("cr", ac1Var.i);
-                        ac1Var.j = (float) optJSONObject.optDouble("cb", ac1Var.j);
+                        ac1Var.g = (float) jSONObjectOptJSONObject.optDouble("cl", ac1Var.g);
+                        ac1Var.h = (float) jSONObjectOptJSONObject.optDouble("ct", ac1Var.h);
+                        ac1Var.i = (float) jSONObjectOptJSONObject.optDouble("cr", ac1Var.i);
+                        ac1Var.j = (float) jSONObjectOptJSONObject.optDouble("cb", ac1Var.j);
                         ac1Var.b();
                     } else {
-                        z2 = true;
+                        z = true;
                     }
-                    int i7 = cn0.m;
-                    if (i7 == 0) {
-                        z3 = z2;
-                    } else {
-                        z3 = false;
-                    }
-                    int size = arrayList3.size();
-                    int i8 = 0;
-                    while (i8 < size) {
-                        Object obj = arrayList3.get(i8);
-                        i8++;
+                    int i6 = cn0.m;
+                    boolean z5 = i6 == 0 ? z : false;
+                    int size = arrayList2.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj = arrayList2.get(i7);
+                        i7++;
                         zb1 zb1Var2 = (zb1) obj;
                         zb1Var2.g = Math.max(2.0f, Math.min(20.0f, zb1Var2.g));
-                        if (z3) {
+                        if (z5) {
                             zb1Var2.i = false;
                         }
-                        zb1Var2.e = eu.f(i7, zb1Var2.e);
-                        zb1Var2.f = eu.f(i7, zb1Var2.f);
+                        zb1Var2.e = eu.f(i6, zb1Var2.e);
+                        zb1Var2.f = eu.f(i6, zb1Var2.f);
                     }
                     ac1Var.e = Math.max(2.0f, Math.min(20.0f, ac1Var.e));
-                    if (z3) {
+                    if (z5) {
                         ac1Var.f = false;
                     }
-                    ac1Var.c = eu.f(i7, ac1Var.c);
-                    ac1Var.d = eu.f(i7, ac1Var.d);
-                    te2.M(context, str, arrayList4);
-                    ih0.B(context, str, arrayList4);
-                    t12.K(context, str, arrayList3);
+                    ac1Var.c = eu.f(i6, ac1Var.c);
+                    ac1Var.d = eu.f(i6, ac1Var.d);
+                    te2.M(context, str, arrayList3);
+                    ih0.B(context, str, arrayList3);
+                    t12.K(context, str, arrayList2);
                     s42.E(context, str, ac1Var);
                     return;
                 }
             }
-            throw new Exception("Invalid file");
+            throw new zr0("Invalid file");
         } catch (Exception e2) {
-            throw new Exception("Failed to verify file: " + e2.getMessage());
+            throw new zr0("Failed to verify file: " + e2.getMessage());
         }
     }
 
     public static String G(String str) {
-        String trim;
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        String[] split = trim.split("\n");
-        for (int length = split.length - 1; length >= 0; length--) {
-            String trim2 = split[length].trim();
-            if (!trim2.isEmpty()) {
-                return trim2;
+        String[] strArrSplit = (str == null ? "" : str.trim()).split("\n");
+        for (int length = strArrSplit.length - 1; length >= 0; length--) {
+            String strTrim = strArrSplit[length].trim();
+            if (!strTrim.isEmpty()) {
+                return strTrim;
             }
         }
         return "";
@@ -288,24 +268,30 @@ public abstract class yn1 {
         return G(kzVar.l("settings get global ".concat(str)));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x013f, code lost:
-    
-        if (r1 == null) goto L82;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0141, code lost:
-    
-        r13.put(r1, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0144, code lost:
-    
-        return r12;
-     */
+    /* JADX WARN: Code duplicated, block: B:29:0x0054  */
+    /* JADX WARN: Code duplicated, block: B:41:0x007f  */
+    /* JADX WARN: Code duplicated, block: B:43:0x0083  */
+    /* JADX WARN: Code duplicated, block: B:46:0x0095  */
+    /* JADX WARN: Code duplicated, block: B:47:0x009b  */
+    /* JADX WARN: Code duplicated, block: B:49:0x00a0  */
+    /* JADX WARN: Code duplicated, block: B:51:0x00b7  */
+    /* JADX WARN: Code duplicated, block: B:53:0x00c5 A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:54:0x00c7  */
+    /* JADX WARN: Code duplicated, block: B:60:0x00e4  */
+    /* JADX WARN: Code duplicated, block: B:62:0x00e8  */
+    /* JADX WARN: Code duplicated, block: B:64:0x00f5  */
+    /* JADX WARN: Code duplicated, block: B:66:0x00ff  */
+    /* JADX WARN: Code duplicated, block: B:68:0x0103  */
+    /* JADX WARN: Code duplicated, block: B:69:0x010a  */
+    /* JADX WARN: Code duplicated, block: B:71:0x011b  */
+    /* JADX WARN: Code duplicated, block: B:77:0x012c  */
+    /* JADX WARN: Code duplicated, block: B:78:0x0133  */
+    /* JADX WARN: Code duplicated, block: B:93:0x00d1 A[SYNTHETIC] */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x013f A[EDGE_INSN: B:24:0x013f->B:25:0x013f BREAK  A[LOOP:0: B:2:0x0002->B:29:?], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:29:? A[LOOP:0: B:2:0x0002->B:29:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r0v12 */
     /* JADX WARN: Type inference failed for: r12v0, types: [java.lang.reflect.Type] */
     /* JADX WARN: Type inference failed for: r12v1, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r12v10, types: [java.lang.reflect.Type, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r12v10, types: [java.lang.Object, java.lang.reflect.Type] */
     /* JADX WARN: Type inference failed for: r12v14 */
     /* JADX WARN: Type inference failed for: r12v15 */
     /* JADX WARN: Type inference failed for: r12v17, types: [java.lang.reflect.Type[]] */
@@ -318,193 +304,266 @@ public abstract class yn1 {
     /* JADX WARN: Type inference failed for: r12v7 */
     /* JADX WARN: Type inference failed for: r12v9 */
     /* JADX WARN: Type inference failed for: r13v0, types: [java.util.HashMap] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Type L(Type type, Class cls, Type type2, HashMap hashMap) {
-        Type L;
+    /* JADX WARN: Type inference failed for: r2v3 */
+    public static Type L(Type type, Class cls, Type type2, HashMap map) {
+        Type[] lowerBounds;
+        Type[] upperBounds;
+        Type typeL;
+        Type[] upperBounds2;
+        Type typeL2;
+        Type[] lowerBounds2;
+        boolean zEquals;
+        int length;
         Type[] typeArr;
-        Type[] typeArr2;
+        boolean z;
         Type od0Var;
-        Class cls2;
-        TypeVariable typeVariable = null;
-        while (true) {
+        Type typeL3;
+        Type genericComponentType;
+        Type typeL4;
+        TypeVariable typeVariable;
+        TypeVariable typeVariable2 = null;
+        do {
             int i2 = 0;
-            if (type2 instanceof TypeVariable) {
-                TypeVariable typeVariable2 = type2;
-                Type type3 = (Type) hashMap.get(typeVariable2);
-                Class cls3 = Void.TYPE;
-                if (type3 != null) {
-                    if (type3 == cls3) {
-                        return type2;
-                    }
-                    return type3;
-                }
-                hashMap.put(typeVariable2, cls3);
-                if (typeVariable == null) {
-                    typeVariable = typeVariable2;
-                }
-                GenericDeclaration genericDeclaration = typeVariable2.getGenericDeclaration();
-                if (genericDeclaration instanceof Class) {
-                    cls2 = (Class) genericDeclaration;
-                } else {
-                    cls2 = null;
-                }
-                if (cls2 != null) {
-                    Type x = x(type, cls, cls2);
-                    if (x instanceof ParameterizedType) {
-                        TypeVariable[] typeParameters = cls2.getTypeParameters();
-                        int length = typeParameters.length;
-                        while (i2 < length) {
-                            if (typeVariable2.equals(typeParameters[i2])) {
-                                type2 = ((ParameterizedType) x).getActualTypeArguments()[i2];
-                                if (type2 != typeVariable2) {
+            if (!(type2 instanceof TypeVariable)) {
+                if (!(type2 instanceof Class)) {
+                    if (type2 instanceof GenericArrayType) {
+                        if (type2 instanceof ParameterizedType) {
+                            if (type2 instanceof WildcardType) {
+                                break;
+                            }
+                            type2 = (WildcardType) type2;
+                            lowerBounds = type2.getLowerBounds();
+                            upperBounds = type2.getUpperBounds();
+                            if (lowerBounds.length == 1) {
+                                if (upperBounds.length != 1) {
                                     break;
                                 }
+                                if (typeL instanceof WildcardType) {
+                                    upperBounds2 = ((WildcardType) typeL).getUpperBounds();
+                                } else {
+                                    upperBounds2 = new Type[]{typeL};
+                                }
+                                type2 = new pd0(upperBounds2, e);
+                                break;
+                            }
+                            typeL2 = L(type, cls, lowerBounds[0], map);
+                            if (typeL2 != lowerBounds[0]) {
+                                break;
+                            }
+                            if (typeL2 instanceof WildcardType) {
+                                lowerBounds2 = ((WildcardType) typeL2).getLowerBounds();
                             } else {
-                                i2++;
+                                lowerBounds2 = new Type[]{typeL2};
                             }
+                            type2 = new pd0(new Type[]{Object.class}, lowerBounds2);
+                            break;
                         }
-                        cw1.m();
-                        return null;
-                    }
-                }
-                type2 = typeVariable2;
-                if (type2 != typeVariable2) {
-                }
-            } else {
-                if (type2 instanceof Class) {
-                    Class cls4 = type2;
-                    if (cls4.isArray()) {
-                        Class<?> componentType = cls4.getComponentType();
-                        Type L2 = L(type, cls, componentType, hashMap);
-                        if (Objects.equals(componentType, L2)) {
-                            type2 = cls4;
-                        } else {
-                            od0Var = new nd0(L2);
-                            type2 = od0Var;
+                        type2 = (ParameterizedType) type2;
+                        Type ownerType = type2.getOwnerType();
+                        Type typeL5 = L(type, cls, ownerType, map);
+                        zEquals = Objects.equals(typeL5, ownerType);
+                        Type[] actualTypeArguments = type2.getActualTypeArguments();
+                        length = actualTypeArguments.length;
+                        typeArr = actualTypeArguments;
+                        z = false;
+                        while (i2 < length) {
+                            typeL3 = L(type, cls, typeArr[i2], map);
+                            if (Objects.equals(typeL3, typeArr[i2])) {
+                                if (!z) {
+                                    typeArr = (Type[]) typeArr.clone();
+                                    z = true;
+                                }
+                                typeArr[i2] = typeL3;
+                            }
+                            i2++;
                         }
-                    }
-                }
-                if (type2 instanceof GenericArrayType) {
-                    type2 = (GenericArrayType) type2;
-                    Type genericComponentType = type2.getGenericComponentType();
-                    Type L3 = L(type, cls, genericComponentType, hashMap);
-                    if (!Objects.equals(genericComponentType, L3)) {
-                        od0Var = new nd0(L3);
+                        if (!zEquals) {
+                        }
+                        od0Var = new od0(typeL5, (Class) type2.getRawType(), typeArr);
                         type2 = od0Var;
+                        break;
                     }
-                } else if (type2 instanceof ParameterizedType) {
-                    type2 = (ParameterizedType) type2;
-                    Type ownerType = type2.getOwnerType();
-                    Type L4 = L(type, cls, ownerType, hashMap);
-                    boolean equals = Objects.equals(L4, ownerType);
-                    Type[] actualTypeArguments = type2.getActualTypeArguments();
-                    int length2 = actualTypeArguments.length;
-                    Type[] typeArr3 = actualTypeArguments;
-                    boolean z = false;
-                    while (i2 < length2) {
-                        Type L5 = L(type, cls, typeArr3[i2], hashMap);
-                        if (!Objects.equals(L5, typeArr3[i2])) {
-                            if (!z) {
-                                typeArr3 = (Type[]) typeArr3.clone();
-                                z = true;
+                    type2 = (GenericArrayType) type2;
+                    genericComponentType = type2.getGenericComponentType();
+                    typeL4 = L(type, cls, genericComponentType, map);
+                    if (Objects.equals(genericComponentType, typeL4)) {
+                        od0Var = new nd0(typeL4);
+                        type2 = od0Var;
+                        break;
+                    }
+                    break;
+                }
+                Class cls2 = (Class) type2;
+                if (!cls2.isArray()) {
+                    if (type2 instanceof GenericArrayType) {
+                        if (type2 instanceof ParameterizedType) {
+                            if (type2 instanceof WildcardType) {
+                                break;
                             }
-                            typeArr3[i2] = L5;
+                            type2 = (WildcardType) type2;
+                            lowerBounds = type2.getLowerBounds();
+                            upperBounds = type2.getUpperBounds();
+                            if (lowerBounds.length == 1) {
+                                if (upperBounds.length != 1 && (typeL = L(type, cls, upperBounds[0], map)) != upperBounds[0]) {
+                                    if (typeL instanceof WildcardType) {
+                                        upperBounds2 = ((WildcardType) typeL).getUpperBounds();
+                                    } else {
+                                        upperBounds2 = new Type[]{typeL};
+                                    }
+                                    type2 = new pd0(upperBounds2, e);
+                                    break;
+                                }
+                                break;
+                                break;
+                            }
+                            typeL2 = L(type, cls, lowerBounds[0], map);
+                            if (typeL2 != lowerBounds[0]) {
+                                break;
+                            }
+                            if (typeL2 instanceof WildcardType) {
+                                lowerBounds2 = ((WildcardType) typeL2).getLowerBounds();
+                            } else {
+                                lowerBounds2 = new Type[]{typeL2};
+                            }
+                            type2 = new pd0(new Type[]{Object.class}, lowerBounds2);
+                            break;
+                        }
+                        type2 = (ParameterizedType) type2;
+                        Type ownerType2 = type2.getOwnerType();
+                        Type typeL6 = L(type, cls, ownerType2, map);
+                        zEquals = Objects.equals(typeL6, ownerType2);
+                        Type[] actualTypeArguments2 = type2.getActualTypeArguments();
+                        length = actualTypeArguments2.length;
+                        typeArr = actualTypeArguments2;
+                        z = false;
+                        while (i2 < length) {
+                            typeL3 = L(type, cls, typeArr[i2], map);
+                            if (Objects.equals(typeL3, typeArr[i2])) {
+                                if (!z) {
+                                    typeArr = (Type[]) typeArr.clone();
+                                    z = true;
+                                }
+                                typeArr[i2] = typeL3;
+                            }
+                            i2++;
+                        }
+                        if (!zEquals && !z) {
+                            break;
+                        }
+                        od0Var = new od0(typeL6, (Class) type2.getRawType(), typeArr);
+                        type2 = od0Var;
+                        break;
+                    }
+                    type2 = (GenericArrayType) type2;
+                    genericComponentType = type2.getGenericComponentType();
+                    typeL4 = L(type, cls, genericComponentType, map);
+                    if (Objects.equals(genericComponentType, typeL4)) {
+                        break;
+                    }
+                    od0Var = new nd0(typeL4);
+                    type2 = od0Var;
+                    break;
+                }
+                Class<?> componentType = cls2.getComponentType();
+                Type typeL7 = L(type, cls, componentType, map);
+                if (!Objects.equals(componentType, typeL7)) {
+                    od0Var = new nd0(typeL7);
+                    type2 = od0Var;
+                    break;
+                }
+                type2 = cls2;
+                break;
+            }
+            typeVariable = (TypeVariable) type2;
+            Type type3 = (Type) map.get(typeVariable);
+            Class cls3 = Void.TYPE;
+            if (type3 != null) {
+                return type3 == cls3 ? type2 : type3;
+            }
+            map.put(typeVariable, cls3);
+            if (typeVariable2 == null) {
+                typeVariable2 = typeVariable;
+            }
+            GenericDeclaration genericDeclaration = typeVariable.getGenericDeclaration();
+            Class cls4 = genericDeclaration instanceof Class ? (Class) genericDeclaration : null;
+            if (cls4 == null) {
+                type2 = typeVariable;
+            } else {
+                Type typeX = x(type, cls, cls4);
+                if (typeX instanceof ParameterizedType) {
+                    TypeVariable[] typeParameters = cls4.getTypeParameters();
+                    int length2 = typeParameters.length;
+                    while (true) {
+                        if (i2 >= length2) {
+                            cw1.m();
+                            return null;
+                        }
+                        if (typeVariable.equals(typeParameters[i2])) {
+                            type2 = ((ParameterizedType) typeX).getActualTypeArguments()[i2];
+                            break;
                         }
                         i2++;
                     }
-                    if (!equals || z) {
-                        od0Var = new od0(L4, (Class) type2.getRawType(), typeArr3);
-                        type2 = od0Var;
-                    }
-                } else if (type2 instanceof WildcardType) {
-                    type2 = (WildcardType) type2;
-                    Type[] lowerBounds = type2.getLowerBounds();
-                    Type[] upperBounds = type2.getUpperBounds();
-                    if (lowerBounds.length == 1) {
-                        Type L6 = L(type, cls, lowerBounds[0], hashMap);
-                        if (L6 != lowerBounds[0]) {
-                            if (L6 instanceof WildcardType) {
-                                typeArr2 = ((WildcardType) L6).getLowerBounds();
-                            } else {
-                                typeArr2 = new Type[]{L6};
-                            }
-                            type2 = new pd0(new Type[]{Object.class}, typeArr2);
-                        }
-                    } else if (upperBounds.length == 1 && (L = L(type, cls, upperBounds[0], hashMap)) != upperBounds[0]) {
-                        if (L instanceof WildcardType) {
-                            typeArr = ((WildcardType) L).getUpperBounds();
-                        } else {
-                            typeArr = new Type[]{L};
-                        }
-                        type2 = new pd0(typeArr, e);
-                    }
+                } else {
+                    type2 = typeVariable;
                 }
             }
+        } while (type2 != typeVariable);
+        if (typeVariable2 != null) {
+            map.put(typeVariable2, type2);
         }
+        return type2;
     }
 
     public static final Object M(pq pqVar, ca0 ca0Var) {
-        s20 s20Var;
-        pq u;
-        long j2;
-        fo foVar;
-        Thread currentThread = Thread.currentThread();
+        s20 s20VarA;
+        pq pqVarU;
+        Thread threadCurrentThread = Thread.currentThread();
         oq oqVar = ed0.c;
         tq tqVar = (tq) pqVar.get(oqVar);
         n10 n10Var = n10.a;
         if (tqVar == null) {
-            s20Var = mk1.a();
-            u = th0.u(n10Var, pqVar.plus(s20Var), true);
+            s20VarA = mk1.a();
+            pqVarU = th0.u(n10Var, pqVar.plus(s20VarA), true);
             zu zuVar = mx.a;
-            if (u != zuVar && u.get(oqVar) == null) {
-                u = u.plus(zuVar);
+            if (pqVarU != zuVar && pqVarU.get(oqVar) == null) {
+                pqVarU = pqVarU.plus(zuVar);
             }
         } else {
-            s20Var = (s20) mk1.a.get();
-            u = th0.u(n10Var, pqVar, true);
+            s20VarA = (s20) mk1.a.get();
+            pqVarU = th0.u(n10Var, pqVar, true);
             zu zuVar2 = mx.a;
-            if (u != zuVar2 && u.get(oqVar) == null) {
-                u = u.plus(zuVar2);
+            if (pqVarU != zuVar2 && pqVarU.get(oqVar) == null) {
+                pqVarU = pqVarU.plus(zuVar2);
             }
         }
-        di diVar = new di(u, currentThread, s20Var);
+        di diVar = new di(pqVarU, threadCurrentThread, s20VarA);
         diVar.W(cr.a, diVar, ca0Var);
-        s20 s20Var2 = diVar.e;
-        if (s20Var2 != null) {
+        s20 s20Var = diVar.e;
+        if (s20Var != null) {
             int i2 = s20.f;
-            s20Var2.r(false);
+            s20Var.r(false);
         }
         while (!Thread.interrupted()) {
             try {
-                if (s20Var2 != null) {
-                    j2 = s20Var2.s();
-                } else {
-                    j2 = Long.MAX_VALUE;
-                }
-                if (!diVar.F()) {
-                    LockSupport.parkNanos(diVar, j2);
-                } else {
-                    if (s20Var2 != null) {
+                long jS = s20Var != null ? s20Var.s() : Long.MAX_VALUE;
+                if (diVar.F()) {
+                    if (s20Var != null) {
                         int i3 = s20.f;
-                        s20Var2.p(false);
+                        s20Var.p(false);
                     }
-                    Object L = iw1.L(diVar.A());
-                    if (L instanceof fo) {
-                        foVar = (fo) L;
-                    } else {
-                        foVar = null;
-                    }
+                    Object objL = iw1.L(diVar.A());
+                    fo foVar = objL instanceof fo ? (fo) objL : null;
                     if (foVar == null) {
-                        return L;
+                        return objL;
                     }
                     throw foVar.a;
                 }
+                LockSupport.parkNanos(diVar, jS);
             } catch (Throwable th) {
-                if (s20Var2 != null) {
+                if (s20Var != null) {
                     int i4 = s20.f;
-                    s20Var2.p(false);
+                    s20Var.p(false);
                 }
                 throw th;
             }
@@ -519,22 +578,13 @@ public abstract class yn1 {
     }
 
     public static void Q(Object obj, String str) {
-        String name;
-        if (obj == null) {
-            name = "null";
-        } else {
-            name = obj.getClass().getName();
-        }
-        ClassCastException classCastException = new ClassCastException(yw1.n(name, " cannot be cast to ", str));
+        ClassCastException classCastException = new ClassCastException(yw1.n(obj == null ? "null" : obj.getClass().getName(), " cannot be cast to ", str));
         th0.L(yn1.class.getName(), classCastException);
         throw classCastException;
     }
 
     public static String R(Type type) {
-        if (type instanceof Class) {
-            return ((Class) type).getName();
-        }
-        return type.toString();
+        return type instanceof Class ? ((Class) type).getName() : type.toString();
     }
 
     public static void T(int i2, String str, int i3) {
@@ -558,19 +608,15 @@ public abstract class yn1 {
     public static final URL b(URL url, uu0 uu0Var, iz0 iz0Var) {
         uu0Var.getClass();
         String str = uu0Var.c;
-        String url2 = url.toString();
-        url2.getClass();
-        String str2 = "%5Bgw_fbsaeid%5D";
-        if (iz0Var != null) {
-            str2 = (String) iz0Var.a("gads_firebase_analytics_url_macro", "%5Bgw_fbsaeid%5D", is.a$25);
+        String string = url.toString();
+        string.getClass();
+        Uri.Builder builderBuildUpon = Uri.parse(rh1.h0(string, iz0Var != null ? (String) iz0Var.a("gads_firebase_analytics_url_macro", "%5Bgw_fbsaeid%5D", is.a$25) : "%5Bgw_fbsaeid%5D", str)).buildUpon();
+        builderBuildUpon.appendQueryParameter("gmp_app_id", uu0Var.a);
+        builderBuildUpon.appendQueryParameter("fbs_aiid", uu0Var.b);
+        if (builderBuildUpon.build().getQueryParameter("fbs_aeid") == null) {
+            builderBuildUpon.appendQueryParameter("fbs_aeid", str);
         }
-        Uri.Builder buildUpon = Uri.parse(rh1.h0(url2, str2, str)).buildUpon();
-        buildUpon.appendQueryParameter("gmp_app_id", uu0Var.a);
-        buildUpon.appendQueryParameter("fbs_aiid", uu0Var.b);
-        if (buildUpon.build().getQueryParameter("fbs_aeid") == null) {
-            buildUpon.appendQueryParameter("fbs_aeid", str);
-        }
-        return new URL(buildUpon.build().toString());
+        return new URL(builderBuildUpon.build().toString());
     }
 
     public static void c(Object obj, Class cls) {
@@ -601,23 +647,21 @@ public abstract class yn1 {
     }
 
     public static void f(int i2, Object obj) {
-        int i3;
+        int arity;
         if (obj != null) {
             if (obj instanceof y90) {
                 if (obj instanceof la0) {
-                    i3 = ((la0) obj).getArity();
+                    arity = ((la0) obj).getArity();
                 } else if (obj instanceof m90) {
-                    i3 = 0;
+                    arity = 0;
                 } else if (obj instanceof o90) {
-                    i3 = 1;
+                    arity = 1;
                 } else if (obj instanceof ca0) {
-                    i3 = 2;
-                } else if (obj instanceof da0) {
-                    i3 = 3;
+                    arity = 2;
                 } else {
-                    i3 = -1;
+                    arity = obj instanceof da0 ? 3 : -1;
                 }
-                if (i3 == i2) {
+                if (arity == i2) {
                     return;
                 }
             }
@@ -627,13 +671,12 @@ public abstract class yn1 {
     }
 
     public static final void g(o90 o90Var, Object obj, pq pqVar) {
-        go h2 = h(o90Var, obj, null);
-        if (h2 != null) {
-            D(pqVar, h2);
+        go goVarH = h(o90Var, obj, null);
+        if (goVarH != null) {
+            D(pqVar, goVarH);
         }
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [go, java.lang.RuntimeException] */
     public static final go h(o90 o90Var, Object obj, go goVar) {
         try {
             o90Var.invoke(obj);
@@ -643,17 +686,14 @@ public abstract class yn1 {
                 s42.e(goVar, th);
                 return goVar;
             }
-            return new RuntimeException("Exception in undelivered element handler for " + obj, th);
+            return new go("Exception in undelivered element handler for " + obj, th);
         }
     }
 
     public static Type i(Type type) {
         if (type instanceof Class) {
             Class cls = (Class) type;
-            if (cls.isArray()) {
-                return new nd0(i(cls.getComponentType()));
-            }
-            return cls;
+            return cls.isArray() ? new nd0(i(cls.getComponentType())) : cls;
         }
         if (type instanceof ParameterizedType) {
             ParameterizedType parameterizedType = (ParameterizedType) type;
@@ -662,11 +702,11 @@ public abstract class yn1 {
         if (type instanceof GenericArrayType) {
             return new nd0(((GenericArrayType) type).getGenericComponentType());
         }
-        if (type instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type;
-            return new pd0(wildcardType.getUpperBounds(), wildcardType.getLowerBounds());
+        if (!(type instanceof WildcardType)) {
+            return type;
         }
-        return type;
+        WildcardType wildcardType = (WildcardType) type;
+        return new pd0(wildcardType.getUpperBounds(), wildcardType.getLowerBounds());
     }
 
     public static void m(Type type) {
@@ -676,59 +716,49 @@ public abstract class yn1 {
     }
 
     public static int n(b51 b51Var, s00 s00Var, View view, View view2, q41 q41Var, boolean z) {
-        if (q41Var.v() != 0 && b51Var.b() != 0 && view != null && view2 != null) {
-            if (!z) {
-                return Math.abs(q41.H(view) - q41.H(view2)) + 1;
-            }
-            return Math.min(s00Var.l(), s00Var.b(view2) - s00Var.e(view));
-        }
-        return 0;
-    }
-
-    public static int o(b51 b51Var, s00 s00Var, View view, View view2, q41 q41Var, boolean z, boolean z2) {
-        int max;
         if (q41Var.v() == 0 || b51Var.b() == 0 || view == null || view2 == null) {
             return 0;
         }
-        int min = Math.min(q41.H(view), q41.H(view2));
-        int max2 = Math.max(q41.H(view), q41.H(view2));
-        if (z2) {
-            max = Math.max(0, (b51Var.b() - max2) - 1);
-        } else {
-            max = Math.max(0, min);
-        }
         if (!z) {
-            return max;
+            return Math.abs(q41.H(view) - q41.H(view2)) + 1;
         }
-        return Math.round((max * (Math.abs(s00Var.b(view2) - s00Var.e(view)) / (Math.abs(q41.H(view) - q41.H(view2)) + 1))) + (s00Var.k() - s00Var.e(view)));
+        return Math.min(s00Var.l(), s00Var.b(view2) - s00Var.e(view));
+    }
+
+    public static int o(b51 b51Var, s00 s00Var, View view, View view2, q41 q41Var, boolean z, boolean z2) {
+        if (q41Var.v() == 0 || b51Var.b() == 0 || view == null || view2 == null) {
+            return 0;
+        }
+        int iMax = z2 ? Math.max(0, (b51Var.b() - Math.max(q41.H(view), q41.H(view2))) - 1) : Math.max(0, Math.min(q41.H(view), q41.H(view2)));
+        if (z) {
+            return Math.round((iMax * (Math.abs(s00Var.b(view2) - s00Var.e(view)) / (Math.abs(q41.H(view) - q41.H(view2)) + 1))) + (s00Var.k() - s00Var.e(view)));
+        }
+        return iMax;
     }
 
     public static int p(b51 b51Var, s00 s00Var, View view, View view2, q41 q41Var, boolean z) {
-        if (q41Var.v() != 0 && b51Var.b() != 0 && view != null && view2 != null) {
-            if (!z) {
-                return b51Var.b();
-            }
-            return (int) (((s00Var.b(view2) - s00Var.e(view)) / (Math.abs(q41.H(view) - q41.H(view2)) + 1)) * b51Var.b());
+        if (q41Var.v() == 0 || b51Var.b() == 0 || view == null || view2 == null) {
+            return 0;
         }
-        return 0;
+        if (!z) {
+            return b51Var.b();
+        }
+        return (int) (((s00Var.b(view2) - s00Var.e(view)) / (Math.abs(q41.H(view) - q41.H(view2)) + 1)) * b51Var.b());
     }
 
-    public static String q(JSONObject jSONObject) {
+    public static String q(JSONObject jSONObject) throws JSONException, NoSuchAlgorithmException, InvalidKeyException {
         StringBuilder sb = new StringBuilder("v=");
-        boolean z = true;
-        int optInt = jSONObject.optInt("version", 1);
-        if (optInt < 3) {
-            z = false;
-        }
-        sb.append(optInt);
+        int iOptInt = jSONObject.optInt("version", 1);
+        boolean z = iOptInt >= 3;
+        sb.append(iOptInt);
         sb.append(';');
-        JSONArray optJSONArray = jSONObject.optJSONArray("triggers");
+        JSONArray jSONArrayOptJSONArray = jSONObject.optJSONArray("triggers");
         char c2 = ':';
         String str = "id";
-        if (optJSONArray != null) {
+        if (jSONArrayOptJSONArray != null) {
             int i2 = 0;
-            while (i2 < optJSONArray.length()) {
-                JSONObject jSONObject2 = optJSONArray.getJSONObject(i2);
+            while (i2 < jSONArrayOptJSONArray.length()) {
+                JSONObject jSONObject2 = jSONArrayOptJSONArray.getJSONObject(i2);
                 sb.append("t[");
                 sb.append(jSONObject2.optInt(str));
                 sb.append(c2);
@@ -740,11 +770,11 @@ public abstract class yn1 {
                 sb.append(',');
                 sb.append(jSONObject2.optBoolean("bt"));
                 sb.append(']');
-                JSONArray optJSONArray2 = jSONObject2.optJSONArray("targets");
-                if (optJSONArray2 != null) {
+                JSONArray jSONArrayOptJSONArray2 = jSONObject2.optJSONArray("targets");
+                if (jSONArrayOptJSONArray2 != null) {
                     int i3 = 0;
-                    while (i3 < optJSONArray2.length()) {
-                        JSONObject jSONObject3 = optJSONArray2.getJSONObject(i3);
+                    while (i3 < jSONArrayOptJSONArray2.length()) {
+                        JSONObject jSONObject3 = jSONArrayOptJSONArray2.getJSONObject(i3);
                         sb.append("g[");
                         sb.append(jSONObject3.optInt(str));
                         sb.append(c2);
@@ -775,11 +805,11 @@ public abstract class yn1 {
             }
         }
         String str2 = str;
-        JSONArray optJSONArray3 = jSONObject.optJSONArray("sensitivities");
-        if (optJSONArray3 != null) {
+        JSONArray jSONArrayOptJSONArray3 = jSONObject.optJSONArray("sensitivities");
+        if (jSONArrayOptJSONArray3 != null) {
             int i4 = 0;
-            while (i4 < optJSONArray3.length()) {
-                JSONObject jSONObject4 = optJSONArray3.getJSONObject(i4);
+            while (i4 < jSONArrayOptJSONArray3.length()) {
+                JSONObject jSONObject4 = jSONArrayOptJSONArray3.getJSONObject(i4);
                 sb.append("s[");
                 String str3 = str2;
                 sb.append(jSONObject4.optInt(str3));
@@ -790,7 +820,7 @@ public abstract class yn1 {
                 sb.append(',');
                 sb.append(jSONObject4.optInt("bs"));
                 sb.append(',');
-                JSONArray jSONArray = optJSONArray3;
+                JSONArray jSONArray = jSONArrayOptJSONArray3;
                 boolean z2 = z;
                 sb.append(jSONObject4.optDouble("smx"));
                 sb.append(',');
@@ -804,55 +834,56 @@ public abstract class yn1 {
                 sb.append(']');
                 i4++;
                 z = z2;
-                optJSONArray3 = jSONArray;
+                jSONArrayOptJSONArray3 = jSONArray;
                 str2 = str3;
             }
         }
         boolean z3 = z;
-        JSONObject optJSONObject = jSONObject.optJSONObject("global");
-        if (optJSONObject != null) {
+        JSONObject jSONObjectOptJSONObject = jSONObject.optJSONObject("global");
+        if (jSONObjectOptJSONObject != null) {
             sb.append("gl[");
-            sb.append(optJSONObject.optBoolean("en"));
+            sb.append(jSONObjectOptJSONObject.optBoolean("en"));
             sb.append(',');
-            sb.append(optJSONObject.optInt("area"));
+            sb.append(jSONObjectOptJSONObject.optInt("area"));
             sb.append(',');
-            sb.append(optJSONObject.optDouble("smx"));
+            sb.append(jSONObjectOptJSONObject.optDouble("smx"));
             sb.append(',');
-            sb.append(optJSONObject.optDouble("smy"));
+            sb.append(jSONObjectOptJSONObject.optDouble("smy"));
             sb.append(',');
-            sb.append(optJSONObject.optDouble("acc"));
+            sb.append(jSONObjectOptJSONObject.optDouble("acc"));
             if (z3) {
                 sb.append(',');
-                sb.append(optJSONObject.optBoolean("accEn"));
+                sb.append(jSONObjectOptJSONObject.optBoolean("accEn"));
             }
-            if (optJSONObject.has("cl")) {
+            if (jSONObjectOptJSONObject.has("cl")) {
                 sb.append(',');
-                sb.append(optJSONObject.optDouble("cl"));
+                sb.append(jSONObjectOptJSONObject.optDouble("cl"));
                 sb.append(',');
-                sb.append(optJSONObject.optDouble("ct"));
+                sb.append(jSONObjectOptJSONObject.optDouble("ct"));
                 sb.append(',');
-                sb.append(optJSONObject.optDouble("cr"));
+                sb.append(jSONObjectOptJSONObject.optDouble("cr"));
                 sb.append(',');
-                sb.append(optJSONObject.optDouble("cb"));
+                sb.append(jSONObjectOptJSONObject.optDouble("cb"));
             }
             sb.append(']');
         }
-        String sb2 = sb.toString();
+        String string = sb.toString();
         Mac mac = Mac.getInstance("HmacSHA256");
         Charset charset = StandardCharsets.UTF_8;
         mac.init(new SecretKeySpec("uqeN'Z/vuKb*rT~E|y<yW<et#{Z{H&=e,NvWWBRf".getBytes(charset), "HmacSHA256"));
-        return Base64.encodeToString(mac.doFinal(sb2.getBytes(charset)), 2);
+        return Base64.encodeToString(mac.doFinal(string.getBytes(charset)), 2);
     }
 
     public static void r(kz kzVar, String str) {
         kzVar.l("settings delete global ".concat(str));
-        if (!K(kzVar, str).equals("null")) {
-            kzVar.l("settings --user 0 delete global ".concat(str));
-            if (K(kzVar, str).equals("null")) {
-                return;
-            }
-            kzVar.l("content delete --uri content://settings/global --where \"name='" + str + "'\"");
+        if (K(kzVar, str).equals("null")) {
+            return;
         }
+        kzVar.l("settings --user 0 delete global ".concat(str));
+        if (K(kzVar, str).equals("null")) {
+            return;
+        }
+        kzVar.l("content delete --uri content://settings/global --where \"name='" + str + "'\"");
     }
 
     public static boolean s(Type type, Type type2) {
@@ -868,16 +899,13 @@ public abstract class yn1 {
             }
             ParameterizedType parameterizedType = (ParameterizedType) type;
             ParameterizedType parameterizedType2 = (ParameterizedType) type2;
-            if (Objects.equals(parameterizedType.getOwnerType(), parameterizedType2.getOwnerType()) && parameterizedType.getRawType().equals(parameterizedType2.getRawType()) && Arrays.equals(parameterizedType.getActualTypeArguments(), parameterizedType2.getActualTypeArguments())) {
-                return true;
-            }
-            return false;
+            return Objects.equals(parameterizedType.getOwnerType(), parameterizedType2.getOwnerType()) && parameterizedType.getRawType().equals(parameterizedType2.getRawType()) && Arrays.equals(parameterizedType.getActualTypeArguments(), parameterizedType2.getActualTypeArguments());
         }
         if (type instanceof GenericArrayType) {
-            if (!(type2 instanceof GenericArrayType)) {
-                return false;
+            if (type2 instanceof GenericArrayType) {
+                return s(((GenericArrayType) type).getGenericComponentType(), ((GenericArrayType) type2).getGenericComponentType());
             }
-            return s(((GenericArrayType) type).getGenericComponentType(), ((GenericArrayType) type2).getGenericComponentType());
+            return false;
         }
         if (type instanceof WildcardType) {
             if (!(type2 instanceof WildcardType)) {
@@ -885,89 +913,77 @@ public abstract class yn1 {
             }
             WildcardType wildcardType = (WildcardType) type;
             WildcardType wildcardType2 = (WildcardType) type2;
-            if (Arrays.equals(wildcardType.getUpperBounds(), wildcardType2.getUpperBounds()) && Arrays.equals(wildcardType.getLowerBounds(), wildcardType2.getLowerBounds())) {
-                return true;
-            }
-            return false;
+            return Arrays.equals(wildcardType.getUpperBounds(), wildcardType2.getUpperBounds()) && Arrays.equals(wildcardType.getLowerBounds(), wildcardType2.getLowerBounds());
         }
         if (!(type instanceof TypeVariable) || !(type2 instanceof TypeVariable)) {
             return false;
         }
         TypeVariable typeVariable = (TypeVariable) type;
         TypeVariable typeVariable2 = (TypeVariable) type2;
-        if (Objects.equals(typeVariable.getGenericDeclaration(), typeVariable2.getGenericDeclaration()) && typeVariable.getName().equals(typeVariable2.getName())) {
-            return true;
-        }
-        return false;
+        return Objects.equals(typeVariable.getGenericDeclaration(), typeVariable2.getGenericDeclaration()) && typeVariable.getName().equals(typeVariable2.getName());
     }
 
     public static String t(sj sjVar) {
         StringBuilder sb = new StringBuilder(sjVar.size());
         for (int i2 = 0; i2 < sjVar.size(); i2++) {
             byte b2 = sjVar.b(i2);
-            if (b2 != 34) {
-                if (b2 != 39) {
-                    if (b2 != 92) {
-                        switch (b2) {
-                            case 7:
-                                sb.append("\\a");
-                                break;
-                            case 8:
-                                sb.append("\\b");
-                                break;
-                            case 9:
-                                sb.append("\\t");
-                                break;
-                            case 10:
-                                sb.append("\\n");
-                                break;
-                            case 11:
-                                sb.append("\\v");
-                                break;
-                            case 12:
-                                sb.append("\\f");
-                                break;
-                            case 13:
-                                sb.append("\\r");
-                                break;
-                            default:
-                                if (b2 >= 32 && b2 <= 126) {
-                                    sb.append((char) b2);
-                                    break;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((b2 >>> 6) & 3) + 48));
-                                    sb.append((char) (((b2 >>> 3) & 7) + 48));
-                                    sb.append((char) ((b2 & 7) + 48));
-                                    break;
-                                }
-                                break;
+            if (b2 == 34) {
+                sb.append("\\\"");
+            } else if (b2 == 39) {
+                sb.append("\\'");
+            } else if (b2 != 92) {
+                switch (b2) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (b2 < 32 || b2 > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((b2 >>> 6) & 3) + 48));
+                            sb.append((char) (((b2 >>> 3) & 7) + 48));
+                            sb.append((char) ((b2 & 7) + 48));
+                        } else {
+                            sb.append((char) b2);
                         }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
+                        break;
                 }
             } else {
-                sb.append("\\\"");
+                sb.append("\\\\");
             }
         }
         return sb.toString();
     }
 
-    public static JSONObject u(Context context, String str) {
+    public static JSONObject u(Context context, String str) throws JSONException {
         String str2;
         String str3;
-        ArrayList I = te2.I(context, str);
-        ih0.m(context, str, I);
-        ArrayList I2 = t12.I(context, str);
-        ac1 x = s42.x(context, str);
+        ArrayList arrayListI = te2.I(context, str);
+        ih0.m(context, str, arrayListI);
+        ArrayList arrayListI2 = t12.I(context, str);
+        ac1 ac1VarX = s42.x(context, str);
         JSONObject jSONObject = new JSONObject();
         jSONObject.put("package", str);
         jSONObject.put("version", 3);
         JSONArray jSONArray = new JSONArray();
-        int size = I.size();
+        int size = arrayListI.size();
         int i2 = 0;
         while (true) {
             str2 = "bs";
@@ -975,7 +991,7 @@ public abstract class yn1 {
             if (i2 >= size) {
                 break;
             }
-            Object obj = I.get(i2);
+            Object obj = arrayListI.get(i2);
             i2++;
             gm1 gm1Var = (gm1) obj;
             JSONObject jSONObject2 = new JSONObject();
@@ -1004,18 +1020,18 @@ public abstract class yn1 {
                 jSONObject3.put("ij", jj1Var.i);
                 jSONArray2.put(jSONObject3);
                 size = size;
-                I = I;
+                arrayListI = arrayListI;
             }
             jSONObject2.put("targets", jSONArray2);
             jSONArray.put(jSONObject2);
-            I = I;
+            arrayListI = arrayListI;
         }
         jSONObject.put("triggers", jSONArray);
         JSONArray jSONArray3 = new JSONArray();
-        int size3 = I2.size();
+        int size3 = arrayListI2.size();
         int i4 = 0;
         while (i4 < size3) {
-            Object obj3 = I2.get(i4);
+            Object obj3 = arrayListI2.get(i4);
             i4++;
             zb1 zb1Var = (zb1) obj3;
             JSONObject jSONObject4 = new JSONObject();
@@ -1034,16 +1050,16 @@ public abstract class yn1 {
         }
         jSONObject.put("sensitivities", jSONArray3);
         JSONObject jSONObject5 = new JSONObject();
-        jSONObject5.put("en", x.a);
-        jSONObject5.put("area", x.b);
-        jSONObject5.put("smx", x.c);
-        jSONObject5.put("smy", x.d);
-        jSONObject5.put("acc", x.e);
-        jSONObject5.put("accEn", x.f);
-        jSONObject5.put("cl", x.g);
-        jSONObject5.put("ct", x.h);
-        jSONObject5.put("cr", x.i);
-        jSONObject5.put("cb", x.j);
+        jSONObject5.put("en", ac1VarX.a);
+        jSONObject5.put("area", ac1VarX.b);
+        jSONObject5.put("smx", ac1VarX.c);
+        jSONObject5.put("smy", ac1VarX.d);
+        jSONObject5.put("acc", ac1VarX.e);
+        jSONObject5.put("accEn", ac1VarX.f);
+        jSONObject5.put("cl", ac1VarX.g);
+        jSONObject5.put("ct", ac1VarX.h);
+        jSONObject5.put("cr", ac1VarX.i);
+        jSONObject5.put("cb", ac1VarX.j);
         jSONObject.put("global", jSONObject5);
         try {
             jSONObject.put("sig", q(jSONObject));
@@ -1090,7 +1106,6 @@ public abstract class yn1 {
     }
 
     public static Class y(Type type) {
-        String name;
         if (type instanceof Class) {
             return (Class) type;
         }
@@ -1106,12 +1121,7 @@ public abstract class yn1 {
         if (type instanceof WildcardType) {
             return y(((WildcardType) type).getUpperBounds()[0]);
         }
-        if (type == null) {
-            name = "null";
-        } else {
-            name = type.getClass().getName();
-        }
-        s8.j("Expected a Class, ParameterizedType, or GenericArrayType, but <", type, "> is of type ", name);
+        s8.j("Expected a Class, ParameterizedType, or GenericArrayType, but <", type, "> is of type ", type == null ? "null" : type.getClass().getName());
         return null;
     }
 

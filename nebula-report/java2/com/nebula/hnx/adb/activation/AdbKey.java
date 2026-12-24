@@ -21,7 +21,9 @@ import defpackage.kz;
 import defpackage.m;
 import defpackage.m90;
 import defpackage.o9;
+import defpackage.pp1;
 import defpackage.q;
+import defpackage.qi0;
 import defpackage.r5;
 import defpackage.rc0;
 import defpackage.rk1;
@@ -31,6 +33,7 @@ import defpackage.th0;
 import defpackage.th1;
 import defpackage.u;
 import defpackage.uv;
+import defpackage.vz0;
 import defpackage.wl;
 import defpackage.x;
 import defpackage.xp;
@@ -39,24 +42,34 @@ import defpackage.zk;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigInteger;
 import java.net.Socket;
 import java.security.GeneralSecurityException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
 import java.security.Key;
 import java.security.KeyFactory;
+import java.security.KeyManagementException;
 import java.security.KeyPairGenerator;
 import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
 import java.security.Principal;
 import java.security.PrivateKey;
 import java.security.Provider;
 import java.security.PublicKey;
 import java.security.SecureRandom;
 import java.security.Signature;
+import java.security.UnrecoverableKeyException;
 import java.security.cert.Certificate;
+import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
+import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.RSAKeyGenParameterSpec;
 import java.security.spec.RSAPublicKeySpec;
@@ -66,16 +79,20 @@ import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Locale;
 import java.util.Vector;
+import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.KeyGenerator;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.ShortBufferException;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLEngine;
 import javax.net.ssl.X509ExtendedKeyManager;
 import javax.net.ssl.X509ExtendedTrustManager;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class AdbKey {
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
     private static final String ENCRYPTION_KEY_ALIAS = "_adbkey_encryption_key_";
@@ -92,218 +109,170 @@ public final class AdbKey {
     public static final Companion Companion = new Companion(null);
     private static final byte[] PADDING = {0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 48, 33, 48, 9, 6, 5, 43, 14, 3, 2, 26, 5, 0, 4, 20};
 
-    /* JADX WARN: Type inference failed for: r4v2, types: [java.lang.Object, vz0] */
-    /* JADX WARN: Type inference failed for: r5v5, types: [pp1, java.lang.Object] */
-    public AdbKey(AdbKeyStore adbKeyStore, final String str) {
-        o9 d;
-        xp xpVar;
-        uv uvVar;
-        o9 o9Var;
-        ev1 ev1Var;
-        rp1 rp1Var;
-        ev1 ev1Var2;
+    public AdbKey(AdbKeyStore adbKeyStore, final String str) throws InvalidKeySpecException, IllegalBlockSizeException, IOException, KeyStoreException, CertificateException, InvalidAlgorithmParameterException, BadPaddingException, NoSuchPaddingException, NoSuchAlgorithmException, UnrecoverableKeyException, qi0, InvalidKeyException, NoSuchProviderException, ShortBufferException {
+        o9 o9VarD;
         th1 th1Var;
         m mVar;
-        j30 j30Var;
-        j30 a;
+        j30 j30VarA;
         adbKeyStore.getClass();
         str.getClass();
         this.adbKeyStore = adbKeyStore;
         Key orCreateEncryptionKey = getOrCreateEncryptionKey();
-        if (orCreateEncryptionKey != null) {
-            this.encryptionKey = orCreateEncryptionKey;
-            RSAPrivateKey orCreatePrivateKey = getOrCreatePrivateKey();
-            this.privateKey = orCreatePrivateKey;
-            PublicKey generatePublic = KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(orCreatePrivateKey.getModulus(), RSAKeyGenParameterSpec.F4));
-            generatePublic.getClass();
-            RSAPublicKey rSAPublicKey = (RSAPublicKey) generatePublic;
-            this.publicKey = rSAPublicKey;
-            ?? obj = new Object();
-            try {
-                cv cvVar = zi0.b;
-                if (zi0.a.contains(ih1.f("SHA256withRSA"))) {
-                    String algorithm = orCreatePrivateKey.getAlgorithm();
-                    cvVar.getClass();
-                    d = cv.d(algorithm);
-                } else {
-                    cvVar.getClass();
-                    d = cv.d("SHA256withRSA");
-                }
-                Signature a2 = obj.a(d);
-                a2.initSign(orCreatePrivateKey);
-                xp idVar = new id(a2, d);
-                idVar = (orCreatePrivateKey.getModulus().bitLength() + 7) / 8 > 0 ? new rc0(4, idVar) : idVar;
-                ev1 ev1Var3 = new ev1();
-                BigInteger bigInteger = BigInteger.ONE;
-                Date date = new Date(0L);
-                Date date2 = new Date(2461449600000L);
-                Locale locale = Locale.ROOT;
-                ev1 ev1Var4 = new ev1();
-                th1 l = th1.l(rSAPublicKey.getEncoded());
-                rk1 rk1Var = new rk1(date);
-                rk1 rk1Var2 = new rk1(date2);
-                ?? obj2 = new Object();
-                obj2.a = new m();
-                obj2.c = ev1Var3;
-                obj2.d = rk1Var;
-                obj2.e = rk1Var2;
-                obj2.f = ev1Var4;
-                obj2.g = l;
-                k30 k30Var = new k30();
-                o9 f = idVar.f();
-                obj2.b = f;
-                if (!k30Var.b.isEmpty()) {
-                    e30 e30Var = (e30) k30Var.a.get(e30.h);
-                    if (e30Var != null) {
-                        try {
-                            u r = u.r(e30Var.c.a);
-                            if (r != null) {
-                                uvVar = new uv(x.w(r));
-                            } else {
-                                uvVar = null;
-                            }
-                            cj1 a3 = obj2.a();
-                            j30 a4 = k30Var.a();
-                            uvVar.getClass();
-                            m mVar2 = uvVar.a;
-                            o9 o9Var2 = uvVar.b;
-                            if (o9Var2 != null && o9Var2.equals(a3.d)) {
-                                o9Var = null;
-                            } else {
-                                o9Var = o9Var2;
-                            }
-                            ev1 ev1Var5 = uvVar.c;
-                            if (ev1Var5 != null && ev1Var5.equals(a3.e)) {
-                                ev1Var = null;
-                            } else {
-                                ev1Var = ev1Var5;
-                            }
-                            rp1 rp1Var2 = uvVar.d;
-                            if (rp1Var2 != null && rp1Var2.equals(a3.f)) {
-                                rp1Var = null;
-                            } else {
-                                rp1Var = rp1Var2;
-                            }
-                            ev1 ev1Var6 = uvVar.e;
-                            if (ev1Var6 != null && ev1Var6.equals(a3.g)) {
-                                ev1Var2 = null;
-                            } else {
-                                ev1Var2 = ev1Var6;
-                            }
-                            th1 th1Var2 = uvVar.f;
-                            j30 j30Var2 = uvVar.g;
-                            if (j30Var2 != null) {
-                                k30 k30Var2 = new k30();
-                                xpVar = idVar;
-                                Enumeration elements = a4.b.elements();
-                                while (true) {
-                                    boolean hasMoreElements = elements.hasMoreElements();
-                                    Enumeration enumeration = elements;
-                                    Vector vector = k30Var2.b;
-                                    if (hasMoreElements) {
-                                        th1 th1Var3 = th1Var2;
-                                        q qVar = (q) enumeration.nextElement();
-                                        m mVar3 = mVar2;
-                                        if (e30.h.q(qVar)) {
-                                            mVar2 = mVar3;
-                                            elements = enumeration;
-                                            th1Var2 = th1Var3;
-                                        } else {
-                                            e30 e30Var2 = (e30) j30Var2.a.get(qVar);
-                                            j30 j30Var3 = j30Var2;
-                                            if (e30Var2 != null && !e30Var2.equals((e30) a4.a.get(qVar))) {
-                                                q qVar2 = e30Var2.a;
-                                                Hashtable hashtable = k30Var2.a;
-                                                if (!hashtable.containsKey(qVar2)) {
-                                                    vector.addElement(qVar2);
-                                                    hashtable.put(qVar2, e30Var2);
-                                                } else {
-                                                    k.h("extension ", qVar2, " already added");
-                                                    throw null;
-                                                }
-                                            }
-                                            mVar2 = mVar3;
-                                            elements = enumeration;
-                                            th1Var2 = th1Var3;
-                                            j30Var2 = j30Var3;
-                                        }
-                                    } else {
-                                        th1Var = th1Var2;
-                                        mVar = mVar2;
-                                        if (vector.isEmpty()) {
-                                            a = null;
-                                        } else {
-                                            a = k30Var2.a();
-                                        }
-                                        j30Var = a;
-                                    }
-                                }
-                            } else {
-                                xpVar = idVar;
-                                th1Var = th1Var2;
-                                mVar = mVar2;
-                                j30Var = j30Var2;
-                            }
-                            try {
-                                k30Var.b(e30.h, e30Var.b, new uv(mVar, o9Var, ev1Var, rp1Var, ev1Var2, th1Var, j30Var, uvVar.h));
-                            } catch (IOException e) {
-                                throw t12.B("unable to replace deltaCertificateDescriptor", e);
-                            }
-                        } catch (IOException e2) {
-                            kz.h(e2, "can't convert extension: ");
-                            throw null;
-                        }
-                    } else {
-                        xpVar = idVar;
-                    }
-                    j30 a5 = k30Var.a();
-                    obj2.h = a5;
-                    e30 e30Var3 = (e30) a5.a.get(e30.e);
-                    if (e30Var3 != null && e30Var3.b) {
-                        obj2.i = true;
-                    }
-                } else {
-                    xpVar = idVar;
-                }
-                try {
-                    cj1 a6 = obj2.a();
-                    OutputStream a7 = xpVar.a();
-                    a6.c().o(a7);
-                    a7.close();
-                    zk u = a92.u(a6, f, xpVar.m());
-                    j30 j30Var4 = u.b.k;
-                    Certificate generateCertificate = CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(u.i()));
-                    generateCertificate.getClass();
-                    this.certificate = (X509Certificate) generateCertificate;
-                    this.privateKey.toString();
-                    this.adbPublicKey$delegate = eu.B(new m90() { // from class: q5
-                        @Override // defpackage.m90
-                        public final Object invoke() {
-                            byte[] adbPublicKey_delegate$lambda$0;
-                            adbPublicKey_delegate$lambda$0 = AdbKey.adbPublicKey_delegate$lambda$0(AdbKey.this, str);
-                            return adbPublicKey_delegate$lambda$0;
-                        }
-                    });
-                    this.sslContext$delegate = eu.B(new r5(0, this));
-                    return;
-                } catch (IOException e3) {
-                    throw t12.A("cannot produce certificate signature", e3);
-                }
-            } catch (GeneralSecurityException e4) {
-                throw new Exception("cannot create signer: " + e4.getMessage(), e4);
-            }
+        if (orCreateEncryptionKey == null) {
+            cw1.t("Failed to generate encryption key with AndroidKeyManager.");
+            throw null;
         }
-        cw1.t("Failed to generate encryption key with AndroidKeyManager.");
-        throw null;
+        this.encryptionKey = orCreateEncryptionKey;
+        RSAPrivateKey orCreatePrivateKey = getOrCreatePrivateKey();
+        this.privateKey = orCreatePrivateKey;
+        PublicKey publicKeyGeneratePublic = KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(orCreatePrivateKey.getModulus(), RSAKeyGenParameterSpec.F4));
+        publicKeyGeneratePublic.getClass();
+        RSAPublicKey rSAPublicKey = (RSAPublicKey) publicKeyGeneratePublic;
+        this.publicKey = rSAPublicKey;
+        vz0 vz0Var = new vz0();
+        try {
+            cv cvVar = zi0.b;
+            if (zi0.a.contains(ih1.f("SHA256withRSA"))) {
+                String algorithm = orCreatePrivateKey.getAlgorithm();
+                cvVar.getClass();
+                o9VarD = cv.d(algorithm);
+            } else {
+                cvVar.getClass();
+                o9VarD = cv.d("SHA256withRSA");
+            }
+            Signature signatureA = vz0Var.a(o9VarD);
+            signatureA.initSign(orCreatePrivateKey);
+            xp idVar = new id(signatureA, o9VarD);
+            idVar = (orCreatePrivateKey.getModulus().bitLength() + 7) / 8 > 0 ? new rc0(4, idVar) : idVar;
+            ev1 ev1Var = new ev1();
+            BigInteger bigInteger = BigInteger.ONE;
+            Date date = new Date(0L);
+            Date date2 = new Date(2461449600000L);
+            Locale locale = Locale.ROOT;
+            ev1 ev1Var2 = new ev1();
+            th1 th1VarL = th1.l(rSAPublicKey.getEncoded());
+            rk1 rk1Var = new rk1(date);
+            rk1 rk1Var2 = new rk1(date2);
+            pp1 pp1Var = new pp1();
+            pp1Var.a = new m();
+            pp1Var.c = ev1Var;
+            pp1Var.d = rk1Var;
+            pp1Var.e = rk1Var2;
+            pp1Var.f = ev1Var2;
+            pp1Var.g = th1VarL;
+            k30 k30Var = new k30();
+            o9 o9VarF = idVar.f();
+            pp1Var.b = o9VarF;
+            if (k30Var.b.isEmpty()) {
+                idVar = idVar;
+            } else {
+                e30 e30Var = (e30) k30Var.a.get(e30.h);
+                if (e30Var != null) {
+                    try {
+                        u uVarR = u.r(e30Var.c.a);
+                        uv uvVar = uVarR != null ? new uv(x.w(uVarR)) : null;
+                        cj1 cj1VarA = pp1Var.a();
+                        j30 j30VarA2 = k30Var.a();
+                        uvVar.getClass();
+                        m mVar2 = uvVar.a;
+                        o9 o9Var = uvVar.b;
+                        o9 o9Var2 = (o9Var == null || !o9Var.equals(cj1VarA.d)) ? o9Var : null;
+                        ev1 ev1Var3 = uvVar.c;
+                        ev1 ev1Var4 = (ev1Var3 == null || !ev1Var3.equals(cj1VarA.e)) ? ev1Var3 : null;
+                        rp1 rp1Var = uvVar.d;
+                        rp1 rp1Var2 = (rp1Var == null || !rp1Var.equals(cj1VarA.f)) ? rp1Var : null;
+                        ev1 ev1Var5 = uvVar.e;
+                        ev1 ev1Var6 = (ev1Var5 == null || !ev1Var5.equals(cj1VarA.g)) ? ev1Var5 : null;
+                        th1 th1Var2 = uvVar.f;
+                        j30 j30Var = uvVar.g;
+                        if (j30Var != null) {
+                            k30 k30Var2 = new k30();
+                            Enumeration enumerationElements = j30VarA2.b.elements();
+                            while (true) {
+                                boolean zHasMoreElements = enumerationElements.hasMoreElements();
+                                enumerationElements = enumerationElements;
+                                Vector vector = k30Var2.b;
+                                if (!zHasMoreElements) {
+                                    th1Var = th1Var2;
+                                    mVar = mVar2;
+                                    j30VarA = vector.isEmpty() ? null : k30Var2.a();
+                                    break;
+                                }
+                                th1Var2 = th1Var2;
+                                q qVar = (q) enumerationElements.nextElement();
+                                mVar2 = mVar2;
+                                if (!e30.h.q(qVar)) {
+                                    e30 e30Var2 = (e30) j30Var.a.get(qVar);
+                                    j30 j30Var2 = j30Var;
+                                    if (e30Var2 != null && !e30Var2.equals((e30) j30VarA2.a.get(qVar))) {
+                                        q qVar2 = e30Var2.a;
+                                        Hashtable hashtable = k30Var2.a;
+                                        if (hashtable.containsKey(qVar2)) {
+                                            k.h("extension ", qVar2, " already added");
+                                            throw null;
+                                        }
+                                        vector.addElement(qVar2);
+                                        hashtable.put(qVar2, e30Var2);
+                                    }
+                                    j30Var = j30Var2;
+                                }
+                            }
+                        } else {
+                            th1Var = th1Var2;
+                            mVar = mVar2;
+                            j30VarA = j30Var;
+                        }
+                        try {
+                            k30Var.b(e30.h, e30Var.b, new uv(mVar, o9Var2, ev1Var4, rp1Var2, ev1Var6, th1Var, j30VarA, uvVar.h));
+                        } catch (IOException e) {
+                            throw t12.B("unable to replace deltaCertificateDescriptor", e);
+                        }
+                    } catch (IOException e2) {
+                        kz.h(e2, "can't convert extension: ");
+                        throw null;
+                    }
+                } else {
+                    idVar = idVar;
+                }
+                j30 j30VarA3 = k30Var.a();
+                pp1Var.h = j30VarA3;
+                e30 e30Var3 = (e30) j30VarA3.a.get(e30.e);
+                if (e30Var3 != null && e30Var3.b) {
+                    pp1Var.i = true;
+                }
+            }
+            try {
+                cj1 cj1VarA2 = pp1Var.a();
+                OutputStream outputStreamA = idVar.a();
+                cj1VarA2.c().o(outputStreamA);
+                outputStreamA.close();
+                zk zkVarU = a92.u(cj1VarA2, o9VarF, idVar.m());
+                j30 j30Var3 = zkVarU.b.k;
+                Certificate certificateGenerateCertificate = CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(zkVarU.i()));
+                certificateGenerateCertificate.getClass();
+                this.certificate = (X509Certificate) certificateGenerateCertificate;
+                this.privateKey.toString();
+                this.adbPublicKey$delegate = eu.B(new m90() { // from class: q5
+                    @Override // defpackage.m90
+                    public final Object invoke() {
+                        return AdbKey.adbPublicKey_delegate$lambda$0(this.a, str);
+                    }
+                });
+                this.sslContext$delegate = eu.B(new r5(0, this));
+            } catch (IOException e3) {
+                throw t12.A("cannot produce certificate signature", e3);
+            }
+        } catch (GeneralSecurityException e4) {
+            throw new qi0("cannot create signer: " + e4.getMessage(), e4);
+        }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static final byte[] adbPublicKey_delegate$lambda$0(AdbKey adbKey, String str) {
-        byte[] adbEncoded;
-        adbEncoded = AdbKeyKt.adbEncoded(adbKey.publicKey, str);
-        return adbEncoded;
+        return AdbKeyKt.adbEncoded(adbKey.publicKey, str);
     }
 
-    private final byte[] decrypt(byte[] bArr, byte[] bArr2) {
+    private final byte[] decrypt(byte[] bArr, byte[] bArr2) throws NoSuchPaddingException, NoSuchAlgorithmException, InvalidKeyException, InvalidAlgorithmParameterException {
         if (bArr.length < 28) {
             return null;
         }
@@ -314,7 +283,7 @@ public final class AdbKey {
         return cipher.doFinal(bArr, 12, bArr.length - 12);
     }
 
-    private final byte[] encrypt(byte[] bArr, byte[] bArr2) {
+    private final byte[] encrypt(byte[] bArr, byte[] bArr2) throws BadPaddingException, NoSuchPaddingException, IllegalBlockSizeException, NoSuchAlgorithmException, InvalidKeyException, ShortBufferException {
         if (bArr.length > 2147483619) {
             return null;
         }
@@ -355,10 +324,8 @@ public final class AdbKey {
 
             @Override // javax.net.ssl.X509KeyManager
             public X509Certificate[] getCertificateChain(String str) {
-                X509Certificate x509Certificate;
                 if (th0.g(str, this.alias)) {
-                    x509Certificate = AdbKey.this.certificate;
-                    return new X509Certificate[]{x509Certificate};
+                    return new X509Certificate[]{this.this$0.certificate};
                 }
                 return null;
             }
@@ -370,10 +337,8 @@ public final class AdbKey {
 
             @Override // javax.net.ssl.X509KeyManager
             public PrivateKey getPrivateKey(String str) {
-                RSAPrivateKey rSAPrivateKey;
                 if (th0.g(str, this.alias)) {
-                    rSAPrivateKey = AdbKey.this.privateKey;
-                    return rSAPrivateKey;
+                    return this.this$0.privateKey;
                 }
                 return null;
             }
@@ -386,25 +351,21 @@ public final class AdbKey {
         };
     }
 
-    private final Key getOrCreateEncryptionKey() {
+    private final Key getOrCreateEncryptionKey() throws NoSuchAlgorithmException, UnrecoverableKeyException, IOException, KeyStoreException, CertificateException, NoSuchProviderException, InvalidAlgorithmParameterException {
         KeyStore keyStore = KeyStore.getInstance(ANDROID_KEYSTORE);
         keyStore.load(null);
         Key key = keyStore.getKey(ENCRYPTION_KEY_ALIAS, null);
-        if (key == null) {
-            KeyGenParameterSpec build = new KeyGenParameterSpec.Builder(ENCRYPTION_KEY_ALIAS, 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(AdbKeyKt.ANDROID_PUBKEY_MODULUS_SIZE).build();
-            build.getClass();
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", ANDROID_KEYSTORE);
-            keyGenerator.init(build);
-            return keyGenerator.generateKey();
+        if (key != null) {
+            return key;
         }
-        return key;
+        KeyGenParameterSpec keyGenParameterSpecBuild = new KeyGenParameterSpec.Builder(ENCRYPTION_KEY_ALIAS, 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(AdbKeyKt.ANDROID_PUBKEY_MODULUS_SIZE).build();
+        keyGenParameterSpecBuild.getClass();
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", ANDROID_KEYSTORE);
+        keyGenerator.init(keyGenParameterSpecBuild);
+        return keyGenerator.generateKey();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0039  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final RSAPrivateKey getOrCreatePrivateKey() {
+    private final RSAPrivateKey getOrCreatePrivateKey() throws BadPaddingException, NoSuchPaddingException, IllegalBlockSizeException, NoSuchAlgorithmException, InvalidKeyException, InvalidAlgorithmParameterException, ShortBufferException {
         RSAPrivateKey rSAPrivateKey;
         byte[] bArr = new byte[16];
         byte[] bytes = "adbkey".getBytes(wl.a);
@@ -413,28 +374,27 @@ public final class AdbKey {
         byte[] bArr2 = this.adbKeyStore.get();
         if (bArr2 != null) {
             try {
-                PrivateKey generatePrivate = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(decrypt(bArr2, bArr)));
-                generatePrivate.getClass();
-                rSAPrivateKey = (RSAPrivateKey) generatePrivate;
+                PrivateKey privateKeyGeneratePrivate = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(decrypt(bArr2, bArr)));
+                privateKeyGeneratePrivate.getClass();
+                rSAPrivateKey = (RSAPrivateKey) privateKeyGeneratePrivate;
             } catch (Exception unused) {
+                rSAPrivateKey = null;
             }
-            if (rSAPrivateKey == null) {
-                KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
-                keyPairGenerator.initialize(new RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4));
-                PrivateKey privateKey = keyPairGenerator.generateKeyPair().getPrivate();
-                privateKey.getClass();
-                rSAPrivateKey = (RSAPrivateKey) privateKey;
-                byte[] encoded = rSAPrivateKey.getEncoded();
-                encoded.getClass();
-                byte[] encrypt = encrypt(encoded, bArr);
-                if (encrypt != null) {
-                    this.adbKeyStore.put(encrypt);
-                }
-            }
-            return rSAPrivateKey;
+        } else {
+            rSAPrivateKey = null;
         }
-        rSAPrivateKey = null;
         if (rSAPrivateKey == null) {
+            KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+            keyPairGenerator.initialize(new RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4));
+            PrivateKey privateKey = keyPairGenerator.generateKeyPair().getPrivate();
+            privateKey.getClass();
+            rSAPrivateKey = (RSAPrivateKey) privateKey;
+            byte[] encoded = rSAPrivateKey.getEncoded();
+            encoded.getClass();
+            byte[] bArrEncrypt = encrypt(encoded, bArr);
+            if (bArrEncrypt != null) {
+                this.adbKeyStore.put(bArrEncrypt);
+            }
         }
         return rSAPrivateKey;
     }
@@ -473,10 +433,11 @@ public final class AdbKey {
         };
     }
 
-    public static final SSLContext sslContext_delegate$lambda$2(AdbKey adbKey) {
-        Object newInstance = Class.forName("com.android.org.conscrypt.OpenSSLProvider").getDeclaredConstructor(null).newInstance(null);
-        newInstance.getClass();
-        SSLContext sSLContext = SSLContext.getInstance("TLSv1.3", (Provider) newInstance);
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final SSLContext sslContext_delegate$lambda$2(AdbKey adbKey) throws IllegalAccessException, NoSuchAlgorithmException, InstantiationException, KeyManagementException, InvocationTargetException {
+        Object objNewInstance = Class.forName("com.android.org.conscrypt.OpenSSLProvider").getDeclaredConstructor(null).newInstance(null);
+        objNewInstance.getClass();
+        SSLContext sSLContext = SSLContext.getInstance("TLSv1.3", (Provider) objNewInstance);
         sSLContext.init(new AdbKey$keyManager$1[]{adbKey.getKeyManager()}, new AdbKey$trustManager$1[]{adbKey.getTrustManager()}, new SecureRandom());
         return sSLContext;
     }
@@ -491,17 +452,16 @@ public final class AdbKey {
         return (SSLContext) value;
     }
 
-    public final byte[] sign(byte[] bArr) {
+    public final byte[] sign(byte[] bArr) throws BadPaddingException, NoSuchPaddingException, IllegalBlockSizeException, NoSuchAlgorithmException, InvalidKeyException {
         Cipher cipher = Cipher.getInstance("RSA/ECB/NoPadding");
         cipher.init(1, this.privateKey);
         cipher.update(PADDING);
-        byte[] doFinal = cipher.doFinal(bArr);
-        doFinal.getClass();
-        return doFinal;
+        byte[] bArrDoFinal = cipher.doFinal(bArr);
+        bArrDoFinal.getClass();
+        return bArrDoFinal;
     }
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* loaded from: classes.dex */
+    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
     public static final class Companion {
         public /* synthetic */ Companion(gu guVar) {
             this();

@@ -11,8 +11,8 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Lock;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class ai0 {
     public static final String[] j = {"UPDATE", "DELETE", "INSERT"};
     public final String[] b;
@@ -25,7 +25,7 @@ public final class ai0 {
     public final a i = new a(this);
     public final HashMap a = new HashMap();
 
-    public ai0(WorkDatabase_Impl workDatabase_Impl, HashMap hashMap, HashMap hashMap2, String... strArr) {
+    public ai0(WorkDatabase_Impl workDatabase_Impl, HashMap map, HashMap map2, String... strArr) {
         this.c = workDatabase_Impl;
         this.g = new yh0(strArr.length);
         Collections.newSetFromMap(new IdentityHashMap());
@@ -36,7 +36,7 @@ public final class ai0 {
             Locale locale = Locale.US;
             String lowerCase = str.toLowerCase(locale);
             this.a.put(lowerCase, Integer.valueOf(i));
-            String str2 = (String) hashMap.get(strArr[i]);
+            String str2 = (String) map.get(strArr[i]);
             String[] strArr2 = this.b;
             if (str2 != null) {
                 strArr2[i] = str2.toLowerCase(locale);
@@ -44,29 +44,26 @@ public final class ai0 {
                 strArr2[i] = lowerCase;
             }
         }
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry entry : map.entrySet()) {
             String str3 = (String) entry.getValue();
             Locale locale2 = Locale.US;
             String lowerCase2 = str3.toLowerCase(locale2);
             if (this.a.containsKey(lowerCase2)) {
                 String lowerCase3 = ((String) entry.getKey()).toLowerCase(locale2);
-                HashMap hashMap3 = this.a;
-                hashMap3.put(lowerCase3, hashMap3.get(lowerCase2));
+                HashMap map3 = this.a;
+                map3.put(lowerCase3, map3.get(lowerCase2));
             }
         }
     }
 
     public final boolean a() {
-        if (this.c.isOpen()) {
-            if (!this.e) {
-                this.c.getOpenHelper().j();
-            }
-            if (!this.e) {
-                return false;
-            }
-            return true;
+        if (!this.c.isOpen()) {
+            return false;
         }
-        return false;
+        if (!this.e) {
+            this.c.getOpenHelper().j();
+        }
+        return this.e;
     }
 
     public final void b(ei1 ei1Var, int i) {
@@ -102,37 +99,35 @@ public final class ai0 {
                 Lock closeLock = this.c.getCloseLock();
                 closeLock.lock();
                 try {
-                    int[] a = this.g.a();
-                    if (a == null) {
+                    int[] iArrA = this.g.a();
+                    if (iArrA == null) {
                         closeLock.unlock();
                         return;
                     }
-                    int length = a.length;
+                    int length = iArrA.length;
                     e90 e90Var = (e90) ei1Var;
                     e90Var.a();
                     for (int i = 0; i < length; i++) {
                         try {
-                            int i2 = a[i];
-                            if (i2 != 1) {
-                                if (i2 == 2) {
-                                    String str = this.b[i];
-                                    StringBuilder sb = new StringBuilder();
-                                    String[] strArr = j;
-                                    for (int i3 = 0; i3 < 3; i3++) {
-                                        String str2 = strArr[i3];
-                                        sb.setLength(0);
-                                        sb.append("DROP TRIGGER IF EXISTS ");
-                                        sb.append("`");
-                                        sb.append("room_table_modification_trigger_");
-                                        sb.append(str);
-                                        sb.append("_");
-                                        sb.append(str2);
-                                        sb.append("`");
-                                        ((e90) ei1Var).c(sb.toString());
-                                    }
-                                }
-                            } else {
+                            int i2 = iArrA[i];
+                            if (i2 == 1) {
                                 b(ei1Var, i);
+                            } else if (i2 == 2) {
+                                String str = this.b[i];
+                                StringBuilder sb = new StringBuilder();
+                                String[] strArr = j;
+                                for (int i3 = 0; i3 < 3; i3++) {
+                                    String str2 = strArr[i3];
+                                    sb.setLength(0);
+                                    sb.append("DROP TRIGGER IF EXISTS ");
+                                    sb.append("`");
+                                    sb.append("room_table_modification_trigger_");
+                                    sb.append(str);
+                                    sb.append("_");
+                                    sb.append(str2);
+                                    sb.append("`");
+                                    ((e90) ei1Var).c(sb.toString());
+                                }
                             }
                         } catch (Throwable th) {
                             e90Var.b();

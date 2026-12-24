@@ -32,8 +32,8 @@ import java.util.ArrayList;
 import org.chromium.net.R;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class d3 implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ Object b;
@@ -45,11 +45,6 @@ public final /* synthetic */ class d3 implements Runnable {
         this.c = obj2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:255:0x04af, code lost:
-    
-        if (r9 == 0) goto L230;
-     */
-    /* JADX WARN: Failed to find 'out' block for switch in B:230:0x0454. Please report as an issue. */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r9v1, types: [org.json.JSONObject] */
     /* JADX WARN: Type inference failed for: r9v15 */
@@ -57,66 +52,34 @@ public final /* synthetic */ class d3 implements Runnable {
     /* JADX WARN: Type inference failed for: r9v5 */
     /* JADX WARN: Type inference failed for: r9v6, types: [or] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        String l;
-        String str;
+        String strL;
         int i;
-        long j = 1000;
-        int i2 = 5;
-        int i3 = 4;
-        int i4 = 7;
-        Object obj = 0;
+        int i2 = 4;
+        int i3 = 7;
+        Object objG = 0;
         boolean z = false;
         boolean z2 = false;
         boolean z3 = false;
         boolean z4 = false;
-        final int i5 = 1;
-        final int i6 = 0;
+        final int i4 = 1;
+        final int i5 = 0;
         switch (this.a) {
             case 0:
                 a aVar = (a) this.b;
                 ya0 ya0Var = (ya0) this.c;
                 aVar.n0 = null;
-                if (aVar.n() && aVar.E != null) {
-                    aVar.c0.c();
-                    aVar.c0.setVisibility(8);
-                    aVar.d0.setVisibility(8);
-                    aVar.a0.setVisibility(0);
-                    aVar.P();
-                    int i7 = ya0Var.b;
-                    String str2 = (String) ya0Var.d;
-                    if (i7 > 0) {
-                        TextView textView = aVar.X;
-                        if (str2 != null) {
-                            textView.setVisibility(0);
-                            aVar.X.setText(str2);
-                        } else {
-                            textView.setVisibility(8);
-                        }
-                        aVar.Z.setVisibility(0);
-                        aVar.Y.setVisibility(8);
-                        TextView textView2 = aVar.W;
-                        int i8 = ya0Var.b;
-                        if (i8 != 1) {
-                            if (i8 != 2) {
-                                if (i8 != 3) {
-                                    l = aVar.l(R.string.nebula_free);
-                                } else {
-                                    l = aVar.l(R.string.nebula_elite);
-                                }
-                            } else {
-                                l = aVar.l(R.string.nebula_plus);
-                            }
-                        } else {
-                            l = aVar.l(R.string.nebula_starter);
-                        }
-                        textView2.setText(l);
-                        aVar.b0.setVisibility(0);
-                        return;
-                    }
+                if (!aVar.n() || aVar.E == null) {
+                    return;
+                }
+                aVar.c0.c();
+                aVar.c0.setVisibility(8);
+                aVar.d0.setVisibility(8);
+                aVar.a0.setVisibility(0);
+                aVar.P();
+                int i6 = ya0Var.b;
+                String str = (String) ya0Var.d;
+                if (i6 <= 0) {
                     aVar.W.setText(aVar.l(R.string.nebula_free));
                     aVar.X.setVisibility(8);
                     aVar.Z.setVisibility(8);
@@ -124,6 +87,26 @@ public final /* synthetic */ class d3 implements Runnable {
                     aVar.Y.setVisibility(0);
                     return;
                 }
+                TextView textView = aVar.X;
+                if (str != null) {
+                    textView.setVisibility(0);
+                    aVar.X.setText(str);
+                } else {
+                    textView.setVisibility(8);
+                }
+                aVar.Z.setVisibility(0);
+                aVar.Y.setVisibility(8);
+                TextView textView2 = aVar.W;
+                int i7 = ya0Var.b;
+                if (i7 == 1) {
+                    strL = aVar.l(R.string.nebula_starter);
+                } else if (i7 != 2) {
+                    strL = i7 != 3 ? aVar.l(R.string.nebula_free) : aVar.l(R.string.nebula_elite);
+                } else {
+                    strL = aVar.l(R.string.nebula_plus);
+                }
+                textView2.setText(strL);
+                aVar.b0.setVisibility(0);
                 return;
             case 1:
                 j4 j4Var = (j4) this.b;
@@ -131,15 +114,10 @@ public final /* synthetic */ class d3 implements Runnable {
                 b bVar = j4Var.a;
                 if (bVar.n()) {
                     bVar.N(false);
-                    Context J = bVar.J();
+                    Context contextJ = bVar.J();
                     StringBuilder sb = new StringBuilder("Pairing error: ");
-                    if (th != null) {
-                        str = th.getMessage();
-                    } else {
-                        str = "unknown";
-                    }
-                    sb.append(str);
-                    Toast.makeText(J, sb.toString(), 1).show();
+                    sb.append(th != null ? th.getMessage() : "unknown");
+                    Toast.makeText(contextJ, sb.toString(), 1).show();
                     return;
                 }
                 return;
@@ -169,6 +147,7 @@ public final /* synthetic */ class d3 implements Runnable {
                 Runnable runnable = (Runnable) this.c;
                 try {
                     prVar.a("/credit/balance", null);
+                    break;
                 } catch (Exception e) {
                     e.toString();
                 }
@@ -181,176 +160,129 @@ public final /* synthetic */ class d3 implements Runnable {
                 pr prVar2 = (pr) this.b;
                 zw zwVar = (zw) this.c;
                 prVar2.getClass();
-                int i9 = 5;
-                int i10 = 1;
-                while (i10 <= 3) {
+                int i8 = 5;
+                int i9 = 1;
+                while (i9 <= 3) {
                     try {
-                        JSONObject a = prVar2.a("/credit/wait/start", obj);
-                        String optString = a.optString("result", "");
-                        optString.getClass();
-                        char c = 65535;
-                        switch (optString.hashCode()) {
-                            case -1375399816:
-                                if (optString.equals("TOO_EARLY")) {
-                                    c = 0;
-                                    break;
-                                }
+                        JSONObject jSONObjectA = prVar2.a("/credit/wait/start", objG);
+                        String strOptString = jSONObjectA.optString("result", "");
+                        strOptString.getClass();
+                        switch (strOptString) {
+                            case "TOO_EARLY":
+                                i8 = 2;
                                 break;
-                            case 2524:
-                                if (optString.equals("OK")) {
-                                    c = 1;
-                                    break;
-                                }
+                            case "OK":
+                                i8 = 0;
                                 break;
-                            case 2169487:
-                                if (optString.equals("FULL")) {
-                                    c = 2;
-                                    break;
-                                }
+                            case "FULL":
+                                i8 = 3;
                                 break;
-                            case 236517227:
-                                if (optString.equals("COOLDOWN")) {
-                                    c = 3;
-                                    break;
-                                }
+                            case "COOLDOWN":
+                                i8 = 4;
                                 break;
-                            case 1563061752:
-                                if (optString.equals("NO_SESSION")) {
-                                    c = 4;
-                                    break;
-                                }
+                            case "NO_SESSION":
+                                i8 = 1;
                                 break;
-                            case 2012901275:
-                                if (optString.equals("DENIED")) {
-                                    c = 5;
-                                    break;
-                                }
-                                break;
-                        }
-                        switch (c) {
-                            case 0:
-                                i9 = 2;
-                                break;
-                            case 1:
-                                i9 = 0;
-                                break;
-                            case 2:
-                                i9 = 3;
-                                break;
-                            case 3:
-                                i9 = 4;
-                                break;
-                            case 4:
-                                i9 = 1;
-                                break;
-                            case 5:
-                                i9 = 6;
+                            case "DENIED":
+                                i8 = 6;
                                 break;
                             default:
-                                i9 = 5;
+                                i8 = 5;
                                 break;
                         }
-                        if (i9 == 0) {
-                            obj = pr.g(a);
-                            break;
-                        }
-                        i2 = i9;
-                        i9 = i2;
+                        i8 = (i8 == 0 && (objG = pr.g(jSONObjectA)) == 0) ? 5 : i8;
                     } catch (Exception e2) {
                         e2.toString();
-                        if (pr.e(e2) && i10 != 3) {
-                            SystemClock.sleep(i10 * 1000);
-                            i10++;
-                            obj = obj;
+                        if (pr.e(e2) && i9 != 3) {
+                            SystemClock.sleep(((long) i9) * 1000);
+                            i9++;
+                            objG = objG;
                         }
                     }
-                    prVar2.c.post(new c9(zwVar, i9, obj, 3));
+                    prVar2.c.post(new c9(zwVar, i8, objG, 3));
                     return;
-                    break;
                 }
-                prVar2.c.post(new c9(zwVar, i9, obj, 3));
+                prVar2.c.post(new c9(zwVar, i8, objG, 3));
                 return;
             case 9:
                 zw zwVar2 = (zw) this.b;
                 kr krVar = (kr) this.c;
-                int i11 = krVar.a;
+                int i10 = krVar.a;
                 cx cxVar = zwVar2.a;
                 Handler handler = cxVar.d;
                 pr prVar3 = cxVar.b;
-                int i12 = zwVar2.b;
-                int i13 = cxVar.k;
-                if (i12 == i13 && (i = cxVar.m) != 5) {
-                    cxVar.p = false;
-                    bx bxVar = cxVar.c;
-                    if (i11 != 0) {
-                        if (i11 != 1) {
-                            if (i11 != 2) {
-                                if (i11 != 5) {
-                                    cxVar.e();
-                                    cxVar.j(i11);
-                                    return;
-                                }
-                                cxVar.q = true;
-                                if (cxVar.d() + 2000 <= 65000) {
-                                    handler.postDelayed(new f4(cxVar.k, i3, cxVar), 2000L);
-                                    return;
-                                }
-                                cxVar.e();
-                                prVar3.b.execute(new d3(i4, prVar3, z4 ? 1 : 0));
-                                cxVar.k(R.string.server_unavailable);
-                                return;
-                            }
-                            if (cxVar.o) {
-                                int i14 = cxVar.s;
-                                if (i14 < 5) {
-                                    cxVar.s = i14 + 1;
-                                    handler.postDelayed(new f4(i13, i3, cxVar), 1000L);
-                                    return;
-                                } else {
-                                    cxVar.e();
-                                    prVar3.b.execute(new d3(i4, prVar3, z3 ? 1 : 0));
-                                    cxVar.k(R.string.server_unavailable);
-                                    return;
-                                }
-                            }
-                            if (i != 3) {
-                                cxVar.m = 3;
-                                cxVar.r = SystemClock.elapsedRealtime();
-                                p7 p7Var = cxVar.f;
-                                if (p7Var != null) {
-                                    String string = cxVar.a.getString(R.string.verifying_ad);
-                                    if (p7Var.h()) {
-                                        ((TextView) p7Var.d).setText("…");
-                                        ((TextView) p7Var.e).setText(string);
-                                    }
-                                }
-                            }
-                            if (SystemClock.elapsedRealtime() - cxVar.r >= 10000) {
-                                j = 3000;
-                            }
-                            if (cxVar.d() + j <= 65000) {
-                                handler.postDelayed(new f4(cxVar.k, i3, cxVar), j);
-                                return;
-                            }
-                            cxVar.e();
-                            prVar3.b.execute(new d3(i4, prVar3, z2 ? 1 : 0));
-                            cxVar.k(R.string.claim_verify_failed);
-                            return;
-                        }
+                int i11 = zwVar2.b;
+                int i12 = cxVar.k;
+                if (i11 != i12 || (i = cxVar.m) == 5) {
+                    return;
+                }
+                cxVar.p = false;
+                bx bxVar = cxVar.c;
+                if (i10 == 0) {
+                    cxVar.e();
+                    if (cxVar.f()) {
+                        return;
+                    }
+                    bxVar.c(krVar.b);
+                    return;
+                }
+                if (i10 == 1) {
+                    cxVar.e();
+                    if (cxVar.q) {
+                        prVar3.b.execute(new d3(i3, prVar3, z ? 1 : 0));
+                    }
+                    cxVar.k(R.string.claim_session_expired);
+                    return;
+                }
+                if (i10 != 2) {
+                    if (i10 != 5) {
                         cxVar.e();
-                        if (cxVar.q) {
-                            prVar3.b.execute(new d3(i4, prVar3, z ? 1 : 0));
-                        }
-                        cxVar.k(R.string.claim_session_expired);
+                        cxVar.j(i10);
+                        return;
+                    }
+                    cxVar.q = true;
+                    if (cxVar.d() + 2000 <= 65000) {
+                        handler.postDelayed(new f4(cxVar.k, i2, cxVar), 2000L);
                         return;
                     }
                     cxVar.e();
-                    if (!cxVar.f()) {
-                        bxVar.c(krVar.b);
-                        return;
-                    }
+                    prVar3.b.execute(new d3(i3, prVar3, z4 ? 1 : 0));
+                    cxVar.k(R.string.server_unavailable);
                     return;
                 }
+                if (cxVar.o) {
+                    int i13 = cxVar.s;
+                    if (i13 < 5) {
+                        cxVar.s = i13 + 1;
+                        handler.postDelayed(new f4(i12, i2, cxVar), 1000L);
+                        return;
+                    } else {
+                        cxVar.e();
+                        prVar3.b.execute(new d3(i3, prVar3, z3 ? 1 : 0));
+                        cxVar.k(R.string.server_unavailable);
+                        return;
+                    }
+                }
+                if (i != 3) {
+                    cxVar.m = 3;
+                    cxVar.r = SystemClock.elapsedRealtime();
+                    p7 p7Var = cxVar.f;
+                    if (p7Var != null) {
+                        String string = cxVar.a.getString(R.string.verifying_ad);
+                        if (p7Var.h()) {
+                            ((TextView) p7Var.d).setText("…");
+                            ((TextView) p7Var.e).setText(string);
+                        }
+                    }
+                }
+                long j = SystemClock.elapsedRealtime() - cxVar.r >= 10000 ? 3000L : 1000L;
+                if (cxVar.d() + j <= 65000) {
+                    handler.postDelayed(new f4(cxVar.k, i2, cxVar), j);
+                    return;
+                }
+                cxVar.e();
+                prVar3.b.execute(new d3(i3, prVar3, z2 ? 1 : 0));
+                cxVar.k(R.string.claim_verify_failed);
                 return;
             case 10:
                 ol1 ol1Var = (ol1) this.b;
@@ -363,34 +295,34 @@ public final /* synthetic */ class d3 implements Runnable {
                 return;
             case 12:
                 l40 l40Var = (l40) this.b;
-                String str3 = (String) this.c;
+                String str2 = (String) this.c;
                 m40 m40Var = l40Var.a;
                 if (m40Var.l) {
-                    m40Var.i.setText(m40.c(str3));
+                    m40Var.i.setText(m40.c(str2));
                     return;
                 }
                 return;
             case 13:
                 c cVar = (c) this.b;
                 View view = (View) this.c;
-                if (cVar.n() && cVar.E != null) {
-                    Rect rect = new Rect();
-                    cVar.a0.getHitRect(rect);
-                    int i15 = (int) (view.getResources().getDisplayMetrics().density * 12.0f);
-                    rect.top -= i15;
-                    rect.bottom += i15;
-                    rect.left -= i15;
-                    rect.right += i15;
-                    view.setTouchDelegate(new TouchDelegate(rect, cVar.a0));
+                if (!cVar.n() || cVar.E == null) {
                     return;
                 }
+                Rect rect = new Rect();
+                cVar.a0.getHitRect(rect);
+                int i14 = (int) (view.getResources().getDisplayMetrics().density * 12.0f);
+                rect.top -= i14;
+                rect.bottom += i14;
+                rect.left -= i14;
+                rect.right += i14;
+                view.setTouchDelegate(new TouchDelegate(rect, cVar.a0));
                 return;
             case 14:
-                String str4 = (String) this.b;
+                String str3 = (String) this.b;
                 Context context = (Context) this.c;
-                gb0.c.remove(str4);
-                if (gb0.a(context, str4)) {
-                    gb0.e.add(str4);
+                gb0.c.remove(str3);
+                if (gb0.a(context, str3)) {
+                    gb0.e.add(str3);
                     return;
                 }
                 return;
@@ -399,111 +331,121 @@ public final /* synthetic */ class d3 implements Runnable {
                 return;
             case 16:
                 qb0 qb0Var = (qb0) this.b;
-                String str5 = (String) this.c;
+                String str4 = (String) this.c;
                 qb0Var.Z = false;
-                if (!qb0Var.X && qb0Var.a >= 7) {
-                    Context J2 = qb0Var.J();
-                    int i16 = qb0Var.W;
-                    Intent launchIntentForPackage = J2.getPackageManager().getLaunchIntentForPackage(str5);
-                    if (launchIntentForPackage == null) {
-                        Toast.makeText(qb0Var.J(), R.string.game_space_launch_failed, 0).show();
-                        return;
-                    }
-                    Intent intent = new Intent(J2, (Class<?>) MainForegroundService.class);
-                    intent.putExtra("com.nebula.hnx.extra.PACKAGE_NAME", str5);
-                    intent.putExtra("com.nebula.hnx.extra.GAME_MODE", i16);
-                    J2.startForegroundService(intent);
-                    J2.startActivity(launchIntentForPackage);
-                    pr c2 = pr.c(J2);
-                    synchronized (c2.l) {
-                        c2.l.clear();
-                    }
-                    qb0Var.Y = true;
+                if (qb0Var.X || qb0Var.a < 7) {
                     return;
                 }
+                Context contextJ2 = qb0Var.J();
+                int i15 = qb0Var.W;
+                Intent launchIntentForPackage = contextJ2.getPackageManager().getLaunchIntentForPackage(str4);
+                if (launchIntentForPackage == null) {
+                    Toast.makeText(qb0Var.J(), R.string.game_space_launch_failed, 0).show();
+                    return;
+                }
+                Intent intent = new Intent(contextJ2, (Class<?>) MainForegroundService.class);
+                intent.putExtra("com.nebula.hnx.extra.PACKAGE_NAME", str4);
+                intent.putExtra("com.nebula.hnx.extra.GAME_MODE", i15);
+                contextJ2.startForegroundService(intent);
+                contextJ2.startActivity(launchIntentForPackage);
+                pr prVarC = pr.c(contextJ2);
+                synchronized (prVarC.l) {
+                    prVarC.l.clear();
+                    break;
+                }
+                qb0Var.Y = true;
                 return;
             case 17:
                 final ImportMappingActivity importMappingActivity = (ImportMappingActivity) this.b;
                 Handler handler2 = importMappingActivity.b;
                 Uri uri = (Uri) this.c;
-                int i17 = ImportMappingActivity.d;
-                int i18 = 18;
+                int i16 = ImportMappingActivity.d;
+                int i17 = 18;
                 try {
-                    InputStream openInputStream = importMappingActivity.getContentResolver().openInputStream(uri);
+                    InputStream inputStreamOpenInputStream = importMappingActivity.getContentResolver().openInputStream(uri);
                     try {
-                        if (openInputStream != null) {
-                            StringBuilder sb2 = new StringBuilder();
-                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(openInputStream, StandardCharsets.UTF_8));
-                            while (true) {
-                                String readLine = bufferedReader.readLine();
-                                if (readLine != null) {
-                                    sb2.append(readLine);
-                                } else {
-                                    String sb3 = sb2.toString();
-                                    openInputStream.close();
-                                    try {
-                                        JSONObject jSONObject = new JSONObject(sb3);
-                                        handler2.post(new d3(i18, importMappingActivity, new ng0(importMappingActivity, jSONObject, jSONObject.optString("package", null))));
-                                        return;
-                                    } catch (Exception unused) {
-                                        handler2.post(new d3(i18, importMappingActivity, new Runnable() { // from class: mg0
-                                            @Override // java.lang.Runnable
-                                            public final void run() {
-                                                int i19 = i5;
-                                                ImportMappingActivity importMappingActivity2 = importMappingActivity;
-                                                switch (i19) {
-                                                    case 0:
-                                                        int i20 = ImportMappingActivity.d;
-                                                        Toast.makeText(importMappingActivity2, R.string.failed_read_file, 0).show();
-                                                        importMappingActivity2.finish();
-                                                        return;
-                                                    default:
-                                                        int i21 = ImportMappingActivity.d;
-                                                        Toast.makeText(importMappingActivity2, R.string.invalid_file, 0).show();
-                                                        importMappingActivity2.finish();
-                                                        return;
-                                                }
-                                            }
-                                        }));
-                                        return;
-                                    }
-                                }
-                            }
-                        } else {
+                        if (inputStreamOpenInputStream == null) {
                             throw new IllegalStateException("stream null");
                         }
-                    } finally {
+                        StringBuilder sb2 = new StringBuilder();
+                        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStreamOpenInputStream, StandardCharsets.UTF_8));
+                        while (true) {
+                            String line = bufferedReader.readLine();
+                            if (line == null) {
+                                String string2 = sb2.toString();
+                                inputStreamOpenInputStream.close();
+                                try {
+                                    JSONObject jSONObject = new JSONObject(string2);
+                                    handler2.post(new d3(i17, importMappingActivity, new ng0(importMappingActivity, jSONObject, jSONObject.optString("package", null))));
+                                    return;
+                                } catch (Exception unused) {
+                                    handler2.post(new d3(i17, importMappingActivity, new Runnable() { // from class: mg0
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            int i18 = i4;
+                                            ImportMappingActivity importMappingActivity2 = importMappingActivity;
+                                            switch (i18) {
+                                                case 0:
+                                                    int i19 = ImportMappingActivity.d;
+                                                    Toast.makeText(importMappingActivity2, R.string.failed_read_file, 0).show();
+                                                    importMappingActivity2.finish();
+                                                    break;
+                                                default:
+                                                    int i20 = ImportMappingActivity.d;
+                                                    Toast.makeText(importMappingActivity2, R.string.invalid_file, 0).show();
+                                                    importMappingActivity2.finish();
+                                                    break;
+                                            }
+                                        }
+                                    }));
+                                    return;
+                                }
+                            }
+                            sb2.append(line);
+                        }
+                    } catch (Throwable th2) {
+                        if (inputStreamOpenInputStream == null) {
+                            throw th2;
+                        }
+                        try {
+                            inputStreamOpenInputStream.close();
+                            throw th2;
+                        } catch (Throwable th3) {
+                            th2.addSuppressed(th3);
+                            throw th2;
+                        }
                     }
                 } catch (Exception unused2) {
-                    handler2.post(new d3(i18, importMappingActivity, new Runnable() { // from class: mg0
+                    handler2.post(new d3(i17, importMappingActivity, new Runnable() { // from class: mg0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            int i19 = i6;
+                            int i18 = i5;
                             ImportMappingActivity importMappingActivity2 = importMappingActivity;
-                            switch (i19) {
+                            switch (i18) {
                                 case 0:
-                                    int i20 = ImportMappingActivity.d;
+                                    int i19 = ImportMappingActivity.d;
                                     Toast.makeText(importMappingActivity2, R.string.failed_read_file, 0).show();
                                     importMappingActivity2.finish();
-                                    return;
+                                    break;
                                 default:
-                                    int i21 = ImportMappingActivity.d;
+                                    int i20 = ImportMappingActivity.d;
                                     Toast.makeText(importMappingActivity2, R.string.invalid_file, 0).show();
                                     importMappingActivity2.finish();
-                                    return;
+                                    break;
                             }
                         }
                     }));
                     return;
                 }
+                break;
             case 18:
                 ImportMappingActivity importMappingActivity2 = (ImportMappingActivity) this.b;
                 Runnable runnable2 = (Runnable) this.c;
-                int i19 = ImportMappingActivity.d;
-                if (!importMappingActivity2.isFinishing() && !importMappingActivity2.isDestroyed()) {
-                    runnable2.run();
+                int i18 = ImportMappingActivity.d;
+                if (importMappingActivity2.isFinishing() || importMappingActivity2.isDestroyed()) {
                     return;
                 }
+                runnable2.run();
                 return;
             case 19:
                 ((rp) this.b).accept((ck1) this.c);
@@ -518,14 +460,14 @@ public final /* synthetic */ class d3 implements Runnable {
                     xjVar.a(eu.t(assetFileDescriptor, false));
                     return;
                 } catch (IOException | UnsupportedOperationException e3) {
-                    xjVar.b(new Exception("Retrieving result failed: " + e3.getMessage()));
+                    xjVar.b(new qi0("Retrieving result failed: " + e3.getMessage()));
                     return;
                 } catch (wm0 e4) {
                     if (e4.getMessage() != null) {
-                        xjVar.b(new Exception(e4.getMessage()));
+                        xjVar.b(new r20(e4.getMessage()));
                         return;
                     } else {
-                        xjVar.b(new Exception());
+                        xjVar.b(new r20());
                         return;
                     }
                 }
@@ -535,20 +477,17 @@ public final /* synthetic */ class d3 implements Runnable {
             case 22:
                 JobInfoSchedulerService jobInfoSchedulerService = (JobInfoSchedulerService) this.b;
                 JobParameters jobParameters = (JobParameters) this.c;
-                int i20 = JobInfoSchedulerService.a;
+                int i19 = JobInfoSchedulerService.a;
                 jobInfoSchedulerService.jobFinished(jobParameters, false);
                 return;
             case 23:
                 ArrayList arrayList = (ArrayList) this.b;
                 ya0 ya0Var2 = (ya0) this.c;
                 int size = arrayList.size();
-                while (i6 < size) {
-                    Object obj2 = arrayList.get(i6);
-                    i6++;
-                    try {
-                        ((c3) obj2).a(ya0Var2);
-                    } catch (Throwable unused3) {
-                    }
+                while (i5 < size) {
+                    Object obj = arrayList.get(i5);
+                    i5++;
+                    ((c3) obj).a(ya0Var2);
                 }
                 return;
             case 24:
@@ -567,40 +506,42 @@ public final /* synthetic */ class d3 implements Runnable {
                 return;
             case 28:
                 gs0 gs0Var = (gs0) this.b;
-                String str6 = (String) this.c;
+                String str5 = (String) this.c;
                 if (gs0Var.n()) {
                     gs0Var.O(false);
-                    if (str6 == null) {
+                    if (str5 == null) {
                         Toast.makeText(gs0Var.J(), R.string.successfully_exported_mapping, 0).show();
                         return;
                     } else {
-                        Toast.makeText(gs0Var.J(), gs0Var.k().getString(R.string.failed_export_mapping, str6), 0).show();
+                        Toast.makeText(gs0Var.J(), gs0Var.k().getString(R.string.failed_export_mapping, str5), 0).show();
                         return;
                     }
                 }
                 return;
             default:
                 xy0 xy0Var = (xy0) this.b;
-                String str7 = (String) this.c;
+                String str6 = (String) this.c;
                 synchronized (xy0Var) {
                     try {
                         xy0Var.i = null;
                         if (!xy0Var.f.isEmpty() || !xy0Var.g.isEmpty()) {
-                            i5 = 0;
+                            i4 = 0;
                         }
-                        if (xy0Var.b && i5 != 0 && xy0Var.c != null && xy0Var.c.equals(str7)) {
+                        if (xy0Var.b && i4 != 0 && xy0Var.c != null && xy0Var.c.equals(str6)) {
                             xy0Var.b = false;
                             IGameState iGameState = xy0Var.d;
                             if (iGameState != null) {
                                 try {
-                                    iGameState.onGameClosed(str7);
-                                } catch (RemoteException unused4) {
+                                    iGameState.onGameClosed(str6);
+                                } catch (RemoteException unused3) {
                                     xy0Var.d = null;
                                 }
                             }
                         }
-                    } finally {
+                    } catch (Throwable th4) {
+                        throw th4;
                     }
+                    break;
                 }
                 return;
         }

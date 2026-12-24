@@ -5,8 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class EmptySharedPreferencesImpl implements SharedPreferences {
     @Override // android.content.SharedPreferences
     public boolean contains(String str) {
@@ -23,8 +23,7 @@ public class EmptySharedPreferencesImpl implements SharedPreferences {
         return new HashMap();
     }
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* loaded from: classes.dex */
+    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
     public static class EditorImpl implements SharedPreferences.Editor {
         public /* synthetic */ EditorImpl(int i) {
             this();

@@ -3,8 +3,8 @@ package com.nebula.hnx;
 import android.os.IBinder;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class c implements IGrabCallback {
     public IBinder a;
 
@@ -15,16 +15,16 @@ public final class c implements IGrabCallback {
 
     @Override // com.nebula.hnx.IGrabCallback
     public final void onGrabResult(boolean z) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
+        Parcel parcelObtain = Parcel.obtain();
+        Parcel parcelObtain2 = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken(IGrabCallback.DESCRIPTOR);
-            obtain.writeInt(z ? 1 : 0);
-            this.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
+            parcelObtain.writeInterfaceToken(IGrabCallback.DESCRIPTOR);
+            parcelObtain.writeInt(z ? 1 : 0);
+            this.a.transact(1, parcelObtain, parcelObtain2, 0);
+            parcelObtain2.readException();
         } finally {
-            obtain2.recycle();
-            obtain.recycle();
+            parcelObtain2.recycle();
+            parcelObtain.recycle();
         }
     }
 }
