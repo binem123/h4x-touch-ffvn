@@ -37,8 +37,9 @@ jobs:
           code=$?
           tail -n 80 nebula-report-run.log
           echo "step_exit=$code" >> nebula-report-run.log
+          mkdir -p nebula-report
+          cp nebula-report-run.log nebula-report/run.log
           if [ ! -f nebula-report/inspect.txt ] && [ ! -f nebula-report/deep.txt ]; then
-            mkdir -p nebula-report
             cp nebula-report-run.log nebula-report/inspect.txt
           fi
           git config user.name "github-actions[bot]"

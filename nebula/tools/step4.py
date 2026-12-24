@@ -55,32 +55,46 @@ def get_jadx():
     j = find_jadx()
     if j:
         return j
-    import json as _json
-    import urllib.request
-    req = urllib.request.Request("https://api.github.com/repos/skylot/jadx/releases/latest",
-                                 headers={"User-Agent": "nebula-ci"})
-    data = _json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
     url = ""
-    for a in data.get("assets", []):
-        n = a.get("name", "")
-        if n.startswith("jadx-") and n.endswith(".zip"):
-            url = a.get("browser_download_url", "")
-            break
-    if not url:
-        return None
-    zpath = WORK / "jadx.zip"
-    urllib.request.urlretrieve(url, str(zpath))
-    jdir = WORK / "jadx"
-    jdir.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(zpath) as jz:
-        jz.extractall(jdir)
-    for p in jdir.rglob("*"):
-        if p.is_file() and (p.name == "jadx" or p.name.startswith("jadx.") or p.suffix == ".sh"):
-            try:
-                os.chmod(p, 0o755)
-            except Exception:
-                pass
-    return find_jadx()
+    try:
+        import json as _json
+        import urllib.request
+        req = urllib.request.Request("https://api.github.com/repos/skylot/jadx/releases/latest",
+                                     headers={"User-Agent": "nebula-ci"})
+        data = _json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+        for a in data.get("assets", []):
+            n = a.get("name", "")
+            if n.startswith("jadx-") and n.endswith(".zip"):
+                url = a.get("browser_download_url", "")
+                break
+    except Exception as e:
+        log("jadx api error:", e)
+    urls = [u for u in [url,
+                        "https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip",
+                        "https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip"] if u]
+    for u in urls:
+        try:
+            log("downloading jadx:", u)
+            zpath = WORK / "jadx.zip"
+            zdir = WORK / "jadx"
+            if zdir.exists():
+                shutil.rmtree(zdir)
+            zdir.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(u, str(zpath))
+            with zipfile.ZipFile(zpath) as jz:
+                jz.extractall(zdir)
+            for p in zdir.rglob("*"):
+                if p.is_file() and (p.name == "jadx" or p.name.startswith("jadx.") or p.suffix == ".sh"):
+                    try:
+                        os.chmod(p, 0o755)
+                    except Exception:
+                        pass
+            j = find_jadx()
+            if j:
+                return j
+        except Exception as e:
+            log("jadx download error:", e)
+    return None
 
 
 SKIP_PREFIXES = ("ads_mobile_sdk/", "androidx/", "android/support/", "com/google/", "com/android/",
