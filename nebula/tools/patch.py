@@ -326,7 +326,7 @@ def patch_nebula_module(dec):
     lt = lp.read_text(encoding="utf-8", errors="replace")
     if "btn_h4x_autoclick" not in lt:
         row = (
-            '            <LinearLayout android:clickable="true" android:focusable="true" android:id="@+id/btn_h4x_autoclick" android:onClick="onH4xAutoClick" style="@style/HomeRow">\n'
+            '            <LinearLayout android:clickable="true" android:focusable="true" android:id="@+id/btn_h4x_autoclick" style="@style/HomeRow">\n'
             '                <ImageView android:src="@drawable/ic_tap" style="@style/HomeRowIcon" />\n'
             '                <TextView android:text="AutoClick Macro" style="@style/HomeRowTitle" />\n'
             '                <ImageView style="@style/HomeRowChevron" />\n'
@@ -339,25 +339,72 @@ def patch_nebula_module(dec):
             raise RuntimeError("btn_manage_keymap row not found in fragment_setting.xml")
         lt = lt[:pos] + row + lt[pos:]
         lp.write_text(lt, encoding="utf-8")
-    ma = dec / "smali" / "com" / "nebula" / "hnx" / "activity" / "MainActivity.smali"
-    mat = ma.read_text(encoding="utf-8", errors="replace")
-    if "onH4xAutoClick" not in mat:
-        method = (
-            '\n.method public onH4xAutoClick(Landroid/view/View;)V\n'
-            '    .locals 3\n\n'
-            '    new-instance v0, Landroid/content/Intent;\n\n'
-            '    invoke-direct {v0}, Landroid/content/Intent;-><init>()V\n\n'
-            '    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n\n'
-            '    move-result-object v1\n\n'
-            '    const-string v2, "com.h4x.touch.AutoClickActivity"\n\n'
-            '    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\n\n'
-            '    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n\n'
+    hook = dec / "smali" / "com" / "h4x" / "touch" / "NebulaHook.smali"
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    if not hook.exists():
+        hook.write_text(
+            '.class public Lcom/h4x/touch/NebulaHook;\n'
+            '.super Ljava/lang/Object;\n'
+            '.implements Landroid/view/View$OnClickListener;\n\n'
+            '.method public constructor <init>()V\n'
+            '    .locals 0\n'
+            '    invoke-direct {p0}, Ljava/lang/Object;-><init>()V\n'
             '    return-void\n'
-            '.end method\n'
-        )
-        mat = mat.rstrip() + "\n" + method
-        ma.write_text(mat, encoding="utf-8")
-    log("patched Nebula module hooks: manifest + strings + settings row + MainActivity.onH4xAutoClick")
+            '.end method\n\n'
+            '.method public static attachSettings(Landroid/view/View;)V\n'
+            '    .locals 5\n'
+            '    if-eqz p0, :end\n'
+            '    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;\n'
+            '    move-result-object v0\n'
+            '    if-eqz v0, :end\n'
+            '    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;\n'
+            '    move-result-object v1\n'
+            '    const-string v2, "btn_h4x_autoclick"\n'
+            '    const-string v3, "id"\n'
+            '    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n'
+            '    move-result-object v4\n'
+            '    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I\n'
+            '    move-result v1\n'
+            '    if-nez v1, :end\n'
+            '    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;\n'
+            '    move-result-object v1\n'
+            '    if-eqz v1, :end\n'
+            '    new-instance v2, Lcom/h4x/touch/NebulaHook;\n'
+            '    invoke-direct {v2}, Lcom/h4x/touch/NebulaHook;-><init>()V\n'
+            '    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n'
+            '    :end\n'
+            '    return-void\n'
+            '.end method\n\n'
+            '.method public onClick(Landroid/view/View;)V\n'
+            '    .locals 3\n'
+            '    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;\n'
+            '    move-result-object p1\n'
+            '    if-eqz p1, :end\n'
+            '    new-instance v0, Landroid/content/Intent;\n'
+            '    invoke-direct {v0}, Landroid/content/Intent;-><init>()V\n'
+            '    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n'
+            '    move-result-object v1\n'
+            '    const-string v2, "com.h4x.touch.AutoClickActivity"\n'
+            '    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\n'
+            '    const/high16 v1, 0x10000000\n'
+            '    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;\n'
+            '    invoke-virtual {p1, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n'
+            '    :end\n'
+            '    return-void\n'
+            '.end method\n',
+            encoding="utf-8")
+    settings = dec / "smali" / "com" / "nebula" / "hnx" / "activity" / "fragment" / "d.smali"
+    slines = settings.read_text(encoding="utf-8", errors="replace").splitlines()
+    if not any("NebulaHook;->attachSettings" in l for l in slines):
+        ms, me = find_method_block(slines, "E(Landroid/view/View;Landroid/os/Bundle;)V")
+        insert_at = ms + 1
+        for i in range(ms + 1, me):
+            if slines[i].strip().startswith(".locals"):
+                insert_at = i + 1
+                break
+        slines.insert(insert_at, "    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->attachSettings(Landroid/view/View;)V")
+        settings.write_text("\n".join(slines) + "\n", encoding="utf-8")
+    log("patched Nebula module hooks: manifest + strings + settings row + NebulaHook + SettingsFragment hook")
 
 
 def extract_module_dex():
