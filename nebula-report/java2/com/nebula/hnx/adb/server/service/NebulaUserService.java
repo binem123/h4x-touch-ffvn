@@ -21,8 +21,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class NebulaUserService {
     private static volatile INebulaBinder binder;
     private static volatile IGameState pendingObserverListener;
@@ -32,32 +32,14 @@ public class NebulaUserService {
     private static final Object LOCK = new Object();
     private static final IBinder.DeathRecipient DEATH_RECIPIENT = new ix0(0);
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* renamed from: com.nebula.hnx.adb.server.service.NebulaUserService$1 */
-    /* loaded from: classes.dex */
-    public class AnonymousClass1 extends IGrabCallback.Stub {
-        public AnonymousClass1() {
-        }
-
-        @Override // com.nebula.hnx.IGrabCallback
-        public void onGrabResult(boolean z) {
-            GrabResultCallback grabResultCallback = GrabResultCallback.this;
-            if (grabResultCallback != null) {
-                grabResultCallback.onResult(z);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* loaded from: classes.dex */
+    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
     public interface ConnectionServiceListener {
         void onConnected();
 
         void onDisconnected();
     }
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* loaded from: classes.dex */
+    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
     public interface GrabResultCallback {
         void onResult(boolean z);
     }
@@ -70,11 +52,7 @@ public class NebulaUserService {
                 if (!copyOnWriteArrayList.contains(connectionServiceListener)) {
                     copyOnWriteArrayList.add(connectionServiceListener);
                 }
-                if (binder != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
+                z = binder != null;
             } catch (Throwable th) {
                 throw th;
             }
@@ -274,6 +252,7 @@ public class NebulaUserService {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$notifyDisconnected$2() {
         Iterator<ConnectionServiceListener> it = listeners.iterator();
         while (it.hasNext()) {
@@ -281,6 +260,7 @@ public class NebulaUserService {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$onBinderReceived$1(List list) {
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -288,6 +268,7 @@ public class NebulaUserService {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$static$0() {
         binder = null;
         notifyDisconnected();
@@ -341,32 +322,33 @@ public class NebulaUserService {
     }
 
     public static void onBinderReceived(INebulaBinder iNebulaBinder) {
-        if (iNebulaBinder != null) {
-            synchronized (LOCK) {
-                if (binder != null) {
+        if (iNebulaBinder == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            if (binder != null) {
+                return;
+            }
+            try {
+                if (iNebulaBinder.getProtocolVersion() != 1.0d) {
+                    try {
+                        iNebulaBinder.destroy();
+                    } catch (RemoteException unused) {
+                    }
                     return;
                 }
-                try {
-                    if (iNebulaBinder.getProtocolVersion() != 1.0d) {
-                        try {
-                            iNebulaBinder.destroy();
-                        } catch (RemoteException unused) {
-                        }
-                        return;
+                binder = iNebulaBinder;
+                linkBinderDeath(iNebulaBinder);
+                ArrayList arrayList = new ArrayList(listeners);
+                if (pendingObserverPackage != null && pendingObserverListener != null) {
+                    try {
+                        iNebulaBinder.setGameObserverListener(pendingObserverListener);
+                        iNebulaBinder.startGameObserver(pendingObserverPackage);
+                    } catch (RemoteException unused2) {
                     }
-                    binder = iNebulaBinder;
-                    linkBinderDeath(iNebulaBinder);
-                    ArrayList arrayList = new ArrayList(listeners);
-                    if (pendingObserverPackage != null && pendingObserverListener != null) {
-                        try {
-                            iNebulaBinder.setGameObserverListener(pendingObserverListener);
-                            iNebulaBinder.startGameObserver(pendingObserverPackage);
-                        } catch (RemoteException unused2) {
-                        }
-                    }
-                    mainHandler.post(new e4(26, arrayList));
-                } catch (RemoteException unused3) {
                 }
+                mainHandler.post(new e4(26, arrayList));
+            } catch (RemoteException unused3) {
             }
         }
     }
@@ -414,11 +396,12 @@ public class NebulaUserService {
     }
 
     public static void resetResolution() {
-        if (binder != null) {
-            try {
-                binder.resetResolution();
-            } catch (RemoteException unused) {
-            }
+        if (binder == null) {
+            return;
+        }
+        try {
+            binder.resetResolution();
+        } catch (RemoteException unused) {
         }
     }
 
@@ -434,11 +417,12 @@ public class NebulaUserService {
     }
 
     public static void setResolution(int i, int i2, int i3) {
-        if (binder != null) {
-            try {
-                binder.setResolution(i, i2, i3);
-            } catch (RemoteException unused) {
-            }
+        if (binder == null) {
+            return;
+        }
+        try {
+            binder.setResolution(i, i2, i3);
+        } catch (RemoteException unused) {
         }
     }
 
@@ -469,7 +453,7 @@ public class NebulaUserService {
         }
     }
 
-    public static void startNativeGrab(GrabResultCallback grabResultCallback) {
+    public static void startNativeGrab(final GrabResultCallback grabResultCallback) {
         INebulaBinder iNebulaBinder = binder;
         if (iNebulaBinder == null) {
             if (grabResultCallback != null) {
@@ -478,12 +462,9 @@ public class NebulaUserService {
         } else {
             try {
                 iNebulaBinder.startNativeGrab(new IGrabCallback.Stub() { // from class: com.nebula.hnx.adb.server.service.NebulaUserService.1
-                    public AnonymousClass1() {
-                    }
-
                     @Override // com.nebula.hnx.IGrabCallback
                     public void onGrabResult(boolean z) {
-                        GrabResultCallback grabResultCallback2 = GrabResultCallback.this;
+                        GrabResultCallback grabResultCallback2 = grabResultCallback;
                         if (grabResultCallback2 != null) {
                             grabResultCallback2.onResult(z);
                         }
@@ -511,11 +492,12 @@ public class NebulaUserService {
     }
 
     public static void stopMonitor() {
-        if (binder != null) {
-            try {
-                binder.stopMonitor();
-            } catch (RemoteException unused) {
-            }
+        if (binder == null) {
+            return;
+        }
+        try {
+            binder.stopMonitor();
+        } catch (RemoteException unused) {
         }
     }
 

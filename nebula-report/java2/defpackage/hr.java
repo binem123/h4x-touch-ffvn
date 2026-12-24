@@ -4,8 +4,8 @@ import android.content.Context;
 import com.nebula.hnx.adb.server.service.NebulaUserService;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class hr implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ String b;
@@ -24,7 +24,6 @@ public final /* synthetic */ class hr implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         kr krVar;
-        double d;
         switch (this.a) {
             case 0:
                 pr prVar = (pr) this.d;
@@ -33,78 +32,36 @@ public final /* synthetic */ class hr implements Runnable {
                 zw zwVar = (zw) this.e;
                 prVar.getClass();
                 try {
-                    JSONObject a = prVar.a("/credit/wait/claim", new JSONObject().put("nonce", str).put("noAd", z));
-                    String optString = a.optString("result", "");
-                    optString.getClass();
+                    JSONObject jSONObjectA = prVar.a("/credit/wait/claim", new JSONObject().put("nonce", str).put("noAd", z));
+                    String strOptString = jSONObjectA.optString("result", "");
+                    strOptString.getClass();
                     int i = 4;
-                    char c = 65535;
-                    switch (optString.hashCode()) {
-                        case -1375399816:
-                            if (optString.equals("TOO_EARLY")) {
-                                c = 0;
-                                break;
-                            }
-                            break;
-                        case 2524:
-                            if (optString.equals("OK")) {
-                                c = 1;
-                                break;
-                            }
-                            break;
-                        case 2169487:
-                            if (optString.equals("FULL")) {
-                                c = 2;
-                                break;
-                            }
-                            break;
-                        case 236517227:
-                            if (optString.equals("COOLDOWN")) {
-                                c = 3;
-                                break;
-                            }
-                            break;
-                        case 1563061752:
-                            if (optString.equals("NO_SESSION")) {
-                                c = 4;
-                                break;
-                            }
-                            break;
-                        case 2012901275:
-                            if (optString.equals("DENIED")) {
-                                c = 5;
-                                break;
-                            }
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
+                    switch (strOptString) {
+                        case "TOO_EARLY":
                             i = 2;
                             break;
-                        case 1:
+                        case "OK":
                             i = 0;
                             break;
-                        case 2:
+                        case "FULL":
                             i = 3;
                             break;
-                        case 3:
+                        case "COOLDOWN":
                             break;
-                        case 4:
+                        case "NO_SESSION":
                             i = 1;
                             break;
-                        case 5:
+                        case "DENIED":
                             i = 6;
                             break;
                         default:
                             i = 5;
                             break;
                     }
-                    if (i == 0) {
-                        d = pr.k(a.optDouble("granted", 0.0d)) / 10.0d;
-                    } else {
-                        d = 0.0d;
-                    }
-                    a.optString("source", "");
-                    krVar = new kr(i, d);
+                    double dK = i == 0 ? pr.k(jSONObjectA.optDouble("granted", 0.0d)) / 10.0d : 0.0d;
+                    jSONObjectA.optString("source", "");
+                    krVar = new kr(i, dK);
+                    break;
                 } catch (Exception e) {
                     e.toString();
                     krVar = new kr(5, 0.0d);
@@ -123,12 +80,11 @@ public final /* synthetic */ class hr implements Runnable {
                     }
                     if (gb0.e.remove(str2) && z2) {
                         NebulaUserService.exec("am force-stop " + str2);
+                        break;
                     }
-                    gb0.b.post(d3Var);
                     return;
-                } catch (Throwable th) {
+                } finally {
                     gb0.b.post(d3Var);
-                    throw th;
                 }
             default:
                 zm0 zm0Var = (zm0) this.d;
@@ -139,9 +95,9 @@ public final /* synthetic */ class hr implements Runnable {
                     cn0.c.post(new e4(21, zm0Var));
                     return;
                 }
-                long currentTimeMillis = System.currentTimeMillis();
+                long jCurrentTimeMillis = System.currentTimeMillis();
                 int i2 = 10;
-                if (!z3 && cn0.d != null && currentTimeMillis - cn0.f < 30000) {
+                if (!z3 && cn0.d != null && jCurrentTimeMillis - cn0.f < 30000) {
                     cn0.c.post(new c9(zm0Var, cn0.m, str3, i2));
                     return;
                 }

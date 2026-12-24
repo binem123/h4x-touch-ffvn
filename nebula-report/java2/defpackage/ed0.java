@@ -23,8 +23,8 @@ import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 import org.chromium.support_lib_boundary.WebkitToCompatConverterBoundaryInterface;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki2, s02 {
     public static ed0 b;
     public static final /* synthetic */ ed0 c = new ed0(1);
@@ -45,105 +45,75 @@ public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki
         return path;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00c6, code lost:
-    
-        r6 = r10;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x009c A[Catch: IllegalArgumentException -> 0x00d0, TryCatch #0 {IllegalArgumentException -> 0x00d0, blocks: (B:10:0x002c, B:11:0x0031, B:13:0x0035, B:15:0x003b, B:18:0x0042, B:20:0x0050, B:27:0x0079, B:28:0x0075, B:30:0x0062, B:32:0x0068, B:36:0x007f, B:37:0x0086, B:41:0x0089, B:42:0x0096, B:44:0x009c, B:46:0x00a7, B:47:0x00b1, B:49:0x00b9, B:58:0x00c8, B:59:0x00cf, B:60:0x008c, B:61:0x0092, B:62:0x002f), top: B:8:0x002a }] */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00c8 A[Catch: IllegalArgumentException -> 0x00d0, TryCatch #0 {IllegalArgumentException -> 0x00d0, blocks: (B:10:0x002c, B:11:0x0031, B:13:0x0035, B:15:0x003b, B:18:0x0042, B:20:0x0050, B:27:0x0079, B:28:0x0075, B:30:0x0062, B:32:0x0068, B:36:0x007f, B:37:0x0086, B:41:0x0089, B:42:0x0096, B:44:0x009c, B:46:0x00a7, B:47:0x00b1, B:49:0x00b9, B:58:0x00c8, B:59:0x00cf, B:60:0x008c, B:61:0x0092, B:62:0x002f), top: B:8:0x002a }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static final boolean l(PackageInfo packageInfo) {
         ApplicationInfo applicationInfo;
-        boolean z;
-        ct2 m;
         am2 am2Var;
-        SigningInfo signingInfo;
-        am2 am2Var2;
         int i;
         if (packageInfo != null) {
-            if ((!"com.android.vending".equals(packageInfo.packageName) && !"com.google.android.gms".equals(packageInfo.packageName)) || ((applicationInfo = packageInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0)) {
-                z = true;
-            } else {
-                z = false;
-            }
+            boolean z = (("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName)) && ((applicationInfo = packageInfo.applicationInfo) == null || (applicationInfo.flags & 129) == 0)) ? false : true;
             try {
-                if (z) {
-                    am2Var = st2.c;
+                am2 am2Var2 = z ? st2.c : st2.b;
+                SigningInfo signingInfo = packageInfo.signingInfo;
+                if (signingInfo == null || signingInfo.hasMultipleSigners() || signingInfo.getSigningCertificateHistory() == null) {
+                    il2 il2Var = tl2.b;
+                    am2Var = am2.e;
                 } else {
-                    am2Var = st2.b;
-                }
-                signingInfo = packageInfo.signingInfo;
-            } catch (IllegalArgumentException unused) {
-                if (z) {
-                    m = m(packageInfo, st2.a);
-                } else {
-                    m = m(packageInfo, st2.a[0]);
-                }
-                if (m != null) {
-                }
-            }
-            if (signingInfo != null && !signingInfo.hasMultipleSigners() && signingInfo.getSigningCertificateHistory() != null) {
-                il2 il2Var = tl2.b;
-                Object[] objArr = new Object[4];
-                Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
-                int length = signingCertificateHistory.length;
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < length) {
-                    byte[] byteArray = signingCertificateHistory[i2].toByteArray();
-                    byteArray.getClass();
-                    int length2 = objArr.length;
-                    int i4 = i3 + 1;
-                    if (i4 >= 0) {
+                    il2 il2Var2 = tl2.b;
+                    Object[] objArrCopyOf = new Object[4];
+                    Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
+                    int length = signingCertificateHistory.length;
+                    int i2 = 0;
+                    int i3 = 0;
+                    while (i2 < length) {
+                        byte[] byteArray = signingCertificateHistory[i2].toByteArray();
+                        byteArray.getClass();
+                        int length2 = objArrCopyOf.length;
+                        int i4 = i3 + 1;
+                        if (i4 < 0) {
+                            throw new IllegalArgumentException("cannot store more than Integer.MAX_VALUE elements");
+                        }
                         if (i4 <= length2) {
                             i = length2;
                         } else {
                             i = (length2 >> 1) + length2 + 1;
                             if (i < i4) {
-                                int highestOneBit = Integer.highestOneBit(i3);
-                                i = highestOneBit + highestOneBit;
+                                int iHighestOneBit = Integer.highestOneBit(i3);
+                                i = iHighestOneBit + iHighestOneBit;
                             }
                             if (i < 0) {
                                 i = Integer.MAX_VALUE;
                             }
                         }
                         if (i > length2) {
-                            objArr = Arrays.copyOf(objArr, i);
+                            objArrCopyOf = Arrays.copyOf(objArrCopyOf, i);
                         }
-                        objArr[i3] = byteArray;
+                        objArrCopyOf[i3] = byteArray;
                         i2++;
                         i3 = i4;
-                    } else {
-                        throw new IllegalArgumentException("cannot store more than Integer.MAX_VALUE elements");
                     }
+                    am2Var = i3 == 0 ? am2.e : new am2(i3, objArrCopyOf);
                 }
-                if (i3 == 0) {
-                    am2Var2 = am2.e;
-                } else {
-                    am2Var2 = new am2(i3, objArr);
+                if (am2Var.isEmpty()) {
+                    throw new IllegalArgumentException("Unable to obtain package certificate history.");
                 }
-                if (am2Var2.isEmpty()) {
-                    tl2 f2 = am2Var2.f();
-                    int size = f2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        byte[] bArr = (byte[]) f2.get(i5);
-                        il2 listIterator = am2Var.listIterator(0);
-                        do {
-                            int i6 = i5 + 1;
-                            if (listIterator.hasNext()) {
-                            }
-                        } while (!Arrays.equals(bArr, (byte[]) listIterator.next()));
-                        return true;
-                    }
+                tl2 tl2VarF = am2Var.f();
+                int size = tl2VarF.size();
+                int i5 = 0;
+                while (i5 < size) {
+                    byte[] bArr = (byte[]) tl2VarF.get(i5);
+                    il2 il2VarI = am2Var2.listIterator(0);
+                    do {
+                        int i6 = i5 + 1;
+                        if (!il2VarI.hasNext()) {
+                            i5 = i6;
+                        }
+                    } while (!Arrays.equals(bArr, (byte[]) il2VarI.next()));
+                    return true;
                 }
-                throw new IllegalArgumentException("Unable to obtain package certificate history.");
-            }
-            il2 il2Var2 = tl2.b;
-            am2Var2 = am2.e;
-            if (am2Var2.isEmpty()) {
+            } catch (IllegalArgumentException unused) {
+                if ((z ? m(packageInfo, st2.a) : m(packageInfo, st2.a[0])) == null) {
+                    return false;
+                }
             }
         }
         return false;
@@ -151,25 +121,22 @@ public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki
 
     public static ct2 m(PackageInfo packageInfo, ct2... ct2VarArr) {
         Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null && signatureArr.length == 1) {
-            ht2 ht2Var = new ht2(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < ct2VarArr.length; i++) {
-                if (ct2VarArr[i].equals(ht2Var)) {
-                    return ct2VarArr[i];
-                }
-            }
+        if (signatureArr == null || signatureArr.length != 1) {
             return null;
+        }
+        ht2 ht2Var = new ht2(packageInfo.signatures[0].toByteArray());
+        for (int i = 0; i < ct2VarArr.length; i++) {
+            if (ct2VarArr[i].equals(ht2Var)) {
+                return ct2VarArr[i];
+            }
         }
         return null;
     }
 
     @Override // defpackage.dc2
     public Object a(int i) {
-        yw1 a = yw1.a(i);
-        if (a == null) {
-            return yw1.F2;
-        }
-        return a;
+        yw1 yw1VarA = yw1.a(i);
+        return yw1VarA == null ? yw1.F2 : yw1VarA;
     }
 
     @Override // defpackage.jr1
@@ -194,31 +161,19 @@ public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki
 
     @Override // defpackage.zm0
     public void e(Exception exc) {
-        String simpleName;
         synchronized (xm0.a) {
             xm0.e = false;
         }
-        if (exc.getMessage() != null) {
-            simpleName = exc.getMessage();
-        } else {
-            simpleName = exc.getClass().getSimpleName();
-        }
-        xm0.b(new ya0(4, cn0.m, (String) xm0.c().c, cn0.e(), simpleName));
+        xm0.b(new ya0(4, cn0.m, (String) xm0.c().c, cn0.e(), exc.getMessage() != null ? exc.getMessage() : exc.getClass().getSimpleName()));
     }
 
     @Override // defpackage.b20
     public Object f(String str, Provider provider) {
         switch (this.a) {
             case 10:
-                if (provider == null) {
-                    return KeyFactory.getInstance(str);
-                }
-                return KeyFactory.getInstance(str, provider);
+                return provider == null ? KeyFactory.getInstance(str) : KeyFactory.getInstance(str, provider);
             default:
-                if (provider == null) {
-                    return MessageDigest.getInstance(str);
-                }
-                return MessageDigest.getInstance(str, provider);
+                return provider == null ? MessageDigest.getInstance(str) : MessageDigest.getInstance(str, provider);
         }
     }
 
@@ -233,33 +188,33 @@ public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki
     @Override // defpackage.c31
     public Object get() {
         z51 z51Var = new z51(24);
-        HashMap hashMap = new HashMap();
+        HashMap map = new HashMap();
         Set set = Collections.EMPTY_SET;
-        if (set != null) {
-            hashMap.put(w11.a, new of(30000L, 86400000L, set));
-            if (set != null) {
-                hashMap.put(w11.c, new of(1000L, 86400000L, set));
-                if (set != null) {
-                    Set unmodifiableSet = Collections.unmodifiableSet(new HashSet(Arrays.asList(ta1.b)));
-                    if (unmodifiableSet != null) {
-                        hashMap.put(w11.b, new of(86400000L, 86400000L, unmodifiableSet));
-                        if (hashMap.keySet().size() >= w11.values().length) {
-                            new HashMap();
-                            return new nf(z51Var, hashMap);
-                        }
-                        cw1.t("Not all priorities have been configured");
-                        return null;
-                    }
-                    cw1.o("Null flags");
-                    return null;
-                }
-                cw1.o("Null flags");
-                return null;
-            }
+        if (set == null) {
             cw1.o("Null flags");
             return null;
         }
-        cw1.o("Null flags");
+        map.put(w11.a, new of(30000L, 86400000L, set));
+        if (set == null) {
+            cw1.o("Null flags");
+            return null;
+        }
+        map.put(w11.c, new of(1000L, 86400000L, set));
+        if (set == null) {
+            cw1.o("Null flags");
+            return null;
+        }
+        Set setUnmodifiableSet = Collections.unmodifiableSet(new HashSet(Arrays.asList(ta1.b)));
+        if (setUnmodifiableSet == null) {
+            cw1.o("Null flags");
+            return null;
+        }
+        map.put(w11.b, new of(86400000L, 86400000L, setUnmodifiableSet));
+        if (map.keySet().size() >= w11.values().length) {
+            new HashMap();
+            return new nf(z51Var, map);
+        }
+        cw1.t("Not all priorities have been configured");
         return null;
     }
 
@@ -280,112 +235,103 @@ public final class ed0 implements oq, vs1, b20, jr1, zm0, o11, k21, c31, dc2, ki
 
     @Override // defpackage.k21
     public void j(int i, Object obj) {
-        if (i != 6 && i != 7 && i != 8) {
-            return;
+        if (i == 6 || i == 7 || i == 8) {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0098  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0023  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:29:0x0089 -> B:13:0x0069). Please report as a decompilation issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x008c -> B:13:0x0069). Please report as a decompilation issue!!! */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Object k(List list, cf1 cf1Var, eq eqVar) {
+    /* JADX WARN: Code duplicated, block: B:27:0x006f  */
+    /* JADX WARN: Code duplicated, block: B:37:0x0098  */
+    /* JADX WARN: Code duplicated, block: B:39:0x009b  */
+    /* JADX WARN: Code duplicated, block: B:43:0x0084 A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:45:? A[LOOP:0: B:25:0x0069->B:45:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:33:0x0089 -> B:25:0x0069). Please report as a decompilation issue!!! */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:34:0x008c -> B:25:0x0069). Please report as a decompilation issue!!! */
+    public Object k(List list, cf1 cf1Var, eq eqVar) throws Throwable {
         zt ztVar;
-        int i;
         List list2;
         Iterator it;
         k51 k51Var;
         Throwable th;
+        o90 o90Var;
         if (eqVar instanceof zt) {
             ztVar = (zt) eqVar;
-            int i2 = ztVar.x;
-            if ((i2 & Integer.MIN_VALUE) != 0) {
-                ztVar.x = i2 - Integer.MIN_VALUE;
-                Object obj = ztVar.v;
-                i = ztVar.x;
-                dq dqVar = null;
-                Object obj2 = ar.a;
-                if (i == 0) {
-                    if (i != 1) {
-                        if (i == 2) {
-                            it = ztVar.u;
-                            k51Var = (k51) ztVar.t;
-                            try {
-                                ih0.E(obj);
-                                k51Var = k51Var;
-                            } catch (Throwable th2) {
-                                Object obj3 = k51Var.a;
-                                if (obj3 == null) {
-                                    k51Var.a = th2;
-                                    k51Var = k51Var;
-                                } else {
-                                    s42.e((Throwable) obj3, th2);
-                                    k51Var = k51Var;
-                                }
-                            }
-                            while (it.hasNext()) {
-                                o90 o90Var = (o90) it.next();
-                                ztVar.t = k51Var;
-                                ztVar.u = it;
-                                ztVar.x = 2;
-                                if (o90Var.invoke(ztVar) == obj2) {
-                                    return obj2;
-                                }
-                            }
-                            th = (Throwable) k51Var.a;
-                            if (th == null) {
-                                return mo1.a;
-                            }
-                            throw th;
-                        }
-                        cw1.t("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    list2 = (List) ztVar.t;
-                    ih0.E(obj);
+            int i = ztVar.x;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                ztVar.x = i - Integer.MIN_VALUE;
+            } else {
+                ztVar = new zt(this, eqVar);
+            }
+        } else {
+            ztVar = new zt(this, eqVar);
+        }
+        Object obj = ztVar.v;
+        int i2 = ztVar.x;
+        dq dqVar = null;
+        Object obj2 = ar.a;
+        if (i2 == 0) {
+            ih0.E(obj);
+            ArrayList arrayList = new ArrayList();
+            bu buVar = new bu(list, arrayList, dqVar, 0);
+            ztVar.t = arrayList;
+            ztVar.x = 1;
+            if (cf1Var.a(buVar, ztVar) != obj2) {
+                list2 = arrayList;
+            }
+            return obj2;
+        }
+        if (i2 == 1) {
+            list2 = (List) ztVar.t;
+            ih0.E(obj);
+        } else {
+            if (i2 != 2) {
+                cw1.t("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            it = ztVar.u;
+            k51Var = (k51) ztVar.t;
+            try {
+                ih0.E(obj);
+            } catch (Throwable th2) {
+                Object obj3 = k51Var.a;
+                if (obj3 == null) {
+                    k51Var.a = th2;
                 } else {
-                    ih0.E(obj);
-                    ArrayList arrayList = new ArrayList();
-                    bu buVar = new bu(list, arrayList, dqVar, 0);
-                    ztVar.t = arrayList;
-                    ztVar.x = 1;
-                    if (cf1Var.a(buVar, ztVar) != obj2) {
-                        list2 = arrayList;
-                    }
-                    return obj2;
-                }
-                Object obj4 = new Object();
-                it = list2.iterator();
-                k51Var = obj4;
-                while (it.hasNext()) {
-                }
-                th = (Throwable) k51Var.a;
-                if (th == null) {
+                    s42.e((Throwable) obj3, th2);
                 }
             }
         }
-        ztVar = new zt(this, eqVar);
-        Object obj5 = ztVar.v;
-        i = ztVar.x;
-        dq dqVar2 = null;
-        Object obj22 = ar.a;
-        if (i == 0) {
-        }
-        Object obj42 = new Object();
-        it = list2.iterator();
-        k51Var = obj42;
         while (it.hasNext()) {
+            o90Var = (o90) it.next();
+            ztVar.t = k51Var;
+            ztVar.u = it;
+            ztVar.x = 2;
+            if (o90Var.invoke(ztVar) == obj2) {
+                return obj2;
+            }
         }
         th = (Throwable) k51Var.a;
         if (th == null) {
+            return mo1.a;
         }
+        throw th;
+        k51 k51Var2 = new k51();
+        it = list2.iterator();
+        k51Var = k51Var2;
+        while (it.hasNext()) {
+            o90Var = (o90) it.next();
+            ztVar.t = k51Var;
+            ztVar.u = it;
+            ztVar.x = 2;
+            if (o90Var.invoke(ztVar) == obj2) {
+                return obj2;
+            }
+        }
+        th = (Throwable) k51Var.a;
+        if (th == null) {
+            return mo1.a;
+        }
+        throw th;
     }
 
     public String toString() {

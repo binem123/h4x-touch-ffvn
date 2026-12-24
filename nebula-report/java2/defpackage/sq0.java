@@ -6,8 +6,8 @@ import com.nebula.hnx.adb.server.service.NebulaUserService;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class sq0 implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ tq0 b;
@@ -22,11 +22,10 @@ public final /* synthetic */ class sq0 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         boolean z;
-        String str = null;
         switch (this.a) {
             case 0:
                 tq0 tq0Var = this.b;
-                String str2 = this.c;
+                String str = this.c;
                 MainForegroundService mainForegroundService = tq0Var.a;
                 int i = MainForegroundService.n;
                 t40 t40Var = mainForegroundService.f;
@@ -48,7 +47,7 @@ public final /* synthetic */ class sq0 implements Runnable {
                     l50Var.b();
                 }
                 gd0 gd0Var = tq0Var.a.c;
-                if (gd0Var != null && !gd0Var.e && str2 != null && str2.equals(gd0Var.k)) {
+                if (gd0Var != null && !gd0Var.e && str != null && str.equals(gd0Var.k)) {
                     gd0Var.k = null;
                     gd0Var.b();
                 }
@@ -58,16 +57,15 @@ public final /* synthetic */ class sq0 implements Runnable {
                     w40Var.b.removeCallbacks(w40Var.j);
                     w40Var.i = false;
                     w40Var.b.post(new v40(w40Var, 1));
-                    return;
                 }
-                return;
+                break;
             default:
                 tq0 tq0Var2 = this.b;
-                String str3 = this.c;
+                String str2 = this.c;
                 gd0 gd0Var2 = tq0Var2.a.c;
-                if (gd0Var2 != null && !gd0Var2.e && str3 != null && str3.equals(gd0Var2.j) && !str3.equals(gd0Var2.k)) {
-                    gd0Var2.k = str3;
-                    gd0Var2.b.k = str3;
+                if (gd0Var2 != null && !gd0Var2.e && str2 != null && str2.equals(gd0Var2.j) && !str2.equals(gd0Var2.k)) {
+                    gd0Var2.k = str2;
+                    gd0Var2.b.k = str2;
                     if (!gd0Var2.h && !(z = gd0Var2.e)) {
                         gd0Var2.g = true;
                         int i2 = gd0Var2.i + 1;
@@ -78,6 +76,7 @@ public final /* synthetic */ class sq0 implements Runnable {
                             if (!executorService.isShutdown()) {
                                 try {
                                     executorService.execute(fd0Var);
+                                    break;
                                 } catch (RejectedExecutionException unused) {
                                 }
                             }
@@ -94,28 +93,25 @@ public final /* synthetic */ class sq0 implements Runnable {
                 MainForegroundService mainForegroundService2 = tq0Var2.a;
                 if (mainForegroundService2.l) {
                     gd0 gd0Var3 = mainForegroundService2.c;
-                    if (gd0Var3 != null) {
-                        str = gd0Var3.j;
-                    }
-                    if (mainForegroundService2.k == 1 && str != null) {
+                    String str3 = gd0Var3 != null ? gd0Var3.j : null;
+                    if (mainForegroundService2.k == 1 && str3 != null) {
                         INebulaBinder binder = NebulaUserService.getBinder();
-                        int i3 = -1;
+                        int iSessionMode = -1;
                         if (binder != null) {
                             try {
-                                i3 = binder.sessionMode(str);
+                                iSessionMode = binder.sessionMode(str3);
+                                break;
                             } catch (Exception unused2) {
                             }
                         }
-                        if (i3 == 1) {
+                        if (iSessionMode == 1) {
                             tq0Var2.a.l = false;
                             ib0.a.execute(new w5(4));
-                            return;
                         }
-                        return;
+                        break;
                     }
-                    return;
                 }
-                return;
+                break;
         }
     }
 }

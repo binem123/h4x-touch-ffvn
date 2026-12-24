@@ -1,9 +1,7 @@
 package com.nebula.hnx.adb.activation;
 
-import com.nebula.hnx.adb.activation.AdbStarter;
-
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class b implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ AdbStarter.WirelessSession b;
@@ -20,19 +18,19 @@ public final /* synthetic */ class b implements Runnable {
         switch (i) {
             case 0:
                 wirelessSession.startDiscovery();
-                return;
+                break;
             case 1:
                 wirelessSession.cancel();
-                return;
+                break;
             case 2:
-                AdbStarter.WirelessSession.a(wirelessSession);
-                return;
+                wirelessSession.onTimeout();
+                break;
             case 3:
-                AdbStarter.WirelessSession.d(wirelessSession);
-                return;
+                wirelessSession.lambda$cancel$2();
+                break;
             default:
-                AdbStarter.WirelessSession.b(wirelessSession);
-                return;
+                wirelessSession.stopMdns();
+                break;
         }
     }
 }

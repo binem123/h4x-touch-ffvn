@@ -46,8 +46,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.chromium.net.R;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class b extends zg {
     public static final /* synthetic */ int f0 = 0;
     public r4 U;
@@ -102,62 +102,64 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
                         int i5 = 0;
                         while (true) {
-                            if (i5 < 7) {
-                                if (!new File(strArr[i5]).exists()) {
-                                    i5++;
-                                }
-                            } else {
+                            if (i5 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i6 = 0;
+                                    while (true) {
+                                        if (i6 < length) {
+                                            if (!new File(strArrSplit[i6], "su").exists()) {
+                                                i6++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i5]).exists()) {
+                                i5++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
                             bVar.a0.postDelayed(new b4(bVar, i4), 20000L);
                             return;
@@ -180,9 +182,9 @@ public class b extends zg {
             }
         });
         cg0.E(view, (GlassFrameLayout) view.findViewById(R.id.headerActivation), view.findViewById(R.id.headerActivationContent), view.findViewById(R.id.activationScroll), null, (GlassFrameLayout) view.findViewById(R.id.backGlass));
-        boolean checkAdbPermissionLimited = NebulaUserService.checkAdbPermissionLimited();
+        boolean zCheckAdbPermissionLimited = NebulaUserService.checkAdbPermissionLimited();
         LinearLayout linearLayout6 = this.Y;
-        if (checkAdbPermissionLimited) {
+        if (zCheckAdbPermissionLimited) {
             linearLayout6.setVisibility(0);
         } else {
             linearLayout6.setVisibility(8);
@@ -210,62 +212,64 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
                         int i5 = 0;
                         while (true) {
-                            if (i5 < 7) {
-                                if (!new File(strArr[i5]).exists()) {
-                                    i5++;
-                                }
-                            } else {
+                            if (i5 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i6 = 0;
+                                    while (true) {
+                                        if (i6 < length) {
+                                            if (!new File(strArrSplit[i6], "su").exists()) {
+                                                i6++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i5]).exists()) {
+                                i5++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
                             bVar.a0.postDelayed(new b4(bVar, i4), 20000L);
                             return;
@@ -297,10 +301,10 @@ public class b extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i32 = i3;
-                int i4 = 0;
+                int i4 = i3;
+                int i5 = 0;
                 b bVar = this.b;
-                switch (i32) {
+                switch (i4) {
                     case 0:
                         bVar.O(true);
                         return;
@@ -311,64 +315,66 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
-                        int i5 = 0;
+                        int i6 = 0;
                         while (true) {
-                            if (i5 < 7) {
-                                if (!new File(strArr[i5]).exists()) {
-                                    i5++;
-                                }
-                            } else {
+                            if (i6 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i7 = 0;
+                                    while (true) {
+                                        if (i7 < length) {
+                                            if (!new File(strArrSplit[i7], "su").exists()) {
+                                                i7++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i6]).exists()) {
+                                i6++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
-                            bVar.a0.postDelayed(new b4(bVar, i4), 20000L);
+                            bVar.a0.postDelayed(new b4(bVar, i5), 20000L);
                             return;
                         }
                         return;
@@ -398,10 +404,10 @@ public class b extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i32 = i4;
-                int i42 = 0;
+                int i5 = i4;
+                int i6 = 0;
                 b bVar = this.b;
-                switch (i32) {
+                switch (i5) {
                     case 0:
                         bVar.O(true);
                         return;
@@ -412,64 +418,66 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
-                        int i5 = 0;
+                        int i7 = 0;
                         while (true) {
-                            if (i5 < 7) {
-                                if (!new File(strArr[i5]).exists()) {
-                                    i5++;
-                                }
-                            } else {
+                            if (i7 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i8 = 0;
+                                    while (true) {
+                                        if (i8 < length) {
+                                            if (!new File(strArrSplit[i8], "su").exists()) {
+                                                i8++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i7]).exists()) {
+                                i7++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
-                            bVar.a0.postDelayed(new b4(bVar, i42), 20000L);
+                            bVar.a0.postDelayed(new b4(bVar, i6), 20000L);
                             return;
                         }
                         return;
@@ -499,10 +507,10 @@ public class b extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i32 = i5;
-                int i42 = 0;
+                int i6 = i5;
+                int i7 = 0;
                 b bVar = this.b;
-                switch (i32) {
+                switch (i6) {
                     case 0:
                         bVar.O(true);
                         return;
@@ -513,64 +521,66 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
-                        int i52 = 0;
+                        int i8 = 0;
                         while (true) {
-                            if (i52 < 7) {
-                                if (!new File(strArr[i52]).exists()) {
-                                    i52++;
-                                }
-                            } else {
+                            if (i8 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i9 = 0;
+                                    while (true) {
+                                        if (i9 < length) {
+                                            if (!new File(strArrSplit[i9], "su").exists()) {
+                                                i9++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i8]).exists()) {
+                                i8++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
-                            bVar.a0.postDelayed(new b4(bVar, i42), 20000L);
+                            bVar.a0.postDelayed(new b4(bVar, i7), 20000L);
                             return;
                         }
                         return;
@@ -600,10 +610,10 @@ public class b extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i32 = i6;
-                int i42 = 0;
+                int i7 = i6;
+                int i8 = 0;
                 b bVar = this.b;
-                switch (i32) {
+                switch (i7) {
                     case 0:
                         bVar.O(true);
                         return;
@@ -614,64 +624,66 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
-                        int i52 = 0;
+                        int i9 = 0;
                         while (true) {
-                            if (i52 < 7) {
-                                if (!new File(strArr[i52]).exists()) {
-                                    i52++;
-                                }
-                            } else {
+                            if (i9 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i10 = 0;
+                                    while (true) {
+                                        if (i10 < length) {
+                                            if (!new File(strArrSplit[i10], "su").exists()) {
+                                                i10++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i9]).exists()) {
+                                i9++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
-                            bVar.a0.postDelayed(new b4(bVar, i42), 20000L);
+                            bVar.a0.postDelayed(new b4(bVar, i8), 20000L);
                             return;
                         }
                         return;
@@ -701,10 +713,10 @@ public class b extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i32 = i7;
-                int i42 = 0;
+                int i8 = i7;
+                int i9 = 0;
                 b bVar = this.b;
-                switch (i32) {
+                switch (i8) {
                     case 0:
                         bVar.O(true);
                         return;
@@ -715,64 +727,66 @@ public class b extends zg {
                             de1.a(bVar.J());
                             return;
                         }
-                        if (be1.g()) {
-                            if (be1.g() && be1.c() != 0) {
-                                try {
-                                    bg0 bg0Var = be1.b;
-                                    if (bg0Var != null) {
-                                        zf0 zf0Var = (zf0) bg0Var;
-                                        Parcel obtain = Parcel.obtain();
-                                        Parcel obtain2 = Parcel.obtain();
-                                        try {
-                                            obtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
-                                            obtain.writeInt(9001);
-                                            zf0Var.a.transact(15, obtain, obtain2, 0);
-                                            obtain2.readException();
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            return;
-                                        } catch (Throwable th) {
-                                            obtain2.recycle();
-                                            obtain.recycle();
-                                            throw th;
-                                        }
-                                    }
-                                    throw new IllegalStateException("binder haven't been received");
-                                } catch (RemoteException e) {
-                                    cw1.l(e);
-                                    return;
-                                }
-                            }
+                        if (!be1.g()) {
+                            Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
                             return;
                         }
-                        Toast.makeText(bVar.J(), R.string.shizuku_not_ready, 1).show();
+                        if (be1.g() && be1.c() != 0) {
+                            try {
+                                bg0 bg0Var = be1.b;
+                                if (bg0Var == null) {
+                                    throw new IllegalStateException("binder haven't been received");
+                                }
+                                zf0 zf0Var = (zf0) bg0Var;
+                                Parcel parcelObtain = Parcel.obtain();
+                                Parcel parcelObtain2 = Parcel.obtain();
+                                try {
+                                    parcelObtain.writeInterfaceToken("moe.shizuku.server.IShizukuService");
+                                    parcelObtain.writeInt(9001);
+                                    zf0Var.a.transact(15, parcelObtain, parcelObtain2, 0);
+                                    parcelObtain2.readException();
+                                    return;
+                                } finally {
+                                    parcelObtain2.recycle();
+                                    parcelObtain.recycle();
+                                }
+                            } catch (RemoteException e) {
+                                cw1.l(e);
+                                return;
+                            }
+                        }
                         return;
                     case 2:
                         String[] strArr = u71.a;
-                        int i52 = 0;
+                        int i10 = 0;
                         while (true) {
-                            if (i52 < 7) {
-                                if (!new File(strArr[i52]).exists()) {
-                                    i52++;
-                                }
-                            } else {
+                            if (i10 >= 7) {
                                 String str = System.getenv("PATH");
                                 if (str != null) {
-                                    for (String str2 : str.split(":")) {
-                                        if (!new File(str2, "su").exists()) {
+                                    String[] strArrSplit = str.split(":");
+                                    int length = strArrSplit.length;
+                                    int i11 = 0;
+                                    while (true) {
+                                        if (i11 < length) {
+                                            if (!new File(strArrSplit[i11], "su").exists()) {
+                                                i11++;
+                                            }
                                         }
                                     }
                                 }
                                 Toast.makeText(bVar.J(), R.string.root_not_available, 1).show();
                                 return;
                             }
+                            if (!new File(strArr[i10]).exists()) {
+                                i10++;
+                            }
                         }
-                        Context J = bVar.J();
+                        Context contextJ = bVar.J();
                         a4 a4Var = new a4(bVar);
                         if (u71.b.compareAndSet(false, true)) {
-                            new Thread(new f71(2, eu.n(J), a4Var), "RootStarter").start();
+                            new Thread(new f71(2, eu.n(contextJ), a4Var), "RootStarter").start();
                             bVar.N(true);
-                            bVar.a0.postDelayed(new b4(bVar, i42), 20000L);
+                            bVar.a0.postDelayed(new b4(bVar, i9), 20000L);
                             return;
                         }
                         return;
@@ -793,24 +807,26 @@ public class b extends zg {
             }
         });
         c90 c90Var = this.N;
-        if (c90Var != null) {
+        if (c90Var == null) {
+            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
+        } else {
             c90Var.f();
             c90Var.c.a(new wu() { // from class: com.nebula.hnx.activity.fragment.ActivationFragment$3
                 @Override // defpackage.wu
                 public final void a(mn0 mn0Var) {
-                    b bVar = b.this;
+                    b bVar = this.a;
                     bVar.a0.removeCallbacks(bVar.c0);
                 }
 
                 @Override // defpackage.wu
                 public final void b(mn0 mn0Var) {
-                    b bVar = b.this;
+                    b bVar = this.a;
                     bVar.a0.post(bVar.c0);
                 }
 
                 @Override // defpackage.wu
                 public final void c(mn0 mn0Var) {
-                    b bVar = b.this;
+                    b bVar = this.a;
                     NebulaUserService.removeConnectionBinderListener(bVar.V);
                     bVar.a0.removeCallbacksAndMessages(null);
                     Runnable runnable = bVar.W;
@@ -833,39 +849,38 @@ public class b extends zg {
 
                 @Override // defpackage.wu
                 public final void f(mn0 mn0Var) {
-                    NebulaUserService.addConnectionBinderListener(b.this.V);
+                    NebulaUserService.addConnectionBinderListener(this.a.V);
                 }
             });
-        } else {
-            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
         }
     }
 
     public final void N(boolean z) {
         Dialog dialog = this.X;
-        if (z) {
-            if (dialog == null) {
-                View inflate = LayoutInflater.from(J()).inflate(R.layout.dialog_loading, (ViewGroup) null);
-                Dialog dialog2 = new Dialog(J());
-                this.X = dialog2;
-                dialog2.requestWindowFeature(1);
-                this.X.setContentView(inflate);
-                this.X.setCancelable(false);
-                Window window = this.X.getWindow();
-                if (window != null) {
-                    window.setBackgroundDrawable(new ColorDrawable(0));
-                    window.setLayout(-2, -2);
-                }
-            }
-            if (!this.X.isShowing()) {
-                this.X.show();
+        if (!z) {
+            if (dialog == null || !dialog.isShowing()) {
                 return;
             }
+            this.X.dismiss();
             return;
         }
-        if (dialog != null && dialog.isShowing()) {
-            this.X.dismiss();
+        if (dialog == null) {
+            View viewInflate = LayoutInflater.from(J()).inflate(R.layout.dialog_loading, (ViewGroup) null);
+            Dialog dialog2 = new Dialog(J());
+            this.X = dialog2;
+            dialog2.requestWindowFeature(1);
+            this.X.setContentView(viewInflate);
+            this.X.setCancelable(false);
+            Window window = this.X.getWindow();
+            if (window != null) {
+                window.setBackgroundDrawable(new ColorDrawable(0));
+                window.setLayout(-2, -2);
+            }
         }
+        if (this.X.isShowing()) {
+            return;
+        }
+        this.X.show();
     }
 
     public final void O(final boolean z) {
@@ -876,28 +891,29 @@ public class b extends zg {
             this.W = AdbStarter.startAdbWireless(J(), new AdbStarter.Callback() { // from class: z3
                 @Override // com.nebula.hnx.adb.activation.AdbStarter.Callback
                 public final void onResult(boolean z2, String str) {
-                    b bVar = b.this;
+                    b bVar = this.a;
                     bVar.W = null;
-                    if (!z2 && bVar.n()) {
-                        bVar.N(false);
-                        if (z) {
-                            try {
-                                Intent intent = new Intent("android.settings.APPLICATION_DEVELOPMENT_SETTINGS");
-                                intent.putExtra(":settings:fragment_args_key", "toggle_adb_wireless");
-                                intent.addFlags(1350598656);
-                                bVar.U.a(intent, null);
-                            } catch (Exception unused) {
-                                Intent intent2 = new Intent("android.settings.SETTINGS");
-                                intent2.addFlags(268435456);
-                                bVar.U.a(intent2, null);
-                            }
-                            AdbPairingService.Companion companion = AdbPairingService.Companion;
-                            companion.setActivationCallback(bVar.e0);
-                            bVar.J().startService(companion.startIntent(bVar.J()));
-                            return;
-                        }
-                        Toast.makeText(bVar.J(), str, 1).show();
+                    if (z2 || !bVar.n()) {
+                        return;
                     }
+                    bVar.N(false);
+                    if (!z) {
+                        Toast.makeText(bVar.J(), str, 1).show();
+                        return;
+                    }
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DEVELOPMENT_SETTINGS");
+                        intent.putExtra(":settings:fragment_args_key", "toggle_adb_wireless");
+                        intent.addFlags(1350598656);
+                        bVar.U.a(intent, null);
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.SETTINGS");
+                        intent2.addFlags(268435456);
+                        bVar.U.a(intent2, null);
+                    }
+                    AdbPairingService.Companion companion = AdbPairingService.Companion;
+                    companion.setActivationCallback(bVar.e0);
+                    bVar.J().startService(companion.startIntent(bVar.J()));
                 }
             });
         }

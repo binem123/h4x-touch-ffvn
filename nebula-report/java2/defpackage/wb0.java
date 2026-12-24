@@ -5,8 +5,8 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class wb0 implements SeekBar.OnSeekBarChangeListener {
     public final /* synthetic */ View a;
     public final /* synthetic */ View b;
@@ -22,18 +22,9 @@ public final class wb0 implements SeekBar.OnSeekBarChangeListener {
 
     @Override // android.widget.SeekBar.OnSeekBarChangeListener
     public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        int min;
         if (z) {
             int i2 = cn0.m;
-            int i3 = 0;
-            if (i2 < 0) {
-                min = 0;
-            } else {
-                min = Math.min(i2, 3);
-            }
-            if (min == 0) {
-                i3 = 50;
-            }
+            int i3 = (i2 < 0 ? 0 : Math.min(i2, 3)) == 0 ? 50 : 0;
             if (i < i3) {
                 seekBar.setProgress(i3);
                 i = i3;

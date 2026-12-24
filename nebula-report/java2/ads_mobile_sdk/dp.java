@@ -6,8 +6,8 @@ import defpackage.dq;
 import defpackage.h01;
 import defpackage.w02;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class dp extends sv {
     public final Context l;
     public final fn m;
@@ -36,7 +36,6 @@ public final class dp extends sv {
         h01 h01Var;
         Double d;
         Double d2;
-        double d3;
         AudioManager audioManager = (AudioManager) this.l.getSystemService(AudioManager.class);
         int streamVolume = audioManager.getStreamVolume(3);
         iz0 iz0Var = this.f;
@@ -44,15 +43,10 @@ public final class dp extends sv {
         if (((Boolean) iz0Var.a("gads:normalized_device_volume:enabled", Boolean.FALSE, is.a)).booleanValue()) {
             int streamMinVolume = audioManager.getStreamMinVolume(3);
             int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-            if (streamMinVolume <= streamVolume && streamVolume <= streamMaxVolume) {
-                if (streamMinVolume == streamMaxVolume) {
-                    d3 = 1.0d;
-                } else {
-                    d3 = ((int) (((streamVolume - streamMinVolume) / (streamMaxVolume - streamMinVolume)) * 100.0d)) / 100.0d;
-                }
-                d2 = new Double(d3);
-            } else {
+            if (streamMinVolume > streamVolume || streamVolume > streamMaxVolume) {
                 d2 = new Double(-2.0d);
+            } else {
+                d2 = new Double(streamMinVolume == streamMaxVolume ? 1.0d : ((double) ((int) ((((double) (streamVolume - streamMinVolume)) / ((double) (streamMaxVolume - streamMinVolume))) * 100.0d))) / 100.0d);
             }
             h01Var = new h01(new Integer(streamMinVolume), new Integer(streamMaxVolume));
             d = d2;
@@ -61,11 +55,11 @@ public final class dp extends sv {
             d = null;
         }
         int mode = audioManager.getMode();
-        boolean isMusicActive = audioManager.isMusicActive();
-        boolean isSpeakerphoneOn = audioManager.isSpeakerphoneOn();
+        boolean zIsMusicActive = audioManager.isMusicActive();
+        boolean zIsSpeakerphoneOn = audioManager.isSpeakerphoneOn();
         int ringerMode = audioManager.getRingerMode();
         int streamVolume2 = audioManager.getStreamVolume(2);
         fn fnVar = this.m;
-        return new u21(new cp(mode, isMusicActive, isSpeakerphoneOn, streamVolume, h01Var, ringerMode, streamVolume2, fnVar.c, fnVar.d, d));
+        return new u21(new cp(mode, zIsMusicActive, zIsSpeakerphoneOn, streamVolume, h01Var, ringerMode, streamVolume2, fnVar.c, fnVar.d, d));
     }
 }

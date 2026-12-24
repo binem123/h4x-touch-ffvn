@@ -23,27 +23,27 @@ import defpackage.vd;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class NebulaService {
     public static final String EXTRA_BINDER = "com.nebula.hnx.extra.BINDER";
     private static INebulaBinder binder;
 
     public static void main(String[] strArr) throws Exception {
         int i = NebulaIntNative.a;
-        String str = System.getenv("CLASSPATH");
-        if (str == null || str.isEmpty()) {
-            str = System.getProperty("java.class.path");
+        String property = System.getenv("CLASSPATH");
+        if (property == null || property.isEmpty()) {
+            property = System.getProperty("java.class.path");
         }
-        if (str != null && !str.isEmpty()) {
-            int indexOf = str.indexOf(58);
-            if (indexOf >= 0) {
-                str = str.substring(0, indexOf);
-            }
+        if (property == null || property.isEmpty()) {
+            property = null;
         } else {
-            str = null;
+            int iIndexOf = property.indexOf(58);
+            if (iIndexOf >= 0) {
+                property = property.substring(0, iIndexOf);
+            }
         }
-        if (!NebulaIntNative.a(str)) {
+        if (!NebulaIntNative.a(property)) {
             Runtime.getRuntime().halt(11);
             return;
         }
@@ -77,110 +77,77 @@ public class NebulaService {
         }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(8:(2:8|9)|(4:(3:10|(3:12|13|14)(1:62)|15)|25|26|28)|16|17|18|(1:20)|22|(1:(1:32))(3:33|34|(1:(3:37|38|39))(1:42))) */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007b A[Catch: all -> 0x00c3, TRY_LEAVE, TryCatch #1 {all -> 0x00c3, blocks: (B:18:0x006d, B:20:0x007b), top: B:17:0x006d }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0080  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0089 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static void sendBinderToUserApp(INebulaBinder iNebulaBinder, String str, int i, boolean z) {
-        ApplicationInfo applicationInfo;
         String str2;
         int i2;
-        String str3;
-        ContentProviderHolder contentProviderExternal;
-        IContentProvider iContentProvider;
-        aj1 aj1Var;
         try {
-            aj1 aj1Var2 = th0.l;
+            aj1 aj1Var = th0.l;
             int i3 = Build.VERSION.SDK_INT;
-            if (i3 >= 33) {
-                applicationInfo = aj1Var2.a().getApplicationInfo(str, 0L, i);
-            } else {
-                applicationInfo = aj1Var2.a().getApplicationInfo(str, 0, i);
+            ApplicationInfo applicationInfo = i3 >= 33 ? aj1Var.a().getApplicationInfo(str, 0L, i) : aj1Var.a().getApplicationInfo(str, 0, i);
+            if (applicationInfo == null || !NebulaIntNative.a(applicationInfo.sourceDir)) {
+                Locale locale = Locale.ENGLISH;
+                return;
             }
-            if (applicationInfo != null && NebulaIntNative.a(applicationInfo.sourceDir)) {
+            try {
+                aj1 aj1Var2 = th0.n;
                 try {
-                    aj1Var = th0.n;
+                    if (i3 >= 31) {
+                        str2 = str;
+                        i2 = i;
+                        aj1Var2.a().addPowerSaveTempWhitelistApp(str2, 30000L, i2, 316, "shell");
+                    } else {
+                        str2 = str;
+                        i2 = i;
+                        aj1Var2.a().addPowerSaveTempWhitelistApp(str2, 30000L, i2, "shell");
+                    }
+                    Locale locale2 = Locale.ENGLISH;
                 } catch (Throwable unused) {
-                    str2 = str;
-                    i2 = i;
-                }
-                try {
-                    try {
-                        if (i3 >= 31) {
-                            str2 = str;
-                            i2 = i;
-                            aj1Var.a().addPowerSaveTempWhitelistApp(str2, 30000L, i2, 316, "shell");
-                        } else {
-                            str2 = str;
-                            i2 = i;
-                            aj1Var.a().addPowerSaveTempWhitelistApp(str2, 30000L, i2, "shell");
-                        }
-                        Locale locale = Locale.ENGLISH;
-                    } catch (Throwable unused2) {
-                        Locale locale2 = Locale.ENGLISH;
-                        str3 = str2 + ".nebula";
-                        IContentProvider iContentProvider2 = null;
-                        aj1 aj1Var3 = th0.j;
-                        contentProviderExternal = aj1Var3.a().getContentProviderExternal(str3, i2, (IBinder) null, str3);
-                        if (contentProviderExternal != null) {
-                        }
-                        iContentProvider = iContentProvider2;
-                        if (iContentProvider != null) {
-                        }
-                        s42.C(str3);
-                    }
-                    s42.C(str3);
-                } catch (Throwable unused3) {
                     Locale locale3 = Locale.ENGLISH;
-                    return;
                 }
-                str3 = str2 + ".nebula";
-                IContentProvider iContentProvider22 = null;
-                aj1 aj1Var32 = th0.j;
-                contentProviderExternal = aj1Var32.a().getContentProviderExternal(str3, i2, (IBinder) null, str3);
-                if (contentProviderExternal != null) {
-                    iContentProvider22 = contentProviderExternal.provider;
-                }
-                iContentProvider = iContentProvider22;
-                if (iContentProvider != null) {
-                    if (iContentProvider == null) {
-                    }
-                } else {
+            } catch (Throwable unused2) {
+                str2 = str;
+                i2 = i;
+            }
+            String str3 = str2 + ".nebula";
+            IContentProvider iContentProvider = null;
+            try {
+                aj1 aj1Var3 = th0.j;
+                ContentProviderHolder contentProviderExternal = aj1Var3.a().getContentProviderExternal(str3, i2, (IBinder) null, str3);
+                IContentProvider iContentProvider2 = contentProviderExternal != null ? contentProviderExternal.provider : null;
+                if (iContentProvider2 != null) {
                     try {
-                        if (!iContentProvider.asBinder().pingBinder()) {
-                            if (z) {
-                                try {
-                                    aj1Var32.a().forceStopPackage(str2, i2);
-                                } catch (Exception unused4) {
-                                }
-                                Locale locale4 = Locale.ENGLISH;
-                                Thread.sleep(1000L);
-                                sendBinderToUserApp(iNebulaBinder, str2, i2, false);
-                            }
-                        } else {
+                        if (iContentProvider2.asBinder().pingBinder()) {
                             Bundle bundle = new Bundle();
                             bundle.putParcelable("com.nebula.hnx.extra.BINDER", new BinderContainer(iNebulaBinder));
-                            IContentProviderUtils.callCompat(iContentProvider, null, str3, NebulaProvider.METHOD_SEND_BINDER, null, bundle);
+                            IContentProviderUtils.callCompat(iContentProvider2, null, str3, NebulaProvider.METHOD_SEND_BINDER, null, bundle);
+                        } else if (z) {
+                            try {
+                                aj1Var3.a().forceStopPackage(str2, i2);
+                            } catch (Exception unused3) {
+                            }
+                            Locale locale4 = Locale.ENGLISH;
+                            Thread.sleep(1000L);
+                            sendBinderToUserApp(iNebulaBinder, str2, i2, false);
                         }
-                    } catch (Throwable unused5) {
-                        iContentProvider22 = iContentProvider;
+                    } catch (Throwable unused4) {
+                        iContentProvider = iContentProvider2;
                         try {
                             Locale locale5 = Locale.ENGLISH;
-                            if (iContentProvider22 == null) {
-                                return;
-                            }
-                            s42.C(str3);
                         } finally {
+                            if (iContentProvider != null) {
+                                try {
+                                    s42.C(str3);
+                                } catch (Throwable unused5) {
+                                    Locale locale6 = Locale.ENGLISH;
+                                }
+                            }
                         }
                     }
+                } else if (iContentProvider2 == null) {
                 }
-            } else {
-                Locale locale6 = Locale.ENGLISH;
+            } catch (Throwable unused6) {
             }
-        } catch (Throwable unused6) {
+        } catch (Throwable unused7) {
         }
     }
 

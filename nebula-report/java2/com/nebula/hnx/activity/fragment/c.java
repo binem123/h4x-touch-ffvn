@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.chromium.net.R;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class c extends zg {
     public ab0 V;
     public LinearLayout W;
@@ -128,27 +128,24 @@ public class c extends zg {
                 c cVar = this.b;
                 switch (i2) {
                     case 0:
-                        if (NebulaUserService.isConnected() && !NebulaUserService.checkAdbPermissionLimited()) {
-                            if (cVar.g0.d()) {
-                                Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
-                                return;
-                            }
+                        if (!NebulaUserService.isConnected() || NebulaUserService.checkAdbPermissionLimited()) {
+                            cVar.M().q();
+                        } else if (!cVar.g0.d()) {
                             cx cxVar = cVar.h0;
                             if (cxVar == null || !cxVar.g()) {
                                 cx cxVar2 = new cx(cVar.I(), cVar.g0, new t5(9, cVar));
                                 cVar.h0 = cxVar2;
                                 cxVar2.i();
-                                return;
                             }
-                            return;
+                        } else {
+                            Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
                         }
-                        cVar.M().q();
-                        return;
+                        break;
                     default:
-                        rc0 M = cVar.M();
-                        ((MainActivity) M.b).setRequestedOrientation(1);
-                        M.o(new h6(), true, true);
-                        return;
+                        rc0 rc0VarM = cVar.M();
+                        ((MainActivity) rc0VarM.b).setRequestedOrientation(1);
+                        rc0VarM.o(new h6(), true, true);
+                        break;
                 }
             }
         });
@@ -163,31 +160,28 @@ public class c extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view4) {
-                int i22 = i2;
+                int i3 = i2;
                 c cVar = this.b;
-                switch (i22) {
+                switch (i3) {
                     case 0:
-                        if (NebulaUserService.isConnected() && !NebulaUserService.checkAdbPermissionLimited()) {
-                            if (cVar.g0.d()) {
-                                Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
-                                return;
-                            }
+                        if (!NebulaUserService.isConnected() || NebulaUserService.checkAdbPermissionLimited()) {
+                            cVar.M().q();
+                        } else if (!cVar.g0.d()) {
                             cx cxVar = cVar.h0;
                             if (cxVar == null || !cxVar.g()) {
                                 cx cxVar2 = new cx(cVar.I(), cVar.g0, new t5(9, cVar));
                                 cVar.h0 = cxVar2;
                                 cxVar2.i();
-                                return;
                             }
-                            return;
+                        } else {
+                            Toast.makeText(cVar.J(), R.string.maximum_credit, 0).show();
                         }
-                        cVar.M().q();
-                        return;
+                        break;
                     default:
-                        rc0 M = cVar.M();
-                        ((MainActivity) M.b).setRequestedOrientation(1);
-                        M.o(new h6(), true, true);
-                        return;
+                        rc0 rc0VarM = cVar.M();
+                        ((MainActivity) rc0VarM.b).setRequestedOrientation(1);
+                        rc0VarM.o(new h6(), true, true);
+                        break;
                 }
             }
         });
@@ -195,12 +189,14 @@ public class c extends zg {
         N();
         ep1.a(J(), new fb0(this));
         c90 c90Var = this.N;
-        if (c90Var != null) {
+        if (c90Var == null) {
+            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
+        } else {
             c90Var.f();
             c90Var.c.a(new wu() { // from class: com.nebula.hnx.activity.fragment.GameFragment$4
                 @Override // defpackage.wu
                 public final void c(mn0 mn0Var) {
-                    c cVar = c.this;
+                    c cVar = this.a;
                     cVar.i0.removeCallbacks(cVar.j0);
                     ShimmerFrameLayout shimmerFrameLayout = cVar.d0;
                     if (shimmerFrameLayout != null) {
@@ -227,26 +223,22 @@ public class c extends zg {
 
                 @Override // defpackage.wu
                 public final void f(mn0 mn0Var) {
-                    NebulaUserService.addConnectionBinderListener(c.this.n0);
+                    NebulaUserService.addConnectionBinderListener(this.a.n0);
                 }
             });
-        } else {
-            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
         }
     }
 
     public final void N() {
-        int i;
         PackageManager packageManager = I().getPackageManager();
-        ArrayList p = eu.p(J());
+        ArrayList arrayListP = eu.p(J());
         ArrayList arrayList = this.U;
         arrayList.clear();
-        int size = p.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = p.get(i3);
-            i3++;
+        int size = arrayListP.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayListP.get(i);
+            i++;
             try {
                 arrayList.add(packageManager.getApplicationInfo((String) obj, 0));
             } catch (Exception unused) {
@@ -254,49 +246,36 @@ public class c extends zg {
         }
         this.V.e();
         this.X.post(new bb0(this, 1));
-        boolean isEmpty = arrayList.isEmpty();
-        LinearLayout linearLayout = this.W;
-        if (isEmpty) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        linearLayout.setVisibility(i);
-        RecyclerView recyclerView = this.X;
-        if (isEmpty) {
-            i2 = 8;
-        }
-        recyclerView.setVisibility(i2);
+        boolean zIsEmpty = arrayList.isEmpty();
+        this.W.setVisibility(zIsEmpty ? 0 : 8);
+        this.X.setVisibility(zIsEmpty ? 8 : 0);
     }
 
     public final void O() {
-        double d;
-        if (n() && this.Y != null) {
-            if (this.g0.f()) {
-                this.a0.setVisibility(8);
-                this.c0.setVisibility(0);
-                this.b0.setVisibility(8);
-            } else {
-                if (this.g0.i) {
-                    d = this.g0.e / 10.0d;
-                } else {
-                    d = 0.0d;
-                }
-                this.c0.setVisibility(8);
-                this.b0.setVisibility(0);
-                this.Y.setText(pr.b(d));
-                this.Z.setText("/ ".concat(pr.b(this.g0.f / 10.0d)));
-                this.Z.setVisibility(0);
-                this.a0.setVisibility(0);
-            }
-            ShimmerFrameLayout shimmerFrameLayout = this.d0;
-            if (shimmerFrameLayout != null && this.e0 != null) {
-                this.f0 = true;
-                shimmerFrameLayout.c();
-                this.d0.setVisibility(8);
-                this.e0.setVisibility(0);
-            }
+        if (!n() || this.Y == null) {
+            return;
         }
+        if (this.g0.f()) {
+            this.a0.setVisibility(8);
+            this.c0.setVisibility(0);
+            this.b0.setVisibility(8);
+        } else {
+            double d = this.g0.i ? this.g0.e / 10.0d : 0.0d;
+            this.c0.setVisibility(8);
+            this.b0.setVisibility(0);
+            this.Y.setText(pr.b(d));
+            this.Z.setText("/ ".concat(pr.b(this.g0.f / 10.0d)));
+            this.Z.setVisibility(0);
+            this.a0.setVisibility(0);
+        }
+        ShimmerFrameLayout shimmerFrameLayout = this.d0;
+        if (shimmerFrameLayout == null || this.e0 == null) {
+            return;
+        }
+        this.f0 = true;
+        shimmerFrameLayout.c();
+        this.d0.setVisibility(8);
+        this.e0.setVisibility(0);
     }
 
     @Override // defpackage.n70

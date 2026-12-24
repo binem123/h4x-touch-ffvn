@@ -9,8 +9,8 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public final class AdbMessage {
     public static final Companion Companion = new Companion(null);
     public static final int HEADER_LENGTH = 24;
@@ -22,31 +22,15 @@ public final class AdbMessage {
     private final int data_length;
     private final int magic;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public AdbMessage(int i, int i2, int i3, byte[] bArr) {
-        this(i, i2, i3, r0, Companion.crc32(bArr), (int) (i ^ 4294967295L), bArr);
-        int i4;
-        if (bArr != null) {
-            i4 = bArr.length;
-        } else {
-            i4 = 0;
-        }
+        this(i, i2, i3, bArr != null ? bArr.length : 0, Companion.crc32(bArr), (int) (((long) i) ^ 4294967295L), bArr);
     }
 
     public boolean equals(Object obj) {
-        Class<?> cls;
         if (this == obj) {
             return true;
         }
-        if (obj != null) {
-            cls = obj.getClass();
-        } else {
-            cls = null;
-        }
-        if (!AdbMessage.class.equals(cls)) {
+        if (!AdbMessage.class.equals(obj != null ? obj.getClass() : null)) {
             return false;
         }
         obj.getClass();
@@ -95,40 +79,28 @@ public final class AdbMessage {
     }
 
     public int hashCode() {
-        int i;
-        int i2 = ((((((((((this.command * 31) + this.arg0) * 31) + this.arg1) * 31) + this.data_length) * 31) + this.data_crc32) * 31) + this.magic) * 31;
+        int i = ((((((((((this.command * 31) + this.arg0) * 31) + this.arg1) * 31) + this.data_length) * 31) + this.data_crc32) * 31) + this.magic) * 31;
         byte[] bArr = this.data;
-        if (bArr != null) {
-            i = Arrays.hashCode(bArr);
-        } else {
-            i = 0;
-        }
-        return i2 + i;
+        return i + (bArr != null ? Arrays.hashCode(bArr) : 0);
     }
 
     public final byte[] toByteArray() {
-        int i;
         byte[] bArr = this.data;
-        if (bArr != null) {
-            i = bArr.length;
-        } else {
-            i = 0;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i + 24);
-        allocate.order(ByteOrder.LITTLE_ENDIAN);
-        allocate.putInt(this.command);
-        allocate.putInt(this.arg0);
-        allocate.putInt(this.arg1);
-        allocate.putInt(this.data_length);
-        allocate.putInt(this.data_crc32);
-        allocate.putInt(this.magic);
+        ByteBuffer byteBufferAllocate = ByteBuffer.allocate((bArr != null ? bArr.length : 0) + 24);
+        byteBufferAllocate.order(ByteOrder.LITTLE_ENDIAN);
+        byteBufferAllocate.putInt(this.command);
+        byteBufferAllocate.putInt(this.arg0);
+        byteBufferAllocate.putInt(this.arg1);
+        byteBufferAllocate.putInt(this.data_length);
+        byteBufferAllocate.putInt(this.data_crc32);
+        byteBufferAllocate.putInt(this.magic);
         byte[] bArr2 = this.data;
         if (bArr2 != null) {
-            allocate.put(bArr2);
+            byteBufferAllocate.put(bArr2);
         }
-        byte[] array = allocate.array();
-        array.getClass();
-        return array;
+        byte[] bArrArray = byteBufferAllocate.array();
+        bArrArray.getClass();
+        return bArrArray;
     }
 
     public String toString() {
@@ -136,36 +108,36 @@ public final class AdbMessage {
     }
 
     public final String toStringShort() {
-        String str;
-        String str2;
+        String strValueOf;
+        String string;
         int i = this.command;
         switch (i) {
             case AdbProtocol.A_SYNC /* 1129208147 */:
-                str = "A_SYNC";
+                strValueOf = "A_SYNC";
                 break;
             case AdbProtocol.A_CLSE /* 1163086915 */:
-                str = "A_CLSE";
+                strValueOf = "A_CLSE";
                 break;
             case AdbProtocol.A_WRTE /* 1163154007 */:
-                str = "A_WRTE";
+                strValueOf = "A_WRTE";
                 break;
             case AdbProtocol.A_AUTH /* 1213486401 */:
-                str = "A_AUTH";
+                strValueOf = "A_AUTH";
                 break;
             case AdbProtocol.A_OPEN /* 1313165391 */:
-                str = "A_OPEN";
+                strValueOf = "A_OPEN";
                 break;
             case AdbProtocol.A_CNXN /* 1314410051 */:
-                str = "A_CNXN";
+                strValueOf = "A_CNXN";
                 break;
             case AdbProtocol.A_STLS /* 1397511251 */:
-                str = "A_STLS";
+                strValueOf = "A_STLS";
                 break;
             case AdbProtocol.A_OKAY /* 1497451343 */:
-                str = "A_OKAY";
+                strValueOf = "A_OKAY";
                 break;
             default:
-                str = String.valueOf(i);
+                strValueOf = String.valueOf(i);
                 break;
         }
         int i2 = this.arg0;
@@ -175,22 +147,19 @@ public final class AdbMessage {
         int i6 = this.magic;
         byte[] bArr = this.data;
         if (bArr != null) {
-            str2 = Arrays.toString(bArr);
-            str2.getClass();
+            string = Arrays.toString(bArr);
+            string.getClass();
         } else {
-            str2 = null;
+            string = null;
         }
-        return "command=" + str + ", arg0=" + i2 + ", arg1=" + i3 + ", data_length=" + i4 + ", data_crc32=" + i5 + ", magic=" + i6 + ", data=" + str2;
+        return "command=" + strValueOf + ", arg0=" + i2 + ", arg1=" + i3 + ", data_length=" + i4 + ", data_crc32=" + i5 + ", magic=" + i6 + ", data=" + string;
     }
 
     public final boolean validate() {
         if (this.command != (~this.magic)) {
             return false;
         }
-        if (this.data_length != 0 && Companion.crc32(this.data) != this.data_crc32) {
-            return false;
-        }
-        return true;
+        return this.data_length == 0 || Companion.crc32(this.data) == this.data_crc32;
     }
 
     public final void validateOrThrow() {
@@ -200,8 +169,7 @@ public final class AdbMessage {
         cw1.h(yw1.m("bad message ", toStringShort()));
     }
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* loaded from: classes.dex */
+    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
     public static final class Companion {
         public /* synthetic */ Companion(gu guVar) {
             this();
@@ -212,13 +180,11 @@ public final class AdbMessage {
             if (bArr == null) {
                 return 0;
             }
+            int length = bArr.length;
             int i = 0;
-            for (byte b : bArr) {
-                if (b >= 0) {
-                    i += b;
-                } else {
-                    i = b + 256 + i;
-                }
+            for (int i2 = 0; i2 < length; i2++) {
+                byte b = bArr[i2];
+                i = b >= 0 ? i + b : b + 256 + i;
             }
             return i;
         }
@@ -228,14 +194,11 @@ public final class AdbMessage {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public AdbMessage(int i, int i2, int i3, String str) {
-        this(i, i2, i3, r5);
         str.getClass();
         byte[] bytes = str.concat(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR).getBytes(wl.a);
         bytes.getClass();
+        this(i, i2, i3, bytes);
     }
 
     public AdbMessage(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {

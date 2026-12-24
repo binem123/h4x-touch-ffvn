@@ -44,7 +44,6 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.lang.ProcessBuilder;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -54,8 +53,8 @@ import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class NebulaBinder extends INebulaBinder.Stub {
     private static final SparseBooleanArray callerSigCache = new SparseBooleanArray();
     private final ox displayOrientation;
@@ -71,60 +70,14 @@ public class NebulaBinder extends INebulaBinder.Stub {
     private boolean grabActive = false;
     private boolean grabStarting = false;
     private final Object monitorLock = new Object();
-    private final du0 memoryBoost = new Object();
+    private final du0 memoryBoost = new du0();
     private final ExecutorService boostExecutor = Executors.newSingleThreadExecutor();
     private final long startTime = SystemClock.elapsedRealtime();
 
-    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    /* renamed from: com.nebula.hnx.adb.server.binder.NebulaBinder$1 */
-    /* loaded from: classes.dex */
-    public class AnonymousClass1 implements cu0 {
-        final /* synthetic */ pf0 val$cb;
-
-        public AnonymousClass1(NebulaBinder nebulaBinder, pf0 pf0Var) {
-            r2 = pf0Var;
-        }
-
-        @Override // defpackage.cu0
-        public void onDone(int i, int i2, long j) {
-            try {
-                r2.c(i, i2, j);
-            } catch (RemoteException unused) {
-            }
-        }
-
-        @Override // defpackage.cu0
-        public void onKilled(String str, int i) {
-            try {
-                r2.onKilled(str, i);
-            } catch (RemoteException unused) {
-            }
-        }
-
-        @Override // defpackage.cu0
-        public void onProgress(int i, int i2) {
-            try {
-                r2.onProgress(i, i2);
-            } catch (RemoteException unused) {
-            }
-        }
-
-        @Override // defpackage.cu0
-        public void onStep(int i, int i2, int i3, String str) {
-            try {
-                r2.onStep(i, i2, i3, str);
-            } catch (RemoteException unused) {
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v4, types: [java.lang.Object, du0] */
-    /* JADX WARN: Type inference failed for: r0v8, types: [ml1, java.lang.Object] */
     public NebulaBinder() {
         NebulaNative nebulaNative;
         try {
-            nebulaNative = new Object();
+            nebulaNative = new NebulaNative();
         } catch (Exception unused) {
             nebulaNative = null;
         }
@@ -138,7 +91,7 @@ public class NebulaBinder extends INebulaBinder.Stub {
         } catch (Exception unused3) {
             this.touchPerformer = null;
         }
-        this.touchPipeline = new Object();
+        this.touchPipeline = new ml1();
         this.displayOrientation = new ox(new gx0(this));
         NebulaNative nebulaNative2 = this.grabbingInput;
         if (nebulaNative2 != null) {
@@ -148,52 +101,51 @@ public class NebulaBinder extends INebulaBinder.Stub {
     }
 
     private static boolean callerConnectPermission(int i) {
-        int checkUidPermission;
         boolean z;
-        ApplicationInfo applicationInfo;
         String str;
         try {
-            if (Build.VERSION.SDK_INT != 30) {
-                checkUidPermission = th0.l.a().checkUidPermission("com.nebula.hnx.permission.MANAGER", i);
-            } else {
-                checkUidPermission = th0.m.a().checkUidPermission("com.nebula.hnx.permission.MANAGER", i);
+            if ((Build.VERSION.SDK_INT != 30 ? th0.l.a().checkUidPermission("com.nebula.hnx.permission.MANAGER", i) : th0.m.a().checkUidPermission("com.nebula.hnx.permission.MANAGER", i)) != 0) {
+                return false;
             }
-        } catch (Throwable unused) {
-        }
-        if (checkUidPermission != 0) {
-            return false;
-        }
-        SparseBooleanArray sparseBooleanArray = callerSigCache;
-        synchronized (sparseBooleanArray) {
-            try {
-                int indexOfKey = sparseBooleanArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseBooleanArray.valueAt(indexOfKey);
-                }
-                String[] packagesForUid = th0.l.a().getPackagesForUid(i);
-                if (packagesForUid != null) {
+            SparseBooleanArray sparseBooleanArray = callerSigCache;
+            synchronized (sparseBooleanArray) {
+                try {
+                    int iIndexOfKey = sparseBooleanArray.indexOfKey(i);
+                    if (iIndexOfKey >= 0) {
+                        return sparseBooleanArray.valueAt(iIndexOfKey);
+                    }
+                    String[] packagesForUid = th0.l.a().getPackagesForUid(i);
+                    if (packagesForUid == null) {
+                        z = false;
+                        break;
+                    }
                     int i2 = i / 100000;
-                    for (String str2 : packagesForUid) {
-                        aj1 aj1Var = th0.l;
-                        if (Build.VERSION.SDK_INT >= 33) {
-                            applicationInfo = aj1Var.a().getApplicationInfo(str2, 0L, i2);
-                        } else {
-                            applicationInfo = aj1Var.a().getApplicationInfo(str2, 0, i2);
+                    int length = packagesForUid.length;
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= length) {
+                            z = false;
+                            break;
                         }
+                        String str2 = packagesForUid[i3];
+                        aj1 aj1Var = th0.l;
+                        ApplicationInfo applicationInfo = Build.VERSION.SDK_INT >= 33 ? aj1Var.a().getApplicationInfo(str2, 0L, i2) : aj1Var.a().getApplicationInfo(str2, 0, i2);
                         if (applicationInfo != null && (str = applicationInfo.sourceDir) != null && NebulaIntNative.a(str)) {
                             z = true;
                             break;
                         }
+                        i3++;
                     }
+                    SparseBooleanArray sparseBooleanArray2 = callerSigCache;
+                    synchronized (sparseBooleanArray2) {
+                        sparseBooleanArray2.put(i, z);
+                    }
+                    return z;
+                } catch (Throwable th) {
+                    throw th;
                 }
-                z = false;
-                SparseBooleanArray sparseBooleanArray2 = callerSigCache;
-                synchronized (sparseBooleanArray2) {
-                    sparseBooleanArray2.put(i, z);
-                }
-                return z;
-            } finally {
             }
+        } catch (Throwable unused) {
         }
     }
 
@@ -204,12 +156,12 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
         float f = i2;
         float f2 = i3;
-        float min = Math.min(i4 / f, i5 / f2);
-        int round = Math.round(f * min);
-        int round2 = Math.round(f2 * min);
-        int i6 = (i4 - round) / 2;
-        int i7 = (i5 - round2) / 2;
-        return new int[]{i6, i7, round + i6, round2 + i7};
+        float fMin = Math.min(i4 / f, i5 / f2);
+        int iRound = Math.round(f * fMin);
+        int iRound2 = Math.round(f2 * fMin);
+        int i6 = (i4 - iRound) / 2;
+        int i7 = (i5 - iRound2) / 2;
+        return new int[]{i6, i7, iRound + i6, iRound2 + i7};
     }
 
     private void detachMonitorListener() {
@@ -221,29 +173,29 @@ public class NebulaBinder extends INebulaBinder.Stub {
             this.monitorListener = null;
             this.monitorDeath = null;
         }
-        if (rf0Var != null && deathRecipient != null) {
-            try {
-                rf0Var.asBinder().unlinkToDeath(deathRecipient, 0);
-            } catch (Throwable unused) {
-            }
+        if (rf0Var == null || deathRecipient == null) {
+            return;
+        }
+        try {
+            rf0Var.asBinder().unlinkToDeath(deathRecipient, 0);
+        } catch (Throwable unused) {
         }
     }
 
-    private String execAndRead(String... strArr) throws IOException, InterruptedException {
-        Process start = new ProcessBuilder(strArr).redirectErrorStream(true).start();
+    private String execAndRead(String... strArr) throws InterruptedException, IOException {
+        Process processStart = new ProcessBuilder(strArr).redirectErrorStream(true).start();
         StringBuilder sb = new StringBuilder();
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(start.getInputStream()));
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(processStart.getInputStream()));
         while (true) {
             try {
-                String readLine = bufferedReader.readLine();
-                if (readLine != null) {
-                    sb.append(readLine);
-                    sb.append('\n');
-                } else {
+                String line = bufferedReader.readLine();
+                if (line == null) {
                     bufferedReader.close();
-                    start.waitFor();
+                    processStart.waitFor();
                     return sb.toString();
                 }
+                sb.append(line);
+                sb.append('\n');
             } catch (Throwable th) {
                 try {
                     bufferedReader.close();
@@ -255,10 +207,7 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
     }
 
-    public static /* synthetic */ void g(NebulaBinder nebulaBinder, int i, int i2) {
-        nebulaBinder.lambda$startMonitor$1(i, i2);
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void handleGrabReleased() {
         synchronized (this.grabLock) {
             try {
@@ -274,6 +223,7 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void handleGrabStarted(boolean z) {
         IGrabCallback iGrabCallback;
         boolean z2;
@@ -304,43 +254,27 @@ public class NebulaBinder extends INebulaBinder.Stub {
         notifyGrab(iGrabCallback, z2);
     }
 
-    public static /* synthetic */ void i(NebulaBinder nebulaBinder, String str, pf0 pf0Var) {
-        nebulaBinder.lambda$memoryBoost$2(str, pf0Var);
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(11:57|(1:85)(4:60|61|62|(10:68|69|70|71|72|73|(1:75)(1:79)|76|77|78))|82|70|71|72|73|(0)(0)|76|77|78) */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x02a8 A[Catch: all -> 0x02c5, TRY_ENTER, TryCatch #3 {all -> 0x02c5, blocks: (B:72:0x02a0, B:75:0x02a8, B:79:0x02b4), top: B:71:0x02a0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x02b4 A[Catch: all -> 0x02c5, TRY_LEAVE, TryCatch #3 {all -> 0x02c5, blocks: (B:72:0x02a0, B:75:0x02a8, B:79:0x02b4), top: B:71:0x02a0 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void lambda$memoryBoost$2(String str, pf0 pf0Var) {
-        long j;
-        IBinder iBinder;
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:85:0x02a8 A[Catch: all -> 0x02c5, TRY_ENTER, TryCatch #3 {all -> 0x02c5, blocks: (B:82:0x02a0, B:85:0x02a8, B:86:0x02b4), top: B:134:0x02a0 }] */
+    /* JADX WARN: Code duplicated, block: B:86:0x02b4 A[Catch: all -> 0x02c5, TRY_LEAVE, TryCatch #3 {all -> 0x02c5, blocks: (B:82:0x02a0, B:85:0x02a8, B:86:0x02b4), top: B:134:0x02a0 }] */
+    public void lambda$memoryBoost$2(String str, final pf0 pf0Var) {
         List<ActivityManager.RunningAppProcessInfo> list;
+        String strC;
         int i;
+        long totalPss;
         int i2;
-        ArrayList arrayList;
-        long j2;
         boolean z;
-        Debug.MemoryInfo[] memoryInfoArr;
+        Method method;
+        Object obj;
         Debug.MemoryInfo memoryInfo;
-        List list2;
-        long j3;
         int i3;
-        long j4;
+        long j;
         du0 du0Var = this.memoryBoost;
-        AnonymousClass1 anonymousClass1 = new cu0(this) { // from class: com.nebula.hnx.adb.server.binder.NebulaBinder.1
-            final /* synthetic */ pf0 val$cb;
-
-            public AnonymousClass1(NebulaBinder this, pf0 pf0Var2) {
-                r2 = pf0Var2;
-            }
-
+        cu0 cu0Var = new cu0(this) { // from class: com.nebula.hnx.adb.server.binder.NebulaBinder.1
             @Override // defpackage.cu0
-            public void onDone(int i4, int i22, long j5) {
+            public void onDone(int i4, int i5, long j2) {
                 try {
-                    r2.c(i4, i22, j5);
+                    pf0Var.c(i4, i5, j2);
                 } catch (RemoteException unused) {
                 }
             }
@@ -348,99 +282,97 @@ public class NebulaBinder extends INebulaBinder.Stub {
             @Override // defpackage.cu0
             public void onKilled(String str2, int i4) {
                 try {
-                    r2.onKilled(str2, i4);
+                    pf0Var.onKilled(str2, i4);
                 } catch (RemoteException unused) {
                 }
             }
 
             @Override // defpackage.cu0
-            public void onProgress(int i4, int i22) {
+            public void onProgress(int i4, int i5) {
                 try {
-                    r2.onProgress(i4, i22);
+                    pf0Var.onProgress(i4, i5);
                 } catch (RemoteException unused) {
                 }
             }
 
             @Override // defpackage.cu0
-            public void onStep(int i4, int i22, int i32, String str2) {
+            public void onStep(int i4, int i5, int i6, String str2) {
                 try {
-                    r2.onStep(i4, i22, i32, str2);
+                    pf0Var.onStep(i4, i5, i6, str2);
                 } catch (RemoteException unused) {
                 }
             }
         };
         du0Var.getClass();
-        ArrayList arrayList2 = new ArrayList();
-        long currentTimeMillis = System.currentTimeMillis();
-        du0.b(anonymousClass1, 3);
+        ArrayList arrayList = new ArrayList();
+        long jCurrentTimeMillis = System.currentTimeMillis();
+        du0.b(cu0Var, 3);
         int i4 = 1;
-        du0.e(anonymousClass1, 1);
+        du0.e(cu0Var, 1);
         du0.d(1500L);
-        du0.b(anonymousClass1, 8);
-        du0.e(anonymousClass1, 2);
+        du0.b(cu0Var, 8);
+        du0.e(cu0Var, 2);
         du0.d(1500L);
         Class cls = Integer.TYPE;
         if (du0Var.a == null) {
             try {
-                iBinder = (IBinder) Class.forName("android.os.ServiceManager").getMethod("getService", String.class).invoke(null, "activity");
-            } catch (Throwable unused) {
-                j = currentTimeMillis;
+                IBinder iBinder = (IBinder) Class.forName("android.os.ServiceManager").getMethod("getService", String.class).invoke(null, "activity");
+                if (iBinder == null) {
+                    du0.e(cu0Var, 3);
+                    du0.d(7000 - (System.currentTimeMillis() - jCurrentTimeMillis));
+                    cu0Var.onDone(0, 0, 0L);
+                    return;
+                }
+                Object objInvoke = Class.forName("android.app.IActivityManager$Stub").getMethod("asInterface", IBinder.class).invoke(null, iBinder);
+                du0Var.a = objInvoke;
+                try {
+                    du0Var.b = objInvoke.getClass().getMethod("killBackgroundProcesses", String.class, cls);
+                    du0Var.c = true;
+                } catch (NoSuchMethodException unused) {
+                    du0Var.b = du0Var.a.getClass().getMethod("killBackgroundProcesses", String.class);
+                    du0Var.c = false;
+                }
+                try {
+                    du0Var.d = du0Var.a.getClass().getMethod("setProcessMemoryTrimLevel", String.class, cls, cls);
+                } catch (NoSuchMethodException unused2) {
+                    du0Var.d = null;
+                }
+                try {
+                    du0Var.e = du0Var.a.getClass().getMethod("getProcessMemoryInfo", int[].class);
+                } catch (NoSuchMethodException unused3) {
+                    du0Var.e = null;
+                }
+            } catch (Throwable unused4) {
                 du0Var.a = null;
             }
-            if (iBinder == null) {
-                j = currentTimeMillis;
-                du0.e(anonymousClass1, 3);
-                du0.d(7000 - (System.currentTimeMillis() - j));
-                anonymousClass1.onDone(0, 0, 0L);
-                return;
-            }
-            Object invoke = Class.forName("android.app.IActivityManager$Stub").getMethod("asInterface", IBinder.class).invoke(null, iBinder);
-            du0Var.a = invoke;
-            try {
-                du0Var.b = invoke.getClass().getMethod("killBackgroundProcesses", String.class, cls);
-                du0Var.c = true;
-            } catch (NoSuchMethodException unused2) {
-                du0Var.b = du0Var.a.getClass().getMethod("killBackgroundProcesses", String.class);
-                du0Var.c = false;
-            }
-            try {
-                du0Var.d = du0Var.a.getClass().getMethod("setProcessMemoryTrimLevel", String.class, cls, cls);
-            } catch (NoSuchMethodException unused3) {
-                du0Var.d = null;
-            }
-            try {
-                du0Var.e = du0Var.a.getClass().getMethod("getProcessMemoryInfo", int[].class);
-            } catch (NoSuchMethodException unused4) {
-                du0Var.e = null;
-            }
         }
-        du0.b(anonymousClass1, 14);
-        du0.e(anonymousClass1, 4);
+        du0.b(cu0Var, 14);
+        du0.e(cu0Var, 4);
         du0.d(1500L);
-        du0.b(anonymousClass1, 18);
-        du0.e(anonymousClass1, 5);
+        du0.b(cu0Var, 18);
+        du0.e(cu0Var, 5);
         du0.d(1500L);
         HashSet hashSet = new HashSet();
         hashSet.add("com.nebula.hnx");
         if (str != null && !str.isEmpty()) {
             hashSet.add(str);
         }
-        String a = du0.a(du0.c("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME"));
-        if (a != null) {
-            hashSet.add(a);
+        String strA = du0.a(du0.c("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME"));
+        if (strA != null) {
+            hashSet.add(strA);
         }
-        String a2 = du0.a(du0.c("settings get secure default_input_method"));
-        if (a2 != null) {
-            hashSet.add(a2);
+        String strA2 = du0.a(du0.c("settings get secure default_input_method"));
+        if (strA2 != null) {
+            hashSet.add(strA2);
         }
         hashSet.add("com.android.systemui");
         hashSet.add("com.google.android.gms");
         hashSet.add("com.google.android.gsf");
-        du0.b(anonymousClass1, 24);
-        anonymousClass1.onStep(6, hashSet.size(), 0, null);
+        du0.b(cu0Var, 24);
+        cu0Var.onStep(6, hashSet.size(), 0, null);
         du0.d(1500L);
-        du0.b(anonymousClass1, 28);
-        du0.e(anonymousClass1, 7);
+        du0.b(cu0Var, 28);
+        du0.e(cu0Var, 7);
         du0.d(1500L);
         try {
             list = (List) du0Var.a.getClass().getMethod("getRunningAppProcesses", null).invoke(du0Var.a, null);
@@ -448,12 +380,12 @@ public class NebulaBinder extends INebulaBinder.Stub {
             list = null;
         }
         if (list == null) {
-            du0.e(anonymousClass1, 8);
-            du0.d(7000 - (System.currentTimeMillis() - currentTimeMillis));
-            anonymousClass1.onDone(0, 0, 0L);
+            du0.e(cu0Var, 8);
+            du0.d(7000 - (System.currentTimeMillis() - jCurrentTimeMillis));
+            cu0Var.onDone(0, 0, 0L);
             return;
         }
-        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
         HashSet hashSet2 = new HashSet();
         for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo : list) {
             if (runningAppProcessInfo != null) {
@@ -467,152 +399,153 @@ public class NebulaBinder extends INebulaBinder.Stub {
                             int length = strArr.length;
                             int i7 = 0;
                             while (i7 < length) {
-                                List list3 = list;
+                                List list2 = list;
                                 String str2 = strArr[i7];
                                 if (str2 == null || hashSet.contains(str2)) {
-                                    j4 = currentTimeMillis;
+                                    j = jCurrentTimeMillis;
                                 } else {
-                                    j4 = currentTimeMillis;
+                                    j = jCurrentTimeMillis;
                                     if (hashSet2.add(str2 + ":" + i6)) {
-                                        arrayList3.add(new bu0(i6, str2, runningAppProcessInfo.pid));
+                                        arrayList2.add(new bu0(i6, str2, runningAppProcessInfo.pid));
                                     }
                                 }
                                 i7++;
-                                list = list3;
-                                currentTimeMillis = j4;
+                                list = list2;
+                                jCurrentTimeMillis = j;
                             }
                         }
                         i4 = i3;
                     }
                 }
-                list2 = list;
-                j3 = currentTimeMillis;
             } else {
-                list2 = list;
-                j3 = currentTimeMillis;
                 i3 = i4;
             }
             i4 = i3;
-            list = list2;
-            currentTimeMillis = j3;
+            list = list;
+            jCurrentTimeMillis = jCurrentTimeMillis;
         }
-        List<ActivityManager.RunningAppProcessInfo> list4 = list;
-        long j5 = currentTimeMillis;
+        List<ActivityManager.RunningAppProcessInfo> list3 = list;
+        long j2 = jCurrentTimeMillis;
         int i8 = i4;
         char c = '#';
-        du0.b(anonymousClass1, 35);
-        anonymousClass1.onStep(9, arrayList3.size(), 0, null);
+        du0.b(cu0Var, 35);
+        cu0Var.onStep(9, arrayList2.size(), 0, null);
         du0.d(1500L);
-        int size = arrayList3.size();
-        int size2 = arrayList3.size();
+        int size = arrayList2.size();
+        int size2 = arrayList2.size();
         int i9 = 0;
         int i10 = 0;
-        long j6 = 0;
+        long j3 = 0;
         int i11 = 0;
         while (i10 < size2) {
-            Object obj = arrayList3.get(i10);
+            Object obj2 = arrayList2.get(i10);
             int i12 = i10 + 1;
-            bu0 bu0Var = (bu0) obj;
+            bu0 bu0Var = (bu0) obj2;
             int i13 = i9 + 1;
             int i14 = bu0Var.c;
             char c2 = c;
             String str3 = bu0Var.a;
-            Method method = du0Var.e;
-            if (method == null || i14 <= 0) {
-                i = size2;
-            } else {
-                i = size2;
-                try {
-                    memoryInfoArr = (Debug.MemoryInfo[]) method.invoke(du0Var.a, new int[]{i14});
-                } catch (Throwable unused6) {
-                }
-                if (memoryInfoArr != null && memoryInfoArr.length > 0 && (memoryInfo = memoryInfoArr[0]) != null) {
-                    i2 = i12;
-                    arrayList = arrayList3;
-                    j2 = memoryInfo.getTotalPss();
+            Method method2 = du0Var.e;
+            try {
+                if (method2 == null || i14 <= 0) {
+                    i = size2;
+                } else {
+                    i = size2;
+                    try {
+                        Debug.MemoryInfo[] memoryInfoArr = (Debug.MemoryInfo[]) method2.invoke(du0Var.a, new int[]{i14});
+                        if (memoryInfoArr != null && memoryInfoArr.length > 0 && (memoryInfo = memoryInfoArr[0]) != null) {
+                            totalPss = memoryInfo.getTotalPss();
+                        }
+                    } catch (Throwable unused6) {
+                    }
                     StringBuilder sb = new StringBuilder(str3);
-                    long j7 = j2;
+                    long j4 = totalPss;
                     sb.append("|");
-                    sb.append(j7 / 1024);
-                    anonymousClass1.onStep(10, i13, size, sb.toString());
-                    du0.b(anonymousClass1, ((int) ((i13 * 55) / Math.max(i8, size))) + 35);
-                    int i15 = bu0Var.b;
+                    sb.append(j4 / 1024);
+                    cu0Var.onStep(10, i13, size, sb.toString());
+                    du0.b(cu0Var, ((int) ((((long) i13) * 55) / ((long) Math.max(i8, size)))) + 35);
+                    i2 = bu0Var.b;
                     z = du0Var.c;
-                    Method method2 = du0Var.b;
-                    Object obj2 = du0Var.a;
-                    if (!z) {
-                        method2.invoke(obj2, str3, Integer.valueOf(i15));
+                    method = du0Var.b;
+                    obj = du0Var.a;
+                    if (z) {
+                        method.invoke(obj, str3, Integer.valueOf(i2));
                     } else {
-                        method2.invoke(obj2, str3);
+                        method.invoke(obj, str3);
                     }
                     i11++;
-                    j6 += j7;
-                    arrayList2.add(str3);
-                    anonymousClass1.onKilled(str3, i11);
+                    j3 += j4;
+                    arrayList.add(str3);
+                    cu0Var.onKilled(str3, i11);
                     du0.d(90L);
-                    arrayList3 = arrayList;
-                    i10 = i2;
+                    arrayList2 = arrayList2;
+                    i10 = i12;
                     i9 = i13;
                     c = c2;
                     size2 = i;
                     i8 = 1;
                 }
+                z = du0Var.c;
+                method = du0Var.b;
+                obj = du0Var.a;
+                if (z) {
+                    method.invoke(obj, str3, Integer.valueOf(i2));
+                } else {
+                    method.invoke(obj, str3);
+                }
+                i11++;
+                j3 += j4;
+                arrayList.add(str3);
+                cu0Var.onKilled(str3, i11);
+            } catch (Throwable unused7) {
             }
-            i2 = i12;
-            arrayList = arrayList3;
-            j2 = 0;
+            totalPss = 0;
             StringBuilder sb2 = new StringBuilder(str3);
-            long j72 = j2;
+            long j5 = totalPss;
             sb2.append("|");
-            sb2.append(j72 / 1024);
-            anonymousClass1.onStep(10, i13, size, sb2.toString());
-            du0.b(anonymousClass1, ((int) ((i13 * 55) / Math.max(i8, size))) + 35);
-            int i152 = bu0Var.b;
-            z = du0Var.c;
-            Method method22 = du0Var.b;
-            Object obj22 = du0Var.a;
-            if (!z) {
-            }
-            i11++;
-            j6 += j72;
-            arrayList2.add(str3);
-            anonymousClass1.onKilled(str3, i11);
+            sb2.append(j5 / 1024);
+            cu0Var.onStep(10, i13, size, sb2.toString());
+            du0.b(cu0Var, ((int) ((((long) i13) * 55) / ((long) Math.max(i8, size)))) + 35);
+            i2 = bu0Var.b;
             du0.d(90L);
-            arrayList3 = arrayList;
-            i10 = i2;
+            arrayList2 = arrayList2;
+            i10 = i12;
             i9 = i13;
             c = c2;
             size2 = i;
             i8 = 1;
         }
-        du0.b(anonymousClass1, 93);
-        du0.e(anonymousClass1, 11);
+        du0.b(cu0Var, 93);
+        du0.e(cu0Var, 11);
         du0.d(1500L);
         HashSet hashSet3 = new HashSet();
-        int i16 = 0;
-        for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo2 : list4) {
+        int i15 = 0;
+        for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo2 : list3) {
             if (runningAppProcessInfo2 != null && runningAppProcessInfo2.pkgList != null) {
-                int i17 = runningAppProcessInfo2.uid;
-                if (i17 % 100000 >= 10000) {
-                    int i18 = runningAppProcessInfo2.importance;
-                    if (i18 >= 300 && i18 < 400) {
-                        int i19 = i17 / 100000;
+                int i16 = runningAppProcessInfo2.uid;
+                if (i16 % 100000 >= 10000) {
+                    int i17 = runningAppProcessInfo2.importance;
+                    if (i17 >= 300 && i17 < 400) {
+                        int i18 = i16 / 100000;
                         String str4 = runningAppProcessInfo2.processName;
                         if (str4 != null) {
-                            if (hashSet3.add(str4 + ":" + i19)) {
+                            if (hashSet3.add(str4 + ":" + i18)) {
                                 Method method3 = du0Var.d;
                                 if (method3 != null) {
                                     try {
-                                        Object invoke2 = method3.invoke(du0Var.a, str4, Integer.valueOf(i19), 80);
-                                        if ((invoke2 instanceof Boolean) && !((Boolean) invoke2).booleanValue()) {
+                                        Object objInvoke2 = method3.invoke(du0Var.a, str4, Integer.valueOf(i18), 80);
+                                        if (!(objInvoke2 instanceof Boolean) || ((Boolean) objInvoke2).booleanValue()) {
+                                            i15++;
                                         }
-                                    } catch (Throwable unused7) {
+                                    } catch (Throwable unused8) {
+                                        strC = du0.c("am send-trim-memory --user " + i18 + " " + str4 + " COMPLETE");
+                                        if (strC == null) {
+                                        }
                                     }
-                                    i16++;
                                 }
-                                String c3 = du0.c("am send-trim-memory --user " + i19 + " " + str4 + " COMPLETE");
-                                if (c3 != null && !c3.toLowerCase().contains("error")) {
-                                    i16++;
+                                strC = du0.c("am send-trim-memory --user " + i18 + " " + str4 + " COMPLETE");
+                                if (strC == null && !strC.toLowerCase().contains("error")) {
+                                    i15++;
                                 }
                             }
                         }
@@ -620,22 +553,24 @@ public class NebulaBinder extends INebulaBinder.Stub {
                 }
             }
         }
-        du0.b(anonymousClass1, 100);
-        du0.d(7000 - (System.currentTimeMillis() - j5));
-        anonymousClass1.onDone(i11, i16, j6);
+        du0.b(cu0Var, 100);
+        du0.d(7000 - (System.currentTimeMillis() - j2));
+        cu0Var.onDone(i11, i15, j3);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void lambda$new$0(int i, int i2, int i3, int i4, int i5) {
-        int[] computePhysicalFrame = computePhysicalFrame(i, i2, i3, i4, i5);
+        int[] iArrComputePhysicalFrame = computePhysicalFrame(i, i2, i3, i4, i5);
         ml1 ml1Var = this.touchPipeline;
-        int i6 = computePhysicalFrame[0];
-        int i7 = computePhysicalFrame[1];
-        int i8 = computePhysicalFrame[2];
-        int i9 = computePhysicalFrame[3];
+        int i6 = iArrComputePhysicalFrame[0];
+        int i7 = iArrComputePhysicalFrame[1];
+        int i8 = iArrComputePhysicalFrame[2];
+        int i9 = iArrComputePhysicalFrame[3];
         ml1Var.getClass();
         NebulaNative.p0(i, i4, i5, i6, i7, i8, i9, i2, i3);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$startMonitor$1(int i, int i2) throws RemoteException {
         rf0 rf0Var;
         synchronized (this.monitorLock) {
@@ -666,9 +601,10 @@ public class NebulaBinder extends INebulaBinder.Stub {
     public void addSensitivityZone(SensitivityZone sensitivityZone) {
         Rect rect;
         this.touchPipeline.getClass();
-        if (sensitivityZone != null && (rect = sensitivityZone.rect) != null) {
-            NebulaNative.p4(sensitivityZone.id, rect.left, rect.top, rect.right, rect.bottom, sensitivityZone.stretchMultiplierX, sensitivityZone.stretchMultiplierY, sensitivityZone.acceleration, sensitivityZone.accelerationEnabled);
+        if (sensitivityZone == null || (rect = sensitivityZone.rect) == null) {
+            return;
         }
+        NebulaNative.p4(sensitivityZone.id, rect.left, rect.top, rect.right, rect.bottom, sensitivityZone.stretchMultiplierX, sensitivityZone.stretchMultiplierY, sensitivityZone.acceleration, sensitivityZone.accelerationEnabled);
     }
 
     @Override // com.nebula.hnx.INebulaBinder
@@ -684,9 +620,10 @@ public class NebulaBinder extends INebulaBinder.Stub {
     public void addTriggerZone(TriggerZone triggerZone) {
         Rect rect;
         this.touchPipeline.getClass();
-        if (triggerZone != null && (rect = triggerZone.rect) != null) {
-            NebulaNative.p1(triggerZone.id, rect.left, rect.top, rect.right, rect.bottom, triggerZone.blockTouch, triggerZone.mergeWithActiveSensitivity);
+        if (triggerZone == null || (rect = triggerZone.rect) == null) {
+            return;
         }
+        NebulaNative.p1(triggerZone.id, rect.left, rect.top, rect.right, rect.bottom, triggerZone.blockTouch, triggerZone.mergeWithActiveSensitivity);
     }
 
     @Override // com.nebula.hnx.INebulaBinder
@@ -700,21 +637,20 @@ public class NebulaBinder extends INebulaBinder.Stub {
 
     @Override // com.nebula.hnx.INebulaBinder
     public boolean checkAdbPermissionLimited() {
-        boolean z = false;
         if (OsUtils.getUid() == 0) {
             return false;
         }
         try {
-            Process start = new ProcessBuilder(NebulaPreferences.NAME, "put", "secure", "nebula_binder", "1").redirectErrorStream(true).start();
+            Process processStart = new ProcessBuilder(NebulaPreferences.NAME, "put", "secure", "nebula_binder", "1").redirectErrorStream(true).start();
             StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(start.getInputStream()));
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(processStart.getInputStream()));
             while (true) {
                 try {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
+                    String line = bufferedReader.readLine();
+                    if (line == null) {
                         break;
                     }
-                    sb.append(readLine);
+                    sb.append(line);
                 } catch (Throwable th) {
                     try {
                         bufferedReader.close();
@@ -725,11 +661,9 @@ public class NebulaBinder extends INebulaBinder.Stub {
                 }
             }
             bufferedReader.close();
-            int waitFor = start.waitFor();
-            String sb2 = sb.toString();
-            if (waitFor != 0 || sb2.contains("SecurityException") || sb2.contains("Permission Denial")) {
-                z = true;
-            }
+            int iWaitFor = processStart.waitFor();
+            String string = sb.toString();
+            boolean z = iWaitFor != 0 || string.contains("SecurityException") || string.contains("Permission Denial");
             new ProcessBuilder(NebulaPreferences.NAME, "delete", "secure", "nebula_binder").start().waitFor();
             return z;
         } catch (IOException | InterruptedException unused) {
@@ -779,35 +713,35 @@ public class NebulaBinder extends INebulaBinder.Stub {
     }
 
     @Override // com.nebula.hnx.INebulaBinder
-    public String exec(String str) {
+    public String exec(String str) throws Throwable {
         BufferedReader bufferedReader;
         Throwable th;
-        Process process;
+        Process processStart;
         BufferedReader bufferedReader2 = null;
         try {
-            process = new ProcessBuilder("sh", "-c", str).redirectError(ProcessBuilder.Redirect.to(new File("/dev/null"))).start();
+            processStart = new ProcessBuilder("sh", "-c", str).redirectError(ProcessBuilder.Redirect.to(new File("/dev/null"))).start();
             try {
-                bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+                bufferedReader = new BufferedReader(new InputStreamReader(processStart.getInputStream()));
                 try {
                     StringBuilder sb = new StringBuilder();
                     while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine == null) {
+                        String line = bufferedReader.readLine();
+                        if (line == null) {
                             break;
                         }
                         if (sb.length() > 0) {
                             sb.append("\n");
                         }
-                        sb.append(readLine);
+                        sb.append(line);
                     }
-                    process.waitFor();
-                    String sb2 = sb.toString();
+                    processStart.waitFor();
+                    String string = sb.toString();
                     try {
                         bufferedReader.close();
                     } catch (Exception unused) {
                     }
-                    process.destroy();
-                    return sb2;
+                    processStart.destroy();
+                    return string;
                 } catch (Exception unused2) {
                     bufferedReader2 = bufferedReader;
                     if (bufferedReader2 != null) {
@@ -816,8 +750,8 @@ public class NebulaBinder extends INebulaBinder.Stub {
                         } catch (Exception unused3) {
                         }
                     }
-                    if (process != null) {
-                        process.destroy();
+                    if (processStart != null) {
+                        processStart.destroy();
                     }
                     return "";
                 } catch (Throwable th2) {
@@ -828,10 +762,10 @@ public class NebulaBinder extends INebulaBinder.Stub {
                         } catch (Exception unused4) {
                         }
                     }
-                    if (process != null) {
-                        process.destroy();
+                    if (processStart == null) {
                         throw th;
                     }
+                    processStart.destroy();
                     throw th;
                 }
             } catch (Exception unused5) {
@@ -840,11 +774,11 @@ public class NebulaBinder extends INebulaBinder.Stub {
                 th = th3;
             }
         } catch (Exception unused6) {
-            process = null;
+            processStart = null;
         } catch (Throwable th4) {
             bufferedReader = null;
             th = th4;
-            process = null;
+            processStart = null;
         }
     }
 
@@ -863,44 +797,50 @@ public class NebulaBinder extends INebulaBinder.Stub {
         return 1.0d;
     }
 
+    /* JADX WARN: Code duplicated, block: B:19:0x007b A[Catch: Exception -> 0x0083, TRY_LEAVE, TryCatch #3 {Exception -> 0x0083, blocks: (B:17:0x0061, B:19:0x007b), top: B:30:0x0061 }] */
     @Override // com.nebula.hnx.INebulaBinder
     public int[] getResolution() {
         int i;
+        Matcher matcher;
         int i2 = 0;
         int i3 = -1;
         try {
-            String execAndRead = execAndRead("wm", "size");
-            Matcher matcher = Pattern.compile("Override size:\\s*(\\d+)x(\\d+)").matcher(execAndRead);
-            if (matcher.find()) {
-                int parseInt = Integer.parseInt(matcher.group(1));
+            String strExecAndRead = execAndRead("wm", "size");
+            Matcher matcher2 = Pattern.compile("Override size:\\s*(\\d+)x(\\d+)").matcher(strExecAndRead);
+            if (matcher2.find()) {
+                int i4 = Integer.parseInt(matcher2.group(1));
                 try {
-                    i = Integer.parseInt(matcher.group(2));
-                    i2 = parseInt;
-                } catch (Exception unused) {
+                    i = Integer.parseInt(matcher2.group(2));
+                    i2 = i4;
+                    try {
+                        matcher = Pattern.compile("Override density:\\s*(\\d+)").matcher(execAndRead("wm", "density"));
+                        if (matcher.find()) {
+                            i3 = Integer.parseInt(matcher.group(1));
+                        }
+                    } catch (Exception unused) {
+                    }
+                } catch (Exception unused2) {
                     i = 0;
-                    i2 = parseInt;
+                    i2 = i4;
                 }
             } else {
-                Matcher matcher2 = Pattern.compile("Physical size:\\s*(\\d+)x(\\d+)").matcher(execAndRead);
-                if (matcher2.find()) {
-                    int parseInt2 = Integer.parseInt(matcher2.group(1));
+                Matcher matcher3 = Pattern.compile("Physical size:\\s*(\\d+)x(\\d+)").matcher(strExecAndRead);
+                if (matcher3.find()) {
+                    int i5 = Integer.parseInt(matcher3.group(1));
                     try {
-                        i = Integer.parseInt(matcher2.group(2));
-                        i2 = parseInt2;
-                    } catch (Exception unused2) {
+                        i = Integer.parseInt(matcher3.group(2));
+                        i2 = i5;
+                    } catch (Exception unused3) {
                         i = 0;
-                        i2 = parseInt2;
+                        i2 = i5;
                     }
                 } else {
                     i = 0;
                 }
-            }
-            try {
-                Matcher matcher3 = Pattern.compile("Override density:\\s*(\\d+)").matcher(execAndRead("wm", "density"));
-                if (matcher3.find()) {
-                    i3 = Integer.parseInt(matcher3.group(1));
+                matcher = Pattern.compile("Override density:\\s*(\\d+)").matcher(execAndRead("wm", "density"));
+                if (matcher.find()) {
+                    i3 = Integer.parseInt(matcher.group(1));
                 }
-            } catch (Exception unused3) {
             }
         } catch (Exception unused4) {
             i = i2;
@@ -947,10 +887,10 @@ public class NebulaBinder extends INebulaBinder.Stub {
         if (callingUid == Process.myUid()) {
             return super.onTransact(i, parcel, parcel2, i2);
         }
-        if (!callerConnectPermission(callingUid)) {
-            return false;
+        if (callerConnectPermission(callingUid)) {
+            return super.onTransact(i, parcel, parcel2, i2);
         }
-        return super.onTransact(i, parcel, parcel2, i2);
+        return false;
     }
 
     @Override // com.nebula.hnx.INebulaBinder
@@ -1033,21 +973,13 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0034 A[Catch: all -> 0x0014, TRY_LEAVE, TryCatch #0 {all -> 0x0014, blocks: (B:4:0x0003, B:6:0x0009, B:10:0x0017, B:16:0x001f, B:18:0x0034, B:23:0x004a, B:25:0x004e, B:20:0x003b), top: B:3:0x0003, inners: #1 }] */
     @Override // com.nebula.hnx.INebulaBinder
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public void startGameObserver(String str) {
-        boolean z;
         xy0 xy0Var = this.gameStateObserver;
         synchronized (xy0Var) {
             try {
-                if (xy0Var.c != null && xy0Var.c.equals(str)) {
-                    z = false;
-                    if (!xy0Var.a && !z) {
-                        return;
-                    }
+                boolean z = xy0Var.c == null || !xy0Var.c.equals(str);
+                if (!xy0Var.a || z) {
                     xy0Var.a();
                     xy0Var.f.clear();
                     xy0Var.g.clear();
@@ -1066,17 +998,6 @@ public class NebulaBinder extends INebulaBinder.Stub {
                     }
                     xy0Var.b(str);
                 }
-                z = true;
-                if (!xy0Var.a) {
-                }
-                xy0Var.a();
-                xy0Var.f.clear();
-                xy0Var.g.clear();
-                xy0Var.c = str;
-                xy0Var.b = false;
-                if (!xy0Var.a) {
-                }
-                xy0Var.b(str);
             } catch (Throwable th) {
                 throw th;
             }
@@ -1089,8 +1010,8 @@ public class NebulaBinder extends INebulaBinder.Stub {
             stopMonitor();
             return;
         }
-        IBinder asBinder = rf0Var.asBinder();
-        if (!asBinder.isBinderAlive()) {
+        IBinder iBinderAsBinder = rf0Var.asBinder();
+        if (!iBinderAsBinder.isBinderAlive()) {
             stopMonitor();
             return;
         }
@@ -1098,7 +1019,7 @@ public class NebulaBinder extends INebulaBinder.Stub {
         synchronized (this.monitorLock) {
             detachMonitorListener();
             try {
-                asBinder.linkToDeath(fx0Var, 0);
+                iBinderAsBinder.linkToDeath(fx0Var, 0);
                 this.monitorListener = rf0Var;
                 this.monitorDeath = fx0Var;
             } catch (RemoteException unused) {
@@ -1137,69 +1058,69 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
     }
 
+    /* JADX WARN: Code duplicated, block: B:21:0x0027 A[PHI: r4
+      0x0027: PHI (r4v1 com.nebula.hnx.IGrabCallback) = (r4v0 com.nebula.hnx.IGrabCallback), (r4v4 com.nebula.hnx.IGrabCallback) binds: [B:11:0x0013, B:17:0x001f] A[DONT_GENERATE, DONT_INLINE]] */
     @Override // com.nebula.hnx.INebulaBinder
     public void startNativeGrab(IGrabCallback iGrabCallback) {
         boolean z;
         IGrabCallback iGrabCallback2;
         boolean z2;
-        if (this.grabbingInput != null && this.touchPerformer != null) {
-            synchronized (this.grabLock) {
-                try {
-                    this.grabRequested = true;
-                    z = this.grabActive;
-                    iGrabCallback2 = null;
-                    if (!z) {
-                        IGrabCallback iGrabCallback3 = this.pendingGrabCallback;
-                        this.pendingGrabCallback = iGrabCallback;
-                        if (iGrabCallback3 != iGrabCallback) {
-                            iGrabCallback2 = iGrabCallback3;
-                        }
-                        if (!this.grabStarting) {
-                            this.grabStarting = true;
-                            z2 = true;
-                        }
-                    }
+        if (this.grabbingInput == null || this.touchPerformer == null) {
+            notifyGrab(iGrabCallback, false);
+            return;
+        }
+        synchronized (this.grabLock) {
+            try {
+                this.grabRequested = true;
+                z = this.grabActive;
+                iGrabCallback2 = null;
+                if (z) {
                     z2 = false;
-                } catch (Throwable th) {
-                    throw th;
+                } else {
+                    IGrabCallback iGrabCallback3 = this.pendingGrabCallback;
+                    this.pendingGrabCallback = iGrabCallback;
+                    if (iGrabCallback3 != iGrabCallback) {
+                        iGrabCallback2 = iGrabCallback3;
+                    }
+                    if (this.grabStarting) {
+                        z2 = false;
+                    } else {
+                        this.grabStarting = true;
+                        z2 = true;
+                    }
                 }
-            }
-            if (z2) {
-                this.grabbingInput.a();
-            }
-            if (z) {
-                notifyGrab(iGrabCallback, true);
-                return;
-            } else {
-                if (iGrabCallback2 != null) {
-                    notifyGrab(iGrabCallback2, false);
-                    return;
-                }
-                return;
+            } catch (Throwable th) {
+                throw th;
             }
         }
-        notifyGrab(iGrabCallback, false);
+        if (z2) {
+            this.grabbingInput.a();
+        }
+        if (z) {
+            notifyGrab(iGrabCallback, true);
+        } else if (iGrabCallback2 != null) {
+            notifyGrab(iGrabCallback2, false);
+        }
     }
 
     @Override // com.nebula.hnx.INebulaBinder
     public void stopGameObserver() {
         xy0 xy0Var = this.gameStateObserver;
         synchronized (xy0Var) {
-            if (!xy0Var.a) {
-                return;
-            }
-            xy0Var.a = false;
-            xy0Var.b = false;
-            xy0Var.a();
-            xy0Var.f.clear();
-            xy0Var.g.clear();
-            wy0 wy0Var = xy0Var.e;
-            if (wy0Var != null) {
-                try {
-                    th0.j.a().unregisterProcessObserver(wy0Var);
-                } catch (Throwable unused) {
+            if (xy0Var.a) {
+                xy0Var.a = false;
+                xy0Var.b = false;
+                xy0Var.a();
+                xy0Var.f.clear();
+                xy0Var.g.clear();
+                wy0 wy0Var = xy0Var.e;
+                if (wy0Var != null) {
+                    try {
+                        th0.j.a().unregisterProcessObserver(wy0Var);
+                    } catch (Throwable unused) {
+                    }
+                    xy0Var.e = null;
                 }
-                xy0Var.e = null;
             }
         }
     }
@@ -1260,7 +1181,7 @@ public class NebulaBinder extends INebulaBinder.Stub {
         }
     }
 
-    private void exec(String... strArr) throws IOException, InterruptedException {
+    private void exec(String... strArr) throws InterruptedException, IOException {
         new ProcessBuilder(strArr).redirectErrorStream(true).start().waitFor();
     }
 }

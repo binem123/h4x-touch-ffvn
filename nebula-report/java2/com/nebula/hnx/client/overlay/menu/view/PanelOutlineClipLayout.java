@@ -7,8 +7,8 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class PanelOutlineClipLayout extends FrameLayout {
     public final Path a;
     public View b;
@@ -32,37 +32,37 @@ public class PanelOutlineClipLayout extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         View view = this.b;
-        if (view != null && view.getWidth() > 0 && this.b.getHeight() > 0) {
-            float max = Math.max(getWidth(), getHeight()) * 2.0f;
-            float b = b(148.09f);
-            float b2 = b(134.92f);
-            Path path = this.a;
-            path.rewind();
-            float f = -max;
-            path.moveTo(f, b);
-            path.lineTo(a(228.65f), b);
-            path.lineTo(a(239.98f), b2);
-            path.lineTo(a(300.04f), b2);
-            path.lineTo(a(311.37f), b);
-            path.lineTo(getWidth() + max, b);
-            path.lineTo(getWidth() + max, getHeight() + max);
-            path.lineTo(f, getHeight() + max);
-            path.close();
-            int save = canvas.save();
-            canvas.clipPath(path);
+        if (view == null || view.getWidth() <= 0 || this.b.getHeight() <= 0) {
             super.dispatchDraw(canvas);
-            canvas.restoreToCount(save);
             return;
         }
+        float fMax = Math.max(getWidth(), getHeight()) * 2.0f;
+        float fB = b(148.09f);
+        float fB2 = b(134.92f);
+        Path path = this.a;
+        path.rewind();
+        float f = -fMax;
+        path.moveTo(f, fB);
+        path.lineTo(a(228.65f), fB);
+        path.lineTo(a(239.98f), fB2);
+        path.lineTo(a(300.04f), fB2);
+        path.lineTo(a(311.37f), fB);
+        path.lineTo(getWidth() + fMax, fB);
+        path.lineTo(getWidth() + fMax, getHeight() + fMax);
+        path.lineTo(f, getHeight() + fMax);
+        path.close();
+        int iSave = canvas.save();
+        canvas.clipPath(path);
         super.dispatchDraw(canvas);
+        canvas.restoreToCount(iSave);
     }
 
     public float getPanelEdgeY() {
         View view = this.b;
-        if (view != null && view.getWidth() > 0 && this.b.getHeight() > 0) {
-            return b(148.09f);
+        if (view == null || view.getWidth() <= 0 || this.b.getHeight() <= 0) {
+            return 0.0f;
         }
-        return 0.0f;
+        return b(148.09f);
     }
 
     public void setPanelView(View view) {

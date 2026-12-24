@@ -12,8 +12,8 @@ import defpackage.id;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class ImportMappingActivity extends Activity {
     public static final /* synthetic */ int d = 0;
     public final ExecutorService a = Executors.newSingleThreadExecutor();
@@ -32,18 +32,13 @@ public class ImportMappingActivity extends Activity {
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
-        Uri uri;
         super.onCreate(bundle);
         Intent intent = getIntent();
-        if (intent != null) {
-            uri = intent.getData();
-        } else {
-            uri = null;
-        }
-        if (uri == null) {
+        Uri data = intent != null ? intent.getData() : null;
+        if (data == null) {
             finish();
         } else {
-            this.a.execute(new d3(17, this, uri));
+            this.a.execute(new d3(17, this, data));
         }
     }
 

@@ -10,8 +10,8 @@ import com.nebula.hnx.INebulaBinder;
 import com.nebula.hnx.adb.server.binder.BinderContainer;
 import com.nebula.hnx.adb.server.service.NebulaUserService;
 
-/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* loaded from: classes.dex */
+/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* JADX INFO: loaded from: classes.dex */
 public class NebulaProvider extends ContentProvider {
     public static final String EXTRA_BINDER = "com.nebula.hnx.extra.BINDER";
     public static final String METHOD_SEND_BINDER = "sendBinder";
@@ -28,12 +28,12 @@ public class NebulaProvider extends ContentProvider {
         }
         bundle.setClassLoader(BinderContainer.class.getClassLoader());
         BinderContainer binderContainer = (BinderContainer) bundle.getParcelable("com.nebula.hnx.extra.BINDER");
-        if (binderContainer != null && (iNebulaBinder = binderContainer.binder) != null) {
-            NebulaUserService.onBinderReceived(iNebulaBinder);
-            Binder.getCallingPid();
-            Binder.getCallingUid();
+        if (binderContainer == null || (iNebulaBinder = binderContainer.binder) == null) {
             return Bundle.EMPTY;
         }
+        NebulaUserService.onBinderReceived(iNebulaBinder);
+        Binder.getCallingPid();
+        Binder.getCallingUid();
         return Bundle.EMPTY;
     }
 
