@@ -106,22 +106,18 @@ def main():
         print("FAIL: cannot tap set position")
         return 1
     time.sleep(1.5)
-    adb("shell", "input", "swipe", 540, 1200, 340, 800, 600)
+    adb("shell", "input", "swipe", 540, 1160, 340, 750, 600)
     time.sleep(1.6)
-    root = dump_ui()
-    texts = all_texts(root)
-    placed = [t for t in texts if "Đã đặt" in t or "Chưa chọn" in t]
-    print("position status before resume:", placed[:3])
-
-    if not tap_label("Tắt tâm ngắm", scrolls=3):
-        print("WARN: cannot tap turn off picker (continue)")
-    time.sleep(0.5)
     _, prelogs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- pre-hold logs ----")
     print(prelogs.strip() or "(none)")
+    if "picker saved x=" not in prelogs:
+        print("FAIL: target position not saved")
+        return 1
 
     adb("logcat", "-c")
-    adb("shell", "input", "swipe", 120, 410, 120, 410, 900)
+    # bubble ở lp x=42,y=368 (toạ độ màn hình + thanh trạng thái ~63px)
+    adb("shell", "input", "swipe", 120, 475, 120, 475, 900)
     time.sleep(1.2)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- H4XAutoClick logs after hold ----")
