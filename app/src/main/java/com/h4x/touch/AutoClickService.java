@@ -68,12 +68,12 @@ public class AutoClickService extends AccessibilityService {
     private final GestureResultCallback tapCallback = new GestureResultCallback() {
         @Override
         public void onCompleted(GestureDescription gestureDescription) {
-            afterTap();
+            afterTap(false);
         }
 
         @Override
         public void onCancelled(GestureDescription gestureDescription) {
-            afterTap();
+            afterTap(true);
         }
     };
 
@@ -432,12 +432,13 @@ public class AutoClickService extends AccessibilityService {
         }
     }
 
-    private void afterTap() {
+    private void afterTap(boolean cancelled) {
         if (!spamming) return;
         long intervalNanos = Math.max(0L, (long) (intervalMs * 1_000_000.0));
         long nextStart = tapStartNanos + intervalNanos;
         long delayNanos = nextStart - System.nanoTime();
         long delayMs = delayNanos > 0L ? delayNanos / 1_000_000L : 0L;
+        if (cancelled && delayMs < 1L) delayMs = 1L;
         handler.removeCallbacks(spamRunnable);
         handler.postDelayed(spamRunnable, Math.max(0L, delayMs));
     }

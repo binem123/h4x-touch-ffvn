@@ -103,6 +103,7 @@ jobs:
           path: |
             h4x_touch_home.png
             h4x_touch_hud.png
+            h4x_touch_autoclick.png
           if-no-files-found: ignore
 
       - name: Create downloadable snapshot release
@@ -116,4 +117,5 @@ jobs:
             H4X_Touch_FFVN_v1.0.0.apk
             h4x_touch_home.png
             h4x_touch_hud.png
+            h4x_touch_autoclick.png
           generate_release_notes: true

@@ -34,7 +34,7 @@
         </activity>
 
         <activity android:name=".PointerSpeedActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".AutoClickActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".AutoClickActivity" android:exported="true" android:screenOrientation="portrait" />
         <activity android:name=".TouchTestActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ProfilesActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".DeviceInfoActivity" android:exported="false" android:screenOrientation="portrait" />
