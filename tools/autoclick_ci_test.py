@@ -113,7 +113,13 @@ def main():
         return 1
 
     adb("logcat", "-c")
-    hold_x, hold_y = 120, 445
+    rects = re.findall(r"bubble rect x=(-?\d+) y=(-?\d+) w=(\d+) h=(\d+)", prelogs)
+    if rects:
+        bx, by, bw, bh = map(int, rects[-1])
+        hold_x, hold_y = bx + bw // 2, by + bh // 2
+        print("bubble rect:", (bx, by, bw, bh))
+    else:
+        hold_x, hold_y = 120, 445
     print("holding AUTO at", (hold_x, hold_y))
     adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
     time.sleep(1.2)

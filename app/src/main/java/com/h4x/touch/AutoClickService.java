@@ -307,7 +307,7 @@ public class AutoClickService extends AccessibilityService {
             public boolean onTouch(View v, MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
-                        Log.d(TAG, "bubble down");
+                        Log.d(TAG, "bubble down raw=" + e.getRawX() + "," + e.getRawY());
                         downRawX = e.getRawX();
                         downRawY = e.getRawY();
                         startX = bubbleLp.x;
@@ -372,6 +372,16 @@ public class AutoClickService extends AccessibilityService {
             return;
         }
         updateBubbleStyle();
+        bubble.post(new Runnable() {
+            @Override
+            public void run() {
+                if (bubble == null || bubble.getParent() == null) return;
+                int[] loc = new int[2];
+                bubble.getLocationOnScreen(loc);
+                Log.d(TAG, "bubble rect x=" + loc[0] + " y=" + loc[1]
+                        + " w=" + bubble.getWidth() + " h=" + bubble.getHeight());
+            }
+        });
     }
 
     private void removeBubble() {
