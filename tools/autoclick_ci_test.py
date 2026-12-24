@@ -85,9 +85,6 @@ def wait_connected():
 
 
 def main():
-    adb("shell", "settings", "put", "secure", "enabled_accessibility_services", "")
-    adb("shell", "settings", "put", "secure", "accessibility_enabled", "0")
-    time.sleep(0.5)
     adb("shell", "am", "start", "-n", PKG + "/.AutoClickActivity")
     time.sleep(2)
     if not wait_connected():
