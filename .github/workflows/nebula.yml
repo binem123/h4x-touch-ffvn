@@ -25,7 +25,9 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq apktool jadx || true
+          sudo apt-get install -y -qq apktool || true
+          sudo apt-get install -y -qq jadx || true
+          command -v apktool || true
           command -v jadx || true
 
       - name: Inspect XAPK

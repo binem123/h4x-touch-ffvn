@@ -34,13 +34,13 @@ with zipfile.ZipFile(XAPK) as z:
     z.extractall(WORK / "x")
 base = WORK / "x" / "com.nebula.hnx.apk"
 note("base exists: %s" % base.exists())
-with zipfile.ZipFile(base) as z:
-    names = z.namelist()
-    for n in names:
-        if n.startswith("lib/armeabi-v7a/") and n.endswith(".so"):
-            dst = WORK / "lib" / Path(n).name
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(z.read(n))
+for apk in sorted((WORK / "x").glob("*.apk")):
+    with zipfile.ZipFile(apk) as z:
+        for n in z.namelist():
+            if n.startswith("lib/") and n.endswith(".so"):
+                dst = WORK / "lib" / Path(n).name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(z.read(n))
 note("libs: %s" % sorted(p.name for p in (WORK / "lib").glob("*.so")))
 
 for name in ("libstarter.so", "libint_core.so", "libadb.so"):
