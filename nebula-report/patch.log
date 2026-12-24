@@ -1,0 +1,174 @@
+base apk: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/xapk/com.nebula.hnx.apk 9821252
+$ apktool d -f -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/xapk/com.nebula.hnx.apk
+I: Using Apktool 2.7.0-dirty on com.nebula.hnx.apk
+I: Loading resource table...
+I: Sparse type flags detected: animator
+I: Sparse type flags detected: attr
+I: Sparse type flags detected: bool
+I: Sparse type flags detected: bool
+I: Sparse type flags detected: color
+I: Sparse type flags detected: color
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: dimen
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: drawable
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: integer
+I: Sparse type flags detected: layout
+I: Sparse type flags detected: layout
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: mipmap
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Sparse type flags detected: style
+I: Decoding AndroidManifest.xml with resources...
+I: Loading resource table from file: /home/runner/.local/share/apktool/framework/1.apk
+I: Regular manifest package...
+I: Decoding file-resources...
+I: Decoding values */* XMLs...
+I: Baksmaling classes.dex...
+I: Copying assets and libs...
+I: Copying unknown files...
+I: Copying original files...
+I: Copying META-INF/services directory
+
+PATCH: PairIP: LicenseClient.checkLicense() -> no-op (bỏ kiểm tra license Google Play)
+PATCH: License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE
+PATCH: License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)
+PATCH: Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit
+PATCH: Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
+$ apktool b /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/built.apk
+I: Using Apktool 2.7.0-dirty
+I: Checking whether sources has changed...
+I: Smaling smali folder into classes.dex...
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.ArrayList.grow(ArrayList.java:239)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:244)
+	at java.base/java.util.ArrayList.add(ArrayList.java:454)
+	at java.base/java.util.ArrayList.add(ArrayList.java:467)
+	at org.antlr.runtime.tree.BaseTree.addChild(BaseTree.java:127)
+	at org.antlr.runtime.tree.BaseTreeAdaptor.addChild(BaseTreeAdaptor.java:112)
+	at org.jf.smali.smaliParser.debug_directive(smaliParser.java:9169)
+	at org.jf.smali.smaliParser.ordered_method_item(smaliParser.java:2209)
+	at org.jf.smali.smaliParser.statements_and_directives(smaliParser.java:1915)
+	at org.jf.smali.smaliParser.method(smaliParser.java:1711)
+	at org.jf.smali.smaliParser.smali_file(smaliParser.java:624)
+	at brut.androlib.mod.SmaliMod.assembleSmaliFile(SmaliMod.java:63)
+	at brut.androlib.src.SmaliBuilder.buildFile(SmaliBuilder.java:71)
+	at brut.androlib.src.SmaliBuilder.build(SmaliBuilder.java:56)
+	at brut.androlib.src.SmaliBuilder.build(SmaliBuilder.java:37)
+	at brut.androlib.Androlib.buildSourcesSmali(Androlib.java:437)
+	at brut.androlib.Androlib.buildSources(Androlib.java:368)
+	at brut.androlib.Androlib.build(Androlib.java:320)
+	at brut.androlib.Androlib.build(Androlib.java:287)
+	at brut.apktool.Main.cmdBuild(Main.java:263)
+	at brut.apktool.Main.main(Main.java:82)
+
+apktool build failed (rc=1); trying smali assembler fallback
+$ /usr/bin/smali assemble /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/dec/smali -o /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/classes.dex
+nebula-work-patch/dec/smali/com/nebula/hnx/adb/touch/InjectBridge.smali[3413,4] Cannot read field "format" because "opcode" is null
+
+Traceback (most recent call last):
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 419, in <module>
+    code = main()
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 330, in main
+    raise RuntimeError("could not build patched classes.dex (apktool build failed)")
+RuntimeError: could not build patched classes.dex (apktool build failed)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 421, in <module>
+    import traceback
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
+    @dataclass(frozen=True, kw_only=True)
+  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
+    text_sig = str(inspect.signature(
+AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
+    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 70, in apport_excepthook
+    import traceback
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
+    @dataclass(frozen=True, kw_only=True)
+  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
+    text_sig = str(inspect.signature(
+AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
+
+Original exception was:
+Traceback (most recent call last):
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 419, in <module>
+    code = main()
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 330, in main
+    raise RuntimeError("could not build patched classes.dex (apktool build failed)")
+RuntimeError: could not build patched classes.dex (apktool build failed)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/patch.py", line 421, in <module>
+    import traceback
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 157, in <module>
+    @dataclass(frozen=True, kw_only=True)
+  File "/usr/lib/python3.14/dataclasses.py", line 1432, in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+  File "/usr/lib/python3.14/dataclasses.py", line 1222, in _process_class
+    text_sig = str(inspect.signature(
+AttributeError: module 'inspect' has no attribute 'signature' (consider renaming '/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula/tools/inspect.py' since it has the same name as the standard library module named 'inspect' and prevents importing that standard library module)
+patch_exit=1
