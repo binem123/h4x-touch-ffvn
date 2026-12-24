@@ -185,12 +185,6 @@ def raw_up(dev):
 
 
 def main():
-    adb("root")
-    time.sleep(1.5)
-    adb("wait-for-device")
-    _, uid = adb("shell", "id")
-    print("adb id:", uid.strip())
-
     adb("shell", "am", "start", "-n", PKG + "/.AutoClickActivity")
     time.sleep(2)
     if not wait_connected():
@@ -227,6 +221,11 @@ def main():
     else:
         hold_x, hold_y = 120, 445
     print("holding AUTO at", (hold_x, hold_y))
+    adb("root")
+    time.sleep(1.5)
+    adb("wait-for-device")
+    _, uid = adb("shell", "id")
+    print("adb id:", uid.strip())
     dev = find_touchscreen()
     if dev:
         raw_down(dev, hold_x, hold_y)
