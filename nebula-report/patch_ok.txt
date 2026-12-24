@@ -1,11 +1,13 @@
 OK
 output=Nebula_Touch_1.3.3_h4x_patched.xapk
-size=6575504
-sha256=207fac71c038a0412493a279c74f54bc0d99b8c2a57a50399832379c621aa554
+size=6694713
+sha256=490430bae8e6903684e79ba4de449e5af6f76d048ba2d627116126332d662643
 
 PairIP: LicenseClient.checkLicense() -> no-op (bỏ kiểm tra license Google Play)
 License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE
+Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK gốc; tiến trình ADB/NebulaService không còn halt(11) sau khi re-sign)
 License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)
 Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit
 Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
 Debug: bỏ .line/.local khỏi dex để giảm dung lượng (không đổi hành vi)
+64-bit: thêm split config.arm64_v8a.apk (APKPure 1.3.3 cùng signature gốc) — chạy được trên máy arm64-v8a lẫn armeabi-v7a
