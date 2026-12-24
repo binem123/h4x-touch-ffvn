@@ -43,8 +43,7 @@ jobs:
             adb shell settings put secure accessibility_enabled 1
             adb shell am start -n com.h4x.touch/.AutoClickActivity
             sleep 2
-            curl -L --fail -o /tmp/cloudflared \
-              https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+            curl -L --fail -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
             chmod +x /tmp/cloudflared
             python3 tools/live_demo_server.py 8080 > /tmp/live_server.log 2>&1 &
             sleep 1
