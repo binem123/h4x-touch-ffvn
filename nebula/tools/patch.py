@@ -354,10 +354,11 @@ def main():
         text = stub_int(text, "submitLicense(Ljava/lang/String;Ljava/lang/String;)I", 0)
         text = stub_int(text, "restoreLicense(Ljava/lang/String;Ljava/lang/String;)I", 0)
         text = stub_long(text, "licenseEnt(Ljava/lang/String;)J", 0x7FFFFFFFFFFFFFFF)
+        text = stub_int(text, "sessionMode(Ljava/lang/String;)I", 1)
         return text
 
     edit_smali(dec, nb, patch_binder)
-    change("License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE")
+    change("License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE; sessionMode -> 1 (mode Competitive/Balanced chọn trong app vẫn giữ đúng)")
 
     # --- 2b) native APK signature check off (re-signed APK fails original signature check) ---
     def patch_int_native(text):
@@ -368,13 +369,30 @@ def main():
     edit_smali(dec, "smali/com/nebula/hnx/runtime/NebulaIntNative.smali", patch_int_native)
     change("Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK gốc; tiến trình ADB/NebulaService không còn halt(11) sau khi re-sign)")
 
-    # --- 3) default license state in cn0 (works even without binder/session) ---
-    edit_smali(dec, "smali/cn0.smali", patch_cl_init)
-    change("License: cn0 default m=3 (Elite), n=2100-01-01 (app starts already Elite)")
+    # --- 3) default license state in cn0 + fully local license/account (no server/login needed) ---
+    def patch_cn0_clinit(text):
+        return patch_cl_init(text)
 
-    # --- 4) remove credit spend/ticket when opening games ---
+    def patch_cn0_k(text):
+        return replace_method_raw(text, "k(Landroid/content/Context;Ljava/lang/String;)V", [
+            ".locals 2",
+            "const/4 v0, 0x3",
+            "sput v0, Lcn0;->m:I",
+            "const-wide v0, 0x%xL" % ELITE_EXPIRY_MS,
+            "sput-wide v0, Lcn0;->n:J",
+            "invoke-static {}, Lcn0;->f()V",
+            "return-void",
+        ])
+
+    def patch_cn0(text):
+        return patch_cn0_k(patch_cn0_clinit(text))
+
+    edit_smali(dec, "smali/cn0.smali", patch_cn0)
+    change("License/Account: cn0 m=3 (Elite), n=2100-01-01; cn0.k() luôn Elite + phát thông báo UI, không gọi server/không cần đăng nhập hay lic_cache")
+
+    # --- 4) remove credit spend/ticket when opening games + local credit server responses ---
     def patch_pr(text):
-        return replace_method_raw(text, "j(Ljava/lang/String;ILjava/util/ArrayList;)I", [
+        text = replace_method_raw(text, "j(Ljava/lang/String;ILjava/util/ArrayList;)I", [
             ".locals 1",
             "const/4 v0, 0x0",
             "if-eqz p2, :h4x_ret",
@@ -382,8 +400,19 @@ def main():
             ":h4x_ret",
             "return v0",
         ])
+        local_json = ('{"result":"OK","balance":99999.9,"max":99999.9,"unlimited":true,'
+                      '"cooldownMs":0,"nonce":"local","userId":"local","adReward":0.0,'
+                      '"noAdReward":1.0,"adWaitMs":20000,"noAdWaitMs":20000,"granted":1.0}')
+        text = replace_method_raw(text, "a(Ljava/lang/String;Lorg/json/JSONObject;)Lorg/json/JSONObject;", [
+            ".locals 2",
+            "new-instance v0, Lorg/json/JSONObject;",
+            'const-string v1, "%s"' % local_json.replace('"', '\\"'),
+            "invoke-direct {v0, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V",
+            "return-object v0",
+        ])
+        return text
     edit_smali(dec, "smali/pr.smali", patch_pr)
-    change("Credits: pr.j() (credit spend / ticket / session) returns mode directly (0 balanced, 1 competitive) — không trừ credit, không cần server credit")
+    change("Credits/Account: pr.j() trả mode trực tiếp (0 balanced, 1 competitive), không trừ credit/ticket; pr.a() trả JSON local (balance/unlimited + credit wait/claim) — không cần server hay đăng nhập")
 
     # --- 5) ads off: never init / load reward ad ---
     def patch_q71(text):
