@@ -13,8 +13,8 @@ import android.widget.FrameLayout;
 import defpackage.s42;
 import defpackage.t31;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class ShapeHitFrameLayout extends FrameLayout {
     public final Path a;
     public final float b;
@@ -44,15 +44,12 @@ public class ShapeHitFrameLayout extends FrameLayout {
         if (attributeSet == null) {
             return;
         }
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, t31.b);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, t31.b);
         try {
-            String string = typedArrayObtainStyledAttributes.getString(0);
-            float f = typedArrayObtainStyledAttributes.getFloat(2, 0.0f);
-            float f2 = typedArrayObtainStyledAttributes.getFloat(1, 0.0f);
-            if (TextUtils.isEmpty(string) || f <= 0.0f || f2 <= 0.0f) {
-                this.a = null;
-                this.h = false;
-            } else {
+            String string = obtainStyledAttributes.getString(0);
+            float f = obtainStyledAttributes.getFloat(2, 0.0f);
+            float f2 = obtainStyledAttributes.getFloat(1, 0.0f);
+            if (!TextUtils.isEmpty(string) && f > 0.0f && f2 > 0.0f) {
                 try {
                     this.a = s42.n(string);
                 } catch (RuntimeException unused) {
@@ -61,11 +58,12 @@ public class ShapeHitFrameLayout extends FrameLayout {
                 this.b = f;
                 this.c = f2;
                 c(getWidth(), getHeight());
+            } else {
+                this.a = null;
+                this.h = false;
             }
-            typedArrayObtainStyledAttributes.recycle();
-        } catch (Throwable th) {
-            typedArrayObtainStyledAttributes.recycle();
-            throw th;
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 
@@ -91,28 +89,27 @@ public class ShapeHitFrameLayout extends FrameLayout {
         Matrix matrix3 = this.m;
         matrix2.invert(matrix3);
         matrix.postConcat(matrix3);
-        MotionEvent motionEventObtain = MotionEvent.obtain(motionEvent);
-        motionEventObtain.transform(matrix);
-        boolean zDispatchTouchEvent = view.dispatchTouchEvent(motionEventObtain);
-        motionEventObtain.recycle();
-        return zDispatchTouchEvent;
+        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+        obtain.transform(matrix);
+        boolean dispatchTouchEvent = view.dispatchTouchEvent(obtain);
+        obtain.recycle();
+        return dispatchTouchEvent;
     }
 
     public final void c(int i, int i2) {
         this.h = false;
-        if (this.a == null || i <= 0 || i2 <= 0) {
-            return;
+        if (this.a != null && i > 0 && i2 > 0) {
+            float f = i / this.b;
+            float f2 = i2 / this.c;
+            Matrix matrix = this.e;
+            matrix.setScale(f, f2);
+            Path path = this.d;
+            path.reset();
+            this.a.transform(matrix, path);
+            Region region = this.g;
+            region.set(0, 0, i, i2);
+            this.h = this.f.setPath(path, region);
         }
-        float f = i / this.b;
-        float f2 = i2 / this.c;
-        Matrix matrix = this.e;
-        matrix.setScale(f, f2);
-        Path path = this.d;
-        path.reset();
-        this.a.transform(matrix, path);
-        Region region = this.g;
-        region.set(0, 0, i, i2);
-        this.h = this.f.setPath(path, region);
     }
 
     @Override // android.view.ViewGroup, android.view.View

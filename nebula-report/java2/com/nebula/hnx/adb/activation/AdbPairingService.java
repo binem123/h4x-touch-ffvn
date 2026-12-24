@@ -8,41 +8,29 @@ import android.app.RemoteInput;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
 import com.nebula.hnx.adb.activation.AdbPairingService;
-import com.nebula.hnx.adb.activation.core.NebulaPreferences;
 import defpackage.bw1;
-import defpackage.ca0;
-import defpackage.cw1;
-import defpackage.dq;
-import defpackage.du;
 import defpackage.em0;
 import defpackage.eu;
 import defpackage.gu;
-import defpackage.ih0;
-import defpackage.j71;
-import defpackage.ji1;
-import defpackage.k71;
 import defpackage.m90;
-import defpackage.mo1;
 import defpackage.mx;
 import defpackage.ou;
 import defpackage.qc0;
 import defpackage.s5;
 import defpackage.t5;
 import defpackage.vy0;
-import defpackage.zq;
 import defpackage.zu;
 import java.net.ConnectException;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final class AdbPairingService extends Service {
     public static final Companion Companion = new Companion(null);
     private static volatile Companion.ActivationCallback activationCallback = null;
@@ -59,7 +47,7 @@ public final class AdbPairingService extends Service {
     private static final String tag = "AdbPairingService";
     private AdbMdns adbMdns;
     private AdbMdns connectMdns;
-    private final vy0 observer;
+    private final vy0 observer = new t5(0, this);
     private final em0 replyNotificationAction$delegate;
     private final em0 retryNotificationAction$delegate;
     private final em0 searchingNotification$delegate;
@@ -67,75 +55,8 @@ public final class AdbPairingService extends Service {
     private final em0 stopNotificationAction$delegate;
     private final em0 workingNotification$delegate;
 
-    /* JADX INFO: renamed from: com.nebula.hnx.adb.activation.AdbPairingService$onInput$1, reason: invalid class name */
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-    @du(c = "com.nebula.hnx.adb.activation.AdbPairingService$onInput$1", f = "AdbPairingService.kt", l = {}, m = "invokeSuspend")
-    public static final class AnonymousClass1 extends ji1 implements ca0 {
-        final /* synthetic */ String $code;
-        final /* synthetic */ int $port;
-        int label;
-
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public AnonymousClass1(int i, String str, dq dqVar) {
-            super(2, dqVar);
-            this.$port = i;
-            this.$code = str;
-        }
-
-        @Override // defpackage.tg
-        public final dq create(Object obj, dq dqVar) {
-            return AdbPairingService.this.new AnonymousClass1(this.$port, this.$code, dqVar);
-        }
-
-        @Override // defpackage.ca0
-        public final Object invoke(zq zqVar, dq dqVar) {
-            return ((AnonymousClass1) create(zqVar, dqVar)).invokeSuspend(mo1.a);
-        }
-
-        @Override // defpackage.tg
-        public final Object invokeSuspend(Object obj) throws Throwable {
-            Object j71Var;
-            mo1 mo1Var = mo1.a;
-            if (this.label != 0) {
-                cw1.t("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            ih0.E(obj);
-            try {
-                SharedPreferences preferences = NebulaPreferences.getPreferences();
-                preferences.getClass();
-                AdbKey adbKey = new AdbKey(new PreferenceAdbKeyStore(preferences), AdbStarter.KEY_NAME);
-                try {
-                    j71Var = Boolean.valueOf(new AdbPairingClient("127.0.0.1", this.$port, this.$code, adbKey).start());
-                } catch (Throwable th) {
-                    j71Var = new j71(th);
-                }
-                AdbPairingService adbPairingService = AdbPairingService.this;
-                Throwable thA = k71.a(j71Var);
-                if (thA != null) {
-                    adbPairingService.handleResult(false, thA);
-                }
-                AdbPairingService adbPairingService2 = AdbPairingService.this;
-                if (!(j71Var instanceof j71)) {
-                    if (((Boolean) j71Var).booleanValue()) {
-                        adbPairingService2.handleResult(true, null);
-                        adbPairingService2.startConnectAndActivate(adbKey);
-                    } else {
-                        adbPairingService2.handleResult(false, null);
-                    }
-                }
-                return mo1Var;
-            } catch (Throwable th2) {
-                th2.printStackTrace();
-                AdbPairingService.this.handleResult(false, th2);
-                return mo1Var;
-            }
-        }
-    }
-
     public AdbPairingService() {
         final int i = 0;
-        this.observer = new t5(i, this);
         this.stopNotificationAction$delegate = eu.B(new m90(this) { // from class: u5
             public final /* synthetic */ AdbPairingService b;
 
@@ -145,19 +66,29 @@ public final class AdbPairingService extends Service {
 
             @Override // defpackage.m90
             public final Object invoke() {
+                Notification.Action stopNotificationAction_delegate$lambda$5;
+                Notification.Action retryNotificationAction_delegate$lambda$6;
+                Notification.Action replyNotificationAction_delegate$lambda$8;
+                Notification searchingNotification_delegate$lambda$9;
+                Notification workingNotification_delegate$lambda$10;
                 int i2 = i;
                 AdbPairingService adbPairingService = this.b;
                 switch (i2) {
                     case 0:
-                        return AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        stopNotificationAction_delegate$lambda$5 = AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        return stopNotificationAction_delegate$lambda$5;
                     case 1:
-                        return AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        retryNotificationAction_delegate$lambda$6 = AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        return retryNotificationAction_delegate$lambda$6;
                     case 2:
-                        return AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        replyNotificationAction_delegate$lambda$8 = AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        return replyNotificationAction_delegate$lambda$8;
                     case 3:
-                        return AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        searchingNotification_delegate$lambda$9 = AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        return searchingNotification_delegate$lambda$9;
                     default:
-                        return AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        workingNotification_delegate$lambda$10 = AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        return workingNotification_delegate$lambda$10;
                 }
             }
         });
@@ -171,19 +102,29 @@ public final class AdbPairingService extends Service {
 
             @Override // defpackage.m90
             public final Object invoke() {
-                int i3 = i2;
+                Notification.Action stopNotificationAction_delegate$lambda$5;
+                Notification.Action retryNotificationAction_delegate$lambda$6;
+                Notification.Action replyNotificationAction_delegate$lambda$8;
+                Notification searchingNotification_delegate$lambda$9;
+                Notification workingNotification_delegate$lambda$10;
+                int i22 = i2;
                 AdbPairingService adbPairingService = this.b;
-                switch (i3) {
+                switch (i22) {
                     case 0:
-                        return AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        stopNotificationAction_delegate$lambda$5 = AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        return stopNotificationAction_delegate$lambda$5;
                     case 1:
-                        return AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        retryNotificationAction_delegate$lambda$6 = AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        return retryNotificationAction_delegate$lambda$6;
                     case 2:
-                        return AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        replyNotificationAction_delegate$lambda$8 = AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        return replyNotificationAction_delegate$lambda$8;
                     case 3:
-                        return AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        searchingNotification_delegate$lambda$9 = AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        return searchingNotification_delegate$lambda$9;
                     default:
-                        return AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        workingNotification_delegate$lambda$10 = AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        return workingNotification_delegate$lambda$10;
                 }
             }
         });
@@ -197,19 +138,29 @@ public final class AdbPairingService extends Service {
 
             @Override // defpackage.m90
             public final Object invoke() {
-                int i4 = i3;
+                Notification.Action stopNotificationAction_delegate$lambda$5;
+                Notification.Action retryNotificationAction_delegate$lambda$6;
+                Notification.Action replyNotificationAction_delegate$lambda$8;
+                Notification searchingNotification_delegate$lambda$9;
+                Notification workingNotification_delegate$lambda$10;
+                int i22 = i3;
                 AdbPairingService adbPairingService = this.b;
-                switch (i4) {
+                switch (i22) {
                     case 0:
-                        return AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        stopNotificationAction_delegate$lambda$5 = AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        return stopNotificationAction_delegate$lambda$5;
                     case 1:
-                        return AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        retryNotificationAction_delegate$lambda$6 = AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        return retryNotificationAction_delegate$lambda$6;
                     case 2:
-                        return AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        replyNotificationAction_delegate$lambda$8 = AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        return replyNotificationAction_delegate$lambda$8;
                     case 3:
-                        return AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        searchingNotification_delegate$lambda$9 = AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        return searchingNotification_delegate$lambda$9;
                     default:
-                        return AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        workingNotification_delegate$lambda$10 = AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        return workingNotification_delegate$lambda$10;
                 }
             }
         });
@@ -223,19 +174,29 @@ public final class AdbPairingService extends Service {
 
             @Override // defpackage.m90
             public final Object invoke() {
-                int i5 = i4;
+                Notification.Action stopNotificationAction_delegate$lambda$5;
+                Notification.Action retryNotificationAction_delegate$lambda$6;
+                Notification.Action replyNotificationAction_delegate$lambda$8;
+                Notification searchingNotification_delegate$lambda$9;
+                Notification workingNotification_delegate$lambda$10;
+                int i22 = i4;
                 AdbPairingService adbPairingService = this.b;
-                switch (i5) {
+                switch (i22) {
                     case 0:
-                        return AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        stopNotificationAction_delegate$lambda$5 = AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        return stopNotificationAction_delegate$lambda$5;
                     case 1:
-                        return AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        retryNotificationAction_delegate$lambda$6 = AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        return retryNotificationAction_delegate$lambda$6;
                     case 2:
-                        return AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        replyNotificationAction_delegate$lambda$8 = AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        return replyNotificationAction_delegate$lambda$8;
                     case 3:
-                        return AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        searchingNotification_delegate$lambda$9 = AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        return searchingNotification_delegate$lambda$9;
                     default:
-                        return AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        workingNotification_delegate$lambda$10 = AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        return workingNotification_delegate$lambda$10;
                 }
             }
         });
@@ -249,28 +210,38 @@ public final class AdbPairingService extends Service {
 
             @Override // defpackage.m90
             public final Object invoke() {
-                int i6 = i5;
+                Notification.Action stopNotificationAction_delegate$lambda$5;
+                Notification.Action retryNotificationAction_delegate$lambda$6;
+                Notification.Action replyNotificationAction_delegate$lambda$8;
+                Notification searchingNotification_delegate$lambda$9;
+                Notification workingNotification_delegate$lambda$10;
+                int i22 = i5;
                 AdbPairingService adbPairingService = this.b;
-                switch (i6) {
+                switch (i22) {
                     case 0:
-                        return AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        stopNotificationAction_delegate$lambda$5 = AdbPairingService.stopNotificationAction_delegate$lambda$5(adbPairingService);
+                        return stopNotificationAction_delegate$lambda$5;
                     case 1:
-                        return AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        retryNotificationAction_delegate$lambda$6 = AdbPairingService.retryNotificationAction_delegate$lambda$6(adbPairingService);
+                        return retryNotificationAction_delegate$lambda$6;
                     case 2:
-                        return AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        replyNotificationAction_delegate$lambda$8 = AdbPairingService.replyNotificationAction_delegate$lambda$8(adbPairingService);
+                        return replyNotificationAction_delegate$lambda$8;
                     case 3:
-                        return AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        searchingNotification_delegate$lambda$9 = AdbPairingService.searchingNotification_delegate$lambda$9(adbPairingService);
+                        return searchingNotification_delegate$lambda$9;
                     default:
-                        return AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        workingNotification_delegate$lambda$10 = AdbPairingService.workingNotification_delegate$lambda$10(adbPairingService);
+                        return workingNotification_delegate$lambda$10;
                 }
             }
         });
     }
 
     private final Notification createInputNotification(int i) {
-        Notification notificationBuild = new Notification.Builder(this, notificationChannel).setColor(getColor(R.color.black_88)).setContentTitle(getString(R.string.notification_adb_pairing_service_found_title)).setSmallIcon(R.drawable.ic_nebula).addAction(replyNotificationAction(i)).build();
-        notificationBuild.getClass();
-        return notificationBuild;
+        Notification build = new Notification.Builder(this, notificationChannel).setColor(getColor(R.color.black_88)).setContentTitle(getString(R.string.notification_adb_pairing_service_found_title)).setSmallIcon(R.drawable.ic_nebula).addAction(replyNotificationAction(i)).build();
+        build.getClass();
+        return build;
     }
 
     private final Notification.Action getReplyNotificationAction() {
@@ -293,44 +264,43 @@ public final class AdbPairingService extends Service {
         return (Notification) this.workingNotification$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleResult(boolean z, Throwable th) {
-        String stackTraceString;
-        String string;
-        String string2;
+        String str;
+        String str2;
+        String str3;
         stopForeground(1);
         if (z) {
-            string = getString(R.string.notification_adb_pairing_succeed_title);
-            string.getClass();
-            string2 = getString(R.string.notification_adb_pairing_succeed_text);
+            str2 = getString(R.string.notification_adb_pairing_succeed_title);
+            str2.getClass();
+            str3 = getString(R.string.notification_adb_pairing_succeed_text);
             stopSearch();
         } else {
-            String string3 = getString(R.string.notification_adb_pairing_failed_title);
-            string3.getClass();
+            String string = getString(R.string.notification_adb_pairing_failed_title);
+            string.getClass();
             if (th instanceof ConnectException) {
-                stackTraceString = getString(R.string.cannot_connect_port);
+                str = getString(R.string.cannot_connect_port);
             } else if (th instanceof AdbInvalidPairingCodeException) {
-                stackTraceString = getString(R.string.paring_code_is_wrong);
+                str = getString(R.string.paring_code_is_wrong);
             } else if (th instanceof AdbKeyException) {
-                stackTraceString = getString(R.string.adb_error_key_store);
+                str = getString(R.string.adb_error_key_store);
+            } else if (th != null) {
+                str = Log.getStackTraceString(th);
             } else {
-                stackTraceString = th != null ? Log.getStackTraceString(th) : null;
+                str = null;
             }
             Companion.ActivationCallback activationCallback2 = activationCallback;
             if (activationCallback2 != null) {
                 activationCallback2.onActivationFailed(th);
             }
-            string = string3;
-            string2 = stackTraceString;
+            str2 = string;
+            str3 = str;
         }
-        ((NotificationManager) getSystemService(NotificationManager.class)).notify(1, new Notification.Builder(this, notificationChannel).setColor(getColor(R.color.black_88)).setSmallIcon(R.drawable.ic_nebula).setContentTitle(string).setContentText(string2).build());
-        if (z) {
-            return;
+        ((NotificationManager) getSystemService(NotificationManager.class)).notify(1, new Notification.Builder(this, notificationChannel).setColor(getColor(R.color.black_88)).setSmallIcon(R.drawable.ic_nebula).setContentTitle(str2).setContentText(str3).build());
+        if (!z) {
+            stopSelf();
         }
-        stopSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void observer$lambda$0(AdbPairingService adbPairingService, int i) {
         if (i <= 0) {
             return;
@@ -340,7 +310,7 @@ public final class AdbPairingService extends Service {
 
     private final Notification onInput(String str, int i) {
         zu zuVar = mx.a;
-        bw1.o(qc0.a, ou.c, new AnonymousClass1(i, str, null), 2);
+        bw1.o(qc0.a, ou.c, new AdbPairingService$onInput$1(this, i, str, null), 2);
         return getWorkingNotification();
     }
 
@@ -356,44 +326,61 @@ public final class AdbPairingService extends Service {
     }
 
     private final Notification.Action replyNotificationAction(int i) {
+        int i2;
         Notification.Action replyNotificationAction = getReplyNotificationAction();
-        PendingIntent.getForegroundService(this, 1, Companion.replyIntent(this, i), Build.VERSION.SDK_INT >= 31 ? 167772160 : 134217728);
+        Intent replyIntent = Companion.replyIntent(this, i);
+        if (Build.VERSION.SDK_INT >= 31) {
+            i2 = 167772160;
+        } else {
+            i2 = 134217728;
+        }
+        PendingIntent.getForegroundService(this, 1, replyIntent, i2);
         return replyNotificationAction;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Notification.Action replyNotificationAction_delegate$lambda$8(AdbPairingService adbPairingService) {
+        int i;
         RemoteInput.Builder builder = new RemoteInput.Builder("paring_code");
         builder.setLabel(adbPairingService.getString(R.string.dialog_adb_pairing_paring_code));
-        RemoteInput remoteInputBuild = builder.build();
-        remoteInputBuild.getClass();
-        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_input_paring_code), PendingIntent.getForegroundService(adbPairingService, 1, Companion.replyIntent(adbPairingService, -1), Build.VERSION.SDK_INT >= 31 ? 167772160 : 134217728)).addRemoteInput(remoteInputBuild).build();
+        RemoteInput build = builder.build();
+        build.getClass();
+        Intent replyIntent = Companion.replyIntent(adbPairingService, -1);
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 167772160;
+        } else {
+            i = 134217728;
+        }
+        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_input_paring_code), PendingIntent.getForegroundService(adbPairingService, 1, replyIntent, i)).addRemoteInput(build).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Notification.Action retryNotificationAction_delegate$lambda$6(AdbPairingService adbPairingService) {
-        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_retry), PendingIntent.getService(adbPairingService, 3, Companion.startIntent(adbPairingService), Build.VERSION.SDK_INT >= 31 ? 67108864 : 0)).build();
+        int i;
+        Intent startIntent = Companion.startIntent(adbPairingService);
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 67108864;
+        } else {
+            i = 0;
+        }
+        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_retry), PendingIntent.getService(adbPairingService, 3, startIntent, i)).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Notification searchingNotification_delegate$lambda$9(AdbPairingService adbPairingService) {
         return new Notification.Builder(adbPairingService, notificationChannel).setColor(adbPairingService.getColor(R.color.black_88)).setSmallIcon(R.drawable.ic_nebula).setContentTitle(adbPairingService.getString(R.string.notification_adb_pairing_searching_for_service_title)).addAction(adbPairingService.getStopNotificationAction()).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void startConnectAndActivate(final AdbKey adbKey) {
         AdbMdns adbMdns = new AdbMdns(this, AdbMdns.TLS_CONNECT, new vy0() { // from class: com.nebula.hnx.adb.activation.AdbPairingService$startConnectAndActivate$connectObserver$1
             public void onChanged(int i) {
-                if (i <= 0) {
-                    return;
+                AdbMdns adbMdns2;
+                if (i > 0) {
+                    adbMdns2 = AdbPairingService.this.connectMdns;
+                    if (adbMdns2 != null) {
+                        adbMdns2.stop();
+                    }
+                    AdbPairingService.this.connectMdns = null;
+                    zu zuVar = mx.a;
+                    bw1.o(qc0.a, ou.c, new AdbPairingService$startConnectAndActivate$connectObserver$1$onChanged$1(i, adbKey, AdbPairingService.this, null), 2);
                 }
-                AdbMdns adbMdns2 = this.this$0.connectMdns;
-                if (adbMdns2 != null) {
-                    adbMdns2.stop();
-                }
-                this.this$0.connectMdns = null;
-                zu zuVar = mx.a;
-                bw1.o(qc0.a, ou.c, new AdbPairingService$startConnectAndActivate$connectObserver$1$onChanged$1(i, adbKey, this.this$0, null), 2);
             }
 
             @Override // defpackage.vy0
@@ -415,9 +402,15 @@ public final class AdbPairingService extends Service {
         this.adbMdns = adbMdns;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Notification.Action stopNotificationAction_delegate$lambda$5(AdbPairingService adbPairingService) {
-        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_stop_searching), PendingIntent.getService(adbPairingService, 2, Companion.stopIntent(adbPairingService), Build.VERSION.SDK_INT >= 31 ? 67108864 : 0)).build();
+        int i;
+        Intent stopIntent = Companion.stopIntent(adbPairingService);
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 67108864;
+        } else {
+            i = 0;
+        }
+        return new Notification.Action.Builder((Icon) null, adbPairingService.getString(R.string.notification_adb_pairing_stop_searching), PendingIntent.getService(adbPairingService, 2, stopIntent, i)).build();
     }
 
     private final void stopSearch() {
@@ -430,7 +423,6 @@ public final class AdbPairingService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Notification workingNotification_delegate$lambda$10(AdbPairingService adbPairingService) {
         return new Notification.Builder(adbPairingService, notificationChannel).setColor(adbPairingService.getColor(R.color.black_88)).setContentTitle(adbPairingService.getString(R.string.notification_adb_pairing_working_title)).setSmallIcon(R.drawable.ic_nebula).build();
     }
@@ -464,56 +456,62 @@ public final class AdbPairingService extends Service {
 
     @Override // android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
+        String str;
         CharSequence charSequence;
-        Notification notificationOnInput = null;
-        String action = intent != null ? intent.getAction() : null;
-        if (action == null) {
-            return 2;
-        }
-        int iHashCode = action.hashCode();
-        if (iHashCode != 3540994) {
-            if (iHashCode != 108401386) {
-                if (iHashCode != 109757538 || !action.equals(startAction)) {
-                    return 2;
-                }
-                onStart();
-            } else {
-                if (!action.equals(replyAction)) {
-                    return 2;
-                }
-                Bundle resultsFromIntent = RemoteInput.getResultsFromIntent(intent);
-                if (resultsFromIntent == null || (charSequence = resultsFromIntent.getCharSequence("paring_code")) == null) {
-                    charSequence = "";
-                }
-                int intExtra = intent.getIntExtra("paring_code", -1);
-                notificationOnInput = intExtra != -1 ? onInput(charSequence.toString(), intExtra) : onStart();
-            }
+        Notification notification = null;
+        if (intent != null) {
+            str = intent.getAction();
         } else {
-            if (!action.equals(stopAction)) {
+            str = null;
+        }
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != 3540994) {
+                if (hashCode != 108401386) {
+                    if (hashCode == 109757538 && str.equals(startAction)) {
+                        onStart();
+                    } else {
+                        return 2;
+                    }
+                } else if (str.equals(replyAction)) {
+                    Bundle resultsFromIntent = RemoteInput.getResultsFromIntent(intent);
+                    if (resultsFromIntent == null || (charSequence = resultsFromIntent.getCharSequence("paring_code")) == null) {
+                        charSequence = "";
+                    }
+                    int intExtra = intent.getIntExtra("paring_code", -1);
+                    notification = intExtra != -1 ? onInput(charSequence.toString(), intExtra) : onStart();
+                } else {
+                    return 2;
+                }
+            } else if (str.equals(stopAction)) {
+                stopForeground(1);
+                stopSelf();
+            } else {
                 return 2;
             }
-            stopForeground(1);
-            stopSelf();
-        }
-        if (notificationOnInput == null) {
-            return 3;
-        }
-        try {
-            startForeground(1, notificationOnInput, -1);
-            return 3;
-        } catch (Throwable th) {
-            if (Build.VERSION.SDK_INT < 31 || !s5.y(th)) {
-                return 3;
+            if (notification != null) {
+                try {
+                    startForeground(1, notification, -1);
+                    return 3;
+                } catch (Throwable th) {
+                    if (Build.VERSION.SDK_INT >= 31 && s5.y(th)) {
+                        ((NotificationManager) getSystemService(NotificationManager.class)).notify(1, notification);
+                        return 3;
+                    }
+                    return 3;
+                }
             }
-            ((NotificationManager) getSystemService(NotificationManager.class)).notify(1, notificationOnInput);
             return 3;
         }
+        return 2;
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static final class Companion {
 
-        /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+        /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+        /* loaded from: classes.dex */
         public interface ActivationCallback {
             void onActivationFailed(Throwable th);
 
@@ -524,14 +522,12 @@ public final class AdbPairingService extends Service {
             this();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final Intent replyIntent(Context context, int i) {
-            Intent intentPutExtra = new Intent(context, (Class<?>) AdbPairingService.class).setAction(AdbPairingService.replyAction).putExtra("paring_code", i);
-            intentPutExtra.getClass();
-            return intentPutExtra;
+            Intent putExtra = new Intent(context, (Class<?>) AdbPairingService.class).setAction(AdbPairingService.replyAction).putExtra("paring_code", i);
+            putExtra.getClass();
+            return putExtra;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final Intent stopIntent(Context context) {
             Intent action = new Intent(context, (Class<?>) AdbPairingService.class).setAction(AdbPairingService.stopAction);
             action.getClass();

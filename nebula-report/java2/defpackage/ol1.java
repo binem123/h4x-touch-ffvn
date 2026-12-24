@@ -29,8 +29,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final class ol1 implements lk, rj1, c31 {
     public static ol1 f;
     public final /* synthetic */ int a;
@@ -44,72 +44,87 @@ public final class ol1 implements lk, rj1, c31 {
         int i2;
         int i3;
         int i4;
+        boolean z;
+        int i5;
         this.a = 12;
         this.e = typeface;
         this.b = lv0Var;
         this.d = new mv0(1024);
-        int iA = lv0Var.a(6);
-        if (iA != 0) {
-            int i5 = iA + lv0Var.a;
-            i = ((ByteBuffer) lv0Var.d).getInt(((ByteBuffer) lv0Var.d).getInt(i5) + i5);
+        int a = lv0Var.a(6);
+        if (a != 0) {
+            int i6 = a + lv0Var.a;
+            i = ((ByteBuffer) lv0Var.d).getInt(((ByteBuffer) lv0Var.d).getInt(i6) + i6);
         } else {
             i = 0;
         }
         this.c = new char[i * 2];
-        int iA2 = lv0Var.a(6);
-        if (iA2 != 0) {
-            int i6 = iA2 + lv0Var.a;
-            i2 = ((ByteBuffer) lv0Var.d).getInt(((ByteBuffer) lv0Var.d).getInt(i6) + i6);
+        int a2 = lv0Var.a(6);
+        if (a2 != 0) {
+            int i7 = a2 + lv0Var.a;
+            i2 = ((ByteBuffer) lv0Var.d).getInt(((ByteBuffer) lv0Var.d).getInt(i7) + i7);
         } else {
             i2 = 0;
         }
-        for (int i7 = 0; i7 < i2; i7++) {
-            co1 co1Var = new co1(this, i7);
-            kv0 kv0VarB = co1Var.b();
-            int iA3 = kv0VarB.a(4);
-            Character.toChars(iA3 != 0 ? ((ByteBuffer) kv0VarB.d).getInt(iA3 + kv0VarB.a) : 0, (char[]) this.c, i7 * 2);
-            kv0 kv0VarB2 = co1Var.b();
-            int iA4 = kv0VarB2.a(16);
-            if (iA4 != 0) {
-                int i8 = iA4 + kv0VarB2.a;
-                i3 = ((ByteBuffer) kv0VarB2.d).getInt(((ByteBuffer) kv0VarB2.d).getInt(i8) + i8);
+        for (int i8 = 0; i8 < i2; i8++) {
+            co1 co1Var = new co1(this, i8);
+            kv0 b = co1Var.b();
+            int a3 = b.a(4);
+            if (a3 != 0) {
+                i3 = ((ByteBuffer) b.d).getInt(a3 + b.a);
             } else {
                 i3 = 0;
             }
-            if (!(i3 > 0)) {
-                cw1.h("invalid metadata codepoint length");
-                throw null;
-            }
-            mv0 mv0Var = (mv0) this.d;
-            kv0 kv0VarB3 = co1Var.b();
-            int iA5 = kv0VarB3.a(16);
-            if (iA5 != 0) {
-                int i9 = iA5 + kv0VarB3.a;
-                i4 = ((ByteBuffer) kv0VarB3.d).getInt(((ByteBuffer) kv0VarB3.d).getInt(i9) + i9);
+            Character.toChars(i3, (char[]) this.c, i8 * 2);
+            kv0 b2 = co1Var.b();
+            int a4 = b2.a(16);
+            if (a4 != 0) {
+                int i9 = a4 + b2.a;
+                i4 = ((ByteBuffer) b2.d).getInt(((ByteBuffer) b2.d).getInt(i9) + i9);
             } else {
                 i4 = 0;
             }
-            mv0Var.a(co1Var, 0, i4 - 1);
+            if (i4 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                mv0 mv0Var = (mv0) this.d;
+                kv0 b3 = co1Var.b();
+                int a5 = b3.a(16);
+                if (a5 != 0) {
+                    int i10 = a5 + b3.a;
+                    i5 = ((ByteBuffer) b3.d).getInt(((ByteBuffer) b3.d).getInt(i10) + i10);
+                } else {
+                    i5 = 0;
+                }
+                mv0Var.a(co1Var, 0, i5 - 1);
+            } else {
+                cw1.h("invalid metadata codepoint length");
+                throw null;
+            }
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public static synchronized ol1 t(Context context, va1 va1Var) {
         ol1 ol1Var;
-        ol1Var = f;
-        if (ol1Var == null) {
-            ol1Var = new ol1(0, (boolean) (0 == true ? 1 : 0));
-            Context applicationContext = context.getApplicationContext();
-            ol1Var.b = new lh(applicationContext, va1Var);
-            ol1Var.c = new mh(applicationContext, va1Var);
-            ol1Var.d = new zx0(applicationContext, va1Var);
-            ol1Var.e = new eh1(applicationContext, va1Var);
-            f = ol1Var;
+        synchronized (ol1.class) {
+            ol1Var = f;
+            if (ol1Var == null) {
+                ol1Var = new ol1(0, (boolean) (0 == true ? 1 : 0));
+                Context applicationContext = context.getApplicationContext();
+                ol1Var.b = new yi(applicationContext, va1Var);
+                ol1Var.c = new yi(applicationContext, va1Var);
+                ol1Var.d = new zx0(applicationContext, va1Var);
+                ol1Var.e = new yi(applicationContext, va1Var);
+                f = ol1Var;
+            }
         }
         return ol1Var;
     }
 
-    public void A(int i) throws GeneralSecurityException {
+    public void A(int i) {
         if (i != 12 && i != 16) {
             throw new GeneralSecurityException(String.format("Invalid IV size in bytes %d; acceptable values have 12 or 16 bytes", Integer.valueOf(i)));
         }
@@ -137,20 +152,22 @@ public final class ol1 implements lk, rj1, c31 {
         switch (this.a) {
             case 2:
                 this.d = 16;
-                break;
+                return;
             default:
                 this.d = 16;
-                break;
+                return;
         }
     }
 
     public void D() {
-        int iC;
+        int c;
+        int i;
         sr1 sr1Var = (sr1) this.c;
         sr1 sr1Var2 = (sr1) this.b;
         ViewPager2 viewPager2 = (ViewPager2) this.e;
-        int i = R.id.accessibilityActionPageLeft;
+        int i2 = R.id.accessibilityActionPageLeft;
         ar1.f(viewPager2, R.id.accessibilityActionPageLeft);
+        boolean z = false;
         ar1.d(viewPager2, 0);
         ar1.f(viewPager2, R.id.accessibilityActionPageRight);
         ar1.d(viewPager2, 0);
@@ -158,41 +175,46 @@ public final class ol1 implements lk, rj1, c31 {
         ar1.d(viewPager2, 0);
         ar1.f(viewPager2, R.id.accessibilityActionPageDown);
         ar1.d(viewPager2, 0);
-        if (viewPager2.getAdapter() == null || (iC = viewPager2.getAdapter().c()) == 0 || !viewPager2.r) {
-            return;
-        }
-        if (viewPager2.getOrientation() != 0) {
-            if (viewPager2.d < iC - 1) {
+        if (viewPager2.getAdapter() != null && (c = viewPager2.getAdapter().c()) != 0 && viewPager2.r) {
+            if (viewPager2.getOrientation() == 0) {
+                if (viewPager2.g.C() == 1) {
+                    z = true;
+                }
+                if (z) {
+                    i = 16908360;
+                } else {
+                    i = 16908361;
+                }
+                if (z) {
+                    i2 = 16908361;
+                }
+                if (viewPager2.d < c - 1) {
+                    ar1.g(viewPager2, new m2(i), sr1Var2);
+                }
+                if (viewPager2.d > 0) {
+                    ar1.g(viewPager2, new m2(i2), sr1Var);
+                    return;
+                }
+                return;
+            }
+            if (viewPager2.d < c - 1) {
                 ar1.g(viewPager2, new m2(R.id.accessibilityActionPageDown), sr1Var2);
             }
             if (viewPager2.d > 0) {
                 ar1.g(viewPager2, new m2(R.id.accessibilityActionPageUp), sr1Var);
-                return;
             }
-            return;
-        }
-        boolean z = viewPager2.g.C() == 1;
-        int i2 = z ? 16908360 : 16908361;
-        if (z) {
-            i = 16908361;
-        }
-        if (viewPager2.d < iC - 1) {
-            ar1.g(viewPager2, new m2(i2), sr1Var2);
-        }
-        if (viewPager2.d > 0) {
-            ar1.g(viewPager2, new m2(i), sr1Var);
         }
     }
 
     public void a(n70 n70Var) {
-        if (((ArrayList) this.b).contains(n70Var)) {
-            kz.k(n70Var, "Fragment already added: ");
+        if (!((ArrayList) this.b).contains(n70Var)) {
+            synchronized (((ArrayList) this.b)) {
+                ((ArrayList) this.b).add(n70Var);
+            }
+            n70Var.k = true;
             return;
         }
-        synchronized (((ArrayList) this.b)) {
-            ((ArrayList) this.b).add(n70Var);
-        }
-        n70Var.k = true;
+        kz.k(n70Var, "Fragment already added: ");
     }
 
     public void b(bx0 bx0Var) {
@@ -219,9 +241,9 @@ public final class ol1 implements lk, rj1, c31 {
             this.e = null;
         }
         Drawable drawable = (Drawable) this.d;
-        ValueAnimator valueAnimatorOfInt = ValueAnimator.ofInt(drawable.getLevel(), i);
-        this.e = valueAnimatorOfInt;
-        valueAnimatorOfInt.setDuration(j);
+        ValueAnimator ofInt = ValueAnimator.ofInt(drawable.getLevel(), i);
+        this.e = ofInt;
+        ofInt.setDuration(j);
         ((ValueAnimator) this.e).setInterpolator(new DecelerateInterpolator(1.5f));
         ((ValueAnimator) this.e).addUpdateListener(new yv(1, drawable));
         if (d3Var != null) {
@@ -230,89 +252,88 @@ public final class ol1 implements lk, rj1, c31 {
         ((ValueAnimator) this.e).start();
     }
 
-    public k7 e() throws GeneralSecurityException {
+    public k7 e() {
         rc0 rc0Var;
-        tj tjVarB;
+        tj b;
         q7 q7Var = (q7) this.b;
-        if (q7Var == null) {
-            cw1.v("Cannot build without parameters");
-            return null;
-        }
-        rc0 rc0Var2 = (rc0) this.c;
-        if (rc0Var2 == null || (rc0Var = (rc0) this.d) == null) {
+        if (q7Var != null) {
+            rc0 rc0Var2 = (rc0) this.c;
+            if (rc0Var2 != null && (rc0Var = (rc0) this.d) != null) {
+                if (q7Var.a == ((tj) rc0Var2.b).a.length) {
+                    if (q7Var.b == ((tj) rc0Var.b).a.length) {
+                        if (q7Var.a() && ((Integer) this.e) == null) {
+                            cw1.v("Cannot create key without ID requirement with parameters with ID requirement");
+                            return null;
+                        }
+                        if (!((q7) this.b).a() && ((Integer) this.e) != null) {
+                            cw1.v("Cannot create key with ID requirement with parameters without ID requirement");
+                            return null;
+                        }
+                        c7 c7Var = ((q7) this.b).e;
+                        if (c7Var == c7.n) {
+                            b = yz0.a;
+                        } else if (c7Var == c7.m) {
+                            b = yz0.a(((Integer) this.e).intValue());
+                        } else if (c7Var == c7.l) {
+                            b = yz0.b(((Integer) this.e).intValue());
+                        } else {
+                            cw1.t("Unknown AesCtrHmacAeadParameters.Variant: ".concat(String.valueOf(c7Var)));
+                            return null;
+                        }
+                        return new k7((q7) this.b, (rc0) this.c, (rc0) this.d, b, (Integer) this.e);
+                    }
+                    cw1.v("HMAC key size mismatch");
+                    return null;
+                }
+                cw1.v("AES key size mismatch");
+                return null;
+            }
             cw1.v("Cannot build without key material");
             return null;
         }
-        if (q7Var.a != ((tj) rc0Var2.b).a.length) {
-            cw1.v("AES key size mismatch");
-            return null;
-        }
-        if (q7Var.b != ((tj) rc0Var.b).a.length) {
-            cw1.v("HMAC key size mismatch");
-            return null;
-        }
-        if (q7Var.a() && ((Integer) this.e) == null) {
-            cw1.v("Cannot create key without ID requirement with parameters with ID requirement");
-            return null;
-        }
-        if (!((q7) this.b).a() && ((Integer) this.e) != null) {
-            cw1.v("Cannot create key with ID requirement with parameters without ID requirement");
-            return null;
-        }
-        c7 c7Var = ((q7) this.b).e;
-        if (c7Var == c7.n) {
-            tjVarB = yz0.a;
-        } else if (c7Var == c7.m) {
-            tjVarB = yz0.a(((Integer) this.e).intValue());
-        } else {
-            if (c7Var != c7.l) {
-                cw1.t("Unknown AesCtrHmacAeadParameters.Variant: ".concat(String.valueOf(c7Var)));
-                return null;
-            }
-            tjVarB = yz0.b(((Integer) this.e).intValue());
-        }
-        return new k7((q7) this.b, (rc0) this.c, (rc0) this.d, tjVarB, (Integer) this.e);
+        cw1.v("Cannot build without parameters");
+        return null;
     }
 
-    public g8 f() throws GeneralSecurityException {
+    public g8 f() {
         Integer num = (Integer) this.b;
-        if (num == null) {
-            cw1.v("Key size is not set");
-            return null;
-        }
-        if (((Integer) this.c) == null) {
+        if (num != null) {
+            if (((Integer) this.c) != null) {
+                if (((c7) this.e) != null) {
+                    if (((Integer) this.d) != null) {
+                        return new g8(num.intValue(), ((Integer) this.c).intValue(), ((Integer) this.d).intValue(), (c7) this.e);
+                    }
+                    cw1.v("Tag size is not set");
+                    return null;
+                }
+                cw1.v("Variant is not set");
+                return null;
+            }
             cw1.v("IV size is not set");
             return null;
         }
-        if (((c7) this.e) == null) {
-            cw1.v("Variant is not set");
-            return null;
-        }
-        if (((Integer) this.d) != null) {
-            return new g8(num.intValue(), ((Integer) this.c).intValue(), ((Integer) this.d).intValue(), (c7) this.e);
-        }
-        cw1.v("Tag size is not set");
+        cw1.v("Key size is not set");
         return null;
     }
 
     public r8 g() {
         Integer num = (Integer) this.b;
-        if (num == null) {
-            cw1.v("Key size is not set");
-            return null;
-        }
-        if (((c7) this.e) == null) {
+        if (num != null) {
+            if (((c7) this.e) != null) {
+                if (((Integer) this.c) != null) {
+                    if (((Integer) this.d) != null) {
+                        return new r8(num.intValue(), ((Integer) this.c).intValue(), ((Integer) this.d).intValue(), (c7) this.e);
+                    }
+                    cw1.v("Tag size is not set");
+                    return null;
+                }
+                cw1.v("IV size is not set");
+                return null;
+            }
             cw1.v("Variant is not set");
             return null;
         }
-        if (((Integer) this.c) == null) {
-            cw1.v("IV size is not set");
-            return null;
-        }
-        if (((Integer) this.d) != null) {
-            return new r8(num.intValue(), ((Integer) this.c).intValue(), ((Integer) this.d).intValue(), (c7) this.e);
-        }
-        cw1.v("Tag size is not set");
+        cw1.v("Key size is not set");
         return null;
     }
 
@@ -324,112 +345,112 @@ public final class ol1 implements lk, rj1, c31 {
     public ez h() {
         c7 c7Var = c7.C;
         c7 c7Var2 = (c7) this.b;
-        if (c7Var2 == null) {
-            cw1.v("signature encoding is not set");
-            return null;
-        }
-        dz dzVar = (dz) this.c;
-        if (dzVar == null) {
+        if (c7Var2 != null) {
+            dz dzVar = (dz) this.c;
+            if (dzVar != null) {
+                c7 c7Var3 = (c7) this.d;
+                if (c7Var3 != null) {
+                    c7 c7Var4 = (c7) this.e;
+                    if (c7Var4 != null) {
+                        if (dzVar == dz.c && c7Var3 != c7.A) {
+                            cw1.v("NIST_P256 requires SHA256");
+                            return null;
+                        }
+                        if (dzVar == dz.d && c7Var3 != c7.B && c7Var3 != c7Var) {
+                            cw1.v("NIST_P384 requires SHA384 or SHA512");
+                            return null;
+                        }
+                        if (dzVar == dz.e && c7Var3 != c7Var) {
+                            cw1.v("NIST_P521 requires SHA512");
+                            return null;
+                        }
+                        return new ez(c7Var2, dzVar, c7Var3, c7Var4);
+                    }
+                    cw1.v("variant is not set");
+                    return null;
+                }
+                cw1.v("hash type is not set");
+                return null;
+            }
             cw1.v("EC curve type is not set");
             return null;
         }
-        c7 c7Var3 = (c7) this.d;
-        if (c7Var3 == null) {
-            cw1.v("hash type is not set");
-            return null;
-        }
-        c7 c7Var4 = (c7) this.e;
-        if (c7Var4 == null) {
-            cw1.v("variant is not set");
-            return null;
-        }
-        if (dzVar == dz.c && c7Var3 != c7.A) {
-            cw1.v("NIST_P256 requires SHA256");
-            return null;
-        }
-        if (dzVar == dz.d && c7Var3 != c7.B && c7Var3 != c7Var) {
-            cw1.v("NIST_P384 requires SHA384 or SHA512");
-            return null;
-        }
-        if (dzVar != dz.e || c7Var3 == c7Var) {
-            return new ez(c7Var2, dzVar, c7Var3, c7Var4);
-        }
-        cw1.v("NIST_P521 requires SHA512");
+        cw1.v("signature encoding is not set");
         return null;
     }
 
     public pe0 i() {
         Integer num = (Integer) this.b;
-        if (num == null) {
-            cw1.v("key size is not set");
-            return null;
-        }
-        if (((Integer) this.c) == null) {
+        if (num != null) {
+            if (((Integer) this.c) != null) {
+                if (((oe0) this.d) != null) {
+                    if (((c7) this.e) != null) {
+                        if (num.intValue() >= 16) {
+                            Integer num2 = (Integer) this.c;
+                            int intValue = num2.intValue();
+                            oe0 oe0Var = (oe0) this.d;
+                            if (intValue >= 10) {
+                                if (oe0Var == oe0.b) {
+                                    if (intValue > 20) {
+                                        throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 20 bytes for SHA1", num2));
+                                    }
+                                } else if (oe0Var == oe0.c) {
+                                    if (intValue > 28) {
+                                        throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 28 bytes for SHA224", num2));
+                                    }
+                                } else if (oe0Var == oe0.d) {
+                                    if (intValue > 32) {
+                                        throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 32 bytes for SHA256", num2));
+                                    }
+                                } else if (oe0Var == oe0.e) {
+                                    if (intValue > 48) {
+                                        throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 48 bytes for SHA384", num2));
+                                    }
+                                } else if (oe0Var == oe0.f) {
+                                    if (intValue > 64) {
+                                        throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 64 bytes for SHA512", num2));
+                                    }
+                                } else {
+                                    cw1.v("unknown hash type; must be SHA256, SHA384 or SHA512");
+                                    return null;
+                                }
+                                return new pe0(((Integer) this.b).intValue(), ((Integer) this.c).intValue(), (c7) this.e, (oe0) this.d);
+                            }
+                            throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; must be at least 10 bytes", num2));
+                        }
+                        throw new InvalidAlgorithmParameterException(String.format("Invalid key size in bytes %d; must be at least 16 bytes", (Integer) this.b));
+                    }
+                    cw1.v("variant is not set");
+                    return null;
+                }
+                cw1.v("hash type is not set");
+                return null;
+            }
             cw1.v("tag size is not set");
             return null;
         }
-        if (((oe0) this.d) == null) {
-            cw1.v("hash type is not set");
-            return null;
-        }
-        if (((c7) this.e) == null) {
-            cw1.v("variant is not set");
-            return null;
-        }
-        if (num.intValue() < 16) {
-            throw new InvalidAlgorithmParameterException(String.format("Invalid key size in bytes %d; must be at least 16 bytes", (Integer) this.b));
-        }
-        Integer num2 = (Integer) this.c;
-        int iIntValue = num2.intValue();
-        oe0 oe0Var = (oe0) this.d;
-        if (iIntValue < 10) {
-            throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; must be at least 10 bytes", num2));
-        }
-        if (oe0Var == oe0.b) {
-            if (iIntValue > 20) {
-                throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 20 bytes for SHA1", num2));
-            }
-        } else if (oe0Var == oe0.c) {
-            if (iIntValue > 28) {
-                throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 28 bytes for SHA224", num2));
-            }
-        } else if (oe0Var == oe0.d) {
-            if (iIntValue > 32) {
-                throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 32 bytes for SHA256", num2));
-            }
-        } else if (oe0Var == oe0.e) {
-            if (iIntValue > 48) {
-                throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 48 bytes for SHA384", num2));
-            }
-        } else {
-            if (oe0Var != oe0.f) {
-                cw1.v("unknown hash type; must be SHA256, SHA384 or SHA512");
-                return null;
-            }
-            if (iIntValue > 64) {
-                throw new GeneralSecurityException(String.format("Invalid tag size in bytes %d; can be at most 64 bytes for SHA512", num2));
-            }
-        }
-        return new pe0(((Integer) this.b).intValue(), ((Integer) this.c).intValue(), (c7) this.e, (oe0) this.d);
+        cw1.v("key size is not set");
+        return null;
     }
 
     public void j(Object obj, ArrayList arrayList, HashSet hashSet) {
         if (arrayList.contains(obj)) {
             return;
         }
-        if (hashSet.contains(obj)) {
-            throw new RuntimeException("This graph contains cyclic dependencies");
-        }
-        hashSet.add(obj);
-        ArrayList arrayList2 = (ArrayList) ((re1) this.c).get(obj);
-        if (arrayList2 != null) {
-            int size = arrayList2.size();
-            for (int i = 0; i < size; i++) {
-                j(arrayList2.get(i), arrayList, hashSet);
+        if (!hashSet.contains(obj)) {
+            hashSet.add(obj);
+            ArrayList arrayList2 = (ArrayList) ((re1) this.c).get(obj);
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    j(arrayList2.get(i), arrayList, hashSet);
+                }
             }
+            hashSet.remove(obj);
+            arrayList.add(obj);
+            return;
         }
-        hashSet.remove(obj);
-        arrayList.add(obj);
+        throw new RuntimeException("This graph contains cyclic dependencies");
     }
 
     @Override // defpackage.rj1
@@ -456,14 +477,13 @@ public final class ol1 implements lk, rj1, c31 {
 
     public void m(bx0 bx0Var, zw0 zw0Var) {
         cx0 cx0Var = (cx0) this.c;
-        if (cx0Var.g != 0) {
-            return;
-        }
-        cx0Var.f = cx0Var.c(-1);
-        cx0Var.g = -1;
-        cx0Var.h = bx0Var;
-        if (zw0Var != null) {
-            cx0Var.a.f(new ex0(zw0Var));
+        if (cx0Var.g == 0) {
+            cx0Var.f = cx0Var.c(-1);
+            cx0Var.g = -1;
+            cx0Var.h = bx0Var;
+            if (zw0Var != null) {
+                cx0Var.a.f(new ex0(zw0Var));
+            }
         }
     }
 
@@ -478,12 +498,12 @@ public final class ol1 implements lk, rj1, c31 {
     public n70 o(String str) {
         for (a aVar : ((HashMap) this.c).values()) {
             if (aVar != null) {
-                n70 n70VarO = aVar.c;
-                if (!str.equals(n70VarO.e)) {
-                    n70VarO = n70VarO.t.c.o(str);
+                n70 n70Var = aVar.c;
+                if (!str.equals(n70Var.e)) {
+                    n70Var = n70Var.t.c.o(str);
                 }
-                if (n70VarO != null) {
-                    return n70VarO;
+                if (n70Var != null) {
+                    return n70Var;
                 }
             }
         }
@@ -500,8 +520,9 @@ public final class ol1 implements lk, rj1, c31 {
                 ((hv) this.d).k();
                 if (c80.F(2)) {
                     Objects.toString((tf1) this.e);
+                    return;
                 }
-                break;
+                return;
             default:
                 ArrayList arrayList = ((gm1) this.b).g;
                 jj1 jj1Var = (jj1) this.c;
@@ -510,7 +531,7 @@ public final class ol1 implements lk, rj1, c31 {
                 jm1Var.d.e();
                 jm1Var.a();
                 ((id) this.d).H(jj1Var);
-                break;
+                return;
         }
     }
 
@@ -564,11 +585,11 @@ public final class ol1 implements lk, rj1, c31 {
     public void u(a aVar) {
         n70 n70Var = aVar.c;
         String str = n70Var.e;
-        HashMap map = (HashMap) this.c;
-        if (map.get(str) != null) {
+        HashMap hashMap = (HashMap) this.c;
+        if (hashMap.get(str) != null) {
             return;
         }
-        map.put(n70Var.e, aVar);
+        hashMap.put(n70Var.e, aVar);
         if (c80.F(2)) {
             n70Var.toString();
         }
@@ -584,20 +605,23 @@ public final class ol1 implements lk, rj1, c31 {
         }
     }
 
-    public void w(ue1 ue1Var) throws Throwable {
-        Object objMo1trySendJP2dKIU = ((ij) this.d).mo1trySendJP2dKIU(ue1Var);
-        if (objMo1trySendJP2dKIU instanceof tl) {
-            Throwable th = ((tl) objMo1trySendJP2dKIU).a;
-            if (th != null) {
-                throw th;
+    public void w(ue1 ue1Var) {
+        Object mo1trySendJP2dKIU = ((ij) this.d).mo1trySendJP2dKIU(ue1Var);
+        if (mo1trySendJP2dKIU instanceof tl) {
+            Throwable th = ((tl) mo1trySendJP2dKIU).a;
+            if (th == null) {
+                throw new IllegalStateException("Channel was closed normally");
             }
-            throw new wm("Channel was closed normally");
+            throw th;
         }
-        if (objMo1trySendJP2dKIU instanceof ul) {
-            cw1.t("Check failed.");
-        } else if (((AtomicInteger) this.e).getAndIncrement() == 0) {
-            bw1.o((zq) this.b, null, new rl(this, (dq) null, 2), 3);
+        if (!(mo1trySendJP2dKIU instanceof ul)) {
+            if (((AtomicInteger) this.e).getAndIncrement() == 0) {
+                bw1.o((zq) this.b, null, new rl(this, (dq) null, 2), 3);
+                return;
+            }
+            return;
         }
+        cw1.t("Check failed.");
     }
 
     public boolean x(x3 x3Var, MenuItem menuItem) {
@@ -606,14 +630,14 @@ public final class ol1 implements lk, rj1, c31 {
 
     public boolean y(x3 x3Var, ju0 ju0Var) {
         ActionMode.Callback callback = (ActionMode.Callback) this.b;
-        yh1 yh1VarP = p(x3Var);
+        yh1 p = p(x3Var);
         re1 re1Var = (re1) this.e;
-        Menu cv0Var = (Menu) re1Var.get(ju0Var);
-        if (cv0Var == null) {
-            cv0Var = new cv0((Context) this.c, ju0Var);
-            re1Var.put(ju0Var, cv0Var);
+        Menu menu = (Menu) re1Var.get(ju0Var);
+        if (menu == null) {
+            menu = new cv0((Context) this.c, ju0Var);
+            re1Var.put(ju0Var, menu);
         }
-        return callback.onCreateActionMode(yh1VarP, cv0Var);
+        return callback.onCreateActionMode(p, menu);
     }
 
     public void z() {
@@ -662,25 +686,25 @@ public final class ol1 implements lk, rj1, c31 {
                 this.b = new ArrayList();
                 this.c = new HashMap();
                 this.d = new HashMap();
-                break;
+                return;
             case 14:
                 this.b = new HashMap();
                 this.c = new HashMap();
                 this.d = new HashMap();
                 this.e = new HashMap();
-                break;
+                return;
             case 17:
-                this.b = new zd(0);
+                this.b = new re1(0);
                 this.c = new SparseArray();
                 this.d = new kq0();
-                this.e = new zd(0);
-                break;
+                this.e = new re1(0);
+                return;
             default:
                 this.b = new c12(10);
                 this.c = new re1(0);
                 this.d = new ArrayList();
                 this.e = new HashSet();
-                break;
+                return;
         }
     }
 

@@ -41,8 +41,8 @@ import java.util.HashMap;
 import java.util.List;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class a extends zg {
     public TextView V;
     public TextView W;
@@ -98,20 +98,20 @@ public class a extends zg {
                     case 0:
                         ((ClipboardManager) aVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("Nebula ID", aVar.V.getText().toString()));
                         Toast.makeText(aVar.J(), R.string.copy, 0).show();
-                        break;
+                        return;
                     case 1:
                         aVar.O(R.string.nebula_starter, "nebula_starter");
-                        break;
+                        return;
                     case 2:
                         aVar.O(R.string.nebula_plus, "nebula_plus");
-                        break;
+                        return;
                     case 3:
                         aVar.O(R.string.nebula_elite, "nebula_elite");
-                        break;
+                        return;
                     default:
                         aVar.N();
                         xm0.d(aVar.J());
-                        break;
+                        return;
                 }
             }
         });
@@ -128,26 +128,26 @@ public class a extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i3 = i2;
+                int i22 = i2;
                 a aVar = this.b;
-                switch (i3) {
+                switch (i22) {
                     case 0:
                         ((ClipboardManager) aVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("Nebula ID", aVar.V.getText().toString()));
                         Toast.makeText(aVar.J(), R.string.copy, 0).show();
-                        break;
+                        return;
                     case 1:
                         aVar.O(R.string.nebula_starter, "nebula_starter");
-                        break;
+                        return;
                     case 2:
                         aVar.O(R.string.nebula_plus, "nebula_plus");
-                        break;
+                        return;
                     case 3:
                         aVar.O(R.string.nebula_elite, "nebula_elite");
-                        break;
+                        return;
                     default:
                         aVar.N();
                         xm0.d(aVar.J());
-                        break;
+                        return;
                 }
             }
         });
@@ -161,26 +161,26 @@ public class a extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i4 = i3;
+                int i22 = i3;
                 a aVar = this.b;
-                switch (i4) {
+                switch (i22) {
                     case 0:
                         ((ClipboardManager) aVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("Nebula ID", aVar.V.getText().toString()));
                         Toast.makeText(aVar.J(), R.string.copy, 0).show();
-                        break;
+                        return;
                     case 1:
                         aVar.O(R.string.nebula_starter, "nebula_starter");
-                        break;
+                        return;
                     case 2:
                         aVar.O(R.string.nebula_plus, "nebula_plus");
-                        break;
+                        return;
                     case 3:
                         aVar.O(R.string.nebula_elite, "nebula_elite");
-                        break;
+                        return;
                     default:
                         aVar.N();
                         xm0.d(aVar.J());
-                        break;
+                        return;
                 }
             }
         });
@@ -194,26 +194,26 @@ public class a extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i5 = i4;
+                int i22 = i4;
                 a aVar = this.b;
-                switch (i5) {
+                switch (i22) {
                     case 0:
                         ((ClipboardManager) aVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("Nebula ID", aVar.V.getText().toString()));
                         Toast.makeText(aVar.J(), R.string.copy, 0).show();
-                        break;
+                        return;
                     case 1:
                         aVar.O(R.string.nebula_starter, "nebula_starter");
-                        break;
+                        return;
                     case 2:
                         aVar.O(R.string.nebula_plus, "nebula_plus");
-                        break;
+                        return;
                     case 3:
                         aVar.O(R.string.nebula_elite, "nebula_elite");
-                        break;
+                        return;
                     default:
                         aVar.N();
                         xm0.d(aVar.J());
-                        break;
+                        return;
                 }
             }
         });
@@ -227,62 +227,60 @@ public class a extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i6 = i5;
+                int i22 = i5;
                 a aVar = this.b;
-                switch (i6) {
+                switch (i22) {
                     case 0:
                         ((ClipboardManager) aVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("Nebula ID", aVar.V.getText().toString()));
                         Toast.makeText(aVar.J(), R.string.copy, 0).show();
-                        break;
+                        return;
                     case 1:
                         aVar.O(R.string.nebula_starter, "nebula_starter");
-                        break;
+                        return;
                     case 2:
                         aVar.O(R.string.nebula_plus, "nebula_plus");
-                        break;
+                        return;
                     case 3:
                         aVar.O(R.string.nebula_elite, "nebula_elite");
-                        break;
+                        return;
                     default:
                         aVar.N();
                         xm0.d(aVar.J());
-                        break;
+                        return;
                 }
             }
         });
         N();
         P();
         c90 c90Var = this.N;
-        if (c90Var == null) {
-            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
-        } else {
+        if (c90Var != null) {
             c90Var.f();
             c90Var.c.a(new wu() { // from class: com.nebula.hnx.activity.fragment.AccountFragment$3
                 @Override // defpackage.wu
                 public final void c(mn0 mn0Var) {
-                    ShimmerFrameLayout shimmerFrameLayout = this.a.c0;
+                    ShimmerFrameLayout shimmerFrameLayout = a.this.c0;
                     if (shimmerFrameLayout != null) {
                         shimmerFrameLayout.c();
                     }
-                    this.a.U.clear();
-                    NebulaUserService.removeConnectionBinderListener(this.a.j0);
-                    c3 c3Var = this.a.k0;
+                    a.this.U.clear();
+                    NebulaUserService.removeConnectionBinderListener(a.this.j0);
+                    c3 c3Var = a.this.k0;
                     synchronized (xm0.a) {
                         xm0.c.remove(c3Var);
                     }
-                    ai aiVarD = ai.d(this.a.J());
-                    f3 f3Var = this.a.l0;
-                    synchronized (aiVarD.h) {
-                        aiVarD.h.remove(f3Var);
+                    ai d = ai.d(a.this.J());
+                    f3 f3Var = a.this.l0;
+                    synchronized (d.h) {
+                        d.h.remove(f3Var);
                     }
-                    a aVar = this.a;
+                    a aVar = a.this;
                     id idVar = aVar.m0;
                     if (idVar != null) {
                         si siVar = (si) idVar.d;
                         if (siVar != null) {
                             siVar.dismiss();
                         }
-                        aVar = this.a;
+                        aVar = a.this;
                         aVar.m0 = null;
                     }
                     aVar.a0 = null;
@@ -292,39 +290,39 @@ public class a extends zg {
 
                 @Override // defpackage.wu
                 public final void f(mn0 mn0Var) {
-                    NebulaUserService.addConnectionBinderListener(this.a.j0);
-                    xm0.a(this.a.k0);
-                    ai aiVarD = ai.d(this.a.J());
-                    f3 f3Var = this.a.l0;
-                    synchronized (aiVarD.h) {
+                    NebulaUserService.addConnectionBinderListener(a.this.j0);
+                    xm0.a(a.this.k0);
+                    ai d = ai.d(a.this.J());
+                    f3 f3Var = a.this.l0;
+                    synchronized (d.h) {
                         try {
-                            if (!aiVarD.h.contains(f3Var)) {
-                                aiVarD.h.add(f3Var);
+                            if (!d.h.contains(f3Var)) {
+                                d.h.add(f3Var);
                             }
                         } catch (Throwable th) {
                             throw th;
                         }
                     }
-                    aiVarD.b();
-                    this.a.Q();
+                    d.b();
+                    a.this.Q();
                 }
             });
+        } else {
+            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
         }
     }
 
     public final void N() {
-        if (!n() || this.E == null) {
-            return;
+        if (n() && this.E != null) {
+            this.a0.setVisibility(8);
+            this.d0.setVisibility(8);
+            this.c0.setVisibility(0);
+            yd1 yd1Var = this.c0.b;
+            ValueAnimator valueAnimator = yd1Var.e;
+            if (valueAnimator != null && !valueAnimator.isStarted() && yd1Var.getCallback() != null) {
+                yd1Var.e.start();
+            }
         }
-        this.a0.setVisibility(8);
-        this.d0.setVisibility(8);
-        this.c0.setVisibility(0);
-        yd1 yd1Var = this.c0.b;
-        ValueAnimator valueAnimator = yd1Var.e;
-        if (valueAnimator == null || valueAnimator.isStarted() || yd1Var.getCallback() == null) {
-            return;
-        }
-        yd1Var.e.start();
     }
 
     public final void O(int i, String str) {
@@ -334,225 +332,264 @@ public class a extends zg {
             if (idVar != null && (siVar = (si) idVar.d) != null) {
                 siVar.dismiss();
             }
-            ra raVarI = I();
-            final id idVar2 = new id(raVarI, str, i);
+            ra I = I();
+            final id idVar2 = new id(I, str, i);
             this.m0 = idVar2;
             si siVar2 = (si) idVar2.d;
-            if (siVar2 == null || !siVar2.isShowing()) {
-                si siVar3 = new si(raVarI);
-                idVar2.d = siVar3;
-                siVar3.setContentView(R.layout.dialog_payment_method);
-                int i2 = 3;
-                ((si) idVar2.d).setOnDismissListener(new iw(i2, idVar2));
-                TextView textView = (TextView) ((si) idVar2.d).findViewById(R.id.paymentMethodPlan);
-                if (textView != null) {
-                    textView.setText(i);
-                }
-                View viewFindViewById = ((si) idVar2.d).findViewById(R.id.paymentGooglePlay);
-                final int i3 = 0;
-                final int i4 = 1;
-                if (viewFindViewById != null) {
-                    viewFindViewById.setClipToOutline(true);
-                    viewFindViewById.setOnClickListener(new View.OnClickListener() { // from class: yw
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i5 = i3;
-                            id idVar3 = idVar2;
-                            boolean z = false;
-                            switch (i5) {
-                                case 0:
-                                    si siVar4 = (si) idVar3.d;
-                                    if (siVar4 != null) {
-                                        siVar4.dismiss();
-                                    }
-                                    ra raVar = (ra) idVar3.b;
-                                    ai aiVarD = ai.d(raVar);
-                                    i21 i21Var = (i21) aiVarD.e.get((String) idVar3.c);
-                                    h21 h21VarA = ai.a(i21Var);
-                                    rh rhVar = aiVarD.b;
-                                    if (rhVar.D() && h21VarA != null) {
-                                        String deviceSignature = NebulaUserService.getDeviceSignature();
-                                        if (deviceSignature == null || deviceSignature.isEmpty()) {
-                                            aiVarD.g(2);
-                                        } else if (deviceSignature.length() <= 64) {
-                                            bc bcVar = new bc(9, z);
-                                            bcVar.b = i21Var;
-                                            if (i21Var.a() != null) {
-                                                i21Var.a().getClass();
-                                                String str2 = i21Var.a().a;
-                                                if (str2 != null) {
-                                                    bcVar.c = str2;
-                                                }
-                                            }
-                                            String str3 = h21VarA.b;
-                                            if (!TextUtils.isEmpty(str3)) {
-                                                bcVar.c = str3;
-                                                if (((i21) bcVar.b) == null) {
-                                                    cw1.o("ProductDetails is required for constructing ProductDetailsParams.");
-                                                } else {
-                                                    ArrayList arrayList = new ArrayList(List.of(new th(bcVar)));
-                                                    boolean zIsEmpty = arrayList.isEmpty();
-                                                    if (!zIsEmpty) {
-                                                        int size = arrayList.size();
-                                                        int i6 = 0;
-                                                        while (i6 < size) {
-                                                            Object obj = arrayList.get(i6);
-                                                            i6++;
-                                                            if (((th) obj) == null) {
-                                                                cw1.h("ProductDetailsParams cannot be null.");
-                                                                break;
-                                                            }
-                                                        }
-                                                        uh uhVar = new uh();
-                                                        uhVar.a = (zIsEmpty || ((th) arrayList.get(0)).a.b.optString("packageName").isEmpty()) ? false : true;
-                                                        uhVar.b = deviceSignature;
-                                                        z = (TextUtils.isEmpty(null) && TextUtils.isEmpty(null)) ? false : true;
-                                                        boolean zIsEmpty2 = TextUtils.isEmpty(null);
-                                                        if (z && !zIsEmpty2) {
-                                                            cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
-                                                        } else {
-                                                            uhVar.c = new ed0(6);
-                                                            uhVar.e = new ArrayList();
-                                                            int i7 = c82.b;
-                                                            uhVar.d = c82.l(arrayList.toArray());
-                                                            if (rhVar.G(raVar, uhVar).a != 0) {
-                                                                aiVarD.g(10);
-                                                            }
-                                                        }
-                                                    } else {
-                                                        cw1.h("Details of the products must be provided.");
-                                                    }
-                                                }
-                                            } else {
-                                                cw1.h("offerToken can not be empty");
-                                            }
-                                        } else {
-                                            aiVarD.g(3);
-                                        }
-                                    } else {
-                                        aiVarD.g(1);
-                                        aiVarD.b();
-                                    }
-                                    break;
-                                default:
-                                    si siVar5 = (si) idVar3.d;
-                                    if (siVar5 != null) {
-                                        siVar5.dismiss();
-                                    }
-                                    ra raVar2 = (ra) idVar3.b;
-                                    String language = raVar2.getResources().getConfiguration().getLocales().get(0).getLanguage();
-                                    on2.K(raVar2, (language.equals("in") || language.equals("id") || language.equals("ms")) ? "https://henpeex.com/buy.php" : "https://sociabuzz.com/henpeex/shop");
-                                    break;
-                            }
-                        }
-                    });
-                }
-                View viewFindViewById2 = ((si) idVar2.d).findViewById(R.id.paymentWeb);
-                if (viewFindViewById2 != null) {
-                    viewFindViewById2.setClipToOutline(true);
-                    viewFindViewById2.setOnClickListener(new View.OnClickListener() { // from class: yw
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i5 = i4;
-                            id idVar3 = idVar2;
-                            boolean z = false;
-                            switch (i5) {
-                                case 0:
-                                    si siVar4 = (si) idVar3.d;
-                                    if (siVar4 != null) {
-                                        siVar4.dismiss();
-                                    }
-                                    ra raVar = (ra) idVar3.b;
-                                    ai aiVarD = ai.d(raVar);
-                                    i21 i21Var = (i21) aiVarD.e.get((String) idVar3.c);
-                                    h21 h21VarA = ai.a(i21Var);
-                                    rh rhVar = aiVarD.b;
-                                    if (rhVar.D() && h21VarA != null) {
-                                        String deviceSignature = NebulaUserService.getDeviceSignature();
-                                        if (deviceSignature == null || deviceSignature.isEmpty()) {
-                                            aiVarD.g(2);
-                                        } else if (deviceSignature.length() <= 64) {
-                                            bc bcVar = new bc(9, z);
-                                            bcVar.b = i21Var;
-                                            if (i21Var.a() != null) {
-                                                i21Var.a().getClass();
-                                                String str2 = i21Var.a().a;
-                                                if (str2 != null) {
-                                                    bcVar.c = str2;
-                                                }
-                                            }
-                                            String str3 = h21VarA.b;
-                                            if (!TextUtils.isEmpty(str3)) {
-                                                bcVar.c = str3;
-                                                if (((i21) bcVar.b) == null) {
-                                                    cw1.o("ProductDetails is required for constructing ProductDetailsParams.");
-                                                } else {
-                                                    ArrayList arrayList = new ArrayList(List.of(new th(bcVar)));
-                                                    boolean zIsEmpty = arrayList.isEmpty();
-                                                    if (!zIsEmpty) {
-                                                        int size = arrayList.size();
-                                                        int i6 = 0;
-                                                        while (i6 < size) {
-                                                            Object obj = arrayList.get(i6);
-                                                            i6++;
-                                                            if (((th) obj) == null) {
-                                                                cw1.h("ProductDetailsParams cannot be null.");
-                                                                break;
-                                                            }
-                                                        }
-                                                        uh uhVar = new uh();
-                                                        uhVar.a = (zIsEmpty || ((th) arrayList.get(0)).a.b.optString("packageName").isEmpty()) ? false : true;
-                                                        uhVar.b = deviceSignature;
-                                                        z = (TextUtils.isEmpty(null) && TextUtils.isEmpty(null)) ? false : true;
-                                                        boolean zIsEmpty2 = TextUtils.isEmpty(null);
-                                                        if (z && !zIsEmpty2) {
-                                                            cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
-                                                        } else {
-                                                            uhVar.c = new ed0(6);
-                                                            uhVar.e = new ArrayList();
-                                                            int i7 = c82.b;
-                                                            uhVar.d = c82.l(arrayList.toArray());
-                                                            if (rhVar.G(raVar, uhVar).a != 0) {
-                                                                aiVarD.g(10);
-                                                            }
-                                                        }
-                                                    } else {
-                                                        cw1.h("Details of the products must be provided.");
-                                                    }
-                                                }
-                                            } else {
-                                                cw1.h("offerToken can not be empty");
-                                            }
-                                        } else {
-                                            aiVarD.g(3);
-                                        }
-                                    } else {
-                                        aiVarD.g(1);
-                                        aiVarD.b();
-                                    }
-                                    break;
-                                default:
-                                    si siVar5 = (si) idVar3.d;
-                                    if (siVar5 != null) {
-                                        siVar5.dismiss();
-                                    }
-                                    ra raVar2 = (ra) idVar3.b;
-                                    String language = raVar2.getResources().getConfiguration().getLocales().get(0).getLanguage();
-                                    on2.K(raVar2, (language.equals("in") || language.equals("id") || language.equals("ms")) ? "https://henpeex.com/buy.php" : "https://sociabuzz.com/henpeex/shop");
-                                    break;
-                            }
-                        }
-                    });
-                }
-                Window window = ((si) idVar2.d).getWindow();
-                if (window != null) {
-                    window.setBackgroundDrawable(new ColorDrawable(0));
-                    window.getAttributes().windowAnimations = R.style.BottomDialogAnimation;
-                    ((si) idVar2.d).setOnShowListener(new jw(idVar2, window, i2));
-                    nc0.b(window, 0.5f);
-                }
-                ((si) idVar2.d).show();
+            if (siVar2 != null && siVar2.isShowing()) {
+                return;
             }
+            si siVar3 = new si(I);
+            idVar2.d = siVar3;
+            siVar3.setContentView(R.layout.dialog_payment_method);
+            int i2 = 3;
+            ((si) idVar2.d).setOnDismissListener(new iw(i2, idVar2));
+            TextView textView = (TextView) ((si) idVar2.d).findViewById(R.id.paymentMethodPlan);
+            if (textView != null) {
+                textView.setText(i);
+            }
+            View findViewById = ((si) idVar2.d).findViewById(R.id.paymentGooglePlay);
+            final int i3 = 0;
+            final int i4 = 1;
+            if (findViewById != null) {
+                findViewById.setClipToOutline(true);
+                findViewById.setOnClickListener(new View.OnClickListener() { // from class: yw
+                    /* JADX WARN: Multi-variable type inference failed */
+                    /* JADX WARN: Type inference failed for: r6v4, types: [uh, java.lang.Object] */
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        boolean z;
+                        String str2;
+                        int i5 = i3;
+                        id idVar3 = idVar2;
+                        boolean z2 = false;
+                        switch (i5) {
+                            case 0:
+                                si siVar4 = (si) idVar3.d;
+                                if (siVar4 != null) {
+                                    siVar4.dismiss();
+                                }
+                                ra raVar = (ra) idVar3.b;
+                                ai d = ai.d(raVar);
+                                i21 i21Var = (i21) d.e.get((String) idVar3.c);
+                                h21 a = ai.a(i21Var);
+                                rh rhVar = d.b;
+                                if (rhVar.D() && a != null) {
+                                    String deviceSignature = NebulaUserService.getDeviceSignature();
+                                    if (deviceSignature != null && !deviceSignature.isEmpty()) {
+                                        if (deviceSignature.length() > 64) {
+                                            d.g(3);
+                                            return;
+                                        }
+                                        bc bcVar = new bc(9, z2);
+                                        bcVar.b = i21Var;
+                                        if (i21Var.a() != null) {
+                                            i21Var.a().getClass();
+                                            String str3 = i21Var.a().a;
+                                            if (str3 != null) {
+                                                bcVar.c = str3;
+                                            }
+                                        }
+                                        String str4 = a.b;
+                                        if (!TextUtils.isEmpty(str4)) {
+                                            bcVar.c = str4;
+                                            if (((i21) bcVar.b) != null) {
+                                                ArrayList arrayList = new ArrayList(List.of(new th(bcVar)));
+                                                boolean isEmpty = arrayList.isEmpty();
+                                                if (!isEmpty) {
+                                                    int size = arrayList.size();
+                                                    int i6 = 0;
+                                                    while (i6 < size) {
+                                                        Object obj = arrayList.get(i6);
+                                                        i6++;
+                                                        if (((th) obj) == null) {
+                                                            cw1.h("ProductDetailsParams cannot be null.");
+                                                            return;
+                                                        }
+                                                    }
+                                                    ?? obj2 = new Object();
+                                                    if (!isEmpty && !((th) arrayList.get(0)).a.b.optString("packageName").isEmpty()) {
+                                                        z = true;
+                                                    } else {
+                                                        z = false;
+                                                    }
+                                                    obj2.a = z;
+                                                    obj2.b = deviceSignature;
+                                                    if (!TextUtils.isEmpty(null) || !TextUtils.isEmpty(null)) {
+                                                        z2 = true;
+                                                    }
+                                                    boolean isEmpty2 = TextUtils.isEmpty(null);
+                                                    if (z2 && !isEmpty2) {
+                                                        cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
+                                                        return;
+                                                    }
+                                                    obj2.c = new ed0(6);
+                                                    obj2.e = new ArrayList();
+                                                    int i7 = c82.b;
+                                                    obj2.d = c82.l(arrayList.toArray());
+                                                    if (rhVar.G(raVar, obj2).a != 0) {
+                                                        d.g(10);
+                                                        return;
+                                                    }
+                                                    return;
+                                                }
+                                                cw1.h("Details of the products must be provided.");
+                                                return;
+                                            }
+                                            cw1.o("ProductDetails is required for constructing ProductDetailsParams.");
+                                            return;
+                                        }
+                                        cw1.h("offerToken can not be empty");
+                                        return;
+                                    }
+                                    d.g(2);
+                                    return;
+                                }
+                                d.g(1);
+                                d.b();
+                                return;
+                            default:
+                                si siVar5 = (si) idVar3.d;
+                                if (siVar5 != null) {
+                                    siVar5.dismiss();
+                                }
+                                ra raVar2 = (ra) idVar3.b;
+                                String language = raVar2.getResources().getConfiguration().getLocales().get(0).getLanguage();
+                                if (!language.equals("in") && !language.equals("id") && !language.equals("ms")) {
+                                    str2 = "https://sociabuzz.com/henpeex/shop";
+                                } else {
+                                    str2 = "https://henpeex.com/buy.php";
+                                }
+                                on2.K(raVar2, str2);
+                                return;
+                        }
+                    }
+                });
+            }
+            View findViewById2 = ((si) idVar2.d).findViewById(R.id.paymentWeb);
+            if (findViewById2 != null) {
+                findViewById2.setClipToOutline(true);
+                findViewById2.setOnClickListener(new View.OnClickListener() { // from class: yw
+                    /* JADX WARN: Multi-variable type inference failed */
+                    /* JADX WARN: Type inference failed for: r6v4, types: [uh, java.lang.Object] */
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        boolean z;
+                        String str2;
+                        int i5 = i4;
+                        id idVar3 = idVar2;
+                        boolean z2 = false;
+                        switch (i5) {
+                            case 0:
+                                si siVar4 = (si) idVar3.d;
+                                if (siVar4 != null) {
+                                    siVar4.dismiss();
+                                }
+                                ra raVar = (ra) idVar3.b;
+                                ai d = ai.d(raVar);
+                                i21 i21Var = (i21) d.e.get((String) idVar3.c);
+                                h21 a = ai.a(i21Var);
+                                rh rhVar = d.b;
+                                if (rhVar.D() && a != null) {
+                                    String deviceSignature = NebulaUserService.getDeviceSignature();
+                                    if (deviceSignature != null && !deviceSignature.isEmpty()) {
+                                        if (deviceSignature.length() > 64) {
+                                            d.g(3);
+                                            return;
+                                        }
+                                        bc bcVar = new bc(9, z2);
+                                        bcVar.b = i21Var;
+                                        if (i21Var.a() != null) {
+                                            i21Var.a().getClass();
+                                            String str3 = i21Var.a().a;
+                                            if (str3 != null) {
+                                                bcVar.c = str3;
+                                            }
+                                        }
+                                        String str4 = a.b;
+                                        if (!TextUtils.isEmpty(str4)) {
+                                            bcVar.c = str4;
+                                            if (((i21) bcVar.b) != null) {
+                                                ArrayList arrayList = new ArrayList(List.of(new th(bcVar)));
+                                                boolean isEmpty = arrayList.isEmpty();
+                                                if (!isEmpty) {
+                                                    int size = arrayList.size();
+                                                    int i6 = 0;
+                                                    while (i6 < size) {
+                                                        Object obj = arrayList.get(i6);
+                                                        i6++;
+                                                        if (((th) obj) == null) {
+                                                            cw1.h("ProductDetailsParams cannot be null.");
+                                                            return;
+                                                        }
+                                                    }
+                                                    ?? obj2 = new Object();
+                                                    if (!isEmpty && !((th) arrayList.get(0)).a.b.optString("packageName").isEmpty()) {
+                                                        z = true;
+                                                    } else {
+                                                        z = false;
+                                                    }
+                                                    obj2.a = z;
+                                                    obj2.b = deviceSignature;
+                                                    if (!TextUtils.isEmpty(null) || !TextUtils.isEmpty(null)) {
+                                                        z2 = true;
+                                                    }
+                                                    boolean isEmpty2 = TextUtils.isEmpty(null);
+                                                    if (z2 && !isEmpty2) {
+                                                        cw1.h("Please provide old purchase information(token/id) or original external transaction id, not both.");
+                                                        return;
+                                                    }
+                                                    obj2.c = new ed0(6);
+                                                    obj2.e = new ArrayList();
+                                                    int i7 = c82.b;
+                                                    obj2.d = c82.l(arrayList.toArray());
+                                                    if (rhVar.G(raVar, obj2).a != 0) {
+                                                        d.g(10);
+                                                        return;
+                                                    }
+                                                    return;
+                                                }
+                                                cw1.h("Details of the products must be provided.");
+                                                return;
+                                            }
+                                            cw1.o("ProductDetails is required for constructing ProductDetailsParams.");
+                                            return;
+                                        }
+                                        cw1.h("offerToken can not be empty");
+                                        return;
+                                    }
+                                    d.g(2);
+                                    return;
+                                }
+                                d.g(1);
+                                d.b();
+                                return;
+                            default:
+                                si siVar5 = (si) idVar3.d;
+                                if (siVar5 != null) {
+                                    siVar5.dismiss();
+                                }
+                                ra raVar2 = (ra) idVar3.b;
+                                String language = raVar2.getResources().getConfiguration().getLocales().get(0).getLanguage();
+                                if (!language.equals("in") && !language.equals("id") && !language.equals("ms")) {
+                                    str2 = "https://sociabuzz.com/henpeex/shop";
+                                } else {
+                                    str2 = "https://henpeex.com/buy.php";
+                                }
+                                on2.K(raVar2, str2);
+                                return;
+                        }
+                    }
+                });
+            }
+            Window window = ((si) idVar2.d).getWindow();
+            if (window != null) {
+                window.setBackgroundDrawable(new ColorDrawable(0));
+                window.getAttributes().windowAnimations = R.style.BottomDialogAnimation;
+                ((si) idVar2.d).setOnShowListener(new jw(idVar2, window, i2));
+                nc0.b(window, 0.5f);
+            }
+            ((si) idVar2.d).show();
         }
     }
 
@@ -563,24 +600,23 @@ public class a extends zg {
     }
 
     public final void Q() {
-        if (!n() || this.g0 == null) {
-            return;
-        }
-        ai aiVarD = ai.d(J());
-        TextView textView = this.g0;
-        String strE = aiVarD.e("nebula_starter");
-        if (strE != null) {
-            textView.setText(k().getString(R.string.price_per_month, strE));
-        }
-        TextView textView2 = this.h0;
-        String strE2 = aiVarD.e("nebula_plus");
-        if (strE2 != null) {
-            textView2.setText(k().getString(R.string.price_per_3_months, strE2));
-        }
-        TextView textView3 = this.i0;
-        String strE3 = aiVarD.e("nebula_elite");
-        if (strE3 != null) {
-            textView3.setText(k().getString(R.string.price_per_year, strE3));
+        if (n() && this.g0 != null) {
+            ai d = ai.d(J());
+            TextView textView = this.g0;
+            String e = d.e("nebula_starter");
+            if (e != null) {
+                textView.setText(k().getString(R.string.price_per_month, e));
+            }
+            TextView textView2 = this.h0;
+            String e2 = d.e("nebula_plus");
+            if (e2 != null) {
+                textView2.setText(k().getString(R.string.price_per_3_months, e2));
+            }
+            TextView textView3 = this.i0;
+            String e3 = d.e("nebula_elite");
+            if (e3 != null) {
+                textView3.setText(k().getString(R.string.price_per_year, e3));
+            }
         }
     }
 

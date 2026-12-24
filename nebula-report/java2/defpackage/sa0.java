@@ -22,8 +22,8 @@ import com.nebula.hnx.adb.server.service.NebulaUserService;
 import com.nebula.hnx.client.widget.LiquidGlassLayout;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class sa0 implements View.OnClickListener {
     public final /* synthetic */ int a;
     public final /* synthetic */ Object b;
@@ -37,28 +37,32 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
         this.d = obj3;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v11, types: [java.lang.Object, android.content.DialogInterface$OnShowListener] */
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         RecyclerView recyclerView;
         h41 adapter;
-        int iE;
-        final int i = 1;
-        final int i2 = 0;
+        int E;
+        int min;
+        int i;
+        final int i2 = 1;
+        final int i3 = 0;
         switch (this.a) {
             case 0:
                 final ab0 ab0Var = (ab0) this.b;
                 i41 i41Var = ab0Var.a;
                 za0 za0Var = (za0) this.c;
                 final ApplicationInfo applicationInfo = (ApplicationInfo) this.d;
-                if (za0Var.s == null || (recyclerView = za0Var.r) == null || (adapter = recyclerView.getAdapter()) == null || (iE = za0Var.r.E(za0Var)) == -1 || za0Var.s != adapter) {
-                    iE = -1;
+                if (za0Var.s == null || (recyclerView = za0Var.r) == null || (adapter = recyclerView.getAdapter()) == null || (E = za0Var.r.E(za0Var)) == -1 || za0Var.s != adapter) {
+                    E = -1;
                 }
-                if (iE != -1) {
-                    int i3 = ab0Var.i;
-                    if (iE != i3) {
-                        ab0Var.i = iE;
-                        if (i3 != -1) {
-                            i41Var.c(i3);
+                if (E != -1) {
+                    int i4 = ab0Var.i;
+                    if (E != i4) {
+                        ab0Var.i = E;
+                        if (i4 != -1) {
+                            i41Var.c(i4);
                         }
                         i41Var.c(ab0Var.i);
                     }
@@ -101,30 +105,30 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                             ab0Var.p.setOnClickListener(new View.OnClickListener() { // from class: ua0
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
-                                    int i4 = i2;
+                                    int i5 = i3;
                                     ab0 ab0Var2 = ab0Var;
-                                    switch (i4) {
+                                    switch (i5) {
                                         case 0:
                                             ab0Var2.s(1);
-                                            break;
+                                            return;
                                         default:
                                             ab0Var2.s(2);
-                                            break;
+                                            return;
                                     }
                                 }
                             });
                             ab0Var.q.setOnClickListener(new View.OnClickListener() { // from class: ua0
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
-                                    int i4 = i;
+                                    int i5 = i2;
                                     ab0 ab0Var2 = ab0Var;
-                                    switch (i4) {
+                                    switch (i5) {
                                         case 0:
                                             ab0Var2.s(1);
-                                            break;
+                                            return;
                                         default:
                                             ab0Var2.s(2);
-                                            break;
+                                            return;
                                     }
                                 }
                             });
@@ -142,9 +146,9 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                             if (textView2 != null) {
                                 textView2.setText(applicationInfo.packageName);
                             }
-                            ab0Var.n.post(new va0(ab0Var, i2));
+                            ab0Var.n.post(new va0(ab0Var, i3));
                             ab0Var.o.setOnTouchListener(new View.OnTouchListener() { // from class: wa0
-                                /* JADX WARN: Code restructure failed: missing block: B:8:0x0034, code lost:
+                                /* JADX WARN: Code restructure failed: missing block: B:7:0x0034, code lost:
                                 
                                     if (r5 != 3) goto L12;
                                  */
@@ -153,71 +157,83 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                                     Code decompiled incorrectly, please refer to instructions dump.
                                 */
                                 public final boolean onTouch(View view2, MotionEvent motionEvent) {
-                                    ab0 ab0Var2 = ab0Var;
+                                    boolean z;
+                                    long j;
+                                    ab0 ab0Var2 = ab0.this;
                                     ApplicationInfo applicationInfo2 = applicationInfo;
                                     float paddingLeft = ab0Var2.o.getPaddingLeft();
                                     float width = (ab0Var2.o.getWidth() - ab0Var2.m.getWidth()) - ab0Var2.o.getPaddingRight();
                                     int action = motionEvent.getAction();
-                                    if (action == 0) {
-                                        ab0Var2.z = true;
-                                        ab0Var2.m.animate().scaleX(1.08f).scaleY(1.12f).setDuration(220L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                                        float x = motionEvent.getX();
-                                        float fMax = Math.max(paddingLeft, Math.min(x - (ab0Var2.m.getWidth() / 2.0f), width));
-                                        ab0Var2.m.setX(fMax);
-                                        ab0Var2.y = x - ab0Var2.m.getX();
-                                        ab0Var2.j.setCancelable(false);
-                                        ab0Var2.n.setClipBounds(new Rect(0, 0, (int) (ab0Var2.n.getWidth() * Math.max(0.0f, Math.min((fMax - paddingLeft) / (width - paddingLeft), 1.0f))), ab0Var2.n.getHeight()));
-                                        return true;
-                                    }
-                                    if (action != 1) {
-                                        if (action == 2) {
-                                            if (ab0Var2.z) {
-                                                float fMax2 = Math.max(paddingLeft, Math.min(motionEvent.getX() - ab0Var2.y, width));
-                                                if ((fMax2 == width || fMax2 == paddingLeft) && !ab0Var2.A) {
-                                                    Vibrator vibrator = (Vibrator) view2.getContext().getSystemService("vibrator");
-                                                    if (vibrator != null) {
-                                                        vibrator.vibrate(VibrationEffect.createOneShot(50L, -1));
+                                    if (action != 0) {
+                                        if (action != 1) {
+                                            if (action == 2) {
+                                                if (ab0Var2.z) {
+                                                    float max = Math.max(paddingLeft, Math.min(motionEvent.getX() - ab0Var2.y, width));
+                                                    if ((max == width || max == paddingLeft) && !ab0Var2.A) {
+                                                        Vibrator vibrator = (Vibrator) view2.getContext().getSystemService("vibrator");
+                                                        if (vibrator != null) {
+                                                            vibrator.vibrate(VibrationEffect.createOneShot(50L, -1));
+                                                        }
+                                                        ab0Var2.A = true;
+                                                    } else if (max != paddingLeft && max != width) {
+                                                        ab0Var2.A = false;
                                                     }
-                                                    ab0Var2.A = true;
-                                                } else if (fMax2 != paddingLeft && fMax2 != width) {
-                                                    ab0Var2.A = false;
+                                                    ab0Var2.j.setCancelable(false);
+                                                    ab0Var2.m.setX(max);
+                                                    ab0Var2.n.setClipBounds(new Rect(0, 0, (int) (ab0Var2.n.getWidth() * Math.max(0.0f, Math.min((max - paddingLeft) / (width - paddingLeft), 1.0f))), ab0Var2.n.getHeight()));
+                                                    return true;
                                                 }
-                                                ab0Var2.j.setCancelable(false);
-                                                ab0Var2.m.setX(fMax2);
-                                                ab0Var2.n.setClipBounds(new Rect(0, 0, (int) (ab0Var2.n.getWidth() * Math.max(0.0f, Math.min((fMax2 - paddingLeft) / (width - paddingLeft), 1.0f))), ab0Var2.n.getHeight()));
-                                                return true;
                                             }
+                                            return false;
                                         }
-                                        return false;
-                                    }
-                                    ab0Var2.z = false;
-                                    ab0Var2.j.setCancelable(true);
-                                    ab0Var2.m.animate().scaleX(1.0f).scaleY(1.0f).setDuration(180L).setInterpolator(new DecelerateInterpolator()).start();
-                                    float x2 = ab0Var2.m.getX();
-                                    if (x2 < width) {
-                                        ab0Var2.m.animate().x(paddingLeft).setDuration(150L);
-                                        ab0Var2.n(x2, paddingLeft, width, 0.0f);
-                                        return true;
-                                    }
-                                    int i4 = ab0Var2.x;
-                                    if (i4 == -1) {
-                                        i4 = ab0Var2.h.getInt("mode", 2);
-                                    }
-                                    pr prVar = ab0Var2.f;
-                                    boolean z = i4 == 1;
-                                    if (!prVar.f()) {
-                                        if (prVar.e < (z ? prVar.k : prVar.j)) {
-                                            ab0Var2.q();
-                                            ra raVar2 = ab0Var2.c;
-                                            Toast.makeText(raVar2, raVar2.getString(R.string.credit_needed_format, ab0Var2.o(i4)), 0).show();
-                                            view2.post(new va0(ab0Var2, 1));
+                                        ab0Var2.z = false;
+                                        ab0Var2.j.setCancelable(true);
+                                        ab0Var2.m.animate().scaleX(1.0f).scaleY(1.0f).setDuration(180L).setInterpolator(new DecelerateInterpolator()).start();
+                                        float x = ab0Var2.m.getX();
+                                        if (x >= width) {
+                                            int i5 = ab0Var2.x;
+                                            if (i5 == -1) {
+                                                i5 = ab0Var2.h.getInt("mode", 2);
+                                            }
+                                            pr prVar = ab0Var2.f;
+                                            if (i5 == 1) {
+                                                z = true;
+                                            } else {
+                                                z = false;
+                                            }
+                                            if (!prVar.f()) {
+                                                long j2 = prVar.e;
+                                                if (z) {
+                                                    j = prVar.k;
+                                                } else {
+                                                    j = prVar.j;
+                                                }
+                                                if (j2 < j) {
+                                                    ab0Var2.q();
+                                                    ra raVar2 = ab0Var2.c;
+                                                    Toast.makeText(raVar2, raVar2.getString(R.string.credit_needed_format, ab0Var2.o(i5)), 0).show();
+                                                    view2.post(new va0(ab0Var2, 1));
+                                                    return true;
+                                                }
+                                            }
+                                            ab0Var2.m.animate().x(width).setDuration(150L);
+                                            ab0Var2.n(x, paddingLeft, width, 1.0f);
+                                            ab0Var2.A = true;
+                                            view2.post(new c9(ab0Var2, applicationInfo2, i5, 5));
                                             return true;
                                         }
+                                        ab0Var2.m.animate().x(paddingLeft).setDuration(150L);
+                                        ab0Var2.n(x, paddingLeft, width, 0.0f);
+                                        return true;
                                     }
-                                    ab0Var2.m.animate().x(width).setDuration(150L);
-                                    ab0Var2.n(x2, paddingLeft, width, 1.0f);
-                                    ab0Var2.A = true;
-                                    view2.post(new c9(ab0Var2, applicationInfo2, i4, 5));
+                                    ab0Var2.z = true;
+                                    ab0Var2.m.animate().scaleX(1.08f).scaleY(1.12f).setDuration(220L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                                    float x2 = motionEvent.getX();
+                                    float max2 = Math.max(paddingLeft, Math.min(x2 - (ab0Var2.m.getWidth() / 2.0f), width));
+                                    ab0Var2.m.setX(max2);
+                                    ab0Var2.y = x2 - ab0Var2.m.getX();
+                                    ab0Var2.j.setCancelable(false);
+                                    ab0Var2.n.setClipBounds(new Rect(0, 0, (int) (ab0Var2.n.getWidth() * Math.max(0.0f, Math.min((max2 - paddingLeft) / (width - paddingLeft), 1.0f))), ab0Var2.n.getHeight()));
                                     return true;
                                 }
                             });
@@ -227,42 +243,53 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                             ab0Var.j.getWindow().setLayout(-1, -2);
                             ab0Var.j.setCanceledOnTouchOutside(true);
                             nc0.b(ab0Var.j.getWindow(), 0.6f);
-                            ab0Var.j.setOnShowListener(new xa0());
+                            ab0Var.j.setOnShowListener(new Object());
                             ab0Var.j.show();
+                            return;
                         }
-                    } else {
-                        fb0 fb0Var = ab0Var.g;
-                        if (fb0Var != null) {
-                            fb0Var.a.M().q();
-                        }
+                        return;
                     }
-                    break;
+                    fb0 fb0Var = ab0Var.g;
+                    if (fb0Var != null) {
+                        fb0Var.a.M().q();
+                        return;
+                    }
+                    return;
                 }
-                break;
+                return;
             case 1:
                 bc bcVar = (bc) this.b;
                 rc0 rc0Var = (rc0) this.c;
                 SeekBar seekBar = (SeekBar) this.d;
                 try {
                     ((WindowManager) bcVar.b).removeView((View) bcVar.c);
-                    break;
                 } catch (Exception unused) {
                 }
                 float progress = seekBar.getProgress() / 100.0f;
                 yq0 yq0Var = (yq0) rc0Var.b;
                 MainForegroundService mainForegroundService = yq0Var.a;
-                int i4 = cn0.m;
-                mainForegroundService.getSharedPreferences("indicator_settings", 0).edit().putFloat("indicator_alpha", Math.max(progress, ((i4 < 0 ? 0 : Math.min(i4, 3)) == 0 ? 50 : 0) / 100.0f)).apply();
+                int i5 = cn0.m;
+                if (i5 < 0) {
+                    min = 0;
+                } else {
+                    min = Math.min(i5, 3);
+                }
+                if (min == 0) {
+                    i = 50;
+                } else {
+                    i = 0;
+                }
+                mainForegroundService.getSharedPreferences("indicator_settings", 0).edit().putFloat("indicator_alpha", Math.max(progress, i / 100.0f)).apply();
                 bc bcVar2 = yq0Var.g;
                 if (bcVar2 != null) {
                     try {
                         ((WindowManager) bcVar2.b).removeView((View) bcVar2.c);
-                        break;
                     } catch (Exception unused2) {
                     }
                     yq0Var.g = null;
+                    return;
                 }
-                break;
+                return;
             case 2:
                 xb1 xb1Var = (xb1) this.b;
                 View view2 = (View) this.c;
@@ -280,31 +307,31 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                 ic1Var.j(3);
                 ic1Var.t.setVisibility(0);
                 ic1Var.s.setVisibility(0);
-                break;
+                return;
             case 3:
                 sj1 sj1Var = (sj1) this.b;
                 jj1 jj1Var = (jj1) this.c;
                 rj1 rj1Var = (rj1) this.d;
                 SeekBar seekBar2 = sj1Var.m;
-                int i5 = sj1Var.q;
-                int i6 = sj1Var.p;
-                jj1Var.d = i6;
-                if (i6 == 0) {
-                    jj1Var.e = (seekBar2.getProgress() + i5) / 1.0f;
+                int i6 = sj1Var.q;
+                int i7 = sj1Var.p;
+                jj1Var.d = i7;
+                if (i7 == 0) {
+                    jj1Var.e = (seekBar2.getProgress() + i6) / 1.0f;
                 }
                 if (sj1Var.p == 1) {
-                    jj1Var.e = (seekBar2.getProgress() + i5) / 1.0f;
+                    jj1Var.e = (seekBar2.getProgress() + i6) / 1.0f;
                     jj1Var.f = (sj1Var.o.getProgress() + sj1Var.r) / 1.0f;
                 }
                 if (sj1Var.p == 2) {
-                    jj1Var.e = (seekBar2.getProgress() + i5) / 1.0f;
+                    jj1Var.e = (seekBar2.getProgress() + i6) / 1.0f;
                 }
                 if (sj1Var.p == 3) {
-                    jj1Var.e = (seekBar2.getProgress() + i5) / 1.0f;
+                    jj1Var.e = (seekBar2.getProgress() + i6) / 1.0f;
                 }
                 sj1Var.a();
                 rj1Var.k();
-                break;
+                return;
             default:
                 jm1 jm1Var = (jm1) this.b;
                 gm1 gm1Var = (gm1) this.c;
@@ -313,11 +340,10 @@ public final /* synthetic */ class sa0 implements View.OnClickListener {
                 gm1Var.e = jm1Var.i;
                 try {
                     jm1Var.a.removeView(jm1Var.b);
-                    break;
                 } catch (Exception unused3) {
                 }
                 ((yr0) idVar.d).C = null;
-                break;
+                return;
         }
     }
 }

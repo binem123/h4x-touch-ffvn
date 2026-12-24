@@ -6,8 +6,8 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public interface IGameState extends IInterface {
     public static final String DESCRIPTOR = "com.nebula.hnx.IGameState";
 
@@ -15,7 +15,8 @@ public interface IGameState extends IInterface {
 
     void onGameOpened(String str) throws RemoteException;
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static abstract class Stub extends Binder implements IGameState {
         static final int TRANSACTION_onGameClosed = 2;
         static final int TRANSACTION_onGameOpened = 1;
@@ -24,17 +25,18 @@ public interface IGameState extends IInterface {
             attachInterface(this, IGameState.DESCRIPTOR);
         }
 
+        /* JADX WARN: Type inference failed for: r0v2, types: [com.nebula.hnx.IGameState, com.nebula.hnx.b, java.lang.Object] */
         public static IGameState asInterface(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
-            IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface(IGameState.DESCRIPTOR);
-            if (iInterfaceQueryLocalInterface != null && (iInterfaceQueryLocalInterface instanceof IGameState)) {
-                return (IGameState) iInterfaceQueryLocalInterface;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface(IGameState.DESCRIPTOR);
+            if (queryLocalInterface != null && (queryLocalInterface instanceof IGameState)) {
+                return (IGameState) queryLocalInterface;
             }
-            b bVar = new b();
-            bVar.a = iBinder;
-            return bVar;
+            ?? obj = new Object();
+            obj.a = iBinder;
+            return obj;
         }
 
         @Override // android.os.Binder
@@ -46,14 +48,14 @@ public interface IGameState extends IInterface {
                 parcel2.writeString(IGameState.DESCRIPTOR);
                 return true;
             }
-            if (i == 1) {
-                onGameOpened(parcel.readString());
-                parcel2.writeNoException();
-            } else {
+            if (i != 1) {
                 if (i != 2) {
                     return super.onTransact(i, parcel, parcel2, i2);
                 }
                 onGameClosed(parcel.readString());
+                parcel2.writeNoException();
+            } else {
+                onGameOpened(parcel.readString());
                 parcel2.writeNoException();
             }
             return true;

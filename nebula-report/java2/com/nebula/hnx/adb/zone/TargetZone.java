@@ -4,8 +4,8 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import defpackage.m4;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class TargetZone implements Parcelable {
     public static final Parcelable.Creator<TargetZone> CREATOR = new m4(17);
     public static final int MODE_DOUBLE_TAP = 2;

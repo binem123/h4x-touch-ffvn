@@ -3,10 +3,10 @@ package defpackage;
 import android.content.Context;
 import java.util.List;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public abstract class l5 implements ut0 {
-    public static final k5 Companion = new k5();
+    public static final k5 Companion = new Object();
     public static final String ERROR_MESSAGE_METHOD_NOT_FOUND = "Method is not found";
 
     public abstract hq1 getSDKVersionInfo();

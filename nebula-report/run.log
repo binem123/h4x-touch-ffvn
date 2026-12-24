@@ -1,9 +1,10 @@
-downloading jadx: https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip
+jadx api error: HTTP Error 403: rate limit exceeded
+downloading jadx: https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip
 $ /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/jadx/bin/jadx -d /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/java --no-res --show-bad-code /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work/xapk/com.nebula.hnx.apk
-jadx rc 3
-java files 5874
-LICENSE_STATE files 28 hits 104
-BENEFIT_UI files 10 hits 37
+jadx rc 0
+java files 5875
+LICENSE_STATE files 28 hits 117
+BENEFIT_UI files 10 hits 38
 ADS files 6 hits 24
-dumped 125 files
+dumped 126 files
 step_exit=0

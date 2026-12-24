@@ -14,8 +14,8 @@ import defpackage.ah0;
 import defpackage.s42;
 import java.util.ArrayList;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class InnerGlowFrameView extends View {
     public int a;
     public float b;
@@ -58,16 +58,16 @@ public class InnerGlowFrameView extends View {
                 pathMeasure.getSegment(0.0f, length, path, true);
                 pathMeasure.getPosTan(0.0f, fArr, null);
                 pathMeasure.getPosTan(length, fArr2, null);
-                float fHypot = (float) Math.hypot(fArr2[0] - fArr[0], fArr2[1] - fArr[1]);
-                if (fHypot > 0.0f) {
-                    length = fHypot;
+                float hypot = (float) Math.hypot(fArr2[0] - fArr[0], fArr2[1] - fArr[1]);
+                if (hypot > 0.0f) {
+                    length = hypot;
                 }
-                float fMin = Math.min(f / length, 0.45f);
+                float min = Math.min(f / length, 0.45f);
                 c = c2;
                 float[] fArr3 = new float[4];
                 fArr3[0] = 0.0f;
-                fArr3[1] = fMin;
-                fArr3[c] = 1.0f - fMin;
+                fArr3[1] = min;
+                fArr3[c] = 1.0f - min;
                 fArr3[3] = 1.0f;
                 arrayList.add(new ah0(path, new LinearGradient(fArr[0], fArr[1], fArr2[0], fArr2[1], new int[]{i, i2, i2, i}, fArr3, Shader.TileMode.CLAMP)));
             }
@@ -97,29 +97,27 @@ public class InnerGlowFrameView extends View {
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        if (i == 0 || i2 == 0) {
-            return;
+        if (i != 0 && i2 != 0) {
+            Matrix matrix = new Matrix();
+            float f = i / 540.0f;
+            matrix.setScale(f, i2 / 150.0f);
+            this.c.transform(matrix, this.d);
+            this.f.setStrokeWidth(1.0f * f);
+            float f2 = f * 30.0f;
+            this.b = f2;
+            a(f2);
         }
-        Matrix matrix = new Matrix();
-        float f = i / 540.0f;
-        matrix.setScale(f, i2 / 150.0f);
-        this.c.transform(matrix, this.d);
-        this.f.setStrokeWidth(1.0f * f);
-        float f2 = f * 30.0f;
-        this.b = f2;
-        a(f2);
     }
 
     public void setGlowColor(int i) {
         int i2 = i & 16777215;
-        if (i2 == this.a) {
-            return;
-        }
-        this.a = i2;
-        float f = this.b;
-        if (f > 0.0f) {
-            a(f);
-            invalidate();
+        if (i2 != this.a) {
+            this.a = i2;
+            float f = this.b;
+            if (f > 0.0f) {
+                a(f);
+                invalidate();
+            }
         }
     }
 }

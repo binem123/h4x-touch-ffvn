@@ -4,17 +4,18 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
 import android.os.RemoteException;
+import com.nebula.hnx.IGameState;
+import com.nebula.hnx.IGrabCallback;
 import com.nebula.hnx.adb.zone.SensitivityZone;
 import com.nebula.hnx.adb.zone.TargetZone;
 import com.nebula.hnx.adb.zone.TriggerZone;
-import defpackage.of0;
 import defpackage.pf0;
-import defpackage.qf0;
 import defpackage.rf0;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public interface INebulaBinder extends IInterface {
     public static final String DESCRIPTOR = "com.nebula.hnx.INebulaBinder";
 
@@ -96,7 +97,8 @@ public interface INebulaBinder extends IInterface {
 
     int verifyTicket(String str, String str2, String str3, String str4) throws RemoteException;
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static abstract class Stub extends Binder implements INebulaBinder {
         static final int TRANSACTION_addSensitivityZone = 16;
         static final int TRANSACTION_addTarget = 13;
@@ -142,21 +144,25 @@ public interface INebulaBinder extends IInterface {
             attachInterface(this, INebulaBinder.DESCRIPTOR);
         }
 
+        /* JADX WARN: Type inference failed for: r0v2, types: [com.nebula.hnx.d, java.lang.Object, com.nebula.hnx.INebulaBinder] */
         public static INebulaBinder asInterface(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
-            IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface(INebulaBinder.DESCRIPTOR);
-            if (iInterfaceQueryLocalInterface != null && (iInterfaceQueryLocalInterface instanceof INebulaBinder)) {
-                return (INebulaBinder) iInterfaceQueryLocalInterface;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface(INebulaBinder.DESCRIPTOR);
+            if (queryLocalInterface != null && (queryLocalInterface instanceof INebulaBinder)) {
+                return (INebulaBinder) queryLocalInterface;
             }
-            d dVar = new d();
-            dVar.a = iBinder;
-            return dVar;
+            ?? obj = new Object();
+            obj.a = iBinder;
+            return obj;
         }
 
+        /* JADX WARN: Type inference failed for: r3v16, types: [java.lang.Object, qf0] */
+        /* JADX WARN: Type inference failed for: r3v21, types: [of0, java.lang.Object] */
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+            boolean z;
             if (i >= 1 && i <= 16777215) {
                 parcel.enforceInterface(INebulaBinder.DESCRIPTOR);
             }
@@ -164,13 +170,17 @@ public interface INebulaBinder extends IInterface {
                 parcel2.writeString(INebulaBinder.DESCRIPTOR);
                 return true;
             }
+            TriggerZone triggerZone = null;
             pf0 pf0Var = null;
             rf0 rf0Var = null;
+            SensitivityZone sensitivityZone = null;
+            TargetZone targetZone = null;
+            boolean z2 = false;
             switch (i) {
                 case 1:
-                    String strExec = exec(parcel.readString());
+                    String exec = exec(parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeString(strExec);
+                    parcel2.writeString(exec);
                     return true;
                 case 2:
                     setResolution(parcel.readInt(), parcel.readInt(), parcel.readInt());
@@ -204,7 +214,11 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 10:
-                    addTriggerZone(parcel.readInt() != 0 ? TriggerZone.CREATOR.createFromParcel(parcel) : null);
+                    Parcelable.Creator<TriggerZone> creator = TriggerZone.CREATOR;
+                    if (parcel.readInt() != 0) {
+                        triggerZone = creator.createFromParcel(parcel);
+                    }
+                    addTriggerZone(triggerZone);
                     parcel2.writeNoException();
                     return true;
                 case 11:
@@ -216,7 +230,11 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 13:
-                    addTarget(parcel.readInt() != 0 ? TargetZone.CREATOR.createFromParcel(parcel) : null);
+                    Parcelable.Creator<TargetZone> creator2 = TargetZone.CREATOR;
+                    if (parcel.readInt() != 0) {
+                        targetZone = creator2.createFromParcel(parcel);
+                    }
+                    addTarget(targetZone);
                     parcel2.writeNoException();
                     return true;
                 case 14:
@@ -228,20 +246,28 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 16:
-                    addSensitivityZone(parcel.readInt() != 0 ? SensitivityZone.CREATOR.createFromParcel(parcel) : null);
+                    Parcelable.Creator<SensitivityZone> creator3 = SensitivityZone.CREATOR;
+                    if (parcel.readInt() != 0) {
+                        sensitivityZone = creator3.createFromParcel(parcel);
+                    }
+                    addSensitivityZone(sensitivityZone);
                     parcel2.writeNoException();
                     return true;
                 case 17:
-                    boolean z = parcel.readInt() != 0;
-                    int i3 = parcel.readInt();
-                    float f = parcel.readFloat();
-                    boolean z2 = false;
-                    float f2 = parcel.readFloat();
-                    float f3 = parcel.readFloat();
                     if (parcel.readInt() != 0) {
-                        z2 = true;
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    setGlobalSensitivity(z, i3, f, f2, f3, z2, parcel.readFloat(), parcel.readFloat(), parcel.readFloat(), parcel.readFloat());
+                    int readInt = parcel.readInt();
+                    float readFloat = parcel.readFloat();
+                    boolean z3 = false;
+                    float readFloat2 = parcel.readFloat();
+                    float readFloat3 = parcel.readFloat();
+                    if (parcel.readInt() != 0) {
+                        z3 = true;
+                    }
+                    setGlobalSensitivity(z, readInt, readFloat, readFloat2, readFloat3, z3, parcel.readFloat(), parcel.readFloat(), parcel.readFloat(), parcel.readFloat());
                     parcel2.writeNoException();
                     return true;
                 case 18:
@@ -253,18 +279,21 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 20:
-                    IBinder strongBinder = parcel.readStrongBinder();
-                    if (strongBinder != null) {
-                        IInterface iInterfaceQueryLocalInterface = strongBinder.queryLocalInterface("com.nebula.hnx.IMonitorListener");
-                        if (iInterfaceQueryLocalInterface == null || !(iInterfaceQueryLocalInterface instanceof rf0)) {
-                            qf0 qf0Var = new qf0();
-                            qf0Var.a = strongBinder;
-                            rf0Var = qf0Var;
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.nebula.hnx.IMonitorListener");
+                        if (queryLocalInterface != null && (queryLocalInterface instanceof rf0)) {
+                            rf0Var = (rf0) queryLocalInterface;
                         } else {
-                            rf0Var = (rf0) iInterfaceQueryLocalInterface;
+                            ?? obj = new Object();
+                            obj.a = readStrongBinder;
+                            rf0Var = obj;
                         }
                     }
-                    startMonitor(rf0Var, parcel.readInt() != 0, parcel.readInt());
+                    if (parcel.readInt() != 0) {
+                        z2 = true;
+                    }
+                    startMonitor(rf0Var, z2, parcel.readInt());
                     parcel2.writeNoException();
                     return true;
                 case 21:
@@ -272,19 +301,19 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 22:
-                    String string = parcel.readString();
-                    IBinder strongBinder2 = parcel.readStrongBinder();
-                    if (strongBinder2 != null) {
-                        IInterface iInterfaceQueryLocalInterface2 = strongBinder2.queryLocalInterface("com.nebula.hnx.IMemoryBoostCallback");
-                        if (iInterfaceQueryLocalInterface2 == null || !(iInterfaceQueryLocalInterface2 instanceof pf0)) {
-                            of0 of0Var = new of0();
-                            of0Var.a = strongBinder2;
-                            pf0Var = of0Var;
+                    String readString = parcel.readString();
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.nebula.hnx.IMemoryBoostCallback");
+                        if (queryLocalInterface2 != null && (queryLocalInterface2 instanceof pf0)) {
+                            pf0Var = (pf0) queryLocalInterface2;
                         } else {
-                            pf0Var = (pf0) iInterfaceQueryLocalInterface2;
+                            ?? obj2 = new Object();
+                            obj2.a = readStrongBinder2;
+                            pf0Var = obj2;
                         }
                     }
-                    memoryBoost(string, pf0Var);
+                    memoryBoost(readString, pf0Var);
                     parcel2.writeNoException();
                     return true;
                 case 23:
@@ -313,57 +342,57 @@ public interface INebulaBinder extends IInterface {
                     parcel2.writeInt(uidBinder);
                     return true;
                 case 28:
-                    boolean zCheckAdbPermissionLimited = checkAdbPermissionLimited();
+                    boolean checkAdbPermissionLimited = checkAdbPermissionLimited();
                     parcel2.writeNoException();
-                    parcel2.writeInt(zCheckAdbPermissionLimited ? 1 : 0);
+                    parcel2.writeInt(checkAdbPermissionLimited ? 1 : 0);
                     return true;
                 case 29:
                     destroy();
                     parcel2.writeNoException();
                     return true;
                 case 30:
-                    String[] strArrBeginLicense = beginLicense(parcel.readLong());
+                    String[] beginLicense = beginLicense(parcel.readLong());
                     parcel2.writeNoException();
-                    parcel2.writeStringArray(strArrBeginLicense);
+                    parcel2.writeStringArray(beginLicense);
                     return true;
                 case 31:
-                    int iSubmitLicense = submitLicense(parcel.readString(), parcel.readString());
+                    int submitLicense = submitLicense(parcel.readString(), parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeInt(iSubmitLicense);
+                    parcel2.writeInt(submitLicense);
                     return true;
                 case 32:
-                    int iRestoreLicense = restoreLicense(parcel.readString(), parcel.readString());
+                    int restoreLicense = restoreLicense(parcel.readString(), parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeInt(iRestoreLicense);
+                    parcel2.writeInt(restoreLicense);
                     return true;
                 case 33:
-                    long[] jArrLicenseState = licenseState();
+                    long[] licenseState = licenseState();
                     parcel2.writeNoException();
-                    parcel2.writeLongArray(jArrLicenseState);
+                    parcel2.writeLongArray(licenseState);
                     return true;
                 case 34:
-                    long jLicenseEnt = licenseEnt(parcel.readString());
+                    long licenseEnt = licenseEnt(parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeLong(jLicenseEnt);
+                    parcel2.writeLong(licenseEnt);
                     return true;
                 case 35:
                     resetLicense();
                     parcel2.writeNoException();
                     return true;
                 case 36:
-                    String strTicketChallenge = ticketChallenge();
+                    String ticketChallenge = ticketChallenge();
                     parcel2.writeNoException();
-                    parcel2.writeString(strTicketChallenge);
+                    parcel2.writeString(ticketChallenge);
                     return true;
                 case 37:
-                    int iVerifyTicket = verifyTicket(parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString());
+                    int verifyTicket = verifyTicket(parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeInt(iVerifyTicket);
+                    parcel2.writeInt(verifyTicket);
                     return true;
                 case 38:
-                    int iSessionMode = sessionMode(parcel.readString());
+                    int sessionMode = sessionMode(parcel.readString());
                     parcel2.writeNoException();
-                    parcel2.writeInt(iSessionMode);
+                    parcel2.writeInt(sessionMode);
                     return true;
                 case 39:
                     clearSession();

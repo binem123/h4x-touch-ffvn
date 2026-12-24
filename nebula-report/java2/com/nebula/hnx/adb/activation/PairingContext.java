@@ -2,9 +2,10 @@ package com.nebula.hnx.adb.activation;
 
 import defpackage.gu;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
-final class PairingContext {
+/* JADX INFO: Access modifiers changed from: package-private */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
+public final class PairingContext {
     public static final Companion Companion = new Companion(null);
     private final byte[] msg;
     private final long nativePtr;
@@ -50,7 +51,8 @@ final class PairingContext {
         return nativeInitCipher(this.nativePtr, bArr);
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static final class Companion {
         public /* synthetic */ Companion(gu guVar) {
             this();
@@ -62,12 +64,12 @@ final class PairingContext {
 
         public final PairingContext create(byte[] bArr) {
             bArr.getClass();
-            long jNativeConstructor = nativeConstructor(true, bArr);
+            long nativeConstructor = nativeConstructor(true, bArr);
             gu guVar = null;
-            if (jNativeConstructor != 0) {
-                return new PairingContext(jNativeConstructor, guVar);
+            if (nativeConstructor == 0) {
+                return null;
             }
-            return null;
+            return new PairingContext(nativeConstructor, guVar);
         }
 
         private Companion() {

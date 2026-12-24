@@ -3,8 +3,8 @@ package defpackage;
 import android.widget.Toast;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class gr implements Runnable {
     public final /* synthetic */ int a = 0;
     public final /* synthetic */ ya0 b;
@@ -29,9 +29,9 @@ public final /* synthetic */ class gr implements Runnable {
                     ra raVar = ab0Var.c;
                     Toast.makeText(raVar, raVar.getString(R.string.credit_needed_format, ab0Var.o(ya0Var.b)), 0).show();
                     ab0Var.u();
-                    break;
+                    return;
                 }
-                break;
+                return;
             default:
                 int i3 = ya0Var.a;
                 ab0 ab0Var2 = (ab0) ya0Var.e;
@@ -44,10 +44,11 @@ public final /* synthetic */ class gr implements Runnable {
                     ab0Var2.r();
                     if (!raVar2.isFinishing()) {
                         Toast.makeText(raVar2, R.string.server_unavailable, 0).show();
+                        return;
                     }
-                    break;
+                    return;
                 }
-                break;
+                return;
         }
     }
 

@@ -21,8 +21,8 @@ import com.nebula.hnx.activity.service.MainForegroundService;
 import java.util.concurrent.ExecutorService;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class d4 implements View.OnClickListener {
     public final /* synthetic */ int a;
     public final /* synthetic */ Object b;
@@ -41,11 +41,14 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
         switch (i) {
             case 0:
                 TextInputLayout textInputLayout = (TextInputLayout) obj;
-                textInputLayout.setVisibility(textInputLayout.getVisibility() != 0 ? 0 : 8);
-                break;
+                if (textInputLayout.getVisibility() != 0) {
+                    i2 = 0;
+                }
+                textInputLayout.setVisibility(i2);
+                return;
             case 1:
                 ((h6) obj).M().n();
-                break;
+                return;
             case 2:
                 nm nmVar = (nm) obj;
                 EditText editText = nmVar.i;
@@ -58,9 +61,9 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                         text.clear();
                     }
                     nmVar.p();
-                    break;
+                    return;
                 }
-                break;
+                return;
             case 3:
                 p7 p7Var = (p7) obj;
                 Dialog dialog = (Dialog) p7Var.c;
@@ -71,7 +74,6 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                         if (!activity.isFinishing() && !activity.isDestroyed()) {
                             try {
                                 dialog.dismiss();
-                                break;
                             } catch (IllegalArgumentException unused) {
                             }
                         }
@@ -84,40 +86,41 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                 if (i3 == i4) {
                     cxVar.k = i4 + 1;
                     cxVar.e();
+                    return;
                 }
-                break;
+                return;
             case 4:
                 ((id) obj).u();
                 System.exit(0);
-                break;
+                return;
             case 5:
                 cx cxVar2 = (cx) obj;
                 pr prVar = cxVar2.b;
                 if (Math.max(0L, prVar.h - SystemClock.elapsedRealtime()) > 0) {
                     cxVar2.a();
-                    break;
-                } else {
-                    cxVar2.h.setEnabled(false);
-                    Activity activity2 = cxVar2.a;
-                    if (cxVar2.m == 5) {
-                        if (!prVar.d()) {
-                            int i5 = cxVar2.k + 1;
-                            cxVar2.k = i5;
-                            cxVar2.g.c(activity2);
-                            zw zwVar2 = new zw(cxVar2, i5);
-                            if (!prVar.f()) {
-                                prVar.b.execute(new d3(i2, prVar, zwVar2));
-                            } else {
-                                prVar.c.post(new e4(i2, zwVar2));
-                            }
-                        } else {
-                            Toast.makeText(activity2, R.string.maximum_credit, 0).show();
-                            cxVar2.c();
-                        }
-                        break;
+                    return;
+                }
+                cxVar2.h.setEnabled(false);
+                Activity activity2 = cxVar2.a;
+                if (cxVar2.m == 5) {
+                    if (prVar.d()) {
+                        Toast.makeText(activity2, R.string.maximum_credit, 0).show();
+                        cxVar2.c();
+                        return;
+                    }
+                    int i5 = cxVar2.k + 1;
+                    cxVar2.k = i5;
+                    cxVar2.g.c(activity2);
+                    zw zwVar2 = new zw(cxVar2, i5);
+                    if (prVar.f()) {
+                        prVar.c.post(new e4(i2, zwVar2));
+                        return;
+                    } else {
+                        prVar.b.execute(new d3(i2, prVar, zwVar2));
+                        return;
                     }
                 }
-                break;
+                return;
             case 6:
                 ww wwVar = (ww) obj;
                 wwVar.getClass();
@@ -125,10 +128,10 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                 raVar.stopService(new Intent(raVar, (Class<?>) MainForegroundService.class));
                 raVar.moveTaskToBack(true);
                 new Handler(Looper.getMainLooper()).postDelayed(new w5(3), 300L);
-                break;
+                return;
             case 7:
                 ((py) obj).t();
-                break;
+                return;
             case 8:
                 q50 q50Var = (q50) obj;
                 boolean z2 = !q50Var.d;
@@ -138,26 +141,29 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                 p50 p50Var = q50Var.g;
                 if (p50Var != null) {
                     p50Var.e(z2);
+                    return;
                 }
-                break;
+                return;
             case 9:
                 qb0 qb0Var = ((pb0) obj).c;
                 if (qb0Var.h0 != null) {
                     int right = ((view.getRight() + view.getLeft()) / 2) - (qb0Var.h0.getWidth() / 2);
-                    if (Math.abs(right) >= qb0Var.d0 / 4) {
-                        qb0Var.h0.a0(right, 0, false);
-                        break;
-                    } else if (!qb0Var.X && !qb0Var.Z) {
-                        qb0Var.Z = true;
-                        String str = qb0Var.V;
-                        Context contextJ = qb0Var.J();
-                        d3 d3Var = new d3(16, qb0Var, str);
-                        ExecutorService executorService = gb0.a;
-                        gb0.a.execute(new hr(contextJ.getApplicationContext(), str, gb0.d.remove(str), d3Var, 1));
-                        break;
+                    if (Math.abs(right) < qb0Var.d0 / 4) {
+                        if (!qb0Var.X && !qb0Var.Z) {
+                            qb0Var.Z = true;
+                            String str = qb0Var.V;
+                            Context J = qb0Var.J();
+                            d3 d3Var = new d3(16, qb0Var, str);
+                            ExecutorService executorService = gb0.a;
+                            gb0.a.execute(new hr(J.getApplicationContext(), str, gb0.d.remove(str), d3Var, 1));
+                            return;
+                        }
+                        return;
                     }
+                    qb0Var.h0.a0(right, 0, false);
+                    return;
                 }
-                break;
+                return;
             case 10:
                 tb0 tb0Var = (tb0) obj;
                 tb0Var.n = true;
@@ -165,10 +171,10 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                 tb0Var.i.setChecked(false);
                 tb0Var.n = false;
                 tb0Var.a(view);
-                break;
+                return;
             case 11:
                 ((gs0) obj).M().n();
-                break;
+                return;
             case 12:
                 q01 q01Var = (q01) obj;
                 EditText editText2 = q01Var.f;
@@ -188,12 +194,12 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                         q01Var.f.setSelection(selectionEnd);
                     }
                     q01Var.p();
-                    break;
+                    return;
                 }
-                break;
+                return;
             case 13:
                 ((Runnable) obj).run();
-                break;
+                return;
             case 14:
                 uh uhVar = (uh) obj;
                 if (!uhVar.a) {
@@ -201,20 +207,20 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                     ((ax) uhVar.e).cancel();
                     try {
                         ((WindowManager) uhVar.b).removeView((View) uhVar.c);
+                        return;
                     } catch (Exception unused2) {
                         return;
                     }
-                    break;
                 }
-                break;
+                return;
             case 15:
                 p7 p7Var2 = (p7) obj;
                 try {
                     ((WindowManager) p7Var2.a).removeView((View) p7Var2.b);
+                    return;
                 } catch (Exception unused3) {
                     return;
                 }
-                break;
             case 16:
                 xb1 xb1Var = (xb1) obj;
                 xb1Var.f = 0.5f;
@@ -222,16 +228,16 @@ public final /* synthetic */ class d4 implements View.OnClickListener {
                 xb1Var.h = 1.0f;
                 xb1Var.i = 1.0f;
                 xb1Var.a();
-                break;
+                return;
             case 17:
                 ((c11) obj).a$1(2);
-                break;
+                return;
             case 18:
                 ((o22) obj).a(true);
-                break;
+                return;
             default:
                 ((ze3) obj).g.set(true);
-                break;
+                return;
         }
     }
 

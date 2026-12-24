@@ -5,7 +5,6 @@ import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
 import defpackage.fp;
 import defpackage.gu;
-import defpackage.lo2;
 import defpackage.nn;
 import defpackage.sn;
 import defpackage.th0;
@@ -15,12 +14,11 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
-import java.net.SocketException;
 import java.util.Enumeration;
 import java.util.Iterator;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final class AdbMdns {
     public static final Companion Companion = new Companion(null);
     public static final String TAG = "AdbMdns";
@@ -34,7 +32,8 @@ public final class AdbMdns {
     private String serviceName;
     private final String serviceType;
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static final class DiscoveryListener implements NsdManager.DiscoveryListener {
         private final AdbMdns adbMdns;
 
@@ -80,7 +79,8 @@ public final class AdbMdns {
         }
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static final class ResolveListener implements NsdManager.ResolveListener {
         private final AdbMdns adbMdns;
 
@@ -95,7 +95,7 @@ public final class AdbMdns {
         }
 
         @Override // android.net.nsd.NsdManager.ResolveListener
-        public void onServiceResolved(NsdServiceInfo nsdServiceInfo) throws SocketException {
+        public void onServiceResolved(NsdServiceInfo nsdServiceInfo) {
             nsdServiceInfo.getClass();
             this.adbMdns.onServiceResolved(nsdServiceInfo);
         }
@@ -120,13 +120,7 @@ public final class AdbMdns {
                 serverSocket.bind(new InetSocketAddress("127.0.0.1", i), 1);
                 serverSocket.close();
                 return false;
-            } catch (Throwable th) {
-                try {
-                    throw th;
-                } catch (Throwable th2) {
-                    lo2.g(serverSocket, th);
-                    throw th2;
-                }
+            } finally {
             }
         } catch (IOException unused) {
             return true;
@@ -156,7 +150,7 @@ public final class AdbMdns {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void onServiceResolved(NsdServiceInfo nsdServiceInfo) throws SocketException {
+    public final void onServiceResolved(NsdServiceInfo nsdServiceInfo) {
         if (this.running) {
             Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
             networkInterfaces.getClass();
@@ -180,14 +174,12 @@ public final class AdbMdns {
     }
 
     public final void start() {
-        if (this.running) {
-            return;
+        if (!this.running) {
+            this.running = true;
+            if (!this.registered) {
+                this.nsdManager.discoverServices(this.serviceType, 1, this.listener);
+            }
         }
-        this.running = true;
-        if (this.registered) {
-            return;
-        }
-        this.nsdManager.discoverServices(this.serviceType, 1, this.listener);
     }
 
     public final void stop() {
@@ -199,7 +191,8 @@ public final class AdbMdns {
         }
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static final class Companion {
         public /* synthetic */ Companion(gu guVar) {
             this();

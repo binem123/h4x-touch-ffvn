@@ -19,10 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class BinderSender {
-    private static final hx0 LOGGER = new hx0();
+    private static final hx0 LOGGER = new Object();
     private static final String PERMISSION_MANAGER = "com.nebula.hnx.permission.MANAGER";
     private static INebulaBinder sBinder;
 
@@ -49,42 +49,58 @@ public class BinderSender {
     public static void sendBinder(int i, int i2) throws RemoteException {
         PackageInfo packageInfo;
         String[] strArr;
+        int checkUidPermission;
+        boolean z;
         aj1 aj1Var = th0.l;
-        ArrayList arrayListZ = t12.z(i);
-        if (arrayListZ.isEmpty()) {
-            return;
-        }
-        hx0 hx0Var = LOGGER;
-        Object[] objArr = {Integer.valueOf(i), TextUtils.join(", ", arrayListZ)};
-        hx0Var.getClass();
-        hx0.a("sendBinder to uid %d: packages=%s", objArr);
-        int i3 = i / 100000;
-        int size = arrayListZ.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayListZ.get(i4);
-            i4++;
-            String str = (String) obj;
-            try {
-                packageInfo = Build.VERSION.SDK_INT >= 33 ? aj1Var.a().getPackageInfo(str, 4096L, i3) : aj1Var.a().getPackageInfo(str, AdbProtocol.A_MAXDATA, i3);
-            } catch (Throwable unused) {
-                packageInfo = null;
-            }
-            if (packageInfo != null && (strArr = packageInfo.requestedPermissions) != null && ee.H(strArr, PERMISSION_MANAGER)) {
-                if (i2 == -1) {
-                    if ((Build.VERSION.SDK_INT != 30 ? aj1Var.a().checkUidPermission(PERMISSION_MANAGER, i) : th0.m.a().checkUidPermission(PERMISSION_MANAGER, i)) == 0) {
+        ArrayList z2 = t12.z(i);
+        if (!z2.isEmpty()) {
+            hx0 hx0Var = LOGGER;
+            Object[] objArr = {Integer.valueOf(i), TextUtils.join(", ", z2)};
+            hx0Var.getClass();
+            hx0.a("sendBinder to uid %d: packages=%s", objArr);
+            int i3 = i / 100000;
+            int size = z2.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = z2.get(i4);
+                i4++;
+                String str = (String) obj;
+                try {
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        packageInfo = aj1Var.a().getPackageInfo(str, 4096L, i3);
+                    } else {
+                        packageInfo = aj1Var.a().getPackageInfo(str, AdbProtocol.A_MAXDATA, i3);
+                    }
+                } catch (Throwable unused) {
+                    packageInfo = null;
+                }
+                if (packageInfo != null && (strArr = packageInfo.requestedPermissions) != null && ee.H(strArr, PERMISSION_MANAGER)) {
+                    if (i2 == -1) {
+                        if (Build.VERSION.SDK_INT != 30) {
+                            checkUidPermission = aj1Var.a().checkUidPermission(PERMISSION_MANAGER, i);
+                        } else {
+                            checkUidPermission = th0.m.a().checkUidPermission(PERMISSION_MANAGER, i);
+                        }
+                        if (checkUidPermission == 0) {
+                            NebulaService.sendBinderToManger(sBinder, i3);
+                            return;
+                        }
+                    } else if (th0.j.a().checkPermission(PERMISSION_MANAGER, i2, i) == 0) {
                         NebulaService.sendBinderToManger(sBinder, i3);
                         return;
                     }
-                } else if (th0.j.a().checkPermission(PERMISSION_MANAGER, i2, i) == 0) {
-                    NebulaService.sendBinderToManger(sBinder, i3);
-                    return;
                 }
             }
         }
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static class ProcessObserver extends b21 {
         private static final List<Integer> PID_LIST = new ArrayList();
 
@@ -114,9 +130,9 @@ public class BinderSender {
             List<Integer> list = PID_LIST;
             synchronized (list) {
                 try {
-                    int iIndexOf = list.indexOf(Integer.valueOf(i));
-                    if (iIndexOf != -1) {
-                        list.remove(iIndexOf);
+                    int indexOf = list.indexOf(Integer.valueOf(i));
+                    if (indexOf != -1) {
+                        list.remove(indexOf);
                     }
                 } catch (Throwable th) {
                     throw th;
@@ -148,7 +164,8 @@ public class BinderSender {
         }
     }
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static class UidObserver extends fo1 {
         private static final List<Integer> UID_LIST = new ArrayList();
 
@@ -160,9 +177,9 @@ public class BinderSender {
             List<Integer> list = UID_LIST;
             synchronized (list) {
                 try {
-                    int iIndexOf = list.indexOf(Integer.valueOf(i));
-                    if (iIndexOf != -1) {
-                        list.remove(iIndexOf);
+                    int indexOf = list.indexOf(Integer.valueOf(i));
+                    if (indexOf != -1) {
+                        list.remove(indexOf);
                         BinderSender.LOGGER.getClass();
                         Locale locale = Locale.ENGLISH;
                     }
@@ -204,10 +221,9 @@ public class BinderSender {
             Object[] objArr = {Integer.valueOf(i), Boolean.toString(z)};
             hx0Var.getClass();
             hx0.a("onUidCachedChanged: uid=%d, cached=%s", objArr);
-            if (z) {
-                return;
+            if (!z) {
+                uidStarts(i);
             }
-            uidStarts(i);
         }
 
         public void onUidGone(int i, boolean z) throws RemoteException {

@@ -6,14 +6,15 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public interface ICpuStatsCallback extends IInterface {
     public static final String DESCRIPTOR = "com.nebula.hnx.ICpuStatsCallback";
 
     void onCpuUpdate(float f) throws RemoteException;
 
-    /* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+    /* loaded from: classes.dex */
     public static abstract class Stub extends Binder implements ICpuStatsCallback {
         static final int TRANSACTION_onCpuUpdate = 1;
 
@@ -21,17 +22,18 @@ public interface ICpuStatsCallback extends IInterface {
             attachInterface(this, ICpuStatsCallback.DESCRIPTOR);
         }
 
+        /* JADX WARN: Type inference failed for: r0v2, types: [com.nebula.hnx.a, java.lang.Object, com.nebula.hnx.ICpuStatsCallback] */
         public static ICpuStatsCallback asInterface(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
-            IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface(ICpuStatsCallback.DESCRIPTOR);
-            if (iInterfaceQueryLocalInterface != null && (iInterfaceQueryLocalInterface instanceof ICpuStatsCallback)) {
-                return (ICpuStatsCallback) iInterfaceQueryLocalInterface;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface(ICpuStatsCallback.DESCRIPTOR);
+            if (queryLocalInterface != null && (queryLocalInterface instanceof ICpuStatsCallback)) {
+                return (ICpuStatsCallback) queryLocalInterface;
             }
-            a aVar = new a();
-            aVar.a = iBinder;
-            return aVar;
+            ?? obj = new Object();
+            obj.a = iBinder;
+            return obj;
         }
 
         @Override // android.os.Binder

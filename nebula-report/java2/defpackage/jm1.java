@@ -16,8 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.nebula.hnx.activity.service.MainForegroundService;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final class jm1 {
     public final WindowManager a;
     public final View b;
@@ -31,44 +31,67 @@ public final class jm1 {
     public final Context j;
 
     public jm1(final MainForegroundService mainForegroundService, gm1 gm1Var, final zb1 zb1Var, final boolean z, id idVar) {
+        boolean z2;
+        int i;
+        boolean z3;
+        boolean z4;
         WindowManager windowManager = (WindowManager) mainForegroundService.getSystemService("window");
         this.a = windowManager;
         this.j = mainForegroundService;
         this.c = gm1Var;
         this.h = gm1Var.f;
         this.i = gm1Var.e;
-        View viewInflate = LayoutInflater.from(new ContextThemeWrapper(mainForegroundService, R.style.Theme_NebulaX)).inflate(R.layout.overlay_settings_trigger, (ViewGroup) null);
-        this.b = viewInflate;
-        boolean z2 = (zb1Var == null || z) ? false : true;
-        this.e = (TextView) viewInflate.findViewById(R.id.title_target_count);
-        SwitchCompat switchCompat = (SwitchCompat) viewInflate.findViewById(R.id.switch_block_touch);
-        RecyclerView recyclerView = (RecyclerView) viewInflate.findViewById(R.id.recycler_targets);
+        View inflate = LayoutInflater.from(new ContextThemeWrapper(mainForegroundService, R.style.Theme_NebulaX)).inflate(R.layout.overlay_settings_trigger, (ViewGroup) null);
+        this.b = inflate;
+        if (zb1Var != null && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.e = (TextView) inflate.findViewById(R.id.title_target_count);
+        SwitchCompat switchCompat = (SwitchCompat) inflate.findViewById(R.id.switch_block_touch);
+        RecyclerView recyclerView = (RecyclerView) inflate.findViewById(R.id.recycler_targets);
         this.f = recyclerView;
-        this.g = viewInflate.findViewById(R.id.label_empty_targets);
-        View viewFindViewById = viewInflate.findViewById(R.id.layout_trigger_sensitivity);
-        final RadioButton radioButton = (RadioButton) viewInflate.findViewById(R.id.radio_triggers_sensitivity);
-        final RadioButton radioButton2 = (RadioButton) viewInflate.findViewById(R.id.radio_hide_sensitivity_triggers);
-        LinearLayout linearLayout = (LinearLayout) viewInflate.findViewById(R.id.btn_add_target);
+        this.g = inflate.findViewById(R.id.label_empty_targets);
+        View findViewById = inflate.findViewById(R.id.layout_trigger_sensitivity);
+        final RadioButton radioButton = (RadioButton) inflate.findViewById(R.id.radio_triggers_sensitivity);
+        final RadioButton radioButton2 = (RadioButton) inflate.findViewById(R.id.radio_hide_sensitivity_triggers);
+        LinearLayout linearLayout = (LinearLayout) inflate.findViewById(R.id.btn_add_target);
         View view = (View) radioButton.getParent();
         View view2 = (View) radioButton2.getParent();
         if (!z2) {
             this.i = false;
         }
-        ((TextView) viewInflate.findViewById(R.id.label_edit_selected)).setText(mainForegroundService.getString(R.string.konfigurasi_trigger) + gm1Var.a);
-        LinearLayout linearLayout2 = (LinearLayout) viewInflate.findViewById(R.id.btn_close);
+        ((TextView) inflate.findViewById(R.id.label_edit_selected)).setText(mainForegroundService.getString(R.string.konfigurasi_trigger) + gm1Var.a);
+        LinearLayout linearLayout2 = (LinearLayout) inflate.findViewById(R.id.btn_close);
         switchCompat.setChecked(this.h);
-        switchCompat.setOnCheckedChangeListener(new n50(1, this, viewFindViewById));
-        viewFindViewById.setVisibility(this.h ? 8 : 0);
+        switchCompat.setOnCheckedChangeListener(new n50(1, this, findViewById));
+        if (this.h) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        findViewById.setVisibility(i);
         radioButton.setEnabled(z2);
-        radioButton.setChecked(this.i && z2);
+        if (this.i && z2) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        radioButton.setChecked(z3);
         radioButton2.setEnabled(z2);
-        radioButton2.setChecked(z2 && zb1Var.h);
+        if (z2 && zb1Var.h) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        radioButton2.setChecked(z4);
         view.setOnClickListener(new View.OnClickListener() { // from class: hm1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
-                boolean z3 = z;
+                boolean z5 = z;
                 Context context = mainForegroundService;
-                if (z3) {
+                if (z5) {
                     Toast.makeText(context, R.string.sensitivity_global_not_supported, 0).show();
                 } else {
                     if (zb1Var == null) {
@@ -77,16 +100,16 @@ public final class jm1 {
                     }
                     RadioButton radioButton3 = radioButton;
                     radioButton3.setChecked(!radioButton3.isChecked());
-                    this.a.i = radioButton3.isChecked();
+                    jm1.this.i = radioButton3.isChecked();
                 }
             }
         });
         view2.setOnClickListener(new View.OnClickListener() { // from class: im1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
-                boolean z3 = z;
+                boolean z5 = z;
                 Context context = mainForegroundService;
-                if (z3) {
+                if (z5) {
                     Toast.makeText(context, R.string.sensitivity_global_not_supported, 0).show();
                     return;
                 }
@@ -108,16 +131,26 @@ public final class jm1 {
         a();
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-1, -1, 2038, 8, -3);
         layoutParams.layoutInDisplayCutoutMode = 1;
-        windowManager.addView(viewInflate, layoutParams);
+        windowManager.addView(inflate, layoutParams);
         linearLayout2.setOnClickListener(new sa0(4, this, gm1Var, idVar));
     }
 
     public final void a() {
+        int i;
         String string = this.j.getString(R.string.total_target_d);
         gm1 gm1Var = this.c;
         this.e.setText(String.format(string, Integer.valueOf(gm1Var.g.size())));
-        boolean zIsEmpty = gm1Var.g.isEmpty();
-        this.g.setVisibility(zIsEmpty ? 0 : 8);
-        this.f.setVisibility(zIsEmpty ? 8 : 0);
+        boolean isEmpty = gm1Var.g.isEmpty();
+        int i2 = 8;
+        if (isEmpty) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.g.setVisibility(i);
+        if (!isEmpty) {
+            i2 = 0;
+        }
+        this.f.setVisibility(i2);
     }
 }

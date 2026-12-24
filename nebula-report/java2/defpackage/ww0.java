@@ -3,8 +3,8 @@ package defpackage;
 import android.view.View;
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdAssetNames;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final class ww0 extends rg {
     public final View getAdvertiserView() {
         return getNativeAdViewContainer().b(NativeAdAssetNames.ASSET_ADVERTISER);
@@ -19,9 +19,9 @@ public final class ww0 extends rg {
     }
 
     public final lt0 getMediaView() {
-        View viewB = getNativeAdViewContainer().b(NativeAdAssetNames.ASSET_MEDIA_CONTENT);
-        if (viewB instanceof lt0) {
-            return (lt0) viewB;
+        View b = getNativeAdViewContainer().b(NativeAdAssetNames.ASSET_MEDIA_CONTENT);
+        if (b instanceof lt0) {
+            return (lt0) b;
         }
         return null;
     }

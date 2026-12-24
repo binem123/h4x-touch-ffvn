@@ -42,8 +42,8 @@ import java.util.Iterator;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public abstract class s42 {
     public static final c7 a = new c7("RESUME_TOKEN", 27);
     public static final l01 b = new l01(qm0.class, new ql0(6));
@@ -62,7 +62,7 @@ public abstract class s42 {
     public static volatile boolean o = true;
     public static volatile boolean p = true;
 
-    public static qm0 A(wl0 wl0Var, c7 c7Var) throws GeneralSecurityException {
+    public static qm0 A(wl0 wl0Var, c7 c7Var) {
         c7 c7Var2;
         c7 c7Var3 = c7.d0;
         c7 c7Var4 = c7.b0;
@@ -72,56 +72,57 @@ public abstract class s42 {
         c7 c7Var8 = c7.Y;
         c7 c7Var9 = c7.W;
         try {
-            zk0 zk0VarA = al0.A();
-            String strY = wl0Var.x().y();
-            zk0VarA.e();
-            ((al0) zk0VarA.b).D(strY);
-            sj sjVarZ = wl0Var.x().z();
-            zk0VarA.e();
-            ((al0) zk0VarA.b).E(sjVarZ);
+            zk0 A = al0.A();
+            String y = wl0Var.x().y();
+            A.e();
+            ((al0) A.b).D(y);
+            sj z = wl0Var.x().z();
+            A.e();
+            ((al0) A.b).E(z);
             xz0 xz0Var = xz0.e;
-            zk0VarA.e();
-            ((al0) zk0VarA.b).C(xz0Var);
-            i01 i01VarZ = z(((al0) zk0VarA.b()).e(), r6.a);
-            if (i01VarZ instanceof r8) {
+            A.e();
+            ((al0) A.b).C(xz0Var);
+            i01 z2 = z(((al0) A.b()).e(), r6.a);
+            if (z2 instanceof r8) {
                 c7Var2 = c7Var9;
-            } else if (i01VarZ instanceof hl) {
+            } else if (z2 instanceof hl) {
                 c7Var2 = c7Var8;
-            } else if (i01VarZ instanceof vv1) {
+            } else if (z2 instanceof vv1) {
                 c7Var2 = c7Var7;
-            } else if (i01VarZ instanceof q7) {
+            } else if (z2 instanceof q7) {
                 c7Var2 = c7Var6;
-            } else if (i01VarZ instanceof g8) {
+            } else if (z2 instanceof g8) {
                 c7Var2 = c7Var5;
-            } else {
-                if (!(i01VarZ instanceof b9)) {
-                    throw new GeneralSecurityException("Unsupported DEK parameters when parsing ".concat(String.valueOf(i01VarZ)));
-                }
+            } else if (z2 instanceof b9) {
                 c7Var2 = c7Var4;
+            } else {
+                throw new GeneralSecurityException("Unsupported DEK parameters when parsing ".concat(String.valueOf(z2)));
             }
-            if (c7Var == c7.k0) {
+            if (c7Var != c7.k0) {
+                if (c7Var != c7.m0) {
+                    throw new GeneralSecurityException("Unable to parse OutputPrefixType: ".concat(String.valueOf(c7Var)));
+                }
+            } else {
                 c7Var3 = c7.c0;
-            } else if (c7Var != c7.m0) {
-                throw new GeneralSecurityException("Unable to parse OutputPrefixType: ".concat(String.valueOf(c7Var)));
             }
-            String strY2 = wl0Var.y();
-            u6 u6Var = (u6) i01VarZ;
-            if (strY2 == null) {
-                cw1.v("kekUri must be set");
-                return null;
-            }
-            if (u6Var == null) {
+            String y2 = wl0Var.y();
+            u6 u6Var = (u6) z2;
+            if (y2 != null) {
+                if (u6Var != null) {
+                    if (!u6Var.a()) {
+                        if ((c7Var2 == c7Var9 && (u6Var instanceof r8)) || ((c7Var2 == c7Var8 && (u6Var instanceof hl)) || ((c7Var2 == c7Var7 && (u6Var instanceof vv1)) || ((c7Var2 == c7Var6 && (u6Var instanceof q7)) || ((c7Var2 == c7Var5 && (u6Var instanceof g8)) || (c7Var2 == c7Var4 && (u6Var instanceof b9))))))) {
+                            return new qm0(c7Var3, y2, c7Var2, u6Var);
+                        }
+                        throw new GeneralSecurityException(yw1.o("Cannot use parsing strategy ", c7Var2.b, " when new keys are picked according to ", String.valueOf(u6Var), "."));
+                    }
+                    cw1.v("dekParametersForNewKeys must not have ID Requirements");
+                    return null;
+                }
                 cw1.v("dekParametersForNewKeys must be set");
                 return null;
             }
-            if (u6Var.a()) {
-                cw1.v("dekParametersForNewKeys must not have ID Requirements");
-                return null;
-            }
-            if ((c7Var2 == c7Var9 && (u6Var instanceof r8)) || ((c7Var2 == c7Var8 && (u6Var instanceof hl)) || ((c7Var2 == c7Var7 && (u6Var instanceof vv1)) || ((c7Var2 == c7Var6 && (u6Var instanceof q7)) || ((c7Var2 == c7Var5 && (u6Var instanceof g8)) || (c7Var2 == c7Var4 && (u6Var instanceof b9))))))) {
-                return new qm0(c7Var3, strY2, c7Var2, u6Var);
-            }
-            throw new GeneralSecurityException(yw1.o("Cannot use parsing strategy ", c7Var2.b, " when new keys are picked according to ", String.valueOf(u6Var), "."));
+            cw1.v("kekUri must be set");
+            return null;
         } catch (GeneralSecurityException e2) {
             throw new GeneralSecurityException("Unsupported DEK parameters when parsing ".concat(String.valueOf(wl0Var.x())), e2);
         }
@@ -129,18 +130,17 @@ public abstract class s42 {
 
     public static void B(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList) {
         Drawable drawable = checkableImageButton.getDrawable();
-        if (checkableImageButton.getDrawable() == null || colorStateList == null || !colorStateList.isStateful()) {
-            return;
+        if (checkableImageButton.getDrawable() != null && colorStateList != null && colorStateList.isStateful()) {
+            int[] drawableState = textInputLayout.getDrawableState();
+            int[] drawableState2 = checkableImageButton.getDrawableState();
+            int length = drawableState.length;
+            int[] copyOf = Arrays.copyOf(drawableState, drawableState.length + drawableState2.length);
+            System.arraycopy(drawableState2, 0, copyOf, length, drawableState2.length);
+            int colorForState = colorStateList.getColorForState(copyOf, colorStateList.getDefaultColor());
+            Drawable mutate = drawable.mutate();
+            mutate.setTintList(ColorStateList.valueOf(colorForState));
+            checkableImageButton.setImageDrawable(mutate);
         }
-        int[] drawableState = textInputLayout.getDrawableState();
-        int[] drawableState2 = checkableImageButton.getDrawableState();
-        int length = drawableState.length;
-        int[] iArrCopyOf = Arrays.copyOf(drawableState, drawableState.length + drawableState2.length);
-        System.arraycopy(drawableState2, 0, iArrCopyOf, length, drawableState2.length);
-        int colorForState = colorStateList.getColorForState(iArrCopyOf, colorStateList.getDefaultColor());
-        Drawable drawableMutate = drawable.mutate();
-        drawableMutate.setTintList(ColorStateList.valueOf(colorForState));
-        checkableImageButton.setImageDrawable(drawableMutate);
     }
 
     public static void C(String str) {
@@ -148,30 +148,29 @@ public abstract class s42 {
     }
 
     public static final void D(pq pqVar, Object obj) {
-        if (obj == f) {
-            return;
-        }
-        if (!(obj instanceof ok1)) {
-            Object objFold = pqVar.fold(null, h);
-            objFold.getClass();
-            ((z24) objFold).restoreThreadContext(pqVar, obj);
-            return;
-        }
-        ok1 ok1Var = (ok1) obj;
-        z24[] z24VarArr = ok1Var.c;
-        int length = z24VarArr.length - 1;
-        if (length < 0) {
-            return;
-        }
-        while (true) {
-            int i2 = length - 1;
-            z24 z24Var = z24VarArr[length];
-            z24Var.getClass();
-            z24Var.restoreThreadContext(pqVar, ok1Var.b[length]);
-            if (i2 < 0) {
-                return;
+        if (obj != f) {
+            if (obj instanceof ok1) {
+                ok1 ok1Var = (ok1) obj;
+                z24[] z24VarArr = ok1Var.c;
+                int length = z24VarArr.length - 1;
+                if (length < 0) {
+                    return;
+                }
+                while (true) {
+                    int i2 = length - 1;
+                    z24 z24Var = z24VarArr[length];
+                    z24Var.getClass();
+                    z24Var.restoreThreadContext(pqVar, ok1Var.b[length]);
+                    if (i2 >= 0) {
+                        length = i2;
+                    } else {
+                        return;
+                    }
+                }
             } else {
-                length = i2;
+                Object fold = pqVar.fold(null, h);
+                fold.getClass();
+                ((z24) fold).restoreThreadContext(pqVar, obj);
             }
         }
     }
@@ -199,93 +198,105 @@ public abstract class s42 {
     public static wl0 F(qm0 qm0Var) {
         u6 u6Var = qm0Var.d;
         v21 v21Var = (v21) r6.a.d(v21.class);
-        if (v21Var == null) {
-            cw1.v("Provided configuration cannot be used to serialize in ProtoParametersFormat.");
-            return null;
+        if (v21Var != null) {
+            id d2 = v21Var.d(u6Var);
+            zk0 A = al0.A();
+            String str = (String) d2.c;
+            A.e();
+            ((al0) A.b).D(str);
+            sj sjVar = (sj) d2.b;
+            A.e();
+            ((al0) A.b).E(sjVar);
+            xz0 B = ku2.B((c7) d2.d);
+            A.e();
+            ((al0) A.b).C(B);
+            try {
+                al0 B2 = al0.B(((al0) A.b()).e(), g30.a());
+                vl0 z = wl0.z();
+                String str2 = qm0Var.b;
+                z.e();
+                ((wl0) z.b).C(str2);
+                z.e();
+                ((wl0) z.b).B(B2);
+                return (wl0) z.b();
+            } catch (xh0 e2) {
+                throw new GeneralSecurityException("Parsing KmsEnvelopeAeadKeyFormat failed: ", e2);
+            }
         }
-        id idVarD = v21Var.d(u6Var);
-        zk0 zk0VarA = al0.A();
-        String str = (String) idVarD.c;
-        zk0VarA.e();
-        ((al0) zk0VarA.b).D(str);
-        sj sjVar = (sj) idVarD.b;
-        zk0VarA.e();
-        ((al0) zk0VarA.b).E(sjVar);
-        xz0 xz0VarB = ku2.B((c7) idVarD.d);
-        zk0VarA.e();
-        ((al0) zk0VarA.b).C(xz0VarB);
-        try {
-            al0 al0VarB = al0.B(((al0) zk0VarA.b()).e(), g30.a());
-            vl0 vl0VarZ = wl0.z();
-            String str2 = qm0Var.b;
-            vl0VarZ.e();
-            ((wl0) vl0VarZ.b).C(str2);
-            vl0VarZ.e();
-            ((wl0) vl0VarZ.b).B(al0VarB);
-            return (wl0) vl0VarZ.b();
-        } catch (xh0 e2) {
-            throw new GeneralSecurityException("Parsing KmsEnvelopeAeadKeyFormat failed: ", e2);
-        }
+        cw1.v("Provided configuration cannot be used to serialize in ProtoParametersFormat.");
+        return null;
     }
 
     public static void G(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener) {
-        boolean zHasOnClickListeners = checkableImageButton.hasOnClickListeners();
-        boolean z = onLongClickListener != null;
-        boolean z2 = zHasOnClickListeners || z;
+        boolean z;
+        boolean hasOnClickListeners = checkableImageButton.hasOnClickListeners();
+        boolean z2 = false;
+        int i2 = 1;
+        if (onLongClickListener != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (hasOnClickListeners || z) {
+            z2 = true;
+        }
         checkableImageButton.setFocusable(z2);
-        checkableImageButton.setClickable(zHasOnClickListeners);
-        checkableImageButton.setPressable(zHasOnClickListeners);
+        checkableImageButton.setClickable(hasOnClickListeners);
+        checkableImageButton.setPressable(hasOnClickListeners);
         checkableImageButton.setLongClickable(z);
-        checkableImageButton.setImportantForAccessibility(z2 ? 1 : 2);
+        if (!z2) {
+            i2 = 2;
+        }
+        checkableImageButton.setImportantForAccessibility(i2);
     }
 
     public static int H(int i2) {
         String str;
-        int iY = i82.y(i2);
-        if (iY == 0) {
-            return 0;
-        }
-        int i3 = 1;
-        if (iY != 1) {
-            i3 = 2;
-            if (iY != 2) {
-                i3 = 3;
-                if (iY != 3) {
-                    i3 = 4;
-                    if (iY != 4) {
-                        if (iY == 5) {
-                            return 5;
+        int y = i82.y(i2);
+        if (y != 0) {
+            int i3 = 1;
+            if (y != 1) {
+                i3 = 2;
+                if (y != 2) {
+                    i3 = 3;
+                    if (y != 3) {
+                        i3 = 4;
+                        if (y != 4) {
+                            if (y == 5) {
+                                return 5;
+                            }
+                            switch (i2) {
+                                case 1:
+                                    str = "ENQUEUED";
+                                    break;
+                                case 2:
+                                    str = "RUNNING";
+                                    break;
+                                case 3:
+                                    str = "SUCCEEDED";
+                                    break;
+                                case 4:
+                                    str = "FAILED";
+                                    break;
+                                case 5:
+                                    str = "BLOCKED";
+                                    break;
+                                case 6:
+                                    str = "CANCELLED";
+                                    break;
+                                default:
+                                    str = "null";
+                                    break;
+                            }
+                            cw1.i("Could not convert ", str, " to int");
+                            return 0;
                         }
-                        switch (i2) {
-                            case 1:
-                                str = "ENQUEUED";
-                                break;
-                            case 2:
-                                str = "RUNNING";
-                                break;
-                            case 3:
-                                str = "SUCCEEDED";
-                                break;
-                            case 4:
-                                str = "FAILED";
-                                break;
-                            case 5:
-                                str = "BLOCKED";
-                                break;
-                            case 6:
-                                str = "CANCELLED";
-                                break;
-                            default:
-                                str = "null";
-                                break;
-                        }
-                        cw1.i("Could not convert ", str, " to int");
-                        return 0;
                     }
                 }
             }
+            return i3;
         }
-        return i3;
+        return 0;
     }
 
     public static void I(CheckableImageButton checkableImageButton, CharSequence charSequence) {
@@ -308,14 +319,17 @@ public abstract class s42 {
         }
         pqVar.getClass();
         sa saVar = ((z24) obj).a;
-        o24 o24VarB = p24.b();
-        m24 m24Var = new m24(p24.a(o24VarB, (z14) saVar.a), o24VarB.c);
-        o24VarB.c = saVar;
+        o24 b2 = p24.b();
+        m24 m24Var = new m24(p24.a(b2, (z14) saVar.a), b2.c);
+        b2.c = saVar;
         return m24Var;
     }
 
     public static boolean K(byte b2) {
-        return b2 > -65;
+        if (b2 > -65) {
+            return true;
+        }
+        return false;
     }
 
     public static k2 a(int i2) {
@@ -326,6 +340,7 @@ public abstract class s42 {
         throw new Exception("Invalid for value enum " + s42.class.getName() + ": " + i2);
     }
 
+    /* JADX WARN: Failed to find 'out' block for switch in B:9:0x0086. Please report as an issue. */
     public static p00 b(wj0 wj0Var, iz0 iz0Var) {
         int i2;
         long j2;
@@ -337,8 +352,8 @@ public abstract class s42 {
         String str2;
         String str3;
         String str4;
-        String strN;
         String str5;
+        String str6;
         wj0 wj0Var5;
         boolean z;
         int i3;
@@ -346,10 +361,10 @@ public abstract class s42 {
         boolean z3;
         long j4;
         wj0 wj0Var6;
-        String str6;
-        gu guVar;
         String str7;
+        gu guVar;
         String str8;
+        String str9;
         o00 o00Var;
         int i4;
         wj0 wj0Var7;
@@ -357,10 +372,10 @@ public abstract class s42 {
         wj0 wj0Var9;
         ArrayList arrayList = new ArrayList();
         int i5 = qy.d;
-        int iF = 1;
+        int i6 = 1;
         sy syVar = sy.SECONDS;
-        long jT = 0;
-        long jH = qy.h(0L, b5.T(1, syVar));
+        long j5 = 0;
+        long h2 = qy.h(0L, b5.T(1, syVar));
         wj0 wj0Var10 = new wj0();
         wj0 wj0Var11 = new wj0();
         wj0 wj0Var12 = new wj0();
@@ -368,49 +383,49 @@ public abstract class s42 {
         if (wj0Var != null) {
             Iterator it = ((ho0) wj0Var.a.entrySet()).iterator();
             wj0 wj0Var14 = wj0Var13;
-            String strN2 = "";
-            String strN3 = strN2;
-            String strN4 = strN3;
-            String strN5 = strN4;
-            strN = strN5;
-            String strN6 = strN;
-            String strN7 = strN6;
-            int iF2 = 0;
+            String str10 = "";
+            String str11 = str10;
+            String str12 = str11;
+            String str13 = str12;
+            str5 = str13;
+            String str14 = str5;
+            String str15 = str14;
+            int i7 = 0;
             gu guVar2 = null;
-            boolean zC = false;
-            boolean zC2 = false;
-            wj0 wj0VarA = null;
-            boolean zC3 = false;
-            wj0 wj0VarI = wj0Var11;
-            wj0 wj0Var15 = wj0Var12;
-            wj0 wj0Var16 = wj0Var10;
-            long jL = 0;
+            boolean z4 = false;
+            boolean z5 = false;
+            wj0 wj0Var15 = null;
+            boolean z6 = false;
+            wj0 wj0Var16 = wj0Var11;
+            wj0 wj0Var17 = wj0Var12;
+            wj0 wj0Var18 = wj0Var10;
+            long j6 = 0;
             while (((go0) it).hasNext()) {
-                io0 io0VarB = ((go0) it).b();
-                String str9 = (String) io0VarB.getKey();
-                rj0 rj0Var = (rj0) io0VarB.getValue();
-                if (str9 != null) {
-                    switch (str9.hashCode()) {
+                io0 b2 = ((go0) it).b();
+                String str16 = (String) b2.getKey();
+                rj0 rj0Var = (rj0) b2.getValue();
+                if (str16 != null) {
+                    switch (str16.hashCode()) {
                         case -2068795272:
-                            i4 = iF;
-                            if (str9.equals("is_persistent_ad_enabled")) {
-                                zC2 = rj0Var.c();
+                            i4 = i6;
+                            if (str16.equals("is_persistent_ad_enabled")) {
+                                z5 = rj0Var.c();
+                                break;
                             }
                             break;
                         case -1934789405:
-                            i4 = iF;
-                            if (str9.equals("adRequestUrl")) {
-                                strN4 = rj0Var.n();
-                                strN4.getClass();
+                            i4 = i6;
+                            if (str16.equals("adRequestUrl")) {
+                                str12 = rj0Var.n();
+                                str12.getClass();
+                                break;
                             }
                             break;
                         case -1664768712:
-                            i4 = iF;
-                            if (str9.equals("inspector_ad_transaction_extras")) {
-                                wj0 wj0VarA2 = pv1.a(rj0Var);
-                                if (wj0VarA2 != null) {
-                                    wj0Var15 = wj0VarA2;
-                                } else {
+                            i4 = i6;
+                            if (str16.equals("inspector_ad_transaction_extras")) {
+                                wj0 a2 = pv1.a(rj0Var);
+                                if (a2 == null) {
                                     try {
                                         wj0Var7 = (wj0) new md0().c(rj0Var.n(), new zn1(wj0.class));
                                     } catch (Exception e2) {
@@ -423,60 +438,66 @@ public abstract class s42 {
                                         wj0Var7 = null;
                                     }
                                     if (wj0Var7 != null) {
-                                        wj0Var15 = wj0Var7;
+                                        wj0Var17 = wj0Var7;
+                                        break;
                                     }
+                                } else {
+                                    wj0Var17 = a2;
+                                    break;
                                 }
                             }
                             break;
                         case -1620470467:
-                            i4 = iF;
-                            if (str9.equals("backend_query_id")) {
-                                strN7 = rj0Var.n();
-                                strN7.getClass();
+                            i4 = i6;
+                            if (str16.equals("backend_query_id")) {
+                                str15 = rj0Var.n();
+                                str15.getClass();
+                                break;
                             }
                             break;
                         case -1550155393:
-                            i4 = iF;
-                            if (str9.equals("nofill_urls")) {
+                            i4 = i6;
+                            if (str16.equals("nofill_urls")) {
                                 pv1 pv1Var = pv1.a;
                                 ArrayList arrayList3 = rj0Var.g().a;
                                 int size = arrayList3.size();
-                                int i6 = 0;
-                                int i7 = 0;
-                                while (i7 < size) {
-                                    Object obj = arrayList3.get(i7);
-                                    i7++;
-                                    int i8 = i6 + 1;
-                                    if (i6 < 0) {
+                                int i8 = 0;
+                                int i9 = 0;
+                                while (i9 < size) {
+                                    Object obj = arrayList3.get(i9);
+                                    i9++;
+                                    int i10 = i8 + 1;
+                                    if (i8 >= 0) {
+                                        rj0 rj0Var2 = (rj0) obj;
+                                        rj0Var2.getClass();
+                                        String n2 = rj0Var2.n();
+                                        n2.getClass();
+                                        Uri parse = Uri.parse(n2);
+                                        if (parse != null) {
+                                            arrayList.add(parse);
+                                        }
+                                        i8 = i10;
+                                    } else {
                                         ln.k0();
                                         throw null;
                                     }
-                                    rj0 rj0Var2 = (rj0) obj;
-                                    rj0Var2.getClass();
-                                    String strN8 = rj0Var2.n();
-                                    strN8.getClass();
-                                    Uri uri = Uri.parse(strN8);
-                                    if (uri != null) {
-                                        arrayList.add(uri);
-                                    }
-                                    i6 = i8;
                                 }
+                                break;
                             }
                             break;
                         case -1076723292:
-                            i4 = iF;
-                            if (str9.equals("adapter_response_replacement_key")) {
-                                strN = rj0Var.n();
-                                strN.getClass();
+                            i4 = i6;
+                            if (str16.equals("adapter_response_replacement_key")) {
+                                str5 = rj0Var.n();
+                                str5.getClass();
+                                break;
                             }
                             break;
                         case -996058782:
-                            i4 = iF;
-                            if (str9.equals("adResponseHeaders")) {
-                                wj0 wj0VarA3 = pv1.a(rj0Var);
-                                if (wj0VarA3 != null) {
-                                    wj0Var14 = wj0VarA3;
-                                } else {
+                            i4 = i6;
+                            if (str16.equals("adResponseHeaders")) {
+                                wj0 a3 = pv1.a(rj0Var);
+                                if (a3 == null) {
                                     try {
                                         wj0Var8 = (wj0) new md0().c(rj0Var.n(), new zn1(wj0.class));
                                     } catch (Exception e3) {
@@ -490,56 +511,69 @@ public abstract class s42 {
                                     }
                                     if (wj0Var8 != null) {
                                         wj0Var14 = wj0Var8;
+                                        break;
                                     }
+                                } else {
+                                    wj0Var14 = a3;
+                                    break;
                                 }
                             }
                             break;
                         case -878581970:
-                            i4 = iF;
-                            if (str9.equals("gws_query_id")) {
-                                strN2 = rj0Var.n();
-                                strN2.getClass();
+                            i4 = i6;
+                            if (str16.equals("gws_query_id")) {
+                                str10 = rj0Var.n();
+                                str10.getClass();
+                                break;
                             }
                             break;
                         case -729197079:
-                            i4 = iF;
-                            if (str9.equals("is_idless")) {
-                                zC = rj0Var.c();
+                            i4 = i6;
+                            if (str16.equals("is_idless")) {
+                                z4 = rj0Var.c();
+                                break;
                             }
                             break;
                         case -644504941:
-                            i4 = iF;
-                            if (str9.equals("max_parallel_renderers")) {
-                                iF = rj0Var.f();
+                            i4 = i6;
+                            if (!str16.equals("max_parallel_renderers")) {
+                                break;
+                            } else {
+                                i6 = rj0Var.f();
                             }
-                            break;
                         case -430112607:
-                            i4 = iF;
-                            if (str9.equals("throttle_configuration")) {
-                                wj0VarA = pv1.a(rj0Var);
+                            i4 = i6;
+                            if (str16.equals("throttle_configuration")) {
+                                wj0Var15 = pv1.a(rj0Var);
+                                break;
                             }
                             break;
                         case -46576386:
-                            i4 = iF;
-                            if (str9.equals("latency")) {
-                                jL = rj0Var.l();
+                            i4 = i6;
+                            if (str16.equals("latency")) {
+                                j6 = rj0Var.l();
+                                break;
                             }
                             break;
                         case 532938054:
-                            i4 = iF;
-                            if (str9.equals("adResponseBody")) {
-                                strN6 = rj0Var.n();
-                                strN6.getClass();
+                            i4 = i6;
+                            if (str16.equals("adResponseBody")) {
+                                str14 = rj0Var.n();
+                                str14.getClass();
+                                break;
                             }
                             break;
                         case 864007346:
-                            i4 = iF;
-                            if (str9.equals("public_error")) {
+                            i4 = i6;
+                            if (!str16.equals("public_error")) {
+                                break;
+                            } else {
                                 rj0Var.getClass();
                                 if (!(rj0Var instanceof vj0)) {
                                     try {
                                         pv1 pv1Var2 = pv1.a;
                                         guVar2 = new gu(rj0Var.i().u("code").f(), pv1.a(rj0Var.i(), "description"));
+                                        break;
                                     } catch (Exception e4) {
                                         ArrayList arrayList5 = yw1.g(e4).s;
                                         String message3 = e4.getMessage();
@@ -547,61 +581,61 @@ public abstract class s42 {
                                             message3 = e4.getClass().getName();
                                         }
                                         arrayList5.add(message3);
-                                        iF = i4;
-                                        guVar2 = null;
                                     }
-                                    break;
                                 }
-                                iF = i4;
+                                i6 = i4;
                                 guVar2 = null;
                             }
-                            break;
                         case 868720662:
-                            i4 = iF;
-                            if (str9.equals("response_info_extras")) {
-                                wj0VarI = rj0Var.i();
+                            i4 = i6;
+                            if (str16.equals("response_info_extras")) {
+                                wj0Var16 = rj0Var.i();
+                                break;
                             }
                             break;
                         case 961728366:
-                            i4 = iF;
-                            if (str9.equals("adRequestPostBody")) {
-                                strN5 = rj0Var.n();
-                                strN5.getClass();
+                            i4 = i6;
+                            if (str16.equals("adRequestPostBody")) {
+                                str13 = rj0Var.n();
+                                str13.getClass();
+                                break;
                             }
                             break;
                         case 1128093708:
-                            i4 = iF;
-                            if (str9.equals("analytics_query_ad_event_id")) {
-                                strN3 = rj0Var.n();
-                                strN3.getClass();
+                            i4 = i6;
+                            if (str16.equals("analytics_query_ad_event_id")) {
+                                str11 = rj0Var.n();
+                                str11.getClass();
+                                break;
                             }
                             break;
                         case 1282999366:
-                            i4 = iF;
-                            if (str9.equals("refresh_load_delay_time_interval")) {
-                                int i9 = qy.d;
-                                jH = b5.T(rj0Var.f(), syVar);
+                            i4 = i6;
+                            if (str16.equals("refresh_load_delay_time_interval")) {
+                                int i11 = qy.d;
+                                h2 = b5.T(rj0Var.f(), syVar);
+                                break;
                             }
                             break;
                         case 1474602697:
-                            i4 = iF;
-                            if (str9.equals("is_cross_process_ad_enabled")) {
-                                zC3 = rj0Var.c();
+                            i4 = i6;
+                            if (str16.equals("is_cross_process_ad_enabled")) {
+                                z6 = rj0Var.c();
+                                break;
                             }
                             break;
                         case 1676268331:
-                            i4 = iF;
-                            if (str9.equals("response_code")) {
-                                iF2 = rj0Var.f();
+                            i4 = i6;
+                            if (str16.equals("response_code")) {
+                                i7 = rj0Var.f();
+                                break;
                             }
                             break;
                         case 1722800622:
-                            i4 = iF;
-                            if (str9.equals("bidding_data")) {
-                                wj0 wj0VarA4 = pv1.a(rj0Var);
-                                if (wj0VarA4 != null) {
-                                    wj0Var16 = wj0VarA4;
-                                } else {
+                            i4 = i6;
+                            if (str16.equals("bidding_data")) {
+                                wj0 a4 = pv1.a(rj0Var);
+                                if (a4 == null) {
                                     try {
                                         wj0Var9 = (wj0) new md0().c(rj0Var.n(), new zn1(wj0.class));
                                     } catch (Exception e5) {
@@ -614,51 +648,55 @@ public abstract class s42 {
                                         wj0Var9 = null;
                                     }
                                     if (wj0Var9 != null) {
-                                        wj0Var16 = wj0Var9;
+                                        wj0Var18 = wj0Var9;
+                                        break;
                                     }
+                                } else {
+                                    wj0Var18 = a4;
+                                    break;
                                 }
                             }
                             break;
                         case 1816824233:
-                            if (!str9.equals("refresh_interval")) {
-                                i4 = iF;
+                            if (!str16.equals("refresh_interval")) {
+                                i4 = i6;
+                                break;
                             } else {
-                                int i10 = qy.d;
-                                jT = b5.T(rj0Var.f(), syVar);
+                                int i12 = qy.d;
+                                j5 = b5.T(rj0Var.f(), syVar);
                             }
-                            break;
                         default:
-                            i4 = iF;
+                            i4 = i6;
                             break;
                     }
                 } else {
-                    i4 = iF;
+                    i4 = i6;
                 }
-                iF = i4;
+                i6 = i4;
             }
-            i2 = iF;
-            j3 = jT;
-            wj0Var6 = wj0Var16;
-            str2 = strN4;
-            str = strN5;
+            i2 = i6;
+            j3 = j5;
+            wj0Var6 = wj0Var18;
+            str2 = str12;
+            str = str13;
             guVar = guVar2;
-            z = zC;
-            z3 = zC2;
-            wj0Var2 = wj0VarI;
-            str4 = strN3;
-            str5 = strN7;
-            i3 = iF2;
-            z2 = zC3;
-            wj0Var3 = wj0Var15;
-            j4 = jL;
-            str6 = strN2;
+            z = z4;
+            z3 = z5;
+            wj0Var2 = wj0Var16;
+            str4 = str11;
+            str6 = str15;
+            i3 = i7;
+            z2 = z6;
+            wj0Var3 = wj0Var17;
+            j4 = j6;
+            str7 = str10;
             wj0Var4 = wj0Var14;
-            j2 = jH;
-            str3 = strN6;
-            wj0Var5 = wj0VarA;
+            j2 = h2;
+            str3 = str14;
+            wj0Var5 = wj0Var15;
         } else {
             i2 = 1;
-            j2 = jH;
+            j2 = h2;
             j3 = 0;
             wj0Var2 = wj0Var11;
             wj0Var3 = wj0Var12;
@@ -667,8 +705,8 @@ public abstract class s42 {
             str2 = str;
             str3 = str2;
             str4 = str3;
-            strN = str4;
-            str5 = strN;
+            str5 = str4;
+            str6 = str5;
             wj0Var5 = null;
             z = false;
             i3 = 0;
@@ -676,34 +714,34 @@ public abstract class s42 {
             z3 = false;
             j4 = 0;
             wj0Var6 = wj0Var10;
-            str6 = str5;
+            str7 = str6;
             guVar = null;
         }
         if (iz0Var != null) {
-            str7 = str;
-            str8 = str2;
-            String str10 = (String) iz0Var.a("gads:fullscreen_on_show_trigger", "create", is.a$25);
+            str8 = str;
+            str9 = str2;
+            String str17 = (String) iz0Var.a("gads:fullscreen_on_show_trigger", "create", is.a$25);
             o00.b.getClass();
-            o00Var = (o00) o00.c.get(str10);
+            o00Var = (o00) o00.c.get(str17);
             if (o00Var == null) {
-                o00Var = o00.ON_CREATE;
+                o00Var = o00.d;
             }
         } else {
-            str7 = str;
-            str8 = str2;
-            o00Var = o00.ON_CREATE;
+            str8 = str;
+            str9 = str2;
+            o00Var = o00.d;
         }
-        return new p00(strN, str7, str8, str3, wj0Var4, wj0Var6, guVar, str6, wj0Var3, z, j4, i2, arrayList, j3, j2, i3, wj0Var2, str4, z3, wj0Var5, z2, o00Var, str5);
+        return new p00(str5, str8, str9, str3, wj0Var4, wj0Var6, guVar, str7, wj0Var3, z, j4, i2, arrayList, j3, j2, i3, wj0Var2, str4, z3, wj0Var5, z2, o00Var, str6);
     }
 
     public static final Integer c(wj0 wj0Var, String str) {
         int i2 = g82.h;
         try {
-            wj0 wj0VarM5a = pv1.m5a(wj0Var, str);
-            if (wj0VarM5a == null) {
-                return null;
+            wj0 m5a = pv1.m5a(wj0Var, str);
+            if (m5a != null) {
+                return Integer.valueOf(Color.rgb(m5a.u("r").f(), m5a.u("g").f(), m5a.u("b").f()));
             }
-            return Integer.valueOf(Color.rgb(wj0VarM5a.u("r").f(), wj0VarM5a.u("g").f(), wj0VarM5a.u("b").f()));
+            return null;
         } catch (Exception unused) {
             return null;
         }
@@ -718,14 +756,15 @@ public abstract class s42 {
         th2.getClass();
         if (th != th2) {
             Integer num = mi0.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
+            if (num != null && num.intValue() < 19) {
+                Method method = z01.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
                 return;
             }
-            Method method = z01.a;
-            if (method != null) {
-                method.invoke(th, th2);
-            }
+            th.addSuppressed(th2);
         }
     }
 
@@ -733,15 +772,15 @@ public abstract class s42 {
         Drawable drawable = checkableImageButton.getDrawable();
         if (drawable != null) {
             drawable = drawable.mutate();
-            if (colorStateList == null || !colorStateList.isStateful()) {
-                drawable.setTintList(colorStateList);
-            } else {
+            if (colorStateList != null && colorStateList.isStateful()) {
                 int[] drawableState = textInputLayout.getDrawableState();
                 int[] drawableState2 = checkableImageButton.getDrawableState();
                 int length = drawableState.length;
-                int[] iArrCopyOf = Arrays.copyOf(drawableState, drawableState.length + drawableState2.length);
-                System.arraycopy(drawableState2, 0, iArrCopyOf, length, drawableState2.length);
-                drawable.setTintList(ColorStateList.valueOf(colorStateList.getColorForState(iArrCopyOf, colorStateList.getDefaultColor())));
+                int[] copyOf = Arrays.copyOf(drawableState, drawableState.length + drawableState2.length);
+                System.arraycopy(drawableState2, 0, copyOf, length, drawableState2.length);
+                drawable.setTintList(ColorStateList.valueOf(colorStateList.getColorForState(copyOf, colorStateList.getDefaultColor())));
+            } else {
+                drawable.setTintList(colorStateList);
             }
             if (mode != null) {
                 drawable.setTintMode(mode);
@@ -752,8 +791,15 @@ public abstract class s42 {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:50:0x0058 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    public static zp g(byte[] bArr) throws Throwable {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0052, code lost:
+    
+        if (r2 == null) goto L48;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0058 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static zp g(byte[] bArr) {
         Throwable th;
         ObjectInputStream objectInputStream;
         IOException e2;
@@ -765,16 +811,12 @@ public abstract class s42 {
                 try {
                     objectInputStream = new ObjectInputStream(byteArrayInputStream);
                     try {
-                        for (int i2 = objectInputStream.readInt(); i2 > 0; i2--) {
+                        for (int readInt = objectInputStream.readInt(); readInt > 0; readInt--) {
                             zpVar.a.add(new yp(objectInputStream.readBoolean(), Uri.parse(objectInputStream.readUTF())));
                         }
                     } catch (IOException e3) {
                         e2 = e3;
                         e2.printStackTrace();
-                        if (objectInputStream != null) {
-                        }
-                        byteArrayInputStream.close();
-                        return zpVar;
                     }
                 } catch (Throwable th2) {
                     th = th2;
@@ -799,7 +841,6 @@ public abstract class s42 {
             } catch (Throwable th3) {
                 th = th3;
                 if (0 != 0) {
-                    objectInputStream2.close();
                 }
                 byteArrayInputStream.close();
                 throw th;
@@ -837,49 +878,53 @@ public abstract class s42 {
             ac1Var.f = false;
             z = true;
         }
-        float fMax = Math.max(2.0f, Math.min(20.0f, ac1Var.e));
-        if (fMax == ac1Var.e) {
-            return z;
+        float max = Math.max(2.0f, Math.min(20.0f, ac1Var.e));
+        if (max != ac1Var.e) {
+            ac1Var.e = max;
+            return true;
         }
-        ac1Var.e = fMax;
-        return true;
+        return z;
     }
 
     public static byte[] i(byte[]... bArr) {
-        int length = 0;
+        int i2 = 0;
         for (byte[] bArr2 : bArr) {
-            if (length > Integer.MAX_VALUE - bArr2.length) {
+            if (i2 <= Integer.MAX_VALUE - bArr2.length) {
+                i2 += bArr2.length;
+            } else {
                 cw1.v("exceeded size limit");
                 return null;
             }
-            length += bArr2.length;
         }
-        byte[] bArr3 = new byte[length];
-        int length2 = 0;
+        byte[] bArr3 = new byte[i2];
+        int i3 = 0;
         for (byte[] bArr4 : bArr) {
-            System.arraycopy(bArr4, 0, bArr3, length2, bArr4.length);
-            length2 += bArr4.length;
+            System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+            i3 += bArr4.length;
         }
         return bArr3;
     }
 
     public static ImageView.ScaleType j(int i2) {
-        if (i2 == 0) {
-            return ImageView.ScaleType.FIT_XY;
-        }
-        if (i2 == 1) {
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        if (i2 != 5) {
+                            if (i2 != 6) {
+                                return ImageView.ScaleType.CENTER;
+                            }
+                            return ImageView.ScaleType.CENTER_INSIDE;
+                        }
+                        return ImageView.ScaleType.CENTER_CROP;
+                    }
+                    return ImageView.ScaleType.FIT_END;
+                }
+                return ImageView.ScaleType.FIT_CENTER;
+            }
             return ImageView.ScaleType.FIT_START;
         }
-        if (i2 == 2) {
-            return ImageView.ScaleType.FIT_CENTER;
-        }
-        if (i2 == 3) {
-            return ImageView.ScaleType.FIT_END;
-        }
-        if (i2 != 5) {
-            return i2 != 6 ? ImageView.ScaleType.CENTER : ImageView.ScaleType.CENTER_INSIDE;
-        }
-        return ImageView.ScaleType.CENTER_CROP;
+        return ImageView.ScaleType.FIT_XY;
     }
 
     public static void k(long[] jArr, long[] jArr2, int i2) {
@@ -891,87 +936,87 @@ public abstract class s42 {
     }
 
     public static float[] l(float[] fArr, int i2) {
-        if (i2 < 0) {
-            cw1.a();
-            return null;
-        }
-        int length = fArr.length;
-        if (length < 0) {
+        if (i2 >= 0) {
+            int length = fArr.length;
+            if (length >= 0) {
+                int min = Math.min(i2, length);
+                float[] fArr2 = new float[i2];
+                System.arraycopy(fArr, 0, fArr2, 0, min);
+                return fArr2;
+            }
             throw new ArrayIndexOutOfBoundsException();
         }
-        int iMin = Math.min(i2, length);
-        float[] fArr2 = new float[i2];
-        System.arraycopy(fArr, 0, fArr2, 0, iMin);
-        return fArr2;
+        cw1.a();
+        return null;
     }
 
-    /* JADX WARN: Code duplicated, block: B:11:0x002c  */
-    /* JADX WARN: Code duplicated, block: B:17:0x0042  */
-    /* JADX WARN: Code duplicated, block: B:41:0x0091  */
-    /* JADX WARN: Code duplicated, block: B:46:0x009c A[Catch: NumberFormatException -> 0x00aa, TryCatch #0 {NumberFormatException -> 0x00aa, blocks: (B:22:0x0054, B:25:0x0068, B:27:0x006e, B:31:0x007a, B:44:0x0096, B:46:0x009c, B:52:0x00b1, B:53:0x00b4), top: B:68:0x0054 }] */
-    /* JADX WARN: Code duplicated, block: B:50:0x00ae  */
-    /* JADX WARN: Code duplicated, block: B:52:0x00b1 A[Catch: NumberFormatException -> 0x00aa, TryCatch #0 {NumberFormatException -> 0x00aa, blocks: (B:22:0x0054, B:25:0x0068, B:27:0x006e, B:31:0x007a, B:44:0x0096, B:46:0x009c, B:52:0x00b1, B:53:0x00b4), top: B:68:0x0054 }] */
-    /* JADX WARN: Code duplicated, block: B:57:0x00c8  */
-    /* JADX WARN: Code duplicated, block: B:72:0x00d6 A[SYNTHETIC] */
+    /* JADX WARN: Failed to find 'out' block for switch in B:31:0x007a. Please report as an issue. */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0042  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0096 A[Catch: NumberFormatException -> 0x00aa, LOOP:3: B:25:0x0068->B:35:0x0096, LOOP_END, TryCatch #0 {NumberFormatException -> 0x00aa, blocks: (B:22:0x0054, B:25:0x0068, B:27:0x006e, B:31:0x007a, B:35:0x0096, B:39:0x009c, B:44:0x00b1, B:56:0x00b4), top: B:21:0x0054 }] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0095 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x009c A[Catch: NumberFormatException -> 0x00aa, TryCatch #0 {NumberFormatException -> 0x00aa, blocks: (B:22:0x0054, B:25:0x0068, B:27:0x006e, B:31:0x007a, B:35:0x0096, B:39:0x009c, B:44:0x00b1, B:56:0x00b4), top: B:21:0x0054 }] */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00b1 A[Catch: NumberFormatException -> 0x00aa, TryCatch #0 {NumberFormatException -> 0x00aa, blocks: (B:22:0x0054, B:25:0x0068, B:27:0x006e, B:31:0x007a, B:35:0x0096, B:39:0x009c, B:44:0x00b1, B:56:0x00b4), top: B:21:0x0054 }] */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x00d6 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public static r01[] m(String str) {
         int i2;
-        String strTrim;
-        float[] fArrL;
+        String trim;
+        float[] fArr;
         ArrayList arrayList = new ArrayList();
         int i3 = 0;
         int i4 = 0;
         int i5 = 1;
         while (i5 < str.length()) {
             while (i5 < str.length()) {
-                char cCharAt = str.charAt(i5);
-                if ((cCharAt - 'Z') * (cCharAt - 'A') > 0) {
-                    if ((cCharAt - 'z') * (cCharAt - 'a') > 0) {
+                char charAt = str.charAt(i5);
+                if ((charAt - 'Z') * (charAt - 'A') > 0) {
+                    if ((charAt - 'z') * (charAt - 'a') > 0) {
                         continue;
-                    } else if (cCharAt != 'e' && cCharAt != 'E') {
-                        strTrim = str.substring(i4, i5).trim();
-                        if (strTrim.isEmpty()) {
-                            if (strTrim.charAt(i3) != 'z' || strTrim.charAt(i3) == 'Z') {
-                                fArrL = new float[i3];
-                            } else {
-                                try {
-                                    float[] fArr = new float[strTrim.length()];
-                                    int length = strTrim.length();
-                                    int i6 = i3;
-                                    int i7 = 1;
-                                    while (i7 < length) {
-                                        int i8 = i3;
-                                        int i9 = i8;
-                                        int i10 = i9;
-                                        int i11 = i10;
-                                        for (int i12 = i7; i12 < strTrim.length(); i12++) {
-                                            char cCharAt2 = strTrim.charAt(i12);
-                                            if (cCharAt2 == ' ') {
-                                                i8 = 0;
-                                                i10 = 1;
-                                            } else if (cCharAt2 != 'E' && cCharAt2 != 'e') {
-                                                switch (cCharAt2) {
+                        i5++;
+                    }
+                }
+                if (charAt != 'e' && charAt != 'E') {
+                    trim = str.substring(i4, i5).trim();
+                    if (!trim.isEmpty()) {
+                        if (trim.charAt(i3) != 'z' && trim.charAt(i3) != 'Z') {
+                            try {
+                                float[] fArr2 = new float[trim.length()];
+                                int length = trim.length();
+                                int i6 = i3;
+                                int i7 = 1;
+                                while (i7 < length) {
+                                    int i8 = i3;
+                                    int i9 = i8;
+                                    int i10 = i9;
+                                    int i11 = i10;
+                                    for (int i12 = i7; i12 < trim.length(); i12++) {
+                                        char charAt2 = trim.charAt(i12);
+                                        if (charAt2 != ' ') {
+                                            if (charAt2 != 'E' && charAt2 != 'e') {
+                                                switch (charAt2) {
                                                     case ',':
-                                                        i8 = 0;
-                                                        i10 = 1;
                                                         break;
                                                     case '-':
-                                                        if (i12 == i7 || i8 != 0) {
-                                                            i8 = 0;
-                                                        } else {
+                                                        if (i12 != i7 && i8 == 0) {
                                                             i8 = 0;
                                                             i10 = 1;
                                                             i11 = 1;
+                                                            break;
                                                         }
+                                                        i8 = 0;
                                                         break;
                                                     case '.':
                                                         if (i9 == 0) {
                                                             i8 = 0;
                                                             i9 = 1;
-                                                        } else {
-                                                            i8 = 0;
-                                                            i10 = 1;
-                                                            i11 = 1;
+                                                            break;
                                                         }
+                                                        i8 = 0;
+                                                        i10 = 1;
+                                                        i11 = 1;
                                                         break;
                                                     default:
                                                         i8 = 0;
@@ -980,12 +1025,12 @@ public abstract class s42 {
                                             } else {
                                                 i8 = 1;
                                             }
-                                            if (i10 != 0) {
+                                            if (i10 == 0) {
                                                 if (i7 < i12) {
-                                                    fArr[i6] = Float.parseFloat(strTrim.substring(i7, i12));
+                                                    fArr2[i6] = Float.parseFloat(trim.substring(i7, i12));
                                                     i6++;
                                                 }
-                                                if (i11 != 0) {
+                                                if (i11 == 0) {
                                                     i7 = i12;
                                                 } else {
                                                     i7 = i12 + 1;
@@ -993,53 +1038,46 @@ public abstract class s42 {
                                                 i3 = 0;
                                             }
                                         }
-                                        if (i7 < i12) {
-                                            fArr[i6] = Float.parseFloat(strTrim.substring(i7, i12));
-                                            i6++;
+                                        i8 = 0;
+                                        i10 = 1;
+                                        if (i10 == 0) {
                                         }
-                                        if (i11 != 0) {
-                                            i7 = i12;
-                                        } else {
-                                            i7 = i12 + 1;
-                                        }
-                                        i3 = 0;
                                     }
-                                    fArrL = l(fArr, i6);
+                                    if (i7 < i12) {
+                                    }
+                                    if (i11 == 0) {
+                                    }
                                     i3 = 0;
-                                } catch (NumberFormatException e2) {
-                                    cw1.p(yw1.n("error in parsing \"", strTrim, "\""), e2);
-                                    return null;
                                 }
+                                fArr = l(fArr2, i6);
+                                i3 = 0;
+                            } catch (NumberFormatException e2) {
+                                cw1.p(yw1.n("error in parsing \"", trim, "\""), e2);
+                                return null;
                             }
-                            arrayList.add(new r01(strTrim.charAt(i3), fArrL));
+                        } else {
+                            fArr = new float[i3];
                         }
-                        i4 = i5;
-                        i5++;
-                        i3 = 0;
+                        arrayList.add(new r01(trim.charAt(i3), fArr));
                     }
-                } else if (cCharAt != 'e') {
-                    continue;
+                    i4 = i5;
+                    i5++;
+                    i3 = 0;
                 }
                 i5++;
             }
-            strTrim = str.substring(i4, i5).trim();
-            if (strTrim.isEmpty()) {
-                if (strTrim.charAt(i3) != 'z') {
-                    fArrL = new float[i3];
-                } else {
-                    fArrL = new float[i3];
-                }
-                arrayList.add(new r01(strTrim.charAt(i3), fArrL));
+            trim = str.substring(i4, i5).trim();
+            if (!trim.isEmpty()) {
             }
             i4 = i5;
             i5++;
             i3 = 0;
         }
-        if (i5 - i4 != 1 || i4 >= str.length()) {
-            i2 = 0;
-        } else {
+        if (i5 - i4 == 1 && i4 < str.length()) {
             i2 = 0;
             arrayList.add(new r01(str.charAt(i4), new float[0]));
+        } else {
+            i2 = 0;
         }
         return (r01[]) arrayList.toArray(new r01[i2]);
     }
@@ -1057,32 +1095,41 @@ public abstract class s42 {
 
     public static ColorStateList o(Context context, va1 va1Var, int i2) {
         int resourceId;
-        ColorStateList colorStateListI;
+        ColorStateList i3;
         TypedArray typedArray = (TypedArray) va1Var.c;
-        return (!typedArray.hasValue(i2) || (resourceId = typedArray.getResourceId(i2, 0)) == 0 || (colorStateListI = eu.i(context, resourceId)) == null) ? va1Var.f(i2) : colorStateListI;
+        if (typedArray.hasValue(i2) && (resourceId = typedArray.getResourceId(i2, 0)) != 0 && (i3 = eu.i(context, resourceId)) != null) {
+            return i3;
+        }
+        return va1Var.f(i2);
     }
 
     public static ColorStateList p(Context context, TypedArray typedArray, int i2) {
         int resourceId;
-        ColorStateList colorStateListI;
-        return (!typedArray.hasValue(i2) || (resourceId = typedArray.getResourceId(i2, 0)) == 0 || (colorStateListI = eu.i(context, resourceId)) == null) ? typedArray.getColorStateList(i2) : colorStateListI;
+        ColorStateList i3;
+        if (typedArray.hasValue(i2) && (resourceId = typedArray.getResourceId(i2, 0)) != 0 && (i3 = eu.i(context, resourceId)) != null) {
+            return i3;
+        }
+        return typedArray.getColorStateList(i2);
     }
 
     public static int q(Context context, TypedArray typedArray, int i2, int i3) {
         TypedValue typedValue = new TypedValue();
-        if (!typedArray.getValue(i2, typedValue) || typedValue.type != 2) {
-            return typedArray.getDimensionPixelSize(i2, i3);
+        if (typedArray.getValue(i2, typedValue) && typedValue.type == 2) {
+            TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(new int[]{typedValue.data});
+            int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(0, i3);
+            obtainStyledAttributes.recycle();
+            return dimensionPixelSize;
         }
-        TypedArray typedArrayObtainStyledAttributes = context.getTheme().obtainStyledAttributes(new int[]{typedValue.data});
-        int dimensionPixelSize = typedArrayObtainStyledAttributes.getDimensionPixelSize(0, i3);
-        typedArrayObtainStyledAttributes.recycle();
-        return dimensionPixelSize;
+        return typedArray.getDimensionPixelSize(i2, i3);
     }
 
     public static Drawable r(Context context, TypedArray typedArray, int i2) {
         int resourceId;
-        Drawable drawableM;
-        return (!typedArray.hasValue(i2) || (resourceId = typedArray.getResourceId(i2, 0)) == 0 || (drawableM = ku2.m(context, resourceId)) == null) ? typedArray.getDrawable(i2) : drawableM;
+        Drawable m2;
+        if (typedArray.hasValue(i2) && (resourceId = typedArray.getResourceId(i2, 0)) != 0 && (m2 = ku2.m(context, resourceId)) != null) {
+            return m2;
+        }
+        return typedArray.getDrawable(i2);
     }
 
     public static int s(int i2) {
@@ -1154,7 +1201,10 @@ public abstract class s42 {
     }
 
     public static boolean w(Context context) {
-        return context.getResources().getConfiguration().fontScale >= 1.3f;
+        if (context.getResources().getConfiguration().fontScale >= 1.3f) {
+            return true;
+        }
+        return false;
     }
 
     public static ac1 x(Context context, String str) {
@@ -1185,8 +1235,18 @@ public abstract class s42 {
     /* JADX WARN: Multi-variable type inference failed */
     public static void y(r01[] r01VarArr, Path path) {
         int i2;
+        float[] fArr;
+        int i3;
+        r01 r01Var;
+        int i4;
+        char c2;
+        boolean z;
+        boolean z2;
         float f2;
         float f3;
+        r01 r01Var2;
+        boolean z3;
+        boolean z4;
         float f4;
         float f5;
         float f6;
@@ -1196,23 +1256,24 @@ public abstract class s42 {
         float f10;
         float f11;
         r01[] r01VarArr2 = r01VarArr;
-        float[] fArr = new float[6];
+        Path path2 = path;
+        float[] fArr2 = new float[6];
         int length = r01VarArr2.length;
-        int i3 = 0;
-        int i4 = 0;
-        char c2 = 'm';
-        while (i4 < length) {
-            r01 r01Var = r01VarArr2[i4];
-            char c3 = r01Var.a;
-            float[] fArr2 = r01Var.b;
-            float f12 = fArr[i3];
-            float f13 = fArr[1];
-            float f14 = fArr[2];
-            float f15 = fArr[3];
-            float f16 = fArr[4];
-            int i5 = i3;
-            float f17 = fArr[5];
-            switch (c3) {
+        int i5 = 0;
+        int i6 = 0;
+        char c3 = 'm';
+        while (i6 < length) {
+            r01 r01Var3 = r01VarArr2[i6];
+            char c4 = r01Var3.a;
+            float[] fArr3 = r01Var3.b;
+            float f12 = fArr2[i5];
+            float f13 = fArr2[1];
+            float f14 = fArr2[2];
+            float f15 = fArr2[3];
+            float f16 = fArr2[4];
+            int i7 = i5;
+            float f17 = fArr2[5];
+            switch (c4) {
                 case 'A':
                 case ci.H0 /* 97 */:
                     i2 = 7;
@@ -1235,301 +1296,375 @@ public abstract class s42 {
                     break;
                 case 'Z':
                 case 'z':
-                    path.close();
-                    path.moveTo(f16, f17);
+                    path2.close();
+                    path2.moveTo(f16, f17);
                     f12 = f16;
                     f14 = f12;
                     f13 = f17;
                     f15 = f13;
-                default:
-                    i2 = 2;
                     break;
             }
+            i2 = 2;
             float f18 = f16;
             float f19 = f17;
             float f20 = f12;
             float f21 = f13;
-            int i6 = i5;
-            while (i6 < fArr2.length) {
-                if (c3 == 'A') {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    r01Var = r01Var;
-                    float f22 = f21;
-                    i4 = i4;
-                    int i7 = i6 + 5;
-                    int i8 = i6 + 6;
-                    r01.a(path, f20, f22, fArr2[i7], fArr2[i8], fArr2[i6], fArr2[i6 + 1], fArr2[i6 + 2], fArr2[i6 + 3] != 0.0f ? 1 : i5, fArr2[i6 + 4] != 0.0f ? 1 : i5);
-                    f14 = fArr2[i7];
-                    f2 = fArr2[i8];
+            int i8 = i7;
+            while (i8 < fArr3.length) {
+                if (c4 != 'A') {
+                    if (c4 != 'C') {
+                        if (c4 != 'H') {
+                            if (c4 != 'Q') {
+                                if (c4 != 'V') {
+                                    if (c4 != 'a') {
+                                        if (c4 != 'c') {
+                                            if (c4 != 'h') {
+                                                if (c4 != 'q') {
+                                                    if (c4 != 'v') {
+                                                        if (c4 != 'L') {
+                                                            if (c4 != 'M') {
+                                                                if (c4 != 'S') {
+                                                                    if (c4 != 'T') {
+                                                                        if (c4 != 'l') {
+                                                                            if (c4 != 'm') {
+                                                                                if (c4 != 's') {
+                                                                                    if (c4 != 't') {
+                                                                                        fArr = fArr3;
+                                                                                        i3 = i8;
+                                                                                        r01Var = r01Var3;
+                                                                                        f3 = f20;
+                                                                                    } else {
+                                                                                        if (c3 != 'q' && c3 != 't' && c3 != 'Q' && c3 != 'T') {
+                                                                                            f11 = 0.0f;
+                                                                                            f10 = 0.0f;
+                                                                                        } else {
+                                                                                            f10 = f20 - f14;
+                                                                                            f11 = f21 - f15;
+                                                                                        }
+                                                                                        int i9 = i8 + 1;
+                                                                                        path2.rQuadTo(f10, f11, fArr3[i8], fArr3[i9]);
+                                                                                        float f22 = f10 + f20;
+                                                                                        float f23 = f11 + f21;
+                                                                                        float f24 = f20 + fArr3[i8];
+                                                                                        f21 += fArr3[i9];
+                                                                                        f15 = f23;
+                                                                                        fArr = fArr3;
+                                                                                        i3 = i8;
+                                                                                        r01Var = r01Var3;
+                                                                                        f3 = f24;
+                                                                                        f14 = f22;
+                                                                                    }
+                                                                                    f2 = f21;
+                                                                                } else {
+                                                                                    if (c3 != 'c' && c3 != 's' && c3 != 'C' && c3 != 'S') {
+                                                                                        f9 = 0.0f;
+                                                                                        f8 = 0.0f;
+                                                                                    } else {
+                                                                                        f8 = f21 - f15;
+                                                                                        f9 = f20 - f14;
+                                                                                    }
+                                                                                    int i10 = i8;
+                                                                                    int i11 = i10 + 1;
+                                                                                    int i12 = i10 + 2;
+                                                                                    int i13 = i10 + 3;
+                                                                                    fArr = fArr3;
+                                                                                    i3 = i10;
+                                                                                    path2.rCubicTo(f9, f8, fArr3[i10], fArr3[i11], fArr3[i12], fArr3[i13]);
+                                                                                    f4 = fArr[i3] + f20;
+                                                                                    f5 = fArr[i11] + f21;
+                                                                                    f20 += fArr[i12];
+                                                                                    f6 = fArr[i13];
+                                                                                }
+                                                                            } else {
+                                                                                fArr = fArr3;
+                                                                                i3 = i8;
+                                                                                float f25 = fArr[i3];
+                                                                                f20 += f25;
+                                                                                float f26 = fArr[i3 + 1];
+                                                                                f21 += f26;
+                                                                                if (i3 > 0) {
+                                                                                    path2.rLineTo(f25, f26);
+                                                                                } else {
+                                                                                    path2.rMoveTo(f25, f26);
+                                                                                    r01Var = r01Var3;
+                                                                                    f3 = f20;
+                                                                                    f18 = f3;
+                                                                                    f2 = f21;
+                                                                                    f19 = f2;
+                                                                                }
+                                                                            }
+                                                                        } else {
+                                                                            fArr = fArr3;
+                                                                            i3 = i8;
+                                                                            int i14 = i3 + 1;
+                                                                            path2.rLineTo(fArr[i3], fArr[i14]);
+                                                                            f20 += fArr[i3];
+                                                                            f7 = fArr[i14];
+                                                                        }
+                                                                    } else {
+                                                                        fArr = fArr3;
+                                                                        i3 = i8;
+                                                                        if (c3 == 'q' || c3 == 't' || c3 == 'Q' || c3 == 'T') {
+                                                                            f20 = (f20 * 2.0f) - f14;
+                                                                            f21 = (f21 * 2.0f) - f15;
+                                                                        }
+                                                                        int i15 = i3 + 1;
+                                                                        path2.quadTo(f20, f21, fArr[i3], fArr[i15]);
+                                                                        f3 = fArr[i3];
+                                                                        f2 = fArr[i15];
+                                                                        r01Var = r01Var3;
+                                                                        f14 = f20;
+                                                                        f15 = f21;
+                                                                    }
+                                                                    i4 = i6;
+                                                                    c2 = c4;
+                                                                } else {
+                                                                    fArr = fArr3;
+                                                                    i3 = i8;
+                                                                    if (c3 == 'c' || c3 == 's' || c3 == 'C' || c3 == 'S') {
+                                                                        f20 = (f20 * 2.0f) - f14;
+                                                                        f21 = (f21 * 2.0f) - f15;
+                                                                    }
+                                                                    float f27 = f20;
+                                                                    float f28 = f21;
+                                                                    int i16 = i3 + 1;
+                                                                    int i17 = i3 + 2;
+                                                                    int i18 = i3 + 3;
+                                                                    path2.cubicTo(f27, f28, fArr[i3], fArr[i16], fArr[i17], fArr[i18]);
+                                                                    float f29 = fArr[i3];
+                                                                    f14 = f29;
+                                                                    f15 = fArr[i16];
+                                                                    f3 = fArr[i17];
+                                                                    f2 = fArr[i18];
+                                                                }
+                                                            } else {
+                                                                fArr = fArr3;
+                                                                i3 = i8;
+                                                                f3 = fArr[i3];
+                                                                f2 = fArr[i3 + 1];
+                                                                if (i3 > 0) {
+                                                                    path2.lineTo(f3, f2);
+                                                                } else {
+                                                                    path2.moveTo(f3, f2);
+                                                                    f18 = f3;
+                                                                    f19 = f2;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            fArr = fArr3;
+                                                            i3 = i8;
+                                                            int i19 = i3 + 1;
+                                                            path2.lineTo(fArr[i3], fArr[i19]);
+                                                            f3 = fArr[i3];
+                                                            f2 = fArr[i19];
+                                                        }
+                                                        i4 = i6;
+                                                        r01Var = r01Var3;
+                                                        c2 = c4;
+                                                    } else {
+                                                        fArr = fArr3;
+                                                        i3 = i8;
+                                                        path2.rLineTo(0.0f, fArr[i3]);
+                                                        f7 = fArr[i3];
+                                                    }
+                                                    f21 += f7;
+                                                } else {
+                                                    fArr = fArr3;
+                                                    i3 = i8;
+                                                    int i20 = i3 + 1;
+                                                    int i21 = i3 + 2;
+                                                    int i22 = i3 + 3;
+                                                    path2.rQuadTo(fArr[i3], fArr[i20], fArr[i21], fArr[i22]);
+                                                    f4 = fArr[i3] + f20;
+                                                    f5 = fArr[i20] + f21;
+                                                    f20 += fArr[i21];
+                                                    f6 = fArr[i22];
+                                                }
+                                                f21 += f6;
+                                                f14 = f4;
+                                                f15 = f5;
+                                            } else {
+                                                fArr = fArr3;
+                                                i3 = i8;
+                                                path2.rLineTo(fArr[i3], 0.0f);
+                                                f20 += fArr[i3];
+                                            }
+                                        } else {
+                                            fArr = fArr3;
+                                            i3 = i8;
+                                            int i23 = i3 + 2;
+                                            int i24 = i3 + 3;
+                                            int i25 = i3 + 4;
+                                            int i26 = i3 + 5;
+                                            path2.rCubicTo(fArr[i3], fArr[i3 + 1], fArr[i23], fArr[i24], fArr[i25], fArr[i26]);
+                                            float f30 = fArr[i23] + f20;
+                                            float f31 = fArr[i24] + f21;
+                                            f20 += fArr[i25];
+                                            f21 += fArr[i26];
+                                            f14 = f30;
+                                            f15 = f31;
+                                        }
+                                        r01Var = r01Var3;
+                                        f3 = f20;
+                                        f2 = f21;
+                                        i4 = i6;
+                                        c2 = c4;
+                                    } else {
+                                        fArr = fArr3;
+                                        i3 = i8;
+                                        int i27 = i3 + 5;
+                                        float f32 = fArr[i27] + f20;
+                                        int i28 = i3 + 6;
+                                        float f33 = fArr[i28] + f21;
+                                        float f34 = fArr[i3];
+                                        float f35 = fArr[i3 + 1];
+                                        float f36 = fArr[i3 + 2];
+                                        if (fArr[i3 + 3] != 0.0f) {
+                                            r01Var2 = r01Var3;
+                                            z3 = 1;
+                                        } else {
+                                            r01Var2 = r01Var3;
+                                            z3 = i7;
+                                        }
+                                        r01Var = r01Var2;
+                                        float f37 = f20;
+                                        c2 = c4;
+                                        if (fArr[i3 + 4] != 0.0f) {
+                                            z4 = 1;
+                                        } else {
+                                            z4 = i7;
+                                        }
+                                        float f38 = f21;
+                                        i4 = i6;
+                                        r01.a(path, f37, f38, f32, f33, f34, f35, f36, z3, z4);
+                                        f3 = f37 + fArr[i27];
+                                        f2 = f38 + fArr[i28];
+                                        f14 = f3;
+                                        f15 = f2;
+                                    }
+                                } else {
+                                    fArr = fArr3;
+                                    i3 = i8;
+                                    i4 = i6;
+                                    r01Var = r01Var3;
+                                    f3 = f20;
+                                    c2 = c4;
+                                    path2.lineTo(f3, fArr[i3]);
+                                    f2 = fArr[i3];
+                                }
+                            } else {
+                                fArr = fArr3;
+                                i3 = i8;
+                                i4 = i6;
+                                r01Var = r01Var3;
+                                c2 = c4;
+                                int i29 = i3 + 1;
+                                int i30 = i3 + 2;
+                                int i31 = i3 + 3;
+                                path2.quadTo(fArr[i3], fArr[i29], fArr[i30], fArr[i31]);
+                                float f39 = fArr[i3];
+                                float f40 = fArr[i29];
+                                float f41 = fArr[i30];
+                                float f42 = fArr[i31];
+                                f14 = f39;
+                                f15 = f40;
+                                f3 = f41;
+                                f2 = f42;
+                            }
+                        } else {
+                            fArr = fArr3;
+                            i3 = i8;
+                            r01Var = r01Var3;
+                            c2 = c4;
+                            f2 = f21;
+                            i4 = i6;
+                            path2.lineTo(fArr[i3], f2);
+                            f3 = fArr[i3];
+                        }
+                    } else {
+                        fArr = fArr3;
+                        i3 = i8;
+                        i4 = i6;
+                        r01Var = r01Var3;
+                        c2 = c4;
+                        int i32 = i3 + 2;
+                        int i33 = i3 + 3;
+                        int i34 = i3 + 4;
+                        int i35 = i3 + 5;
+                        path2.cubicTo(fArr[i3], fArr[i3 + 1], fArr[i32], fArr[i33], fArr[i34], fArr[i35]);
+                        float f43 = fArr[i34];
+                        float f44 = fArr[i35];
+                        f14 = fArr[i32];
+                        f15 = fArr[i33];
+                        f2 = f44;
+                        f3 = f43;
+                    }
+                } else {
+                    fArr = fArr3;
+                    i3 = i8;
+                    r01Var = r01Var3;
+                    float f45 = f20;
+                    float f46 = f21;
+                    i4 = i6;
+                    c2 = c4;
+                    int i36 = i3 + 5;
+                    float f47 = fArr[i36];
+                    int i37 = i3 + 6;
+                    float f48 = fArr[i37];
+                    float f49 = fArr[i3];
+                    float f50 = fArr[i3 + 1];
+                    float f51 = fArr[i3 + 2];
+                    if (fArr[i3 + 3] != 0.0f) {
+                        z = 1;
+                    } else {
+                        z = i7;
+                    }
+                    if (fArr[i3 + 4] != 0.0f) {
+                        z2 = 1;
+                    } else {
+                        z2 = i7;
+                    }
+                    r01.a(path, f45, f46, f47, f48, f49, f50, f51, z, z2);
+                    f14 = fArr[i36];
+                    f2 = fArr[i37];
                     f15 = f2;
                     f3 = f14;
-                } else if (c3 == 'C') {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    i4 = i4;
-                    r01Var = r01Var;
-                    int i9 = i6 + 2;
-                    int i10 = i6 + 3;
-                    int i11 = i6 + 4;
-                    int i12 = i6 + 5;
-                    path.cubicTo(fArr2[i6], fArr2[i6 + 1], fArr2[i9], fArr2[i10], fArr2[i11], fArr2[i12]);
-                    float f23 = fArr2[i11];
-                    float f24 = fArr2[i12];
-                    f14 = fArr2[i9];
-                    f15 = fArr2[i10];
-                    f2 = f24;
-                    f3 = f23;
-                } else if (c3 == 'H') {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    r01Var = r01Var;
-                    f2 = f21;
-                    i4 = i4;
-                    path.lineTo(fArr2[i6], f2);
-                    f3 = fArr2[i6];
-                } else if (c3 == 'Q') {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    i4 = i4;
-                    r01Var = r01Var;
-                    int i13 = i6 + 1;
-                    int i14 = i6 + 2;
-                    int i15 = i6 + 3;
-                    path.quadTo(fArr2[i6], fArr2[i13], fArr2[i14], fArr2[i15]);
-                    float f25 = fArr2[i6];
-                    float f26 = fArr2[i13];
-                    float f27 = fArr2[i14];
-                    float f28 = fArr2[i15];
-                    f14 = f25;
-                    f15 = f26;
-                    f3 = f27;
-                    f2 = f28;
-                } else if (c3 == 'V') {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    i4 = i4;
-                    r01Var = r01Var;
-                    f3 = f20;
-                    path.lineTo(f3, fArr2[i6]);
-                    f2 = fArr2[i6];
-                } else if (c3 != 'a') {
-                    if (c3 == 'c') {
-                        fArr2 = fArr2;
-                        i6 = i6;
-                        int i16 = i6 + 2;
-                        int i17 = i6 + 3;
-                        int i18 = i6 + 4;
-                        int i19 = i6 + 5;
-                        path.rCubicTo(fArr2[i6], fArr2[i6 + 1], fArr2[i16], fArr2[i17], fArr2[i18], fArr2[i19]);
-                        float f29 = fArr2[i16] + f20;
-                        float f30 = fArr2[i17] + f21;
-                        f20 += fArr2[i18];
-                        f21 += fArr2[i19];
-                        f14 = f29;
-                        f15 = f30;
-                    } else if (c3 != 'h') {
-                        if (c3 != 'q') {
-                            if (c3 != 'v') {
-                                if (c3 == 'L') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    int i20 = i6 + 1;
-                                    path.lineTo(fArr2[i6], fArr2[i20]);
-                                    f3 = fArr2[i6];
-                                    f2 = fArr2[i20];
-                                } else if (c3 == 'M') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    f3 = fArr2[i6];
-                                    f2 = fArr2[i6 + 1];
-                                    if (i6 > 0) {
-                                        path.lineTo(f3, f2);
-                                    } else {
-                                        path.moveTo(f3, f2);
-                                        f18 = f3;
-                                        f19 = f2;
-                                    }
-                                } else if (c3 == 'S') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    if (c2 == 'c' || c2 == 's' || c2 == 'C' || c2 == 'S') {
-                                        f20 = (f20 * 2.0f) - f14;
-                                        f21 = (f21 * 2.0f) - f15;
-                                    }
-                                    float f31 = f20;
-                                    float f32 = f21;
-                                    int i21 = i6 + 1;
-                                    int i22 = i6 + 2;
-                                    int i23 = i6 + 3;
-                                    path.cubicTo(f31, f32, fArr2[i6], fArr2[i21], fArr2[i22], fArr2[i23]);
-                                    f14 = fArr2[i6];
-                                    f15 = fArr2[i21];
-                                    f3 = fArr2[i22];
-                                    f2 = fArr2[i23];
-                                } else if (c3 == 'T') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    if (c2 == 'q' || c2 == 't' || c2 == 'Q' || c2 == 'T') {
-                                        f20 = (f20 * 2.0f) - f14;
-                                        f21 = (f21 * 2.0f) - f15;
-                                    }
-                                    int i24 = i6 + 1;
-                                    path.quadTo(f20, f21, fArr2[i6], fArr2[i24]);
-                                    f3 = fArr2[i6];
-                                    f2 = fArr2[i24];
-                                    r01Var = r01Var;
-                                    f14 = f20;
-                                    f15 = f21;
-                                } else if (c3 == 'l') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    int i25 = i6 + 1;
-                                    path.rLineTo(fArr2[i6], fArr2[i25]);
-                                    f20 += fArr2[i6];
-                                    f7 = fArr2[i25];
-                                } else if (c3 == 'm') {
-                                    fArr2 = fArr2;
-                                    i6 = i6;
-                                    float f33 = fArr2[i6];
-                                    f20 += f33;
-                                    float f34 = fArr2[i6 + 1];
-                                    f21 += f34;
-                                    if (i6 > 0) {
-                                        path.rLineTo(f33, f34);
-                                    } else {
-                                        path.rMoveTo(f33, f34);
-                                        r01Var = r01Var;
-                                        f3 = f20;
-                                        f18 = f3;
-                                        f2 = f21;
-                                        f19 = f2;
-                                    }
-                                } else if (c3 != 's') {
-                                    if (c3 != 't') {
-                                        f3 = f20;
-                                    } else {
-                                        if (c2 == 'q' || c2 == 't' || c2 == 'Q' || c2 == 'T') {
-                                            f10 = f20 - f14;
-                                            f11 = f21 - f15;
-                                        } else {
-                                            f11 = 0.0f;
-                                            f10 = 0.0f;
-                                        }
-                                        int i26 = i6 + 1;
-                                        path.rQuadTo(f10, f11, fArr2[i6], fArr2[i26]);
-                                        float f35 = f10 + f20;
-                                        float f36 = f11 + f21;
-                                        float f37 = f20 + fArr2[i6];
-                                        f21 += fArr2[i26];
-                                        f15 = f36;
-                                        f3 = f37;
-                                        f14 = f35;
-                                    }
-                                    f2 = f21;
-                                } else {
-                                    if (c2 == 'c' || c2 == 's' || c2 == 'C' || c2 == 'S') {
-                                        f8 = f21 - f15;
-                                        f9 = f20 - f14;
-                                    } else {
-                                        f9 = 0.0f;
-                                        f8 = 0.0f;
-                                    }
-                                    int i27 = i6;
-                                    int i28 = i27 + 1;
-                                    int i29 = i27 + 2;
-                                    int i30 = i27 + 3;
-                                    fArr2 = fArr2;
-                                    i6 = i27;
-                                    path.rCubicTo(f9, f8, fArr2[i27], fArr2[i28], fArr2[i29], fArr2[i30]);
-                                    f4 = fArr2[i6] + f20;
-                                    f5 = fArr2[i28] + f21;
-                                    f20 += fArr2[i29];
-                                    f6 = fArr2[i30];
-                                }
-                                r01Var = r01Var;
-                            } else {
-                                fArr2 = fArr2;
-                                i6 = i6;
-                                path.rLineTo(0.0f, fArr2[i6]);
-                                f7 = fArr2[i6];
-                            }
-                            f21 += f7;
-                        } else {
-                            fArr2 = fArr2;
-                            i6 = i6;
-                            int i31 = i6 + 1;
-                            int i32 = i6 + 2;
-                            int i33 = i6 + 3;
-                            path.rQuadTo(fArr2[i6], fArr2[i31], fArr2[i32], fArr2[i33]);
-                            f4 = fArr2[i6] + f20;
-                            f5 = fArr2[i31] + f21;
-                            f20 += fArr2[i32];
-                            f6 = fArr2[i33];
-                        }
-                        f21 += f6;
-                        f14 = f4;
-                        f15 = f5;
-                    } else {
-                        fArr2 = fArr2;
-                        i6 = i6;
-                        path.rLineTo(fArr2[i6], 0.0f);
-                        f20 += fArr2[i6];
-                    }
-                    r01Var = r01Var;
-                    f3 = f20;
-                    f2 = f21;
-                } else {
-                    fArr2 = fArr2;
-                    i6 = i6;
-                    int i34 = i6 + 5;
-                    float f38 = fArr2[i34] + f20;
-                    int i35 = i6 + 6;
-                    float f39 = fArr2[i35] + f21;
-                    r01Var = r01Var;
-                    float f40 = f20;
-                    float f41 = f21;
-                    i4 = i4;
-                    r01.a(path, f40, f41, f38, f39, fArr2[i6], fArr2[i6 + 1], fArr2[i6 + 2], fArr2[i6 + 3] != 0.0f ? 1 : i5, fArr2[i6 + 4] != 0.0f ? 1 : i5);
-                    f3 = f40 + fArr2[i34];
-                    f2 = f41 + fArr2[i35];
-                    f14 = f3;
-                    f15 = f2;
                 }
-                i6 += i2;
-                path = path;
-                r01Var = r01Var;
-                c3 = c3;
-                i4 = i4;
+                i8 = i3 + i2;
+                path2 = path;
+                r01Var3 = r01Var;
+                c4 = c2;
+                i6 = i4;
                 f20 = f3;
                 f21 = f2;
-                c2 = c3;
-                fArr2 = fArr2;
+                c3 = c4;
+                fArr3 = fArr;
             }
-            fArr[i5] = f20;
-            fArr[1] = f21;
-            fArr[2] = f14;
-            fArr[3] = f15;
-            fArr[4] = f18;
-            fArr[5] = f19;
-            c2 = r01Var.a;
-            i4++;
+            fArr2[i7] = f20;
+            fArr2[1] = f21;
+            fArr2[2] = f14;
+            fArr2[3] = f15;
+            fArr2[4] = f18;
+            fArr2[5] = f19;
+            c3 = r01Var3.a;
+            i6++;
             r01VarArr2 = r01VarArr;
-            i3 = i5;
+            path2 = path;
+            i5 = i7;
         }
     }
 
-    public static i01 z(byte[] bArr, ap apVar) throws GeneralSecurityException {
+    public static i01 z(byte[] bArr, ap apVar) {
         v21 v21Var = (v21) apVar.d(v21.class);
-        if (v21Var == null) {
-            cw1.v("Provided configuration cannot be used to parse ProtoParametersFormat.");
-            return null;
+        if (v21Var != null) {
+            try {
+                al0 B = al0.B(bArr, g30.a());
+                return v21Var.c(id.q(B.y(), ku2.l(B.x()), B.z()));
+            } catch (IOException e2) {
+                throw new GeneralSecurityException("Failed to parse proto", e2);
+            }
         }
-        try {
-            al0 al0VarB = al0.B(bArr, g30.a());
-            return v21Var.c(id.q(al0VarB.y(), ku2.l(al0VarB.x()), al0VarB.z()));
-        } catch (IOException e2) {
-            throw new GeneralSecurityException("Failed to parse proto", e2);
-        }
+        cw1.v("Provided configuration cannot be used to parse ProtoParametersFormat.");
+        return null;
     }
 }

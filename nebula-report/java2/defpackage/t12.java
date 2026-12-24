@@ -56,8 +56,8 @@ import org.chromium.net.R;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public abstract class t12 {
     public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
     public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
@@ -81,57 +81,72 @@ public abstract class t12 {
     }
 
     public static int C(int i2) {
-        if (i2 == 1) {
-            return 0;
-        }
-        if (i2 == 2) {
-            return 1;
-        }
-        if (i2 == 4) {
-            return 2;
-        }
-        if (i2 == 8) {
+        if (i2 != 1) {
+            if (i2 == 2) {
+                return 1;
+            }
+            if (i2 == 4) {
+                return 2;
+            }
+            if (i2 != 8) {
+                if (i2 == 16) {
+                    return 4;
+                }
+                if (i2 != 32) {
+                    if (i2 != 64) {
+                        if (i2 != 128) {
+                            if (i2 == 256) {
+                                return 8;
+                            }
+                            if (i2 == 512) {
+                                return 9;
+                            }
+                            cw1.h(yw1.k(i2, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
             return 3;
         }
-        if (i2 == 16) {
-            return 4;
-        }
-        if (i2 == 32) {
-            return 5;
-        }
-        if (i2 == 64) {
-            return 6;
-        }
-        if (i2 == 128) {
-            return 7;
-        }
-        if (i2 == 256) {
-            return 8;
-        }
-        if (i2 == 512) {
-            return 9;
-        }
-        cw1.h(yw1.k(i2, "type needs to be >= FIRST and <= LAST, type="));
         return 0;
     }
 
     public static int D(float f2) {
+        float f3;
+        boolean z;
+        float f4;
         if (f2 < 1.0f) {
             return -16777216;
         }
         if (f2 > 99.0f) {
             return -1;
         }
-        float f3 = (f2 + 16.0f) / 116.0f;
-        float f4 = f2 > 8.0f ? f3 * f3 * f3 : f2 / 903.2963f;
-        float f5 = f3 * f3 * f3;
-        boolean z = f5 > 0.008856452f;
-        float f6 = z ? f5 : ((f3 * 116.0f) - 16.0f) / 903.2963f;
+        float f5 = (f2 + 16.0f) / 116.0f;
+        if (f2 > 8.0f) {
+            f3 = f5 * f5 * f5;
+        } else {
+            f3 = f2 / 903.2963f;
+        }
+        float f6 = f5 * f5 * f5;
+        if (f6 > 0.008856452f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            f4 = f6;
+        } else {
+            f4 = ((f5 * 116.0f) - 16.0f) / 903.2963f;
+        }
         if (!z) {
-            f5 = ((f3 * 116.0f) - 16.0f) / 903.2963f;
+            f6 = ((f5 * 116.0f) - 16.0f) / 903.2963f;
         }
         float[] fArr = c;
-        return un.a(f6 * fArr[0], f4 * fArr[1], f5 * fArr[2]);
+        return un.a(f4 * fArr[0], f3 * fArr[1], f6 * fArr[2]);
     }
 
     public static IOException E(String str, Exception exc) {
@@ -139,33 +154,51 @@ public abstract class t12 {
     }
 
     public static boolean F(int i2) {
-        if (i2 == 0) {
-            return false;
-        }
-        ThreadLocal threadLocal = un.a;
-        double[] dArr = (double[]) threadLocal.get();
-        if (dArr == null) {
-            dArr = new double[3];
-            threadLocal.set(dArr);
-        }
-        int iRed = Color.red(i2);
-        int iGreen = Color.green(i2);
-        int iBlue = Color.blue(i2);
-        if (dArr.length != 3) {
+        double pow;
+        double pow2;
+        double pow3;
+        if (i2 != 0) {
+            ThreadLocal threadLocal = un.a;
+            double[] dArr = (double[]) threadLocal.get();
+            if (dArr == null) {
+                dArr = new double[3];
+                threadLocal.set(dArr);
+            }
+            int red = Color.red(i2);
+            int green = Color.green(i2);
+            int blue = Color.blue(i2);
+            if (dArr.length == 3) {
+                double d2 = red / 255.0d;
+                if (d2 < 0.04045d) {
+                    pow = d2 / 12.92d;
+                } else {
+                    pow = Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+                }
+                double d3 = green / 255.0d;
+                if (d3 < 0.04045d) {
+                    pow2 = d3 / 12.92d;
+                } else {
+                    pow2 = Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
+                }
+                double d4 = blue / 255.0d;
+                if (d4 < 0.04045d) {
+                    pow3 = d4 / 12.92d;
+                } else {
+                    pow3 = Math.pow((d4 + 0.055d) / 1.055d, 2.4d);
+                }
+                dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
+                double d5 = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
+                dArr[1] = d5;
+                dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
+                if (d5 / 100.0d <= 0.5d) {
+                    return false;
+                }
+                return true;
+            }
             cw1.h("outXyz must have a length of 3.");
             return false;
         }
-        double d2 = ((double) iRed) / 255.0d;
-        double dPow = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-        double d3 = ((double) iGreen) / 255.0d;
-        double dPow2 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
-        double d4 = ((double) iBlue) / 255.0d;
-        double dPow3 = d4 < 0.04045d ? d4 / 12.92d : Math.pow((d4 + 0.055d) / 1.055d, 2.4d);
-        dArr[0] = ((0.1805d * dPow3) + (0.3576d * dPow2) + (0.4124d * dPow)) * 100.0d;
-        double d5 = ((0.0722d * dPow3) + (0.7152d * dPow2) + (0.2126d * dPow)) * 100.0d;
-        dArr[1] = d5;
-        dArr[2] = ((dPow3 * 0.9505d) + (dPow2 * 0.1192d) + (dPow * 0.0193d)) * 100.0d;
-        return d5 / 100.0d > 0.5d;
+        return false;
     }
 
     public static int G(int i2, float f2, int i3) {
@@ -173,8 +206,14 @@ public abstract class t12 {
     }
 
     public static float H(int i2) {
+        float pow;
         float f2 = i2 / 255.0f;
-        return (f2 <= 0.04045f ? f2 / 12.92f : (float) Math.pow((f2 + 0.055f) / 1.055f, 2.4000000953674316d)) * 100.0f;
+        if (f2 <= 0.04045f) {
+            pow = f2 / 12.92f;
+        } else {
+            pow = (float) Math.pow((f2 + 0.055f) / 1.055f, 2.4000000953674316d);
+        }
+        return pow * 100.0f;
     }
 
     public static ArrayList I(Context context, String str) {
@@ -217,12 +256,12 @@ public abstract class t12 {
         return arrayList;
     }
 
-    public static qp J(String str) throws GeneralSecurityException {
+    public static qp J(String str) {
         try {
             try {
-                gl0 gl0VarB = gl0.B(new uj0(new ByteArrayInputStream(str.getBytes(uj0.b))).c().e(), g30.a());
-                qp.a(gl0VarB);
-                return qp.c(gl0VarB);
+                gl0 B = gl0.B(new uj0(new ByteArrayInputStream(str.getBytes(uj0.b))).c().e(), g30.a());
+                qp.a(B);
+                return qp.c(B);
             } catch (xh0 unused) {
                 throw new GeneralSecurityException("invalid keyset");
             }
@@ -266,14 +305,14 @@ public abstract class t12 {
         context.getSharedPreferences("nebula_sensitivity_config_" + str, 0).edit().putString("list", jSONArray.toString()).apply();
     }
 
-    public static c7 L(c7 c7Var) throws GeneralSecurityException {
-        if (c7Var == c7.U) {
-            return c7.k0;
+    public static c7 L(c7 c7Var) {
+        if (c7Var != c7.U) {
+            if (c7Var == c7.V) {
+                return c7.m0;
+            }
+            throw new GeneralSecurityException("Unable to serialize variant: ".concat(String.valueOf(c7Var)));
         }
-        if (c7Var == c7.V) {
-            return c7.m0;
-        }
-        throw new GeneralSecurityException("Unable to serialize variant: ".concat(String.valueOf(c7Var)));
+        return c7.k0;
     }
 
     public static float M() {
@@ -283,75 +322,80 @@ public abstract class t12 {
     public static String N(byte[] bArr) {
         StringBuilder sb = new StringBuilder(bArr.length);
         for (byte b2 : bArr) {
-            if (b2 == 34) {
-                sb.append("\\\"");
-            } else if (b2 == 39) {
-                sb.append("\\'");
-            } else if (b2 != 92) {
-                switch (b2) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (b2 < 32 || b2 > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((b2 >>> 6) & 3) + 48));
-                            sb.append((char) (((b2 >>> 3) & 7) + 48));
-                            sb.append((char) ((b2 & 7) + 48));
-                        } else {
-                            sb.append((char) b2);
+            if (b2 != 34) {
+                if (b2 != 39) {
+                    if (b2 != 92) {
+                        switch (b2) {
+                            case 7:
+                                sb.append("\\a");
+                                break;
+                            case 8:
+                                sb.append("\\b");
+                                break;
+                            case 9:
+                                sb.append("\\t");
+                                break;
+                            case 10:
+                                sb.append("\\n");
+                                break;
+                            case 11:
+                                sb.append("\\v");
+                                break;
+                            case 12:
+                                sb.append("\\f");
+                                break;
+                            case 13:
+                                sb.append("\\r");
+                                break;
+                            default:
+                                if (b2 >= 32 && b2 <= 126) {
+                                    sb.append((char) b2);
+                                    break;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((b2 >>> 6) & 3) + 48));
+                                    sb.append((char) (((b2 >>> 3) & 7) + 48));
+                                    sb.append((char) ((b2 & 7) + 48));
+                                    break;
+                                }
                         }
-                        break;
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
                 }
             } else {
-                sb.append("\\\\");
+                sb.append("\\\"");
             }
         }
         return sb.toString();
     }
 
     public static int a(int i2, int i3) {
-        int iN = n(i2);
-        int iN2 = n(i3);
-        if (iN == 1) {
-            if (iN2 == 1) {
+        int n = n(i2);
+        int n2 = n(i3);
+        if (n != 1) {
+            if (n == 2) {
+                if (n2 == 1) {
+                    return 1;
+                }
+                if (n2 != 2) {
+                    cw1.h(e(n2, "Unknown digestAlgorithm2: "));
+                    return 0;
+                }
                 return 0;
             }
-            if (iN2 == 2) {
+            cw1.h(e(n, "Unknown digestAlgorithm1: "));
+            return 0;
+        }
+        if (n2 != 1) {
+            if (n2 == 2) {
                 return -1;
             }
-            cw1.h(e(iN2, "Unknown digestAlgorithm2: "));
+            cw1.h(e(n2, "Unknown digestAlgorithm2: "));
             return 0;
         }
-        if (iN != 2) {
-            cw1.h(e(iN, "Unknown digestAlgorithm1: "));
-            return 0;
-        }
-        if (iN2 == 1) {
-            return 1;
-        }
-        if (iN2 == 2) {
-            return 0;
-        }
-        cw1.h(e(iN2, "Unknown digestAlgorithm2: "));
         return 0;
     }
 
@@ -383,7 +427,7 @@ public abstract class t12 {
         return wj0Var;
     }
 
-    public static h2 c(int i2) throws Exception {
+    public static h2 c(int i2) {
         h2 h2Var = (h2) h2.c.get(Integer.valueOf(i2));
         if (h2Var != null) {
             return h2Var;
@@ -392,55 +436,55 @@ public abstract class t12 {
     }
 
     public static String d(int i2) {
-        if (i2 == 1) {
-            return "SHA-256";
+        if (i2 != 1) {
+            if (i2 == 2) {
+                return "SHA-512";
+            }
+            cw1.h(e(i2, "Unknown content digest algorthm: "));
+            return null;
         }
-        if (i2 == 2) {
-            return "SHA-512";
-        }
-        cw1.h(e(i2, "Unknown content digest algorthm: "));
-        return null;
+        return "SHA-256";
     }
 
     public static String e(int i2, String str) {
         return yw1.k(i2, str);
     }
 
-    public static ByteBuffer f(ByteBuffer byteBuffer) throws IOException {
-        if (byteBuffer.remaining() < 4) {
-            throw new IOException("Remaining buffer too short to contain length of length-prefixed field. Remaining: " + byteBuffer.remaining());
-        }
-        int i2 = byteBuffer.getInt();
-        if (i2 < 0) {
+    public static ByteBuffer f(ByteBuffer byteBuffer) {
+        if (byteBuffer.remaining() >= 4) {
+            int i2 = byteBuffer.getInt();
+            if (i2 >= 0) {
+                if (i2 <= byteBuffer.remaining()) {
+                    return g(byteBuffer, i2);
+                }
+                throw new IOException("Length-prefixed field longer than remaining buffer. Field length: " + i2 + ", remaining: " + byteBuffer.remaining());
+            }
             cw1.h("Negative length");
             return null;
         }
-        if (i2 <= byteBuffer.remaining()) {
-            return g(byteBuffer, i2);
-        }
-        throw new IOException("Length-prefixed field longer than remaining buffer. Field length: " + i2 + ", remaining: " + byteBuffer.remaining());
+        throw new IOException("Remaining buffer too short to contain length of length-prefixed field. Remaining: " + byteBuffer.remaining());
     }
 
     public static ByteBuffer g(ByteBuffer byteBuffer, int i2) {
-        if (i2 < 0) {
-            cw1.h(e(i2, "size: "));
-            return null;
-        }
-        int iLimit = byteBuffer.limit();
-        int iPosition = byteBuffer.position();
-        int i3 = i2 + iPosition;
-        if (i3 < iPosition || i3 > iLimit) {
+        if (i2 >= 0) {
+            int limit = byteBuffer.limit();
+            int position = byteBuffer.position();
+            int i3 = i2 + position;
+            if (i3 >= position && i3 <= limit) {
+                byteBuffer.limit(i3);
+                try {
+                    ByteBuffer slice = byteBuffer.slice();
+                    slice.order(byteBuffer.order());
+                    byteBuffer.position(i3);
+                    return slice;
+                } finally {
+                    byteBuffer.limit(limit);
+                }
+            }
             throw new BufferUnderflowException();
         }
-        byteBuffer.limit(i3);
-        try {
-            ByteBuffer byteBufferSlice = byteBuffer.slice();
-            byteBufferSlice.order(byteBuffer.order());
-            byteBuffer.position(i3);
-            return byteBufferSlice;
-        } finally {
-            byteBuffer.limit(iLimit);
-        }
+        cw1.h(e(i2, "size: "));
+        return null;
     }
 
     public static void h(int i2, String str) {
@@ -454,40 +498,46 @@ public abstract class t12 {
         bArr[4] = (byte) ((i2 >>> 24) & 255);
     }
 
-    public static X509Certificate[] j(ByteBuffer byteBuffer, HashMap map, CertificateFactory certificateFactory) throws IOException {
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x004c, code lost:
+    
+        if (a(r11, r7) <= 0) goto L129;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static X509Certificate[] j(ByteBuffer byteBuffer, HashMap hashMap, CertificateFactory certificateFactory) {
         String str;
-        Pair pairCreate;
-        ByteBuffer byteBufferF = f(byteBuffer);
-        ByteBuffer byteBufferF2 = f(byteBuffer);
-        byte[] bArrO = o(byteBuffer);
+        Pair create;
+        ByteBuffer f2 = f(byteBuffer);
+        ByteBuffer f3 = f(byteBuffer);
+        byte[] o = o(byteBuffer);
         ArrayList arrayList = new ArrayList();
-        byte[] bArrO2 = null;
+        byte[] bArr = null;
         int i2 = 0;
         int i3 = -1;
-        byte[] bArrO3 = null;
-        while (byteBufferF2.hasRemaining()) {
+        byte[] bArr2 = null;
+        while (f3.hasRemaining()) {
             i2++;
             try {
-                ByteBuffer byteBufferF3 = f(byteBufferF2);
-                if (byteBufferF3.remaining() < 8) {
-                    throw new SecurityException("Signature record too short");
-                }
-                int i4 = byteBufferF3.getInt();
-                arrayList.add(Integer.valueOf(i4));
-                if (i4 != 513 && i4 != 514 && i4 != 769) {
-                    switch (i4) {
-                        case 257:
-                        case 258:
-                        case 259:
-                        case 260:
-                            break;
-                        default:
-                            continue;
+                ByteBuffer f4 = f(f3);
+                if (f4.remaining() >= 8) {
+                    int i4 = f4.getInt();
+                    arrayList.add(Integer.valueOf(i4));
+                    if (i4 != 513 && i4 != 514 && i4 != 769) {
+                        switch (i4) {
+                            case 257:
+                            case 258:
+                            case 259:
+                            case 260:
+                                break;
+                            default:
+                                continue;
+                        }
                     }
-                }
-                if (i3 == -1 || a(i4, i3) > 0) {
-                    bArrO3 = o(byteBufferF3);
+                    bArr2 = o(f4);
                     i3 = i4;
+                } else {
+                    throw new SecurityException("Signature record too short");
                 }
             } catch (IOException | BufferUnderflowException e2) {
                 throw new SecurityException(e(i2, "Failed to parse signature record #"), e2);
@@ -499,114 +549,121 @@ public abstract class t12 {
             }
             throw new SecurityException("No supported signatures found");
         }
-        if (i3 == 513 || i3 == 514) {
+        if (i3 != 513 && i3 != 514) {
+            if (i3 != 769) {
+                switch (i3) {
+                    case 257:
+                    case 258:
+                    case 259:
+                    case 260:
+                        str = "RSA";
+                        break;
+                    default:
+                        cw1.g(Long.toHexString(i3), "Unknown signature algorithm: 0x");
+                        return null;
+                }
+            } else {
+                str = "DSA";
+            }
+        } else {
             str = "EC";
-        } else if (i3 != 769) {
-            switch (i3) {
-                case 257:
-                case 258:
-                case 259:
-                case 260:
-                    str = "RSA";
-                    break;
-                default:
-                    cw1.g(Long.toHexString(i3), "Unknown signature algorithm: 0x");
-                    return null;
+        }
+        if (i3 != 513) {
+            if (i3 != 514) {
+                if (i3 != 769) {
+                    switch (i3) {
+                        case 257:
+                            create = Pair.create("SHA256withRSA/PSS", new PSSParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, 32, 1));
+                            break;
+                        case 258:
+                            create = Pair.create("SHA512withRSA/PSS", new PSSParameterSpec("SHA-512", "MGF1", MGF1ParameterSpec.SHA512, 64, 1));
+                            break;
+                        case 259:
+                            create = Pair.create("SHA256withRSA", null);
+                            break;
+                        case 260:
+                            create = Pair.create("SHA512withRSA", null);
+                            break;
+                        default:
+                            cw1.g(Long.toHexString(i3), "Unknown signature algorithm: 0x");
+                            return null;
+                    }
+                } else {
+                    create = Pair.create("SHA256withDSA", null);
+                }
+            } else {
+                create = Pair.create("SHA512withECDSA", null);
             }
         } else {
-            str = "DSA";
+            create = Pair.create("SHA256withECDSA", null);
         }
-        if (i3 == 513) {
-            pairCreate = Pair.create("SHA256withECDSA", null);
-        } else if (i3 == 514) {
-            pairCreate = Pair.create("SHA512withECDSA", null);
-        } else if (i3 != 769) {
-            switch (i3) {
-                case 257:
-                    pairCreate = Pair.create("SHA256withRSA/PSS", new PSSParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, 32, 1));
-                    break;
-                case 258:
-                    pairCreate = Pair.create("SHA512withRSA/PSS", new PSSParameterSpec("SHA-512", "MGF1", MGF1ParameterSpec.SHA512, 64, 1));
-                    break;
-                case 259:
-                    pairCreate = Pair.create("SHA256withRSA", null);
-                    break;
-                case 260:
-                    pairCreate = Pair.create("SHA512withRSA", null);
-                    break;
-                default:
-                    cw1.g(Long.toHexString(i3), "Unknown signature algorithm: 0x");
-                    return null;
-            }
-        } else {
-            pairCreate = Pair.create("SHA256withDSA", null);
-        }
-        String str2 = (String) pairCreate.first;
-        AlgorithmParameterSpec algorithmParameterSpec = (AlgorithmParameterSpec) pairCreate.second;
+        String str2 = (String) create.first;
+        AlgorithmParameterSpec algorithmParameterSpec = (AlgorithmParameterSpec) create.second;
         try {
-            PublicKey publicKeyGeneratePublic = KeyFactory.getInstance(str).generatePublic(new X509EncodedKeySpec(bArrO));
+            PublicKey generatePublic = KeyFactory.getInstance(str).generatePublic(new X509EncodedKeySpec(o));
             Signature signature = Signature.getInstance(str2);
-            signature.initVerify(publicKeyGeneratePublic);
+            signature.initVerify(generatePublic);
             if (algorithmParameterSpec != null) {
                 signature.setParameter(algorithmParameterSpec);
             }
-            signature.update(byteBufferF);
-            if (!signature.verify(bArrO3)) {
-                throw new SecurityException(str2 + " signature did not verify");
-            }
-            byteBufferF.clear();
-            ByteBuffer byteBufferF4 = f(byteBufferF);
-            ArrayList arrayList2 = new ArrayList();
-            int i5 = 0;
-            while (byteBufferF4.hasRemaining()) {
-                i5++;
-                try {
-                    ByteBuffer byteBufferF5 = f(byteBufferF4);
-                    if (byteBufferF5.remaining() < 8) {
-                        throw new IOException("Record too short");
+            signature.update(f2);
+            if (signature.verify(bArr2)) {
+                f2.clear();
+                ByteBuffer f5 = f(f2);
+                ArrayList arrayList2 = new ArrayList();
+                int i5 = 0;
+                while (f5.hasRemaining()) {
+                    i5++;
+                    try {
+                        ByteBuffer f6 = f(f5);
+                        if (f6.remaining() >= 8) {
+                            int i6 = f6.getInt();
+                            arrayList2.add(Integer.valueOf(i6));
+                            if (i6 == i3) {
+                                bArr = o(f6);
+                            }
+                        } else {
+                            throw new IOException("Record too short");
+                        }
+                    } catch (IOException | BufferUnderflowException e3) {
+                        throw new IOException(e(i5, "Failed to parse digest record #"), e3);
                     }
-                    int i6 = byteBufferF5.getInt();
-                    arrayList2.add(Integer.valueOf(i6));
-                    if (i6 == i3) {
-                        bArrO2 = o(byteBufferF5);
-                    }
-                } catch (IOException | BufferUnderflowException e3) {
-                    throw new IOException(e(i5, "Failed to parse digest record #"), e3);
                 }
-            }
-            if (!arrayList.equals(arrayList2)) {
+                if (arrayList.equals(arrayList2)) {
+                    int n = n(i3);
+                    byte[] bArr3 = (byte[]) hashMap.put(Integer.valueOf(n), bArr);
+                    if (bArr3 != null && !MessageDigest.isEqual(bArr3, bArr)) {
+                        throw new SecurityException(d(n).concat(" contents digest does not match the digest specified by a preceding signer"));
+                    }
+                    ByteBuffer f7 = f(f2);
+                    ArrayList arrayList3 = new ArrayList();
+                    int i7 = 0;
+                    while (f7.hasRemaining()) {
+                        i7++;
+                        byte[] o2 = o(f7);
+                        try {
+                            arrayList3.add(new uk((X509Certificate) certificateFactory.generateCertificate(new ByteArrayInputStream(o2)), o2));
+                        } catch (CertificateException e4) {
+                            throw new SecurityException(e(i7, "Failed to decode certificate #"), e4);
+                        }
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        if (Arrays.equals(o, ((X509Certificate) arrayList3.get(0)).getPublicKey().getEncoded())) {
+                            return (X509Certificate[]) arrayList3.toArray(new X509Certificate[arrayList3.size()]);
+                        }
+                        throw new SecurityException("Public key mismatch between certificate and signature record");
+                    }
+                    throw new SecurityException("No certificates listed");
+                }
                 throw new SecurityException("Signature algorithms don't match between digests and signatures records");
             }
-            int iN = n(i3);
-            byte[] bArr = (byte[]) map.put(Integer.valueOf(iN), bArrO2);
-            if (bArr != null && !MessageDigest.isEqual(bArr, bArrO2)) {
-                throw new SecurityException(d(iN).concat(" contents digest does not match the digest specified by a preceding signer"));
-            }
-            ByteBuffer byteBufferF6 = f(byteBufferF);
-            ArrayList arrayList3 = new ArrayList();
-            int i7 = 0;
-            while (byteBufferF6.hasRemaining()) {
-                i7++;
-                byte[] bArrO4 = o(byteBufferF6);
-                try {
-                    arrayList3.add(new uk((X509Certificate) certificateFactory.generateCertificate(new ByteArrayInputStream(bArrO4)), bArrO4));
-                } catch (CertificateException e4) {
-                    throw new SecurityException(e(i7, "Failed to decode certificate #"), e4);
-                }
-            }
-            if (arrayList3.isEmpty()) {
-                throw new SecurityException("No certificates listed");
-            }
-            if (Arrays.equals(bArrO, ((X509Certificate) arrayList3.get(0)).getPublicKey().getEncoded())) {
-                return (X509Certificate[]) arrayList3.toArray(new X509Certificate[arrayList3.size()]);
-            }
-            throw new SecurityException("Public key mismatch between certificate and signature record");
+            throw new SecurityException(str2 + " signature did not verify");
         } catch (InvalidAlgorithmParameterException | InvalidKeyException | NoSuchAlgorithmException | SignatureException | InvalidKeySpecException e5) {
             throw new SecurityException(yw1.n("Failed to verify ", str2, " signature"), e5);
         }
     }
 
-    public static byte[][] k(int[] iArr, gc2[] gc2VarArr) throws DigestException {
+    public static byte[][] k(int[] iArr, gc2[] gc2VarArr) {
         long j2;
         byte[][] bArr;
         String str;
@@ -615,345 +672,353 @@ public abstract class t12 {
         gc2[] gc2VarArr2 = gc2VarArr;
         int length = gc2VarArr2.length;
         int i4 = 0;
-        long size = 0;
+        long j3 = 0;
         while (true) {
             j2 = 1048576;
             if (i4 >= length) {
                 break;
             }
-            size += (gc2VarArr2[i4].size() + 1048575) / 1048576;
+            j3 += (gc2VarArr2[i4].size() + 1048575) / 1048576;
             i4++;
         }
-        if (size >= 2097151) {
-            throw new DigestException("Too many chunks: " + size);
-        }
-        int i5 = (int) size;
-        byte[][] bArr2 = new byte[iArr.length][];
-        int i6 = 0;
-        while (true) {
-            byte[][] bArr3 = null;
-            if (i6 >= iArr.length) {
-                byte[] bArr4 = new byte[5];
-                bArr4[0] = -91;
-                int length2 = iArr.length;
-                MessageDigest[] messageDigestArr = new MessageDigest[length2];
-                int i7 = 0;
-                while (true) {
-                    bArr = bArr3;
-                    str = " digest not supported";
-                    if (i7 >= iArr.length) {
-                        break;
-                    }
-                    String strD = d(iArr[i7]);
-                    try {
-                        messageDigestArr[i7] = MessageDigest.getInstance(strD);
-                        i7++;
-                        bArr3 = bArr;
-                    } catch (NoSuchAlgorithmException e2) {
-                        cw1.p(strD.concat(" digest not supported"), e2);
-                        return bArr;
-                    }
-                }
-                int length3 = gc2VarArr2.length;
-                int i8 = 0;
-                int i9 = 0;
-                int i10 = 0;
-                while (i8 < length3) {
-                    gc2 gc2Var = gc2VarArr2[i8];
-                    int i11 = i8;
-                    long size2 = gc2Var.size();
-                    long j3 = 0;
-                    int i12 = i10;
-                    while (size2 > 0) {
-                        String str2 = str;
-                        int i13 = i9;
-                        int iMin = (int) Math.min(size2, j2);
-                        i(iMin, bArr4);
-                        for (int i14 = 0; i14 < length2; i14++) {
-                            messageDigestArr[i14].update(bArr4);
+        if (j3 < 2097151) {
+            int i5 = (int) j3;
+            byte[][] bArr2 = new byte[iArr.length];
+            int i6 = 0;
+            while (true) {
+                byte[][] bArr3 = null;
+                if (i6 < iArr.length) {
+                    int i7 = iArr[i6];
+                    if (i7 != 1) {
+                        if (i7 == 2) {
+                            i3 = 64;
+                        } else {
+                            cw1.h(e(i7, "Unknown content digest algorthm: "));
+                            return null;
                         }
-                        long j4 = j3;
+                    } else {
+                        i3 = 32;
+                    }
+                    byte[] bArr4 = new byte[(i3 * i5) + 5];
+                    bArr4[0] = 90;
+                    i(i5, bArr4);
+                    bArr2[i6] = bArr4;
+                    i6++;
+                } else {
+                    byte[] bArr5 = new byte[5];
+                    bArr5[0] = -91;
+                    int length2 = iArr.length;
+                    MessageDigest[] messageDigestArr = new MessageDigest[length2];
+                    int i8 = 0;
+                    while (true) {
+                        bArr = bArr3;
+                        str = " digest not supported";
+                        if (i8 >= iArr.length) {
+                            break;
+                        }
+                        String d2 = d(iArr[i8]);
                         try {
-                            gc2Var.a(messageDigestArr, j4, iMin);
-                            int i15 = 0;
-                            while (i15 < iArr.length) {
-                                int i16 = iArr[i15];
-                                byte[] bArr5 = bArr2[i15];
-                                byte[] bArr6 = bArr4;
-                                if (i16 == 1) {
-                                    i2 = 32;
-                                } else {
-                                    if (i16 != 2) {
-                                        cw1.h(e(i16, "Unknown content digest algorthm: "));
-                                        return bArr;
-                                    }
-                                    i2 = 64;
-                                }
-                                MessageDigest messageDigest = messageDigestArr[i15];
-                                int i17 = length3;
-                                int i18 = i12;
-                                long j5 = size2;
-                                int iDigest = messageDigest.digest(bArr5, (i18 * i2) + 5, i2);
-                                if (iDigest != i2) {
-                                    throw new RuntimeException("Unexpected output size of " + messageDigest.getAlgorithm() + " digest: " + iDigest);
-                                }
-                                i15++;
-                                i12 = i18;
-                                bArr4 = bArr6;
-                                length3 = i17;
-                                size2 = j5;
-                            }
-                            long j6 = iMin;
-                            i12++;
-                            bArr4 = bArr4;
-                            j3 = j4 + j6;
-                            size2 -= j6;
-                            str = str2;
-                            i9 = i13;
-                            length3 = length3;
-                            j2 = 1048576;
-                        } catch (IOException e3) {
-                            throw new DigestException(yw1.j(i12, i13, "Failed to digest chunk #", " of section #"), e3);
+                            messageDigestArr[i8] = MessageDigest.getInstance(d2);
+                            i8++;
+                            bArr3 = bArr;
+                        } catch (NoSuchAlgorithmException e2) {
+                            cw1.p(d2.concat(" digest not supported"), e2);
+                            return bArr;
                         }
                     }
-                    i9++;
-                    i8 = i11 + 1;
-                    gc2VarArr2 = gc2VarArr;
-                    i10 = i12;
-                    length3 = length3;
-                    j2 = 1048576;
-                }
-                String str3 = str;
-                byte[][] bArr7 = new byte[iArr.length][];
-                for (int i19 = 0; i19 < iArr.length; i19++) {
-                    int i20 = iArr[i19];
-                    byte[] bArr8 = bArr2[i19];
-                    String strD2 = d(i20);
-                    try {
-                        bArr7[i19] = MessageDigest.getInstance(strD2).digest(bArr8);
-                    } catch (NoSuchAlgorithmException e4) {
-                        cw1.p(strD2.concat(str3), e4);
-                        return bArr;
+                    int length3 = gc2VarArr2.length;
+                    int i9 = 0;
+                    int i10 = 0;
+                    int i11 = 0;
+                    while (i9 < length3) {
+                        gc2 gc2Var = gc2VarArr2[i9];
+                        int i12 = i9;
+                        long size = gc2Var.size();
+                        long j4 = 0;
+                        int i13 = i11;
+                        while (size > 0) {
+                            String str2 = str;
+                            int i14 = i10;
+                            int min = (int) Math.min(size, j2);
+                            i(min, bArr5);
+                            for (int i15 = 0; i15 < length2; i15++) {
+                                messageDigestArr[i15].update(bArr5);
+                            }
+                            long j5 = j4;
+                            try {
+                                gc2Var.a(messageDigestArr, j5, min);
+                                int i16 = 0;
+                                while (i16 < iArr.length) {
+                                    int i17 = iArr[i16];
+                                    byte[] bArr6 = bArr2[i16];
+                                    byte[] bArr7 = bArr5;
+                                    if (i17 != 1) {
+                                        if (i17 == 2) {
+                                            i2 = 64;
+                                        } else {
+                                            cw1.h(e(i17, "Unknown content digest algorthm: "));
+                                            return bArr;
+                                        }
+                                    } else {
+                                        i2 = 32;
+                                    }
+                                    MessageDigest messageDigest = messageDigestArr[i16];
+                                    int i18 = length3;
+                                    int i19 = i13;
+                                    long j6 = size;
+                                    int digest = messageDigest.digest(bArr6, (i19 * i2) + 5, i2);
+                                    if (digest == i2) {
+                                        i16++;
+                                        i13 = i19;
+                                        bArr5 = bArr7;
+                                        length3 = i18;
+                                        size = j6;
+                                    } else {
+                                        throw new RuntimeException("Unexpected output size of " + messageDigest.getAlgorithm() + " digest: " + digest);
+                                    }
+                                }
+                                long j7 = min;
+                                i13++;
+                                bArr5 = bArr5;
+                                j4 = j5 + j7;
+                                size -= j7;
+                                str = str2;
+                                i10 = i14;
+                                length3 = length3;
+                                j2 = 1048576;
+                            } catch (IOException e3) {
+                                throw new DigestException(yw1.j(i13, i14, "Failed to digest chunk #", " of section #"), e3);
+                            }
+                        }
+                        i10++;
+                        i9 = i12 + 1;
+                        gc2VarArr2 = gc2VarArr;
+                        i11 = i13;
+                        length3 = length3;
+                        j2 = 1048576;
                     }
+                    String str3 = str;
+                    byte[][] bArr8 = new byte[iArr.length];
+                    for (int i20 = 0; i20 < iArr.length; i20++) {
+                        int i21 = iArr[i20];
+                        byte[] bArr9 = bArr2[i20];
+                        String d3 = d(i21);
+                        try {
+                            bArr8[i20] = MessageDigest.getInstance(d3).digest(bArr9);
+                        } catch (NoSuchAlgorithmException e4) {
+                            cw1.p(d3.concat(str3), e4);
+                            return bArr;
+                        }
+                    }
+                    return bArr8;
                 }
-                return bArr7;
             }
-            int i21 = iArr[i6];
-            if (i21 == 1) {
-                i3 = 32;
-            } else {
-                if (i21 != 2) {
-                    cw1.h(e(i21, "Unknown content digest algorthm: "));
-                    return null;
-                }
-                i3 = 64;
-            }
-            byte[] bArr9 = new byte[(i3 * i5) + 5];
-            bArr9[0] = 90;
-            i(i5, bArr9);
-            bArr2[i6] = bArr9;
-            i6++;
+        } else {
+            throw new DigestException("Too many chunks: " + j3);
         }
     }
 
-    public static X509Certificate[][] l(RandomAccessFile randomAccessFile) throws je2, IOException {
-        Pair pairB;
+    public static X509Certificate[][] l(RandomAccessFile randomAccessFile) {
+        Pair b2;
         if (randomAccessFile.length() < 22) {
-            pairB = null;
+            b2 = null;
         } else {
-            pairB = bw1.b(randomAccessFile, 0);
-            if (pairB == null) {
-                pairB = bw1.b(randomAccessFile, 65535);
+            b2 = bw1.b(randomAccessFile, 0);
+            if (b2 == null) {
+                b2 = bw1.b(randomAccessFile, 65535);
             }
         }
-        if (pairB == null) {
-            throw new je2("Not an APK file: ZIP End of Central Directory record not found in file with " + randomAccessFile.length() + " bytes");
-        }
-        ByteBuffer byteBuffer = (ByteBuffer) pairB.first;
-        long jLongValue = ((Long) pairB.second).longValue();
-        long j2 = jLongValue - 20;
-        if (j2 >= 0) {
-            randomAccessFile.seek(j2);
-            if (randomAccessFile.readInt() == 1347094023) {
-                throw new je2("ZIP64 APK not supported");
+        if (b2 != null) {
+            ByteBuffer byteBuffer = (ByteBuffer) b2.first;
+            long longValue = ((Long) b2.second).longValue();
+            long j2 = longValue - 20;
+            if (j2 >= 0) {
+                randomAccessFile.seek(j2);
+                if (randomAccessFile.readInt() == 1347094023) {
+                    throw new Exception("ZIP64 APK not supported");
+                }
             }
-        }
-        ByteOrder byteOrderOrder = byteBuffer.order();
-        ByteOrder byteOrder = ByteOrder.LITTLE_ENDIAN;
-        if (byteOrderOrder != byteOrder) {
-            cw1.h("ByteBuffer byte order must be little endian");
-            return null;
-        }
-        long j3 = ((long) byteBuffer.getInt(byteBuffer.position() + 16)) & 4294967295L;
-        if (j3 >= jLongValue) {
-            throw new je2("ZIP Central Directory offset out of range: " + j3 + ". ZIP End of Central Directory offset: " + jLongValue);
-        }
-        if (byteBuffer.order() != byteOrder) {
-            cw1.h("ByteBuffer byte order must be little endian");
-            return null;
-        }
-        if (j3 + (((long) byteBuffer.getInt(byteBuffer.position() + 12)) & 4294967295L) != jLongValue) {
-            throw new je2("ZIP Central Directory is not immediately followed by End of Central Directory");
-        }
-        if (j3 < 32) {
-            throw new je2("APK too small for APK Signing Block. ZIP Central Directory offset: " + j3);
-        }
-        ByteBuffer byteBufferAllocate = ByteBuffer.allocate(24);
-        byteBufferAllocate.order(byteOrder);
-        randomAccessFile.seek(j3 - ((long) byteBufferAllocate.capacity()));
-        randomAccessFile.readFully(byteBufferAllocate.array(), byteBufferAllocate.arrayOffset(), byteBufferAllocate.capacity());
-        int i2 = 8;
-        if (byteBufferAllocate.getLong(8) != 2334950737559900225L || byteBufferAllocate.getLong(16) != 3617552046287187010L) {
-            throw new je2("No APK Signing Block before ZIP Central Directory");
-        }
-        long j4 = byteBufferAllocate.getLong(0);
-        if (j4 < byteBufferAllocate.capacity() || j4 > 2147483639) {
-            throw new je2("APK Signing Block size out of range: " + j4);
-        }
-        int i3 = (int) (8 + j4);
-        long j5 = j3 - ((long) i3);
-        if (j5 < 0) {
-            throw new je2("APK Signing Block offset out of range: " + j5);
-        }
-        ByteBuffer byteBufferAllocate2 = ByteBuffer.allocate(i3);
-        byteBufferAllocate2.order(byteOrder);
-        randomAccessFile.seek(j5);
-        randomAccessFile.readFully(byteBufferAllocate2.array(), byteBufferAllocate2.arrayOffset(), byteBufferAllocate2.capacity());
-        long j6 = byteBufferAllocate2.getLong(0);
-        if (j6 != j4) {
-            throw new je2("APK Signing Block sizes in header and footer do not match: " + j6 + " vs " + j4);
-        }
-        Pair pairCreate = Pair.create(byteBufferAllocate2, Long.valueOf(j5));
-        ByteBuffer byteBuffer2 = (ByteBuffer) pairCreate.first;
-        long jLongValue2 = ((Long) pairCreate.second).longValue();
-        if (byteBuffer2.order() != byteOrder) {
-            cw1.h("ByteBuffer byte order must be little endian");
-            return null;
-        }
-        int iCapacity = byteBuffer2.capacity() - 24;
-        if (iCapacity < 8) {
-            cw1.h(yw1.l("end < start: ", iCapacity, " < 8"));
-            return null;
-        }
-        int iCapacity2 = byteBuffer2.capacity();
-        if (iCapacity > byteBuffer2.capacity()) {
-            cw1.h(yw1.j(iCapacity, iCapacity2, "end > capacity: ", " > "));
-            return null;
-        }
-        int iLimit = byteBuffer2.limit();
-        int iPosition = byteBuffer2.position();
-        try {
-            byteBuffer2.position(0);
-            byteBuffer2.limit(iCapacity);
-            byteBuffer2.position(8);
-            ByteBuffer byteBufferSlice = byteBuffer2.slice();
-            byteBufferSlice.order(byteBuffer2.order());
-            byteBuffer2.position(0);
-            byteBuffer2.limit(iLimit);
-            byteBuffer2.position(iPosition);
-            int i4 = 0;
-            while (byteBufferSlice.hasRemaining()) {
-                i4++;
-                if (byteBufferSlice.remaining() < i2) {
-                    throw new je2(e(i4, "Insufficient data to read size of APK Signing Block entry #"));
-                }
-                long j7 = byteBufferSlice.getLong();
-                if (j7 < 4 || j7 > 2147483647L) {
-                    throw new je2("APK Signing Block entry #" + i4 + " size out of range: " + j7);
-                }
-                int i5 = (int) j7;
-                int iPosition2 = byteBufferSlice.position() + i5;
-                if (i5 > byteBufferSlice.remaining()) {
-                    throw new je2("APK Signing Block entry #" + i4 + " size out of range: " + i5 + ", available: " + byteBufferSlice.remaining());
-                }
-                if (byteBufferSlice.getInt() == 1896449818) {
-                    ByteBuffer byteBufferG = g(byteBufferSlice, i5 - 4);
-                    FileChannel channel = randomAccessFile.getChannel();
-                    HashMap map = new HashMap();
-                    ArrayList arrayList = new ArrayList();
-                    try {
-                        CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-                        try {
-                            ByteBuffer byteBufferF = f(byteBufferG);
-                            int i6 = 0;
-                            while (byteBufferF.hasRemaining()) {
-                                i6++;
-                                try {
-                                    arrayList.add(j(f(byteBufferF), map, certificateFactory));
-                                } catch (IOException | SecurityException | BufferUnderflowException e2) {
-                                    throw new SecurityException(yw1.l("Failed to parse/verify signer #", i6, " block"), e2);
-                                }
-                            }
-                            if (i6 < 1) {
-                                throw new SecurityException("No signers found");
-                            }
-                            if (map.isEmpty()) {
-                                throw new SecurityException("No content digests found");
-                            }
-                            if (map.isEmpty()) {
-                                throw new SecurityException("No digests provided");
-                            }
-                            sk skVar = new sk(channel, 0L, jLongValue2);
-                            sk skVar2 = new sk(channel, j3, jLongValue - j3);
-                            ByteBuffer byteBufferDuplicate = byteBuffer.duplicate();
-                            ByteOrder byteOrder2 = ByteOrder.LITTLE_ENDIAN;
-                            byteBufferDuplicate.order(byteOrder2);
-                            if (byteBufferDuplicate.order() != byteOrder2) {
-                                cw1.h("ByteBuffer byte order must be little endian");
-                                return null;
-                            }
-                            int iPosition3 = byteBufferDuplicate.position() + 16;
-                            if (jLongValue2 < 0 || jLongValue2 > 4294967295L) {
-                                throw new IllegalArgumentException("uint32 value of out range: " + jLongValue2);
-                            }
-                            byteBufferDuplicate.putInt(byteBufferDuplicate.position() + iPosition3, (int) jLongValue2);
-                            sa saVar = new sa(byteBufferDuplicate);
-                            int size = map.size();
-                            int[] iArr = new int[size];
-                            Iterator it = map.keySet().iterator();
-                            int i7 = 0;
-                            while (it.hasNext()) {
-                                iArr[i7] = ((Integer) it.next()).intValue();
-                                i7++;
-                            }
-                            try {
-                                byte[][] bArrK = k(iArr, new gc2[]{skVar, skVar2, saVar});
-                                for (int i8 = 0; i8 < size; i8++) {
-                                    int i9 = iArr[i8];
-                                    if (!MessageDigest.isEqual((byte[]) map.get(Integer.valueOf(i9)), bArrK[i8])) {
-                                        throw new SecurityException(d(i9).concat(" digest of contents did not verify"));
+            ByteOrder order = byteBuffer.order();
+            ByteOrder byteOrder = ByteOrder.LITTLE_ENDIAN;
+            if (order == byteOrder) {
+                long j3 = byteBuffer.getInt(byteBuffer.position() + 16) & 4294967295L;
+                if (j3 < longValue) {
+                    if (byteBuffer.order() == byteOrder) {
+                        if (j3 + (byteBuffer.getInt(byteBuffer.position() + 12) & 4294967295L) == longValue) {
+                            if (j3 >= 32) {
+                                ByteBuffer allocate = ByteBuffer.allocate(24);
+                                allocate.order(byteOrder);
+                                randomAccessFile.seek(j3 - allocate.capacity());
+                                randomAccessFile.readFully(allocate.array(), allocate.arrayOffset(), allocate.capacity());
+                                int i2 = 8;
+                                if (allocate.getLong(8) == 2334950737559900225L && allocate.getLong(16) == 3617552046287187010L) {
+                                    long j4 = allocate.getLong(0);
+                                    if (j4 >= allocate.capacity() && j4 <= 2147483639) {
+                                        int i3 = (int) (8 + j4);
+                                        long j5 = j3 - i3;
+                                        if (j5 >= 0) {
+                                            ByteBuffer allocate2 = ByteBuffer.allocate(i3);
+                                            allocate2.order(byteOrder);
+                                            randomAccessFile.seek(j5);
+                                            randomAccessFile.readFully(allocate2.array(), allocate2.arrayOffset(), allocate2.capacity());
+                                            long j6 = allocate2.getLong(0);
+                                            if (j6 == j4) {
+                                                Pair create = Pair.create(allocate2, Long.valueOf(j5));
+                                                ByteBuffer byteBuffer2 = (ByteBuffer) create.first;
+                                                long longValue2 = ((Long) create.second).longValue();
+                                                if (byteBuffer2.order() == byteOrder) {
+                                                    int capacity = byteBuffer2.capacity() - 24;
+                                                    if (capacity >= 8) {
+                                                        int capacity2 = byteBuffer2.capacity();
+                                                        if (capacity <= byteBuffer2.capacity()) {
+                                                            int limit = byteBuffer2.limit();
+                                                            int position = byteBuffer2.position();
+                                                            try {
+                                                                byteBuffer2.position(0);
+                                                                byteBuffer2.limit(capacity);
+                                                                byteBuffer2.position(8);
+                                                                ByteBuffer slice = byteBuffer2.slice();
+                                                                slice.order(byteBuffer2.order());
+                                                                byteBuffer2.position(0);
+                                                                byteBuffer2.limit(limit);
+                                                                byteBuffer2.position(position);
+                                                                int i4 = 0;
+                                                                while (slice.hasRemaining()) {
+                                                                    i4++;
+                                                                    if (slice.remaining() >= i2) {
+                                                                        long j7 = slice.getLong();
+                                                                        if (j7 >= 4 && j7 <= 2147483647L) {
+                                                                            int i5 = (int) j7;
+                                                                            int position2 = slice.position() + i5;
+                                                                            if (i5 <= slice.remaining()) {
+                                                                                if (slice.getInt() == 1896449818) {
+                                                                                    ByteBuffer g2 = g(slice, i5 - 4);
+                                                                                    FileChannel channel = randomAccessFile.getChannel();
+                                                                                    HashMap hashMap = new HashMap();
+                                                                                    ArrayList arrayList = new ArrayList();
+                                                                                    try {
+                                                                                        CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
+                                                                                        try {
+                                                                                            ByteBuffer f2 = f(g2);
+                                                                                            int i6 = 0;
+                                                                                            while (f2.hasRemaining()) {
+                                                                                                i6++;
+                                                                                                try {
+                                                                                                    arrayList.add(j(f(f2), hashMap, certificateFactory));
+                                                                                                } catch (IOException | SecurityException | BufferUnderflowException e2) {
+                                                                                                    throw new SecurityException(yw1.l("Failed to parse/verify signer #", i6, " block"), e2);
+                                                                                                }
+                                                                                            }
+                                                                                            if (i6 >= 1) {
+                                                                                                if (!hashMap.isEmpty()) {
+                                                                                                    if (!hashMap.isEmpty()) {
+                                                                                                        sk skVar = new sk(channel, 0L, longValue2);
+                                                                                                        sk skVar2 = new sk(channel, j3, longValue - j3);
+                                                                                                        ByteBuffer duplicate = byteBuffer.duplicate();
+                                                                                                        ByteOrder byteOrder2 = ByteOrder.LITTLE_ENDIAN;
+                                                                                                        duplicate.order(byteOrder2);
+                                                                                                        if (duplicate.order() == byteOrder2) {
+                                                                                                            int position3 = duplicate.position() + 16;
+                                                                                                            if (longValue2 >= 0 && longValue2 <= 4294967295L) {
+                                                                                                                duplicate.putInt(duplicate.position() + position3, (int) longValue2);
+                                                                                                                sa saVar = new sa(duplicate);
+                                                                                                                int size = hashMap.size();
+                                                                                                                int[] iArr = new int[size];
+                                                                                                                Iterator it = hashMap.keySet().iterator();
+                                                                                                                int i7 = 0;
+                                                                                                                while (it.hasNext()) {
+                                                                                                                    iArr[i7] = ((Integer) it.next()).intValue();
+                                                                                                                    i7++;
+                                                                                                                }
+                                                                                                                try {
+                                                                                                                    byte[][] k2 = k(iArr, new gc2[]{skVar, skVar2, saVar});
+                                                                                                                    for (int i8 = 0; i8 < size; i8++) {
+                                                                                                                        int i9 = iArr[i8];
+                                                                                                                        if (!MessageDigest.isEqual((byte[]) hashMap.get(Integer.valueOf(i9)), k2[i8])) {
+                                                                                                                            throw new SecurityException(d(i9).concat(" digest of contents did not verify"));
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                    return (X509Certificate[][]) arrayList.toArray(new X509Certificate[arrayList.size()]);
+                                                                                                                } catch (DigestException e3) {
+                                                                                                                    throw new SecurityException("Failed to compute digest(s) of contents", e3);
+                                                                                                                }
+                                                                                                            }
+                                                                                                            throw new IllegalArgumentException("uint32 value of out range: " + longValue2);
+                                                                                                        }
+                                                                                                        cw1.h("ByteBuffer byte order must be little endian");
+                                                                                                        return null;
+                                                                                                    }
+                                                                                                    throw new SecurityException("No digests provided");
+                                                                                                }
+                                                                                                throw new SecurityException("No content digests found");
+                                                                                            }
+                                                                                            throw new SecurityException("No signers found");
+                                                                                        } catch (IOException e4) {
+                                                                                            throw new SecurityException("Failed to read list of signers", e4);
+                                                                                        }
+                                                                                    } catch (CertificateException e5) {
+                                                                                        cw1.p("Failed to obtain X.509 CertificateFactory", e5);
+                                                                                        return null;
+                                                                                    }
+                                                                                }
+                                                                                slice.position(position2);
+                                                                                i2 = 8;
+                                                                            } else {
+                                                                                throw new Exception("APK Signing Block entry #" + i4 + " size out of range: " + i5 + ", available: " + slice.remaining());
+                                                                            }
+                                                                        } else {
+                                                                            throw new Exception("APK Signing Block entry #" + i4 + " size out of range: " + j7);
+                                                                        }
+                                                                    } else {
+                                                                        throw new Exception(e(i4, "Insufficient data to read size of APK Signing Block entry #"));
+                                                                    }
+                                                                }
+                                                                throw new Exception("No APK Signature Scheme v2 block in APK Signing Block");
+                                                            } catch (Throwable th) {
+                                                                byteBuffer2.position(0);
+                                                                byteBuffer2.limit(limit);
+                                                                byteBuffer2.position(position);
+                                                                throw th;
+                                                            }
+                                                        }
+                                                        cw1.h(yw1.j(capacity, capacity2, "end > capacity: ", " > "));
+                                                        return null;
+                                                    }
+                                                    cw1.h(yw1.l("end < start: ", capacity, " < 8"));
+                                                    return null;
+                                                }
+                                                cw1.h("ByteBuffer byte order must be little endian");
+                                                return null;
+                                            }
+                                            throw new Exception("APK Signing Block sizes in header and footer do not match: " + j6 + " vs " + j4);
+                                        }
+                                        throw new Exception("APK Signing Block offset out of range: " + j5);
                                     }
+                                    throw new Exception("APK Signing Block size out of range: " + j4);
                                 }
-                                return (X509Certificate[][]) arrayList.toArray(new X509Certificate[arrayList.size()][]);
-                            } catch (DigestException e3) {
-                                throw new SecurityException("Failed to compute digest(s) of contents", e3);
+                                throw new Exception("No APK Signing Block before ZIP Central Directory");
                             }
-                        } catch (IOException e4) {
-                            throw new SecurityException("Failed to read list of signers", e4);
+                            throw new Exception("APK too small for APK Signing Block. ZIP Central Directory offset: " + j3);
                         }
-                    } catch (CertificateException e5) {
-                        cw1.p("Failed to obtain X.509 CertificateFactory", e5);
-                        return null;
+                        throw new Exception("ZIP Central Directory is not immediately followed by End of Central Directory");
                     }
+                    cw1.h("ByteBuffer byte order must be little endian");
+                    return null;
                 }
-                byteBufferSlice.position(iPosition2);
-                i2 = 8;
+                throw new Exception("ZIP Central Directory offset out of range: " + j3 + ". ZIP End of Central Directory offset: " + longValue);
             }
-            throw new je2("No APK Signature Scheme v2 block in APK Signing Block");
-        } catch (Throwable th) {
-            byteBuffer2.position(0);
-            byteBuffer2.limit(iLimit);
-            byteBuffer2.position(iPosition);
-            throw th;
+            cw1.h("ByteBuffer byte order must be little endian");
+            return null;
         }
+        throw new Exception("Not an APK file: ZIP End of Central Directory record not found in file with " + randomAccessFile.length() + " bytes");
     }
 
     public static X509Certificate[][] m(String str) {
         RandomAccessFile randomAccessFile = new RandomAccessFile(str, "r");
         try {
-            X509Certificate[][] x509CertificateArrL = l(randomAccessFile);
+            X509Certificate[][] l2 = l(randomAccessFile);
             randomAccessFile.close();
-            return x509CertificateArrL;
+            return l2;
         } finally {
             try {
                 randomAccessFile.close();
@@ -963,40 +1028,40 @@ public abstract class t12 {
     }
 
     public static int n(int i2) {
-        if (i2 == 513) {
-            return 1;
-        }
-        if (i2 == 514) {
+        if (i2 != 513) {
+            if (i2 != 514) {
+                if (i2 != 769) {
+                    switch (i2) {
+                        case 257:
+                        case 259:
+                            return 1;
+                        case 258:
+                        case 260:
+                            return 2;
+                        default:
+                            cw1.g(Long.toHexString(i2), "Unknown signature algorithm: 0x");
+                            return 0;
+                    }
+                }
+                return 1;
+            }
             return 2;
         }
-        if (i2 == 769) {
-            return 1;
-        }
-        switch (i2) {
-            case 257:
-            case 259:
-                return 1;
-            case 258:
-            case 260:
-                return 2;
-            default:
-                cw1.g(Long.toHexString(i2), "Unknown signature algorithm: 0x");
-                return 0;
-        }
+        return 1;
     }
 
-    public static byte[] o(ByteBuffer byteBuffer) throws IOException {
+    public static byte[] o(ByteBuffer byteBuffer) {
         int i2 = byteBuffer.getInt();
-        if (i2 < 0) {
-            cw1.x("Negative length");
-            return null;
+        if (i2 >= 0) {
+            if (i2 <= byteBuffer.remaining()) {
+                byte[] bArr = new byte[i2];
+                byteBuffer.get(bArr);
+                return bArr;
+            }
+            throw new IOException("Underflow while reading length-prefixed value. Length: " + i2 + ", available: " + byteBuffer.remaining());
         }
-        if (i2 <= byteBuffer.remaining()) {
-            byte[] bArr = new byte[i2];
-            byteBuffer.get(bArr);
-            return bArr;
-        }
-        throw new IOException("Underflow while reading length-prefixed value. Length: " + i2 + ", available: " + byteBuffer.remaining());
+        cw1.x("Negative length");
+        return null;
     }
 
     public static final Bundle p(h01... h01VarArr) {
@@ -1053,11 +1118,10 @@ public abstract class t12 {
                     bundle.putStringArray(str, (String[]) obj);
                 } else if (CharSequence.class.isAssignableFrom(componentType)) {
                     bundle.putCharSequenceArray(str, (CharSequence[]) obj);
-                } else {
-                    if (!Serializable.class.isAssignableFrom(componentType)) {
-                        throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str + '\"');
-                    }
+                } else if (Serializable.class.isAssignableFrom(componentType)) {
                     bundle.putSerializable(str, (Serializable) obj);
+                } else {
+                    throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str + '\"');
                 }
             } else if (obj instanceof Serializable) {
                 bundle.putSerializable(str, (Serializable) obj);
@@ -1065,20 +1129,19 @@ public abstract class t12 {
                 bundle.putBinder(str, (IBinder) obj);
             } else if (obj instanceof Size) {
                 bundle.putSize(str, (Size) obj);
-            } else {
-                if (!(obj instanceof SizeF)) {
-                    throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str + '\"');
-                }
+            } else if (obj instanceof SizeF) {
                 bundle.putSizeF(str, (SizeF) obj);
+            } else {
+                throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str + '\"');
             }
         }
         return bundle;
     }
 
     public static void q(Context context, AttributeSet attributeSet, int i2, int i3) {
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, s31.v, i2, i3);
-        boolean z = typedArrayObtainStyledAttributes.getBoolean(1, false);
-        typedArrayObtainStyledAttributes.recycle();
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, s31.v, i2, i3);
+        boolean z = obtainStyledAttributes.getBoolean(1, false);
+        obtainStyledAttributes.recycle();
         if (z) {
             TypedValue typedValue = new TypedValue();
             if (!context.getTheme().resolveAttribute(R.attr.isMaterialTheme, typedValue, true) || (typedValue.type == 18 && typedValue.data == 0)) {
@@ -1088,51 +1151,48 @@ public abstract class t12 {
         s(context, i, "Theme.AppCompat");
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x001b, code lost:
+    
+        if (r0.getResourceId(0, -1) != (-1)) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public static void r(Context context, AttributeSet attributeSet, int[] iArr, int i2, int i3, int... iArr2) {
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, s31.v, i2, i3);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, s31.v, i2, i3);
         boolean z = false;
-        if (!typedArrayObtainStyledAttributes.getBoolean(2, false)) {
-            typedArrayObtainStyledAttributes.recycle();
+        if (!obtainStyledAttributes.getBoolean(2, false)) {
+            obtainStyledAttributes.recycle();
             return;
         }
         if (iArr2.length != 0) {
-            TypedArray typedArrayObtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, iArr, i2, i3);
-            int length = iArr2.length;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= length) {
-                    typedArrayObtainStyledAttributes2.recycle();
-                    z = true;
+            TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, iArr, i2, i3);
+            for (int i4 : iArr2) {
+                if (obtainStyledAttributes2.getResourceId(i4, -1) == -1) {
+                    obtainStyledAttributes2.recycle();
                     break;
-                } else {
-                    if (typedArrayObtainStyledAttributes2.getResourceId(iArr2[i4], -1) == -1) {
-                        typedArrayObtainStyledAttributes2.recycle();
-                        break;
-                    }
-                    i4++;
                 }
             }
-        } else if (typedArrayObtainStyledAttributes.getResourceId(0, -1) != -1) {
+            obtainStyledAttributes2.recycle();
             z = true;
-            break;
+            obtainStyledAttributes.recycle();
+            if (z) {
+                return;
+            }
+            cw1.h("This component requires that you specify a valid TextAppearance attribute. Update your app theme to inherit from Theme.MaterialComponents (or a descendant).");
         }
-        typedArrayObtainStyledAttributes.recycle();
-        if (z) {
-            return;
-        }
-        cw1.h("This component requires that you specify a valid TextAppearance attribute. Update your app theme to inherit from Theme.MaterialComponents (or a descendant).");
     }
 
     public static void s(Context context, int[] iArr, String str) {
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(iArr);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(iArr);
         for (int i2 = 0; i2 < iArr.length; i2++) {
-            if (!typedArrayObtainStyledAttributes.hasValue(i2)) {
-                typedArrayObtainStyledAttributes.recycle();
+            if (!obtainStyledAttributes.hasValue(i2)) {
+                obtainStyledAttributes.recycle();
                 cw1.h(yw1.n("The style on this component requires your app theme to be ", str, " (or a descendant)."));
                 return;
             }
         }
-        typedArrayObtainStyledAttributes.recycle();
+        obtainStyledAttributes.recycle();
     }
 
     public static boolean t(zb1 zb1Var, int i2) {
@@ -1141,9 +1201,9 @@ public abstract class t12 {
             zb1Var.i = false;
             z = true;
         }
-        float fMax = Math.max(2.0f, Math.min(20.0f, zb1Var.g));
-        if (fMax != zb1Var.g) {
-            zb1Var.g = fMax;
+        float max = Math.max(2.0f, Math.min(20.0f, zb1Var.g));
+        if (max != zb1Var.g) {
+            zb1Var.g = max;
             z = true;
         }
         float f2 = eu.f(i2, zb1Var.e);
@@ -1152,11 +1212,11 @@ public abstract class t12 {
             z = true;
         }
         float f3 = eu.f(i2, zb1Var.f);
-        if (f3 == zb1Var.f) {
-            return z;
+        if (f3 != zb1Var.f) {
+            zb1Var.f = f3;
+            return true;
         }
-        zb1Var.f = f3;
-        return true;
+        return z;
     }
 
     public static void u(Closeable closeable) {
@@ -1173,27 +1233,39 @@ public abstract class t12 {
     }
 
     public static int w(Context context, int i2, int i3) {
-        Integer numValueOf;
-        TypedValue typedValueH = iw1.H(context.getTheme(), i2);
-        if (typedValueH != null) {
-            int i4 = typedValueH.resourceId;
-            numValueOf = Integer.valueOf(i4 != 0 ? context.getColor(i4) : typedValueH.data);
+        Integer num;
+        int i4;
+        TypedValue H = iw1.H(context.getTheme(), i2);
+        if (H != null) {
+            int i5 = H.resourceId;
+            if (i5 != 0) {
+                i4 = context.getColor(i5);
+            } else {
+                i4 = H.data;
+            }
+            num = Integer.valueOf(i4);
         } else {
-            numValueOf = null;
+            num = null;
         }
-        return numValueOf != null ? numValueOf.intValue() : i3;
+        if (num != null) {
+            return num.intValue();
+        }
+        return i3;
     }
 
     public static int x(View view, int i2) {
         Context context = view.getContext();
         Context context2 = view.getContext();
         String canonicalName = view.getClass().getCanonicalName();
-        TypedValue typedValueH = iw1.H(context2.getTheme(), i2);
-        if (typedValueH == null) {
-            throw new IllegalArgumentException(String.format("%1$s requires a value for the %2$s attribute to be set in your app theme. You can either set the attribute in your theme or update your theme to inherit from Theme.MaterialComponents (or a descendant).", canonicalName, context2.getResources().getResourceName(i2)));
+        TypedValue H = iw1.H(context2.getTheme(), i2);
+        if (H != null) {
+            int i3 = H.resourceId;
+            if (i3 != 0) {
+                return context.getColor(i3);
+            }
+            return H.data;
         }
-        int i3 = typedValueH.resourceId;
-        return i3 != 0 ? context.getColor(i3) : typedValueH.data;
+        throw new IllegalArgumentException(String.format("%1$s requires a value for the %2$s attribute to be set in your app theme. You can either set the attribute in your theme or update your theme to inherit from Theme.MaterialComponents (or a descendant).", canonicalName, context2.getResources().getResourceName(i2)));
     }
 
     public static int y(Cursor cursor, String str) {

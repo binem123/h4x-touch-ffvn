@@ -5,8 +5,8 @@ import com.nebula.hnx.activity.fragment.a;
 import java.util.ArrayList;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class xh implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ ai b;
@@ -23,35 +23,36 @@ public final /* synthetic */ class xh implements Runnable {
         ai aiVar = this.b;
         switch (i) {
             case 0:
-                ArrayList arrayListJ = aiVar.j();
-                int size = arrayListJ.size();
+                ArrayList j = aiVar.j();
+                int size = j.size();
                 while (i2 < size) {
-                    Object obj = arrayListJ.get(i2);
+                    Object obj = j.get(i2);
                     i2++;
                     ((f3) obj).a.Q();
                 }
-                break;
+                return;
             case 1:
-                ArrayList arrayListJ2 = aiVar.j();
-                int size2 = arrayListJ2.size();
+                ArrayList j2 = aiVar.j();
+                int size2 = j2.size();
                 int i3 = 0;
                 while (i3 < size2) {
-                    Object obj2 = arrayListJ2.get(i3);
+                    Object obj2 = j2.get(i3);
                     i3++;
                     a aVar = ((f3) obj2).a;
                     if (aVar.n()) {
                         Toast.makeText(aVar.J(), R.string.billing_vip_active, 0).show();
                     }
                 }
-                break;
+                return;
             default:
-                if (!aiVar.b.D()) {
+                if (aiVar.b.D()) {
+                    aiVar.h();
+                    return;
+                } else {
                     aiVar.i = true;
                     aiVar.b();
-                } else {
-                    aiVar.h();
+                    return;
                 }
-                break;
         }
     }
 }

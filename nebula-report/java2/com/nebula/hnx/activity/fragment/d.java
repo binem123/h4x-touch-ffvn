@@ -23,7 +23,6 @@ import defpackage.ar1;
 import defpackage.c90;
 import defpackage.cw1;
 import defpackage.d3;
-import defpackage.dj1;
 import defpackage.mn0;
 import defpackage.pw;
 import defpackage.t5;
@@ -37,8 +36,8 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.chromium.net.R;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public class d extends zg {
     public static final int[] e0 = {R.string.header_game, R.string.header_account, R.string.header_setting};
     public ViewPager2 U;
@@ -67,9 +66,9 @@ public class d extends zg {
         final int i = 1;
         g().q = true;
         view.getViewTreeObserver().addOnPreDrawListener(new wq0(this, view));
-        View viewFindViewById = view.findViewById(R.id.bottomTab);
+        View findViewById = view.findViewById(R.id.bottomTab);
         final int i2 = 3;
-        pw pwVar = new pw(viewFindViewById, viewFindViewById.getLayoutParams().height, 3);
+        pw pwVar = new pw(findViewById, findViewById.getLayoutParams().height, 3);
         WeakHashMap weakHashMap = ar1.a;
         tq1.b(view, pwVar);
         ViewPager2 viewPager2 = (ViewPager2) view.findViewById(R.id.viewPager);
@@ -100,28 +99,32 @@ public class d extends zg {
                 d dVar = this.b;
                 switch (i4) {
                     case 0:
-                        if (!NebulaUserService.isConnected()) {
-                            dVar.M().q();
-                        } else {
+                        if (NebulaUserService.isConnected()) {
                             ((ClipboardManager) dVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(dVar.J().getString(R.string.nebula_id), dVar.V.getText().toString()));
                             Toast.makeText(dVar.J(), R.string.copy, 0).show();
+                            return;
+                        } else {
+                            dVar.M().q();
+                            return;
                         }
-                        break;
                     case 1:
                         if (dVar.d0 != 0) {
                             dVar.U.c(0, true);
+                            return;
                         }
-                        break;
+                        return;
                     case 2:
                         if (dVar.d0 != 1) {
                             dVar.U.c(1, true);
+                            return;
                         }
-                        break;
+                        return;
                     default:
                         if (dVar.d0 != 2) {
                             dVar.U.c(2, true);
+                            return;
                         }
-                        break;
+                        return;
                 }
             }
         });
@@ -129,16 +132,16 @@ public class d extends zg {
             this.c0 = bundle.getInt("TAB", this.c0);
         }
         ((RecyclerView) this.U.getChildAt(0)).setItemAnimator(null);
-        this.U.setAdapter(new dj1(I()));
+        this.U.setAdapter(new androidx.viewpager2.adapter.a(I()));
         this.U.setOffscreenPageLimit(4);
         this.U.c(this.c0, false);
         int i4 = this.c0;
         this.d0 = i4;
         this.X.setSelectedIndex(i4);
         N(this.c0, false);
-        ViewPager2 viewPager3 = this.U;
+        ViewPager2 viewPager22 = this.U;
         final int i5 = 2;
-        ((ArrayList) viewPager3.c.b).add(new uo(2, this));
+        ((ArrayList) viewPager22.c.b).add(new uo(2, this));
         this.Y.setOnClickListener(new View.OnClickListener(this) { // from class: uq0
             public final /* synthetic */ d b;
 
@@ -148,32 +151,36 @@ public class d extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i6 = i;
+                int i42 = i;
                 d dVar = this.b;
-                switch (i6) {
+                switch (i42) {
                     case 0:
-                        if (!NebulaUserService.isConnected()) {
-                            dVar.M().q();
-                        } else {
+                        if (NebulaUserService.isConnected()) {
                             ((ClipboardManager) dVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(dVar.J().getString(R.string.nebula_id), dVar.V.getText().toString()));
                             Toast.makeText(dVar.J(), R.string.copy, 0).show();
+                            return;
+                        } else {
+                            dVar.M().q();
+                            return;
                         }
-                        break;
                     case 1:
                         if (dVar.d0 != 0) {
                             dVar.U.c(0, true);
+                            return;
                         }
-                        break;
+                        return;
                     case 2:
                         if (dVar.d0 != 1) {
                             dVar.U.c(1, true);
+                            return;
                         }
-                        break;
+                        return;
                     default:
                         if (dVar.d0 != 2) {
                             dVar.U.c(2, true);
+                            return;
                         }
-                        break;
+                        return;
                 }
             }
         });
@@ -186,32 +193,36 @@ public class d extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i6 = i5;
+                int i42 = i5;
                 d dVar = this.b;
-                switch (i6) {
+                switch (i42) {
                     case 0:
-                        if (!NebulaUserService.isConnected()) {
-                            dVar.M().q();
-                        } else {
+                        if (NebulaUserService.isConnected()) {
                             ((ClipboardManager) dVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(dVar.J().getString(R.string.nebula_id), dVar.V.getText().toString()));
                             Toast.makeText(dVar.J(), R.string.copy, 0).show();
+                            return;
+                        } else {
+                            dVar.M().q();
+                            return;
                         }
-                        break;
                     case 1:
                         if (dVar.d0 != 0) {
                             dVar.U.c(0, true);
+                            return;
                         }
-                        break;
+                        return;
                     case 2:
                         if (dVar.d0 != 1) {
                             dVar.U.c(1, true);
+                            return;
                         }
-                        break;
+                        return;
                     default:
                         if (dVar.d0 != 2) {
                             dVar.U.c(2, true);
+                            return;
                         }
-                        break;
+                        return;
                 }
             }
         });
@@ -224,69 +235,71 @@ public class d extends zg {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                int i6 = i2;
+                int i42 = i2;
                 d dVar = this.b;
-                switch (i6) {
+                switch (i42) {
                     case 0:
-                        if (!NebulaUserService.isConnected()) {
-                            dVar.M().q();
-                        } else {
+                        if (NebulaUserService.isConnected()) {
                             ((ClipboardManager) dVar.J().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(dVar.J().getString(R.string.nebula_id), dVar.V.getText().toString()));
                             Toast.makeText(dVar.J(), R.string.copy, 0).show();
+                            return;
+                        } else {
+                            dVar.M().q();
+                            return;
                         }
-                        break;
                     case 1:
                         if (dVar.d0 != 0) {
                             dVar.U.c(0, true);
+                            return;
                         }
-                        break;
+                        return;
                     case 2:
                         if (dVar.d0 != 1) {
                             dVar.U.c(1, true);
+                            return;
                         }
-                        break;
+                        return;
                     default:
                         if (dVar.d0 != 2) {
                             dVar.U.c(2, true);
+                            return;
                         }
-                        break;
+                        return;
                 }
             }
         });
         c90 c90Var = this.N;
-        if (c90Var == null) {
-            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
-        } else {
+        if (c90Var != null) {
             c90Var.f();
             c90Var.c.a(new wu() { // from class: com.nebula.hnx.activity.fragment.MainFragment$4
                 @Override // defpackage.wu
                 public final void c(mn0 mn0Var) {
-                    NebulaUserService.removeConnectionBinderListener(this.a.b0);
+                    NebulaUserService.removeConnectionBinderListener(d.this.b0);
                 }
 
                 @Override // defpackage.wu
                 public final void f(mn0 mn0Var) {
-                    NebulaUserService.addConnectionBinderListener(this.a.b0);
+                    NebulaUserService.addConnectionBinderListener(d.this.b0);
                 }
             });
+        } else {
+            cw1.t("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
         }
     }
 
     public final void N(int i, boolean z) {
-        if (i < 0 || i >= 3) {
-            return;
-        }
-        String strL = l(e0[i]);
-        if (strL.contentEquals(this.W.getText())) {
-            return;
-        }
-        this.W.animate().cancel();
-        TextView textView = this.W;
-        if (z) {
-            textView.animate().alpha(0.0f).setDuration(120L).withEndAction(new d3(26, this, strL)).start();
-        } else {
-            textView.setText(strL);
-            this.W.setAlpha(1.0f);
+        if (i >= 0 && i < 3) {
+            String l = l(e0[i]);
+            if (!l.contentEquals(this.W.getText())) {
+                this.W.animate().cancel();
+                TextView textView = this.W;
+                if (!z) {
+                    textView.setText(l);
+                    this.W.setAlpha(1.0f);
+                } else {
+                    textView.animate().alpha(0.0f).setDuration(120L).withEndAction(new d3(26, this, l)).start();
+                }
+            }
         }
     }
 
@@ -294,10 +307,10 @@ public class d extends zg {
     public final void t(Bundle bundle) {
         super.t(bundle);
         I();
-        Transition transitionInflateTransition = TransitionInflater.from(J()).inflateTransition(android.R.transition.move);
-        transitionInflateTransition.setDuration(500L);
-        transitionInflateTransition.setInterpolator(new AccelerateDecelerateInterpolator());
-        g().m = transitionInflateTransition;
+        Transition inflateTransition = TransitionInflater.from(J()).inflateTransition(android.R.transition.move);
+        inflateTransition.setDuration(500L);
+        inflateTransition.setInterpolator(new AccelerateDecelerateInterpolator());
+        g().m = inflateTransition;
         g().i = new Fade().setDuration(400L).setStartDelay(200L);
         this.b0 = new vq0(this);
     }

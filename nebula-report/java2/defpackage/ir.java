@@ -8,8 +8,8 @@ import android.widget.SeekBar;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ir implements Runnable {
     public final /* synthetic */ int a;
     public final /* synthetic */ int b;
@@ -39,28 +39,27 @@ public final /* synthetic */ class ir implements Runnable {
                     prVar.getClass();
                     ArrayList arrayList = new ArrayList();
                     try {
-                        int iJ = prVar.j(str, i2, arrayList);
-                        if (iJ < 0) {
+                        int j = prVar.j(str, i2, arrayList);
+                        if (j < 0) {
                             prVar.c.post(new gr(ya0Var));
                             return;
                         }
                         synchronized (prVar.l) {
                             prVar.l.clear();
                             prVar.l.addAll(arrayList);
-                            break;
                         }
-                        prVar.c.post(new f4(iJ, 3, ya0Var));
+                        prVar.c.post(new f4(j, 3, ya0Var));
                         return;
                     } catch (Exception e) {
                         e.toString();
                         prVar.h(arrayList);
-                        if (!pr.e(e) || i == 3) {
-                            exc = e;
-                        } else {
+                        if (pr.e(e) && i != 3) {
                             int i3 = i + 1;
                             prVar.c.post(new w5(ya0Var, i3));
-                            SystemClock.sleep(((long) i) * 1000);
+                            SystemClock.sleep(i * 1000);
                             i = i3;
+                            exc = e;
+                        } else {
                             exc = e;
                         }
                     }
@@ -87,25 +86,25 @@ public final /* synthetic */ class ir implements Runnable {
                         Objects.requireNonNull(x91Var2);
                         x91Var.f(new fp1(x91Var2, i));
                         NetworkInfo activeNetworkInfo = ((ConnectivityManager) ((Context) jp1Var.a).getSystemService("connectivity")).getActiveNetworkInfo();
-                        if (activeNetworkInfo == null || !activeNetworkInfo.isConnected()) {
+                        if (activeNetworkInfo != null && activeNetworkInfo.isConnected()) {
+                            jp1Var.l(pfVar, i5);
+                        } else {
                             x91Var.f(new mi1() { // from class: gp1
                                 @Override // defpackage.mi1
                                 public final Object b() {
-                                    ((id) jp1Var.f).J(pfVar, i5 + 1, false);
+                                    ((id) jp1.this.f).J(pfVar, i5 + 1, false);
                                     return null;
                                 }
                             });
-                        } else {
-                            jp1Var.l(pfVar, i5);
                         }
-                        break;
                     } catch (li1 unused) {
                         ((id) jp1Var.f).J(pfVar, i5 + 1, false);
-                        break;
                     }
-                    return;
-                } finally {
                     runnable.run();
+                    return;
+                } catch (Throwable th) {
+                    runnable.run();
+                    throw th;
                 }
         }
     }

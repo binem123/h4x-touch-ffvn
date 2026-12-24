@@ -5,8 +5,8 @@ import android.os.Handler;
 import android.os.Looper;
 import java.util.ArrayList;
 
-/* JADX INFO: compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
-/* JADX INFO: loaded from: classes.dex */
+/* compiled from: r8-map-id-d17705ea069da9ccb575643b50fa8bb529de19a5e360148c6b85602fd6dbb8e7 */
+/* loaded from: classes.dex */
 public abstract class xm0 {
     public static final Object a = new Object();
     public static final Handler b = new Handler(Looper.getMainLooper());
