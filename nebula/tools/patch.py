@@ -308,30 +308,51 @@ def main():
 
     (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
 
-    # --- build APK to get patched classes.dex ---
-    built = WORK / "built.apk"
-    rc, out = run(["apktool", "b", dec, "-o", built])
+    # --- build patched classes.dex from smali ---
     new_dex = None
-    if built.exists():
-        try:
-            with zipfile.ZipFile(built) as bz:
-                names = bz.namelist()
-                dex_names = [n for n in names if re.match(r"classes\d*\.dex$", n)]
-                log("built apk dex entries:", dex_names)
-                if "classes.dex" in dex_names:
-                    new_dex = bz.read("classes.dex")
-        except Exception as e:
-            log("read built apk error:", e)
-    if new_dex is None:
-        log("apktool build failed (rc=%s); trying smali assembler fallback" % rc)
-        smali_bin = find_tool("smali")
-        if smali_bin:
-            dex_out = WORK / "classes.dex"
-            rc2, out2 = run([smali_bin, "assemble", dec / "smali", "-o", dex_out])
-            if rc2 == 0 and dex_out.exists():
-                new_dex = dex_out.read_bytes()
+
+    def try_bundled_smali():
+        import glob
+        jar = None
+        cands = []
+        for pat in ("/usr/share/java/*apktool*.jar", "/usr/share/apktool/*.jar", "/usr/lib/apktool/*.jar",
+                    "/usr/share/java/apktool.jar"):
+            cands += glob.glob(pat)
+        for c in cands:
+            if zipfile.is_zipfile(c):
+                with zipfile.ZipFile(c) as z:
+                    if "org/jf/smali/Main.class" in z.namelist():
+                        jar = c
+                        break
+        if not jar:
+            log("bundled smali Main not found in apktool jars:", cands)
+            return None
+        out_dex = WORK / "assembled.dex"
+        rc, out = run(["java", "-cp", jar, "org.jf.smali.Main", "assemble", str(dec / "smali"), "-o", str(out_dex)])
+        log("bundled smali rc:", rc, "jar:", jar)
+        if rc == 0 and out_dex.exists():
+            return out_dex.read_bytes()
+        return None
+
+    new_dex = try_bundled_smali()
     if not new_dex:
-        raise RuntimeError("could not build patched classes.dex (apktool build failed)")
+        log("bundled smali failed; trying apktool build")
+        built = WORK / "built.apk"
+        rc, out = run(["apktool", "b", dec, "-o", built])
+        if built.exists():
+            try:
+                with zipfile.ZipFile(built) as bz:
+                    if "classes.dex" in bz.namelist():
+                        new_dex = bz.read("classes.dex")
+            except Exception as e:
+                log("read built apk error:", e)
+        if not new_dex:
+            for cand in list(WORK.rglob("classes.dex")) + list(dec.rglob("classes.dex")):
+                log("candidate dex:", cand, cand.stat().st_size)
+                new_dex = cand.read_bytes()
+                break
+    if not new_dex:
+        raise RuntimeError("could not build patched classes.dex")
     log("new classes.dex size:", len(new_dex))
 
     # --- inject classes.dex into original base APK (resources untouched) ---
