@@ -67,13 +67,106 @@ NEW_DIDFINISH = """static bool espInitDone = false;
 static void ensureESPInit(void) {
   if (espInitDone) return;
   UIWindow *main = [UIApplication sharedApplication].keyWindow;
-  if (main == nil) return; // wait until the app window exists (UIScreen already initialized)
+  if (main == nil) return; // wait until the app window exists
   espInitDone = true;
   es = [[esp alloc]initWithFrame:main];
-  setupMenu();
 }
 static void didFinishLaunching(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef info) {
 }"""
+
+GETREALOFFSET_OLD_RE = r'uint64_t getRealOffset\(uint64_t offset\)\{.*?\n\}'
+GETREALOFFSET_NEW = """uint64_t getRealOffset(uint64_t offset){
+\treturn KittyMemory::getAbsoluteAddress("UnityFramework", offset);
+}"""
+
+ESP_H = """#import <vector>
+#import <QuartzCore/QuartzCore.h>
+#import <UIKit/UIKit.h>
+struct player_t {
+    CGRect rect;
+    CGRect healthbar;
+    CGPoint topofbox;
+    CGPoint bottomofbox;
+    float health;
+    bool enemy;
+    float distance;
+};
+@interface esp : NSObject
+@property bool espboxes;
+@property bool esplines;
+@property bool healthbarr;
+@property bool distanceesp;
+@property std::vector<player_t *> *players;
+- (id)initWithFrame:(UIWindow*)main;
+@end
+"""
+
+ESP_MM = """#import <Foundation/Foundation.h>
+#import "esp.h"
+#import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
+
+@implementation esp {
+    CAShapeLayer *_shape;
+    CAShapeLayer *_bars;
+    CADisplayLink *_link;
+}
+@synthesize players;
+@synthesize espboxes;
+@synthesize esplines;
+@synthesize healthbarr;
+@synthesize distanceesp;
+
+- (id)initWithFrame:(UIWindow*)main
+{
+    self = [super init];
+    if(!players){
+        players = new std::vector<player_t *>();
+    }
+    _shape = [CAShapeLayer layer];
+    _shape.frame = main.bounds;
+    _shape.strokeColor = [UIColor redColor].CGColor;
+    _shape.fillColor = [UIColor clearColor].CGColor;
+    _shape.lineWidth = 1.0;
+    [main.layer addSublayer:_shape];
+    _bars = [CAShapeLayer layer];
+    _bars.frame = main.bounds;
+    _bars.fillColor = [UIColor greenColor].CGColor;
+    _bars.strokeColor = [UIColor clearColor].CGColor;
+    [main.layer addSublayer:_bars];
+    _link = [CADisplayLink displayLinkWithTarget:self selector:@selector(update)];
+    [_link addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSDefaultRunLoopMode];
+    return self;
+}
+
+- (void)update {
+    if (!(esplines || espboxes || healthbarr || distanceesp)) return;
+
+    UIBezierPath *path = [UIBezierPath bezierPath];
+    UIBezierPath *barsPath = [UIBezierPath bezierPath];
+    CGFloat w = _shape.bounds.size.width;
+    CGFloat h = _shape.bounds.size.height;
+
+    for (int i = 0; i < players->size(); i++) {
+        player_t *p = (*players)[i];
+        if (!p->enemy) continue;
+
+        if (espboxes) {
+            [path appendPath:[UIBezierPath bezierPathWithRect:p->rect]];
+        }
+        if (esplines) {
+            [path moveToPoint:CGPointMake(w/2, 0)];
+            [path addLineToPoint:p->topofbox];
+        }
+        if (healthbarr) {
+            [barsPath appendPath:[UIBezierPath bezierPathWithRect:p->healthbar]];
+        }
+    }
+    _shape.path = path.CGPath;
+    _bars.path = barsPath.CGPath;
+}
+@end
+"""
 
 
 def patch(root):
@@ -105,17 +198,24 @@ def patch(root):
         s = s.replace("void (*LateUpdate)(void* _this);",
                       "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
 
-    # Force UIScreen initialization on the very first main-loop turn (avoids the
-    # +[UIScreen initialize] / dyld runtime-lock deadlock seen on FFVN launch).
-    if "dispatch_async(dispatch_get_main_queue(), ^{ (void)[UIScreen mainScreen]; });" not in s:
-        s = s.replace("%ctor {\n  CFNotificationCenterAddObserver",
-                      "%ctor {\n  dispatch_async(dispatch_get_main_queue(), ^{ (void)[UIScreen mainScreen]; });\n  CFNotificationCenterAddObserver",
-                      1)
-
     # Always-on: no menu toggling — ESP switches are forced on.
     s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
 
+    # No menu (it creates UIWindows/UIViews which trip the UIScreen deadlock).
+    s = s.replace("setupMenu();", "")
+
     open(tweak, "w", encoding="utf-8").write(s)
+
+    # Replace the UIView-based ESP with a CALayer-only overlay: no UIView is
+    # ever created, so UIKit's +[UIScreen initialize] is never triggered.
+    open(os.path.join(root, "esp.h"), "w", encoding="utf-8").write(ESP_H)
+    open(os.path.join(root, "esp.mm"), "w", encoding="utf-8").write(ESP_MM)
+
+    macros = os.path.join(root, "Macros.h")
+    mc = open(macros, encoding="utf-8").read()
+    mc2, n = re.subn(GETREALOFFSET_OLD_RE, lambda m: GETREALOFFSET_NEW, mc, count=1, flags=re.S)
+    print("patched getRealOffset", n)
+    open(macros, "w", encoding="utf-8").write(mc2)
 
     mk = os.path.join(root, "Makefile")
     m = open(mk, encoding="utf-8").read()
