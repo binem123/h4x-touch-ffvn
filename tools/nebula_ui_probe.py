@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
 """Walk through Nebula Touch onboarding/EULA, then open Settings -> AutoClick Macro."""
+import re
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+
+TRACE = open("nebula_probe_trace.txt", "w", encoding="utf-8")
+
+
+def log(msg):
+    print(msg, flush=True)
+    TRACE.write(str(msg) + "\n")
+    TRACE.flush()
 
 
 def adb(*args, binary=False, timeout=30):
@@ -35,37 +44,39 @@ def nodes(root):
         label = text or desc
         if not label:
             continue
-        m = None
-        import re
         mm = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
-        if mm:
-            m = tuple(map(int, mm.groups()))
-        out.append((label, m))
+        bounds = tuple(map(int, mm.groups())) if mm else None
+        clickable = n.attrib.get("clickable") == "true"
+        cls = n.attrib.get("class", "")
+        out.append({"label": label, "bounds": bounds, "clickable": clickable, "cls": cls})
     return out
 
 
 def texts(root):
-    return [x[0] for x in nodes(root)]
+    return [x["label"] for x in nodes(root)]
 
 
-def find(root, names):
+def find(root, names, clickable_only=False):
     ns = nodes(root)
+    if clickable_only:
+        ns = [x for x in ns if x["clickable"]]
     for name in names:
         low = name.lower()
-        for label, bounds in ns:
-            if label.lower() == low:
-                return label, bounds
-        for label, bounds in ns:
-            if low in label.lower():
-                return label, bounds
+        for item in ns:
+            if item["label"].lower() == low:
+                return item
+        for item in ns:
+            if low in item["label"].lower():
+                return item
     return None
 
 
-def tap(bounds):
-    if not bounds:
+def tap(item):
+    if not item or not item["bounds"]:
         return False
-    x = (bounds[0] + bounds[2]) // 2
-    y = (bounds[1] + bounds[3]) // 2
+    b = item["bounds"]
+    x = (b[0] + b[2]) // 2
+    y = (b[1] + b[3]) // 2
     adb("shell", "input", "tap", x, y)
     return True
 
@@ -74,48 +85,45 @@ def shot(name):
     data = adb("exec-out", "screencap", "-p", binary=True)
     with open(name, "wb") as f:
         f.write(data)
-    print("saved", name, len(data), flush=True)
-
-
-def log(msg):
-    print(msg, flush=True)
+    log("saved %s %d" % (name, len(data)))
 
 
 def main():
-    labels_tap = ["allow", "agree", "accept", "i agree", "agree & continue",
-                  "continue", "get started", "next", "skip", "got it", "ok", "done", "start"]
+    labels = ["agree", "accept", "i agree", "agree & continue", "continue",
+              "allow", "get started", "skip", "got it", "ok", "done", "next"]
     root = None
-    for step in range(18):
+    for step in range(24):
         root = dump_ui()
-        ts = texts(root)
-        log("STEP %d texts: %s" % (step, ts[:60]))
+        ns = nodes(root)
+        ts = [x["label"] for x in ns]
+        clicks = [x["label"] for x in ns if x["clickable"]]
+        log("STEP %d clickable=%s texts=%s" % (step, clicks[:30], ts[:30]))
         if find(root, ["AutoClick Macro"]):
             log("found AutoClick Macro in UI")
             shot("nebula_settings.png")
             break
-        hit = find(root, labels_tap)
+        hit = find(root, labels, clickable_only=True)
         if hit:
-            log("tap %s" % (hit,))
-            tap(hit[1])
+            log("tap clickable %s" % (hit,))
+            tap(hit)
             time.sleep(2.5)
             continue
-        # scroll EULA / onboarding
         adb("shell", "input", "swipe", 540, 1850, 540, 650, 300)
         time.sleep(1.0)
 
     root = dump_ui()
-    ts = texts(root)
-    log("AFTER LOOP texts: %s" % ts[:80])
+    log("AFTER LOOP texts=%s" % texts(root)[:60])
     shot("nebula_last.png")
 
     if not find(root, ["AutoClick Macro"]):
         hit = find(root, ["settings", "cài đặt", "setting", "menu", "more"])
         if hit:
             log("open settings via %s" % (hit,))
-            tap(hit[1])
+            tap(hit)
             time.sleep(3.0)
             root = dump_ui()
-            log("SETTINGS texts: %s" % texts(root)[:80])
+            log("SETTINGS texts=%s" % texts(root)[:60])
+            log("SETTINGS clickable=%s" % [x["label"] for x in nodes(root) if x["clickable"]][:30])
             shot("nebula_settings.png")
         else:
             log("settings entry not found")
@@ -124,10 +132,10 @@ def main():
         hit = find(root, ["autoclick macro", "auto click macro", "autoclick"])
         if hit:
             log("tap %s" % (hit,))
-            tap(hit[1])
+            tap(hit)
             time.sleep(3.0)
             root = dump_ui()
-            log("AUTOCLICK texts: %s" % texts(root)[:80])
+            log("AUTOCLICK texts=%s" % texts(root)[:60])
             shot("nebula_autoclick.png")
         else:
             log("AutoClick Macro row not found")

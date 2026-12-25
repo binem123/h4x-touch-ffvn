@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/nebula-diag.yml'
+      - 'tools/nebula_diag_run.sh'
+      - 'tools/nebula_ui_probe.py'
   workflow_dispatch:
 
 permissions:
