@@ -549,37 +549,39 @@ def patch_graphics_supermax(dec):
         "const/4 v0, 0x0",
         "new-array v0, v0, [Ljava/lang/String;",
         "",
-        'const-string v1, "forceTextureLodOffset1"',
-        "filled-new-array {v1}, [Ljava/lang/String;",
-        "move-result-object v1",
+        'const-string v1, "forceNearestFiltering"',
+        'const-string v2, "forceNearestMipFiltering"',
+        'const-string v3, "disableAnisotropicFiltering"',
+        'const-string v4, "mutableMipmapTextureUpload"',
+        'const-string v5, "limitSampleCountTo2"',
+        'const-string v6, "asyncGarbageCleanup"',
         "",
-        'const-string v2, "forceTextureLodOffset2"',
+        "filled-new-array {v1, v2, v5, v6}, [Ljava/lang/String;",
+        "move-result-object v7",
+        "",
+        "filled-new-array {v2, v3}, [Ljava/lang/String;",
+        "move-result-object v5",
+        "",
+        "filled-new-array {v1, v2, v4}, [Ljava/lang/String;",
+        "move-result-object v4",
+        "",
+        "filled-new-array {v1, v2, v3}, [Ljava/lang/String;",
+        "move-result-object v3",
+        "",
         "filled-new-array {v2}, [Ljava/lang/String;",
         "move-result-object v2",
         "",
-        'const-string v3, "forceTextureLodOffset3"',
-        'const-string v4, "forceNearestMipFiltering"',
-        'const-string v5, "forceTextureLodOffset4"',
-        'const-string v6, "forceNearestFiltering"',
-        "",
-        "filled-new-array {v6, v4, v5}, [Ljava/lang/String;",
-        "move-result-object v7",
-        "",
-        "filled-new-array {v4, v5}, [Ljava/lang/String;",
-        "move-result-object v5",
-        "",
-        "filled-new-array {v4, v3}, [Ljava/lang/String;",
-        "move-result-object v3",
-        "",
-        "move-object v4, v5",
+        "move-object v1, v2",
+        "move-object v2, v5",
         "move-object v5, v7",
         "",
         "filled-new-array/range {v0 .. v5}, [[Ljava/lang/String;",
         "move-result-object v7",
         "sput-object v7, Lv9;->a:[[Ljava/lang/String;",
         "",
-        'const-string v1, "forceNearestMipFiltering"',
-        "filled-new-array {v6, v1}, [Ljava/lang/String;",
+        'const-string v1, "forceNearestFiltering"',
+        'const-string v2, "forceNearestMipFiltering"',
+        "filled-new-array {v1, v2}, [Ljava/lang/String;",
         "move-result-object v1",
         "sput-object v1, Lv9;->b:[Ljava/lang/String;",
         "",
@@ -614,7 +616,7 @@ def patch_graphics_supermax(dec):
         raise RuntimeError("tb0 clinit anchors not found")
     lines.insert(arr_end, "    0x3da3d70a    # 0.08f")
     tb0.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    change("Game Space → Graphics: thêm mức thứ 6 'Siêu Max' cho Texture Filtering (forceNearestFiltering:forceNearestMipFiltering:forceTextureLodOffset4 — gần như mất hết hiệu ứng)")
+    change("Game Space → Graphics: 6 tầng Thấp→Max chỉ dùng cờ góc cạnh (nearest/mip/khử anisotropic/limit MSAA/async cache), BỎ LOD offset + downscale để KHÔNG làm mờ hình (giữ Full HD)")
 
 
 def patch_game_space_sliders(dec):
@@ -626,7 +628,7 @@ def patch_game_space_sliders(dec):
     insert_at = None
     for i, line in enumerate(lines):
         if '@id/spacePanel' in line and '@dimen/_140sdp' in line:
-            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_195sdp')
+            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_210sdp')
             changed_panel = True
         if '@id/btn_space_graphics_reset' in line and line.rstrip().endswith('/>'):
             insert_at = i + 1
@@ -644,7 +646,13 @@ def patch_game_space_sliders(dec):
             '                <SeekBar android:id="@+id/' + prefix + 'Seek" android:background="@null" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/_5sdp" android:progressDrawable="@drawable/space_seekbar_track" android:minHeight="@dimen/_10sdp" android:thumb="@drawable/space_seekbar_thumb" android:thumbOffset="0.0dip" android:paddingStart="@dimen/_1sdp" android:paddingEnd="@dimen/_1sdp" android:splitTrack="false" android:progressTint="#b3ffffff" android:progressBackgroundTint="#29ffffff" />',
         ]
 
-    rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz")
+    deep_row = [
+        '                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:clickable="true" android:focusable="true" android:id="@+id/spaceDeepFixlagRow" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">',
+        '                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Deep FixLag (xoá shader data game)" android:includeFontPadding="false" android:layout_weight="1.0" android:fontFamily="@font/gfbold" />',
+        '                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@+id/spaceDeepFixlagValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tắt" android:includeFontPadding="false" android:fontFamily="@font/gflight" />',
+        '                </LinearLayout>',
+    ]
+    rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz") + deep_row
     lines[insert_at:insert_at] = rows
     lp.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -669,7 +677,7 @@ def patch_game_space_sliders(dec):
     qt = qt.replace(a1, a1 + "\n\n    invoke-static {v0}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qt = qt.replace(a2, a2 + "\n\n    invoke-static/range {p1 .. p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qb0.write_text(qt, encoding="utf-8")
-    change("Game Space → Đồ họa: thêm 2 thanh kéo Khoá FPS (cmd game set --fps) và Khoá Hz (min/peak_refresh_rate), lưu riêng từng game")
+    change("Game Space → Đồ họa: 2 thanh kéo Khoá FPS (cmd game set --fps) + Khoá Hz (min/peak_refresh_rate), thêm hàng Deep FixLag (xoá shader/cấu hình hiệu ứng trong 0/Android/data, cảnh báo ban, có backup/hoàn tác), lưu riêng từng game")
 
 
 def extract_module_dex():

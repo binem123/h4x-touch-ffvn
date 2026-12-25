@@ -1,6 +1,8 @@
 package com.h4x.touch;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -80,6 +82,8 @@ public final class NebulaHook {
     private static SeekBar gsHzSeek;
     private static TextView gsFpsVal;
     private static TextView gsHzVal;
+    private static View gsDeepRow;
+    private static TextView gsDeepVal;
     private static String gsPackage;
 
     private static View findView(View root, Context ctx, String name) {
@@ -91,7 +95,8 @@ public final class NebulaHook {
         return value <= 0 ? "Tắt" : value + " " + unit;
     }
 
-    private static final String[] LOCK_DOWNSCALE = {"disable", "0.85", "0.75", "0.65", "0.5", "0.3"};
+    // Giữ nguyên độ phân giải gốc (không downscale) để fixlag không làm mờ hình, kể cả rank/solo rank.
+    private static final String[] LOCK_DOWNSCALE = {"disable", "disable", "disable", "disable", "disable", "disable"};
 
     private static String downscaleFor(Context ctx, String pkg) {
         int tier = 0;
@@ -144,6 +149,15 @@ public final class NebulaHook {
             gsHzSeek = (SeekBar) findView(root, ctx, "spaceLockHzSeek");
             gsFpsVal = (TextView) findView(root, ctx, "spaceLockFpsValue");
             gsHzVal = (TextView) findView(root, ctx, "spaceLockHzValue");
+            gsDeepRow = findView(root, ctx, "spaceDeepFixlagRow");
+            gsDeepVal = (TextView) findView(root, ctx, "spaceDeepFixlagValue");
+            if (gsDeepRow != null) {
+                gsDeepRow.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        confirmDeepFixlag(v.getContext());
+                    }
+                });
+            }
             if (gsFpsSeek == null || gsHzSeek == null) return;
             hookPostTouch(findView(root, ctx, "spaceTextureSeek"), 450L);
             hookPostTouch(findView(root, ctx, "spaceSharpSwitch"), 450L);
@@ -214,7 +228,100 @@ public final class NebulaHook {
             if (gsHzSeek != null) gsHzSeek.setProgress(hi);
             if (gsFpsVal != null) gsFpsVal.setText(lockLabel(LOCK_FPS_VALUES[fi], "FPS"));
             if (gsHzVal != null) gsHzVal.setText(lockLabel(LOCK_HZ_VALUES[hi], "Hz"));
+            refreshDeepLabel();
         } catch (Throwable ignored) {}
+    }
+
+    // ---------------- Deep FixLag: xoá shader/cấu hình hiệu ứng trong data game ----------------
+
+    private static void refreshDeepLabel() {
+        if (gsDeepVal == null || gsCtx == null || gsPackage == null) return;
+        try {
+            boolean on = gsCtx.getSharedPreferences("grafis_prefs", 0)
+                    .getBoolean(gsPackage + "_deep_fixlag", false);
+            gsDeepVal.setText(on ? "Bật" : "Tắt");
+            gsDeepVal.setTextColor(on ? 0xFF22C55E : 0xFFF8FAFC);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void confirmDeepFixlag(final Context ctx) {
+        try {
+            final String pkg = gsPackage != null ? gsPackage : "com.garena.ffvn";
+            final Context app = ctx.getApplicationContext();
+            final boolean on = app.getSharedPreferences("grafis_prefs", 0)
+                    .getBoolean(pkg + "_deep_fixlag", false);
+            String msg = "Sẽ đụng file dữ liệu game trong 0/Android/data/" + pkg
+                    + ": tạm dời shader cache (UnityShaderCache), ShaderStripSettings và file có chữ shader"
+                    + " để game bỏ hiệu ứng — KHÔNG giảm độ phân giải, hình vẫn nét (Full HD).\n\n"
+                    + "CẢNH BÁO: can thiệp file game có thể gây lỗi hình hoặc BỊ BAN tài khoản — tự chịu rủi ro,"
+                    + " nên thử phòng huấn luyện trước. Nên tắt game khi bật/tắt. Có backup để hoàn tác.";
+            new AlertDialog.Builder(ctx)
+                    .setTitle("Deep FixLag (data game)")
+                    .setMessage(msg)
+                    .setPositiveButton(on ? "Tắt & khôi phục" : "Bật", new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int which) {
+                            applyDeepFixlag(app, pkg, !on);
+                        }
+                    })
+                    .setNegativeButton("Hủy", null)
+                    .show();
+        } catch (Throwable t) {
+            Toast.makeText(ctx, "Không mở được hộp thoại Deep FixLag", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void applyDeepFixlag(final Context app, final String pkg, final boolean enable) {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String msg;
+                try {
+                    boolean ok = false;
+                    for (String p : new String[]{"com.garena.ffvn", "com.dts.freefirevn"}) {
+                        String base = "/sdcard/Android/data/" + p;
+                        String bak = "/sdcard/.h4x_deepfixlag/" + p;
+                        String out;
+                        if (enable) {
+                            out = nebulaExec(
+                                    "base=" + base + "; bak=" + bak + "; "
+                                    + "[ -d \"$base\" ] || exit 0; "
+                                    + "mkdir -p \"$bak\"; : > \"$bak/moved.txt\"; "
+                                    + "if [ -e \"$base/cache/UnityShaderCache\" ]; then mkdir -p \"$bak/cache\"; rm -rf \"$bak/cache/UnityShaderCache\"; mv \"$base/cache/UnityShaderCache\" \"$bak/cache/\" && echo \"cache/UnityShaderCache\" >> \"$bak/moved.txt\"; fi; "
+                                    + "if [ -e \"$base/files/ShaderStripSettings\" ]; then mkdir -p \"$bak/files\"; rm -f \"$bak/files/ShaderStripSettings\"; mv \"$base/files/ShaderStripSettings\" \"$bak/files/\" && echo \"files/ShaderStripSettings\" >> \"$bak/moved.txt\"; fi; "
+                                    + "find \"$base\" -maxdepth 4 -type f -iname \"*shader*\" 2>/dev/null | while IFS= read -r f; do rel=\"${f#$base/}\"; mkdir -p \"$bak/$(dirname \"$rel\")\"; rm -rf \"$bak/$rel\"; mv \"$f\" \"$bak/$rel\" && echo \"$rel\" >> \"$bak/moved.txt\"; done; "
+                                    + "echo H4X_DEEP_ON $(wc -l < \"$bak/moved.txt\")");
+                        } else {
+                            out = nebulaExec(
+                                    "base=" + base + "; bak=" + bak + "; "
+                                    + "if [ -f \"$bak/moved.txt\" ]; then while IFS= read -r rel; do if [ -e \"$bak/$rel\" ]; then mkdir -p \"$base/$(dirname \"$rel\")\"; rm -rf \"$base/$rel\"; mv \"$bak/$rel\" \"$base/$rel\"; fi; done < \"$bak/moved.txt\"; fi; "
+                                    + "rm -rf \"$bak\"; echo H4X_DEEP_OFF");
+                        }
+                        if (out != null && out.contains(enable ? "H4X_DEEP_ON" : "H4X_DEEP_OFF")) {
+                            ok = true;
+                        }
+                    }
+                    if (ok) {
+                        app.getSharedPreferences("grafis_prefs", 0).edit()
+                                .putBoolean(pkg + "_deep_fixlag", enable).apply();
+                    }
+                    if (enable) {
+                        msg = ok ? "Đã bật Deep FixLag: đã dời shader/cấu hình hiệu ứng (có backup)"
+                                : "Không tìm thấy data game hoặc Nebula chưa kết nối ADB";
+                    } else {
+                        msg = ok ? "Đã tắt Deep FixLag và khôi phục file game"
+                                : "Không khôi phục được — Nebula chưa kết nối ADB";
+                    }
+                } catch (Throwable t) {
+                    msg = "Lỗi Deep FixLag: " + t;
+                }
+                final String outMsg = msg;
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override public void run() {
+                        refreshDeepLabel();
+                        Toast.makeText(app, outMsg, Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        }, "h4x-deepfixlag").start();
     }
 
     private static void saveLock(int index, final boolean isFps) {
