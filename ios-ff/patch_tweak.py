@@ -112,8 +112,24 @@ NEW_CTOR = """%ctor {
     [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
   }
   setup();
+  hideSelfFromDyld();
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
+
+HIDE_DYLD_CODE = """#include <mach-o/dyld_images.h>
+extern const struct dyld_all_image_infos *_dyld_get_all_image_infos(void);
+static void hideSelfFromDyld(void) {
+  const struct dyld_all_image_infos *ai = _dyld_get_all_image_infos();
+  if (ai == NULL) return;
+  struct dyld_image_info *info = (struct dyld_image_info *)ai->infoArray;
+  for (uint32_t i = 0; i < ai->infoArrayCount; i++) {
+    const char *p = info[i].imageFilePath;
+    if (p != NULL && strstr(p, "avfaudioext") != NULL) {
+      info[i].imageFilePath = "/usr/lib/libAudioToolbox.dylib";
+    }
+  }
+}
+"""
 
 ESP_H = """#import <vector>
 #import <QuartzCore/QuartzCore.h>
@@ -236,6 +252,10 @@ def patch(root):
         print("patched %ctor (guest reset flag)")
     else:
         print("WARN: %ctor block not found")
+
+    if "hideSelfFromDyld" not in s or "static void hideSelfFromDyld" not in s:
+        s = s.replace("%ctor {", HIDE_DYLD_CODE + "\n%ctor {", 1)
+        print("patched hideSelfFromDyld")
 
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
