@@ -18,6 +18,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
@@ -51,6 +52,12 @@ public class AutoClickService extends AccessibilityService {
     private WindowManager.LayoutParams pickerLp;
     private TextView bubble;
     private WindowManager.LayoutParams bubbleLp;
+    private View panel;
+    private WindowManager.LayoutParams panelLp;
+    private TextView panelStatus;
+    private TextView panelIntervalBtn;
+    private TextView panelDurationBtn;
+    private TextView panelBubbleBtn;
 
     private double intervalMs = 10.0;
     private double durationMs = 1.0;
@@ -111,6 +118,7 @@ public class AutoClickService extends AccessibilityService {
     public boolean onUnbind(android.content.Intent intent) {
         removePicker();
         removeBubble();
+        removePanel();
         return super.onUnbind(intent);
     }
 
@@ -118,6 +126,7 @@ public class AutoClickService extends AccessibilityService {
     public void onDestroy() {
         removePicker();
         removeBubble();
+        removePanel();
         if (instance == this) instance = null;
         super.onDestroy();
     }
@@ -141,18 +150,21 @@ public class AutoClickService extends AccessibilityService {
     public void refreshConfig() {
         reloadPrefs();
         updateBubbleStyle();
+        updatePanel();
     }
 
     public void setPickerVisible(boolean visible) {
         if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         prefs.edit().putBoolean(KEY_PICKER, visible).apply();
         if (visible) showPicker(); else removePicker();
+        updatePanel();
     }
 
     public void setBubbleVisible(boolean visible) {
         if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         prefs.edit().putBoolean(KEY_BUBBLE, visible).apply();
         if (visible) showBubble(); else removeBubble();
+        updatePanel();
     }
 
     public boolean isPickerVisible() {
@@ -431,11 +443,176 @@ public class AutoClickService extends AccessibilityService {
         }
     }
 
+    // ---------------- in-game control panel (mở từ menu trong game của Nebula) ----------------
+
+    private static final double[] INTERVAL_PRESETS =
+            {0.001, 0.01, 0.1, 0.5, 1, 5, 10, 25, 50, 100};
+    private static final double[] DURATION_PRESETS = {1, 2, 5, 10, 25, 50, 100};
+
+    public void togglePanel() {
+        if (panel != null) removePanel(); else showPanel();
+    }
+
+    private static String fmtMs(double v) {
+        String s = String.format(java.util.Locale.US, "%.3f", v);
+        int end = s.length();
+        while (end > 0 && s.charAt(end - 1) == '0') end--;
+        if (end > 0 && s.charAt(end - 1) == '.') end--;
+        return s.substring(0, end);
+    }
+
+    private static double nextPreset(double[] arr, double cur) {
+        for (double v : arr) {
+            if (v > cur + 1e-9) return v;
+        }
+        return arr[0];
+    }
+
+    private LinearLayout.LayoutParams panelBtnLp() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+        return lp;
+    }
+
+    private TextView panelButton(String label, View.OnClickListener click) {
+        TextView tv = new TextView(this);
+        tv.setText(label);
+        tv.setTextSize(12);
+        tv.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        tv.setTextColor(Ui.CYAN);
+        tv.setGravity(Gravity.CENTER);
+        tv.setPadding(dp(6), dp(9), dp(6), dp(9));
+        tv.setBackground(Ui.rounded(this, Ui.CARD2, 10, Ui.CYAN));
+        tv.setOnClickListener(click);
+        return tv;
+    }
+
+    public void showPanel() {
+        if (panel != null || wm == null) return;
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(10), dp(8), dp(10), dp(10));
+        root.setBackground(Ui.rounded(this, 0xF2111827, 16, Ui.CYAN));
+
+        TextView title = Ui.text(this, "AutoClick Macro", 14, Ui.TEXT, true);
+        root.addView(title);
+        panelStatus = Ui.text(this, "", 11, Ui.CYAN, false);
+        panelStatus.setPadding(0, dp(3), 0, dp(6));
+        root.addView(panelStatus);
+
+        LinearLayout row1 = Ui.row(this);
+        root.addView(row1);
+        row1.addView(panelButton("Đặt vị trí", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                boolean show = picker == null;
+                setPickerVisible(show);
+                if (show) Ui.toast(AutoClickService.this, "Kéo vòng ngắm vào nút Keo rồi thả tay");
+            }
+        }), panelBtnLp());
+        panelBubbleBtn = panelButton("Nút AUTO", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                setBubbleVisible(bubble == null);
+            }
+        });
+        row1.addView(panelBubbleBtn, panelBtnLp());
+
+        LinearLayout row2 = Ui.row(this);
+        root.addView(row2);
+        panelIntervalBtn = panelButton("Nhịp", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                reloadPrefs();
+                double next = nextPreset(INTERVAL_PRESETS, intervalMs);
+                prefs.edit().putFloat(KEY_INTERVAL, (float) next).apply();
+                reloadPrefs();
+                updatePanel();
+                Ui.toast(AutoClickService.this, "Nhịp bấm: " + fmtMs(next) + " ms");
+            }
+        });
+        row2.addView(panelIntervalBtn, panelBtnLp());
+        panelDurationBtn = panelButton("Chạm", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                reloadPrefs();
+                double next = nextPreset(DURATION_PRESETS, durationMs);
+                prefs.edit().putFloat(KEY_DURATION, (float) next).apply();
+                reloadPrefs();
+                updatePanel();
+                Ui.toast(AutoClickService.this, "Thời gian chạm: " + fmtMs(next) + " ms");
+            }
+        });
+        row2.addView(panelDurationBtn, panelBtnLp());
+
+        LinearLayout row3 = Ui.row(this);
+        root.addView(row3);
+        row3.addView(panelButton("Cài đặt", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                removePanel();
+                try {
+                    android.content.Intent i = new android.content.Intent();
+                    i.setClassName(getPackageName(), "com.h4x.touch.AutoClickActivity");
+                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Exception ignored) {}
+            }
+        }), panelBtnLp());
+        row3.addView(panelButton("Đóng", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                removePanel();
+            }
+        }), panelBtnLp());
+
+        panelLp = new WindowManager.LayoutParams(
+                dp(268), WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT);
+        panelLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        panelLp.y = dp(56);
+        try {
+            wm.addView(root, panelLp);
+            panel = root;
+        } catch (Exception e) {
+            panel = null;
+            Log.d(TAG, "panel error " + e);
+        }
+        updatePanel();
+    }
+
+    private void updatePanel() {
+        if (panel == null) return;
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        int tx = prefs.getInt(KEY_X, -1);
+        int ty = prefs.getInt(KEY_Y, -1);
+        if (panelStatus != null) {
+            panelStatus.setText("Vị trí: " + (tx >= 0 && ty >= 0 ? tx + ", " + ty : "chưa đặt")
+                    + " · Nhịp " + fmtMs(intervalMs) + " ms · Chạm " + fmtMs(durationMs) + " ms");
+        }
+        if (panelIntervalBtn != null) panelIntervalBtn.setText("Nhịp " + fmtMs(intervalMs) + " ms");
+        if (panelDurationBtn != null) panelDurationBtn.setText("Chạm " + fmtMs(durationMs) + " ms");
+        if (panelBubbleBtn != null) {
+            panelBubbleBtn.setText(bubble != null ? "Ẩn nút AUTO" : "Nút AUTO");
+        }
+    }
+
+    private void removePanel() {
+        if (panel != null && wm != null) {
+            try { wm.removeView(panel); } catch (Exception ignored) {}
+        }
+        panel = null;
+        panelLp = null;
+        panelStatus = null;
+        panelIntervalBtn = null;
+        panelDurationBtn = null;
+        panelBubbleBtn = null;
+    }
+
     // ---------------- auto click engine ----------------
 
     private void startSpam() {
         if (spamming) return;
         reloadPrefs();
+        removePanel();
         int tx = prefs.getInt(KEY_X, -1);
         int ty = prefs.getInt(KEY_Y, -1);
         if (tx < 0 || ty < 0) {

@@ -393,7 +393,9 @@ def patch_nebula_module(dec):
             '    return-void\n'
             '.end method\n',
             encoding="utf-8")
-    settings = dec / "smali" / "com" / "nebula" / "hnx" / "activity" / "fragment" / "d.smali"
+    settings = dec / "smali" / "cd1.smali"
+    if not settings.exists():
+        raise RuntimeError("settings fragment smali not found: smali/cd1.smali")
     slines = settings.read_text(encoding="utf-8", errors="replace").splitlines()
     if not any("NebulaHook;->attachSettings" in l for l in slines):
         ms, me = find_method_block(slines, "E(Landroid/view/View;Landroid/os/Bundle;)V")
@@ -404,7 +406,215 @@ def patch_nebula_module(dec):
                 break
         slines.insert(insert_at, "    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->attachSettings(Landroid/view/View;)V")
         settings.write_text("\n".join(slines) + "\n", encoding="utf-8")
-    log("patched Nebula module hooks: manifest + strings + settings row + NebulaHook + SettingsFragment hook")
+    log("patched Nebula module hooks: manifest + strings + settings row + NebulaHook + SettingsFragment(cd1) hook")
+
+
+def fix_manifest_fgs(dec):
+    """apktool 2.7.0 doesn't know shortService/specialUse flags (API 34) and decodes them as '',
+    which drops foregroundServiceType on rebuild -> MainForegroundService crashes on Android 14/15
+    (MissingForegroundServiceTypeException) and the in-game overlay/menu never appears."""
+    p = dec / "AndroidManifest.xml"
+    t = p.read_text(encoding="utf-8", errors="replace")
+    for name, fgs in (
+        ("com.nebula.hnx.adb.activation.AdbPairingService", "shortService"),
+        ("com.nebula.hnx.activity.service.MainForegroundService", "specialUse"),
+    ):
+        pat = re.compile(r'<service\b[^>]*?android:name="' + re.escape(name) + r'"[^>]*?>')
+
+        def repl(m, fgs=fgs):
+            tag = m.group(0)
+            if 'android:foregroundServiceType=' in tag:
+                return re.sub(r'android:foregroundServiceType="[^"]*"',
+                              'android:foregroundServiceType="%s"' % fgs, tag, count=1)
+            return tag.replace('android:name=', 'android:foregroundServiceType="%s" android:name=' % fgs, 1)
+
+        t, n = pat.subn(repl, t)
+        if n == 0:
+            raise RuntimeError("service tag not found in manifest: " + name)
+    if 'android:foregroundServiceType="shortService"' not in t or 'android:foregroundServiceType="specialUse"' not in t:
+        raise RuntimeError("foregroundServiceType fix did not apply")
+    p.write_text(t, encoding="utf-8")
+    change("Manifest: sửa foregroundServiceType mà apktool 2.7.0 làm rỗng (AdbPairingService=shortService, MainForegroundService=specialUse) — trước đây MainForegroundService crash trên Android 14/15 nên mất menu nổi trong game")
+
+
+def verify_manifest_fgs(apk):
+    aapt2 = find_android_build_tool("aapt2") or find_tool("aapt2")
+    if not aapt2:
+        log("manifest foregroundServiceType verify skipped (no aapt2)")
+        return
+    p = subprocess.run([aapt2, "dump", "xmltree", str(apk), "--file", "AndroidManifest.xml"],
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", timeout=180)
+    vals = []
+    for line in (p.stdout or "").splitlines():
+        if "foregroundServiceType" in line:
+            m = re.search(r"\)=0x([0-9a-fA-F]+)", line)
+            if m:
+                vals.append(int(m.group(1), 16))
+    log("built foregroundServiceType values:", [hex(v) for v in vals])
+    if 0x800 not in vals or 0x40000000 not in vals:
+        raise RuntimeError("foregroundServiceType lost after rebuild: %s" % [hex(v) for v in vals])
+
+
+def patch_menu_layout(dec):
+    lp = dec / "res" / "layout" / "overlay_floating_menu.xml"
+    t = lp.read_text(encoding="utf-8", errors="replace")
+    old_path = "M239.98,134.92l-11.33,13.17h-212.24l-15.02,-16.08v-111.08l15.02,-19h138.85l11.61,15h206.28l11.61,-15h138.85l15.02,19v111.08l-15.02,16.08h-212.24l-11.33,-13.17z"
+    new_path = "M239.98,174.92l-11.33,13.17h-212.24l-15.02,-16.08v-151.08l15.02,-19h138.85l11.61,15h206.28l11.61,-15h138.85l15.02,19v151.08l-15.02,16.08h-212.24l-11.33,-13.17z"
+    if t.count(old_path) != 1:
+        raise RuntimeError("menu hitPathData anchor count != 1")
+    t = t.replace(old_path, new_path)
+    if t.count('app:hitViewportHeight="150.0"') != 1:
+        raise RuntimeError("hitViewportHeight anchor count != 1")
+    t = t.replace('app:hitViewportHeight="150.0"', 'app:hitViewportHeight="190.0"')
+    if t.count('android:layout_height="@dimen/_130sdp"') != 1:
+        raise RuntimeError("layout_menu_content height anchor count != 1")
+    t = t.replace('android:layout_height="@dimen/_130sdp"', 'android:layout_height="@dimen/_165sdp"')
+    if t.count('android:layout_height="@dimen/_120sdp"') != 2:
+        raise RuntimeError("group height anchor count != 2")
+    t = t.replace('android:layout_height="@dimen/_120sdp"', 'android:layout_height="@dimen/_160sdp"')
+
+    def menu_row(btn_id, icon, label):
+        return (
+            '                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">\n'
+            '                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">\n'
+            '                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/' + btn_id + '" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">\n'
+            '                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/' + icon + '" />\n'
+            '                            </LinearLayout>\n'
+            '                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/anti_flash_white" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:layout_width="@dimen/_40sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="' + label + '" android:maxLines="2" android:fontFamily="@font/sf_pro_light" />\n'
+            '                        </LinearLayout>\n'
+            '                    </LinearLayout>\n'
+        )
+
+    anchor_right = '<LinearLayout android:gravity="center" android:layout_gravity="end|center"'
+    ridx = t.find(anchor_right)
+    if ridx < 0:
+        raise RuntimeError("right menu group anchor not found")
+    lclose = t.rfind('</LinearLayout>', 0, ridx)
+    if lclose < 0:
+        raise RuntimeError("left menu group close not found")
+    t = t[:lclose] + menu_row("button_h4x_autoclick", "ic_tap", "AutoClick") + t[lclose:]
+
+    ridx = t.find(anchor_right)
+    m = re.search(r'</LinearLayout>(\s*)</FrameLayout>', t[ridx:])
+    if not m:
+        raise RuntimeError("right menu group close not found")
+    pos = ridx + m.start()
+    t = t[:pos] + menu_row("button_h4x_maxfixlag", "ic_streamline", "Siêu Max") + t[pos:]
+    lp.write_text(t, encoding="utf-8")
+    change("Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo")
+
+    bgp = dec / "res" / "drawable" / "bg_floating_content_top.xml"
+    bt = bgp.read_text(encoding="utf-8", errors="replace")
+    if bt.count('android:height="@dimen/_130sdp"') != 1 or bt.count('android:viewportHeight="150.0"') != 1:
+        raise RuntimeError("bg_floating_content_top anchors not found")
+    bt = bt.replace('android:height="@dimen/_130sdp"', 'android:height="@dimen/_165sdp"')
+    bt = bt.replace('android:viewportHeight="150.0"', 'android:viewportHeight="190.0"')
+    if bt.count(old_path) != 1:
+        raise RuntimeError("bg_floating_content_top path anchor count != 1")
+    bt = bt.replace(old_path, new_path)
+    bgp.write_text(bt, encoding="utf-8")
+
+
+def patch_menu_hook(dec):
+    p = dec / "smali" / "f40.smali"
+    if not p.exists():
+        raise RuntimeError("menu controller smali not found: smali/f40.smali")
+    t = p.read_text(encoding="utf-8", errors="replace")
+    pat = re.compile(r'^([ \t]*)iput-object v8, v10, Lh50;->e:Landroid/view/View;[ \t]*$', re.M)
+    if len(pat.findall(t)) != 1:
+        raise RuntimeError("menu inflate anchor count != 1 in f40.smali")
+    t = pat.sub(lambda m: m.group(0).rstrip() + "\n\n    invoke-static {v8}, Lcom/h4x/touch/NebulaHook;->attachMenu(Landroid/view/View;)V", t, count=1)
+    p.write_text(t, encoding="utf-8")
+    change("Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)")
+
+
+def patch_graphics_supermax(dec):
+    arrays = dec / "res" / "values" / "arrays.xml"
+    at = arrays.read_text(encoding="utf-8", errors="replace")
+    old = '        <item>Ultra Light</item>\n    </string-array>'
+    if at.count(old) != 1:
+        old = '<item>Ultra Light</item></string-array>'
+    if at.count(old) != 1:
+        raise RuntimeError("texture_filter_labels anchor not found in arrays.xml")
+    new = old.replace('</string-array>', '    <item>Siêu Max</item>\n    </string-array>') if '\n' in old \
+        else old.replace('</string-array>', '<item>Siêu Max</item></string-array>')
+    arrays.write_text(at.replace(old, new), encoding="utf-8")
+
+    v9 = dec / "smali" / "v9.smali"
+    if not v9.exists():
+        raise RuntimeError("v9.smali not found")
+    vt = v9.read_text(encoding="utf-8", errors="replace")
+    body = [
+        ".locals 8",
+        "const/4 v0, 0x0",
+        "new-array v0, v0, [Ljava/lang/String;",
+        "",
+        'const-string v1, "forceTextureLodOffset1"',
+        "filled-new-array {v1}, [Ljava/lang/String;",
+        "move-result-object v1",
+        "",
+        'const-string v2, "forceTextureLodOffset2"',
+        "filled-new-array {v2}, [Ljava/lang/String;",
+        "move-result-object v2",
+        "",
+        'const-string v3, "forceTextureLodOffset3"',
+        'const-string v4, "forceNearestMipFiltering"',
+        'const-string v5, "forceTextureLodOffset4"',
+        'const-string v6, "forceNearestFiltering"',
+        "",
+        "filled-new-array {v6, v4, v5}, [Ljava/lang/String;",
+        "move-result-object v7",
+        "",
+        "filled-new-array {v4, v5}, [Ljava/lang/String;",
+        "move-result-object v5",
+        "",
+        "filled-new-array {v4, v3}, [Ljava/lang/String;",
+        "move-result-object v3",
+        "",
+        "move-object v4, v5",
+        "move-object v5, v7",
+        "",
+        "filled-new-array/range {v0 .. v5}, [[Ljava/lang/String;",
+        "move-result-object v7",
+        "sput-object v7, Lv9;->a:[[Ljava/lang/String;",
+        "",
+        'const-string v1, "forceNearestMipFiltering"',
+        "filled-new-array {v6, v1}, [Ljava/lang/String;",
+        "move-result-object v1",
+        "sput-object v1, Lv9;->b:[Ljava/lang/String;",
+        "",
+        "array-length v7, v7",
+        "sput v7, Lv9;->c:I",
+        "",
+        'const-string v0, "[A-Za-z0-9_.]+"',
+        "invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;",
+        "move-result-object v0",
+        "sput-object v0, Lv9;->d:Ljava/util/regex/Pattern;",
+        "",
+        "return-void",
+    ]
+    v9.write_text(replace_method_raw(vt, "<clinit>()V", body), encoding="utf-8")
+
+    tb0 = dec / "smali" / "tb0.smali"
+    if not tb0.exists():
+        raise RuntimeError("tb0.smali not found")
+    tt = tb0.read_text(encoding="utf-8", errors="replace")
+    lines = tt.splitlines()
+    ms, me = find_method_block(lines, "<clinit>()V")
+    size_ok = False
+    arr_end = None
+    for i in range(ms, me):
+        st = lines[i].strip()
+        if st == "const/4 v0, 0x5":
+            lines[i] = lines[i].replace("0x5", "0x6")
+            size_ok = True
+        if st == ".end array-data":
+            arr_end = i
+    if not size_ok or arr_end is None:
+        raise RuntimeError("tb0 clinit anchors not found")
+    lines.insert(arr_end, "    0x3da3d70a    # 0.08f")
+    tb0.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    change("Game Space → Graphics: thêm mức thứ 6 'Siêu Max' cho Texture Filtering (forceNearestFiltering:forceNearestMipFiltering:forceTextureLodOffset4 — gần như mất hết hiệu ứng)")
 
 
 def extract_module_dex():
@@ -584,6 +794,8 @@ def main():
     if rc != 0 or not (dec / "smali").exists():
         raise RuntimeError("apktool decode failed")
 
+    fix_manifest_fgs(dec)
+
     # --- 1) PairIP license check off ---
     edit_smali(dec, "smali/com/pairip/licensecheck/LicenseClient.smali",
                lambda t: stub_void(t, "checkLicense(Landroid/content/Context;)V"))
@@ -681,6 +893,11 @@ def main():
     patch_nebula_module(dec)
     change("Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo, giữ nút AUTO để spam hoặc bật/tắt, 0.001–100ms, vẫn kéo tâm")
 
+    # --- 6b) menu nổi trong game: thêm module AutoClick + Siêu Max, và mức 'Siêu Max' cho Graphics ---
+    patch_menu_layout(dec)
+    patch_menu_hook(dec)
+    patch_graphics_supermax(dec)
+
     (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
 
     # --- strip debug directives (.line / .local) so the rebuilt dex stays small ---
@@ -724,6 +941,7 @@ def main():
     if not new_dex:
         raise RuntimeError("could not build patched classes.dex/resources (apktool b --use-aapt2 rc=%s)" % rc)
     log("new classes.dex size:", len(new_dex))
+    verify_manifest_fgs(built_apk)
     compare_resource_ids(base_apk, built_apk)
 
     # --- inject classes.dex/classes2.dex + rebuilt resources into base APK ---

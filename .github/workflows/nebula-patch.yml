@@ -6,6 +6,7 @@ on:
     paths:
       - 'nebula/tools/patch.py'
       - 'nebula/source/h4x_touch_module.apk'
+      - 'app/**'
       - '.github/workflows/nebula-patch.yml'
   workflow_dispatch:
 
@@ -24,6 +25,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build H4X module APK
+        run: |
+          set +e
+          gradle assembleRelease --no-daemon --stacktrace > /tmp/h4x-gradle.log 2>&1
+          code=$?
+          tail -n 60 /tmp/h4x-gradle.log
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          cp app/build/outputs/apk/release/app-release.apk nebula/source/h4x_touch_module.apk
+          ls -lh nebula/source/h4x_touch_module.apk
 
       - name: Install tools
         run: |
@@ -55,6 +71,13 @@ jobs:
           git push || true
           exit $code
 
+      - name: Upload patched XAPK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-patched-xapk
+          path: nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk
+
       - name: Create patched release
         uses: softprops/action-gh-release@v2
         with:
@@ -69,7 +92,9 @@ jobs:
             - Mở full: license Elite (cấp 3) + hạn 2100, mở giới hạn độ nhạy / target / phản hồi chạm...
             - Bỏ tài khoản / không cần đăng nhập, không cần mua gói: license luôn Elite kể cả offline; credit/balance xử lý local (unlimited), không cần server sensix-api.
             - Fix chế độ chơi (Competitive / Balanced) trong overlay và Game Space: sessionMode luôn hợp lệ để mode đã chọn không bị rơi về Balanced.
-            - Thêm module **AutoClick Macro** vào thẳng Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo/Gloo Wall, giữ nút AUTO để spam hoặc bật/tắt, nhịp/thời gian chạm 0.001–100ms, vẫn kéo tâm bằng ngón khác (dùng AccessibilityService, không root).
+            - **Fix menu trong game bị mất:** giữ đúng `foregroundServiceType` (shortService / specialUse) sau khi rebuild manifest — trước đây MainForegroundService crash trên Android 14/15 nên không hiện menu nổi trong game.
+            - Module **AutoClick Macro** trong menu trong game (nút AutoClick) và trong Cài đặt → AutoClick Macro: đặt vị trí nút Keo/Gloo Wall, giữ/chạm nút AUTO để spam, chạm lại để dừng, nhịp/thời gian chạm 0.001–100ms, vẫn kéo tâm bằng ngón khác (AccessibilityService, không root).
+            - Module **Siêu Max FixLag**: thêm mức thứ 6 "Siêu Max" trong Game Space → Graphics → Texture Filtering (forceNearestFiltering + forceNearestMipFiltering + forceTextureLodOffset4 — gần như mất hết hiệu ứng) và nút bật/tắt nhanh "Siêu Max" trong menu trong game.
             - Bypass PairIP license check (chạy được khi cài ngoài Google Play).
             - Fix activation bị treo / không kết nối: bỏ kiểm tra chữ ký APK gốc trong native (NebulaService không còn halt sau khi re-sign) — Start, Start via Shizuku, Start via Wireless Debugging đều chạy.
             - Hỗ trợ cả **arm64-v8a (64-bit)** và armeabi-v7a (32-bit) — thêm split config.arm64_v8a.apk chính thức từ APKPure cùng version 1.3.3.
@@ -81,3 +106,53 @@ jobs:
             nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk
             nebula-report/patch_changes.txt
             nebula-report/patch.log
+
+  verify:
+    needs: patch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download patched XAPK
+        uses: actions/download-artifact@v4
+        with:
+          name: nebula-patched-xapk
+          path: .
+      - name: Static checks (manifest foregroundServiceType, menu ids, graphics labels)
+        run: |
+          set -e
+          AAPT2=$(ls -d /usr/local/lib/android/sdk/build-tools/*/aapt2 2>/dev/null | sort -V | tail -n 1 || true)
+          echo "aapt2=$AAPT2"
+          mkdir -p nx && cd nx && unzip -q ../Nebula_Touch_1.3.3_h4x_patched.xapk && cd ..
+          if [ -n "$AAPT2" ]; then
+            "$AAPT2" dump xmltree nx/com.nebula.hnx.apk --file AndroidManifest.xml | grep -i foregroundServiceType | tee fgs_manifest.txt || true
+            grep -qi "0x00000800" fgs_manifest.txt
+            grep -qi "0x40000000" fgs_manifest.txt
+            "$AAPT2" dump resources nx/com.nebula.hnx.apk | grep -E "button_h4x_autoclick|button_h4x_maxfixlag|btn_h4x_autoclick" | head -n 10
+          fi
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run Nebula check on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            bash tools/nebula_verify_run.sh
+      - name: Upload verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-verify
+          path: |
+            nebula_*.png
+            nebula_*.txt
+            fgs_manifest.txt
+          if-no-files-found: ignore
