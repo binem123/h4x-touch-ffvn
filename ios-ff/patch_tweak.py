@@ -110,6 +110,7 @@ NEW_CTOR = """%ctor {
                           stringByAppendingPathComponent:@"Caches/com.garena.ffvn"];
     [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
   }
+  setup();
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
 
