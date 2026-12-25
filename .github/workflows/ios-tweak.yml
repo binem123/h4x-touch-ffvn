@@ -1,0 +1,46 @@
+name: ios-tweak
+
+on:
+  push:
+    paths:
+      - 'ios-ff/**'
+      - '.github/workflows/ios-tweak.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          brew install ldid xz dpkg
+          export THEOS=$HOME/theos
+          git clone --recursive --depth 1 https://github.com/theos/theos.git $THEOS
+          mkdir -p $THEOS/sdks
+          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master/iPhoneOS15.2.sdk.tar.xz
+          tar -xJf /tmp/sdk.tar.xz -C $THEOS/sdks/
+          ls $THEOS/sdks
+
+      - name: Fetch upstream tweak source
+        run: |
+          curl -L -o /tmp/ffesp.zip https://github.com/34306/ESP_FreeFire/archive/refs/heads/main.zip
+          unzip -q /tmp/ffesp.zip -d /tmp/ffesp_src
+          rm -rf ios-ff/esp
+          mv /tmp/ffesp_src/ESP_FreeFire-main ios-ff/esp
+
+      - name: Patch offsets for FF 1.135.1
+        run: python3 ios-ff/patch_tweak.py ios-ff/esp
+
+      - name: Build
+        run: |
+          export THEOS=$HOME/theos
+          cd ios-ff/esp
+          make package FINALPACKAGE=1
+          ls -la packages/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: espff-deb
+          path: ios-ff/esp/packages/*.deb
