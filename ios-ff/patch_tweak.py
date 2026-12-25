@@ -237,7 +237,7 @@ def patch(root):
 
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
-    if "aimbotTick" not in s:
+    if "static void aimbotTick(void)" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
 """static void aimbotTick(void) {
   if (me == NULL || me->object == NULL) return;
