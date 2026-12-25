@@ -660,14 +660,14 @@ def patch_game_space_sliders(dec):
             if qlines[i].strip().startswith(".locals"):
                 ins = i + 1
                 break
-        qlines.insert(ins, "    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->attachGameSpace(Landroid/view/View;)V")
+        qlines.insert(ins, "    invoke-static/range {p1 .. p1}, Lcom/h4x/touch/NebulaHook;->attachGameSpace(Landroid/view/View;)V")
     qt = "\n".join(qlines) + "\n"
     a1 = "    iput-object v0, p0, Lqb0;->V:Ljava/lang/String;"
     a2 = "    iput-object p1, p0, Lqb0;->V:Ljava/lang/String;"
     if qt.count(a1) != 1 or qt.count(a2) != 1:
         raise RuntimeError("qb0 package anchors count mismatch: %d / %d" % (qt.count(a1), qt.count(a2)))
     qt = qt.replace(a1, a1 + "\n\n    invoke-static {v0}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
-    qt = qt.replace(a2, a2 + "\n\n    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
+    qt = qt.replace(a2, a2 + "\n\n    invoke-static/range {p1 .. p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qb0.write_text(qt, encoding="utf-8")
     change("Game Space → Đồ họa: thêm 2 thanh kéo Khoá FPS (cmd game set --fps) và Khoá Hz (min/peak_refresh_rate), lưu riêng từng game")
 
