@@ -58,6 +58,7 @@ if (_this != NULL) {
       me->object = _this;
       me->location = getPosition(_this);
       aimbotTick();
+      dbgTick();
       return;
     }
   }
@@ -92,6 +93,10 @@ NEW_CTOR = """%ctor {
     [ud removeObjectForKey:@"kGuestAccountUid"];
     [ud removeObjectForKey:@"kGuestAccountPassword"];
     [ud removeObjectForKey:@"OpenID"];
+    [ud removeObjectForKey:@"GOPDeviceIDkeyProduction"];
+    for (NSString *k in [[ud dictionaryRepresentation] allKeys]) {
+      if ([k hasPrefix:@"FairGuard_"]) [ud removeObjectForKey:k];
+    }
     [ud synchronize];
     NSDictionary *q = @{(id)kSecClass: (id)kSecClassGenericPassword,
                         (id)kSecReturnAttributes: @YES,
@@ -112,27 +117,115 @@ NEW_CTOR = """%ctor {
     [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
   }
   setup();
+  LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
+  Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
   hideSelfFromDyld();
+  dbgLog([NSString stringWithFormat:@"ctor lu=%p cd=%p", LateUpdate, Character$$Destroy]);
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
 
 HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
+#include <mach-o/loader.h>
 #include <mach/mach.h>
+#include <dlfcn.h>
 #include <string.h>
+
+static int dbgCount = 0;
+static void dbgLog(NSString *line) {
+  if (dbgCount++ > 400) return;
+  NSString *p = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/libcoredbg.txt"];
+  NSFileHandle *fh = [NSFileHandle fileHandleForWritingAtPath:p];
+  if (fh == nil) {
+    [[NSFileManager defaultManager] createFileAtPath:p contents:nil attributes:nil];
+    fh = [NSFileHandle fileHandleForWritingAtPath:p];
+  }
+  if (fh == nil) return;
+  [fh seekToEndOfFile];
+  [fh writeData:[[line stringByAppendingString:@"\\n"] dataUsingEncoding:NSUTF8StringEncoding]];
+  [fh closeFile];
+}
+
+static void dbgTick(void) {
+  static int tick = 0;
+  if (++tick % 120 != 0) return;
+  int n = 0;
+  if (entityManager != NULL && entityManager->enemies != NULL) n = (int)entityManager->enemies->size();
+  dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p", tick, n, me->object]);
+}
+
+static void writePathString(const char *pos, const char *fake) {
+  if (pos == NULL || fake == NULL) return;
+  if (strlen(pos) < strlen(fake)) return;
+  vm_address_t page = (vm_address_t)pos & ~(vm_page_size - 1);
+  vm_protect(mach_task_self(), page, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE|VM_PROT_EXECUTE);
+  memcpy((void *)pos, fake, strlen(fake) + 1);
+}
+
 static void hideSelfFromDyld(void) {
-  uint32_t n = _dyld_image_count();
-  for (uint32_t i = 0; i < n; i++) {
-    const char *nm = _dyld_get_image_name(i);
-    if (nm == NULL) continue;
-    if (strstr(nm, "avfaudioext") != NULL) {
-      const char *fake = "/usr/lib/libAudioToolbox.dylib";
-      if (strlen(nm) >= strlen(fake)) {
-        vm_address_t page = (vm_address_t)nm & ~(vm_page_size - 1);
-        vm_protect(mach_task_self(), page, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE|VM_PROT_EXECUTE);
-        memcpy((void *)nm, fake, strlen(fake) + 1);
+  Dl_info di;
+  if (dladdr((void *)&hideSelfFromDyld, &di) != 0 && di.dli_fbase != NULL) {
+    const struct mach_header_64 *mh = (const struct mach_header_64 *)di.dli_fbase;
+    const struct load_command *lc = (const struct load_command *)(mh + 1);
+    for (uint32_t i = 0; i < mh->ncmds; i++) {
+      if (lc->cmd == LC_ID_DYLIB) {
+        struct dylib_command *dc = (struct dylib_command *)lc;
+        char *name = (char *)dc + dc->dylib.name.offset;
+        if (dc->cmdsize - dc->dylib.name.offset >= strlen("/usr/lib/libCoreKE.dylib") + 1) {
+          writePathString(name, "/usr/lib/libCoreKE.dylib");
+        }
+        break;
+      }
+      lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
+    }
+    uint32_t n = _dyld_image_count();
+    for (uint32_t i = 0; i < n; i++) {
+      if (_dyld_get_image_header(i) == (const struct mach_header *)di.dli_fbase) {
+        writePathString(_dyld_get_image_name(i), "/usr/lib/libCoreKE.dylib");
       }
     }
   }
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *inm = _dyld_get_image_name(i);
+    if (inm == NULL) continue;
+    if (strstr(inm, "/basebin/gen/dyld") != NULL) writePathString(inm, "/usr/lib/dyld");
+    else if (strstr(inm, "libinjector.dylib") != NULL) writePathString(inm, "/usr/lib/libMTLCapture.dylib");
+    else if (strstr(inm, "systemhook.dylib") != NULL) writePathString(inm, "/usr/lib/libMTLToolsDiagnostics.dylib");
+  }
+}
+
+static void *swapIl2CppMethod(const char *moduleName, uint32_t token, void *repl) {
+  uintptr_t base = 0;
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *inm = _dyld_get_image_name(i);
+    if (inm != NULL && strstr(inm, "UnityFramework.framework/UnityFramework") != NULL) {
+      base = (uintptr_t)_dyld_get_image_header(i);
+      break;
+    }
+  }
+  if (base == 0) return NULL;
+  uintptr_t cr = base + 0xb0f7dd8; // CodeRegistration (FFVN 1.135.1)
+  uint64_t cnt = *(uint64_t *)(cr + 15 * 8);
+  uintptr_t mods = *(uintptr_t *)(cr + 16 * 8);
+  if (cnt == 0 || cnt > 512 || mods == 0) return NULL;
+  for (uint64_t i = 0; i < cnt; i++) {
+    uintptr_t mp = *(uintptr_t *)(mods + 8 * i);
+    if (mp == 0) continue;
+    const char *mnm = *(const char **)mp;
+    if (mnm == NULL || strcmp(mnm, moduleName) != 0) continue;
+    uint64_t pcnt = *(uint64_t *)(mp + 8);
+    uintptr_t ptrs = *(uintptr_t *)(mp + 16);
+    uint32_t idx = token & 0xFFFFFFu;
+    if (ptrs == 0 || idx == 0 || (uint64_t)idx > pcnt) return NULL;
+    void **slot = (void **)(ptrs + 8 * (idx - 1));
+    void *old = *slot;
+    vm_address_t page = (vm_address_t)slot & ~(vm_page_size - 1);
+    vm_protect(mach_task_self(), page, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE);
+    *slot = repl;
+    return old;
+  }
+  return NULL;
 }
 """
 
@@ -262,6 +355,21 @@ def patch(root):
         s = s.replace("%ctor {", HIDE_DYLD_CODE + "\n%ctor {", 1)
         print("patched hideSelfFromDyld")
 
+    # Inline hooks (MSHookFunction) patch UnityFramework __TEXT, which changes
+    # FairGuard's __TEXT SHA256 ("h") and triggers a modifier ban. Swap the
+    # il2cpp method-pointer table entries instead (no code bytes touched).
+    for hl in ("HOOK(0x105B7B668, _LateUpdate, LateUpdate);",
+               "HOOK(0x105B2A3F4, _Character$$Destroy, Character$$Destroy);"):
+        if hl in s:
+            s = s.replace(hl, "")
+            print("removed inline hook:", hl)
+        else:
+            print("WARN: hook line not found:", hl)
+    if "  LateUpdate(_this);" in s:
+        s = s.replace("  LateUpdate(_this);", "  if (LateUpdate) LateUpdate(_this);")
+    if "Character$$Destroy(_this);" in s and "if (Character$$Destroy) Character$$Destroy(_this);" not in s:
+        s = s.replace("\nCharacter$$Destroy(_this);", "\nif (Character$$Destroy) Character$$Destroy(_this);")
+
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
     if "static void aimbotTick(void)" not in s:
@@ -336,7 +444,7 @@ void (*LateUpdate)(void* _this);""", 1)
         print("patched aimbot")
     if "static void ensureESPInit(void);" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
-                      "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
+                      "static void ensureESPInit(void);\nstatic void dbgTick(void);\nvoid (*LateUpdate)(void* _this);", 1)
 
     # Always-on: no menu toggling — ESP switches are forced on.
     s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
