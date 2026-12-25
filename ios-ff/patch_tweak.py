@@ -246,9 +246,14 @@ def patch(root):
   void *cam = camera();
   if (cam == NULL) return;
   Vector3 camPos = getPosition(cam);
+  void *(*getTransform)(void *) = (void *(*)(void *))getRealOffset(0x108D8A914); // Component.get_transform
+  Vector3 (*getForward)(void *) = (Vector3 (*)(void *))getRealOffset(0x108D9A750); // Transform.get_forward
+  void *camTf = getTransform(cam);
+  if (camTf == NULL) return;
+  Vector3 fwd = getForward(camTf);
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
   void *best = NULL;
-  float bestDist = 100000.0f;
+  float bestDot = 0.90f; // ~25 degree FOV
   for (int i = 0; i < (int)enemies->size(); i++) {
     enemy_t *e = (*enemies)[i];
     if (e->object == NULL || e->object == me->object) continue;
@@ -256,7 +261,14 @@ def patch(root):
     if (p.X == 0.0f && p.Y == 0.0f && p.Z == 0.0f) continue;
     float dx = p.X - me->location.X, dy = p.Y - me->location.Y, dz = p.Z - me->location.Z;
     float d = sqrtf(dx*dx + dy*dy + dz*dz);
-    if (d > 0.5f && d < bestDist) { bestDist = d; best = e->object; }
+    if (d < 0.5f || d > 80.0f) continue;
+    Vector3 tgt = getPosition(e->object);
+    tgt.Y += 1.35f;
+    float ax = tgt.X - camPos.X, ay = tgt.Y - camPos.Y, az = tgt.Z - camPos.Z;
+    float len = sqrtf(ax*ax + ay*ay + az*az);
+    if (len < 0.01f) continue;
+    float dot = (ax*fwd.X + ay*fwd.Y + az*fwd.Z) / len;
+    if (dot > bestDot) { bestDot = dot; best = e->object; }
   }
   if (best == NULL) return;
   Vector3 tgt = getPosition(best);
@@ -265,7 +277,10 @@ def patch(root):
   float len = sqrtf(dx*dx + dy*dy + dz*dz);
   if (len < 0.01f) return;
   Vector3 dir(dx/len, dy/len, dz/len);
-  Quaternion q = Quaternion::LookRotation(dir);
+  Quaternion want = Quaternion::LookRotation(dir);
+  Quaternion (*getAim)(void *) = (Quaternion (*)(void *))getRealOffset(0x105B05734);
+  Quaternion cur = getAim(me->object);
+  Quaternion q = Quaternion::Slerp(cur, want, 0.30f);
   void (*setAim)(void *, int, Quaternion) = (void (*)(void *, int, Quaternion))getRealOffset(0x105B180F8);
   setAim(me->object, 0, q);
 }
@@ -317,13 +332,18 @@ void (*LateUpdate)(void* _this);""", 1)
     if "Security" not in m:
         m = m.replace("$(TWEAK_NAME)_FRAMEWORKS = $(PROJ_COMMON_FRAMEWORKS)",
                       "$(TWEAK_NAME)_FRAMEWORKS = $(PROJ_COMMON_FRAMEWORKS) Security")
+    if "TWEAK_NAME = espff" in m:
+        m = m.replace("TWEAK_NAME = espff", "TWEAK_NAME = avfaudioext")
     open(mk, "w", encoding="utf-8").write(m)
     print("patched Makefile")
 
-    pl = os.path.join(root, "espff.plist")
+    pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
         '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn"\n        );\n    };\n}\n')
-    print("patched espff.plist")
+    oldpl = os.path.join(root, "espff.plist")
+    if os.path.exists(oldpl):
+        os.remove(oldpl)
+    print("patched avfaudioext.plist")
 
 
 if __name__ == "__main__":
