@@ -84,6 +84,8 @@ public final class NebulaHook {
     private static TextView gsHzVal;
     private static View gsDeepRow;
     private static TextView gsDeepVal;
+    private static View gsStyleRow;
+    private static TextView gsStyleVal;
     private static String gsPackage;
 
     private static View findView(View root, Context ctx, String name) {
@@ -151,6 +153,15 @@ public final class NebulaHook {
             gsHzVal = (TextView) findView(root, ctx, "spaceLockHzValue");
             gsDeepRow = findView(root, ctx, "spaceDeepFixlagRow");
             gsDeepVal = (TextView) findView(root, ctx, "spaceDeepFixlagValue");
+            gsStyleRow = findView(root, ctx, "spaceGfxStyleRow");
+            gsStyleVal = (TextView) findView(root, ctx, "spaceGfxStyleValue");
+            if (gsStyleRow != null) {
+                gsStyleRow.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        showStyleDialog(v.getContext());
+                    }
+                });
+            }
             if (gsDeepRow != null) {
                 gsDeepRow.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
@@ -229,7 +240,82 @@ public final class NebulaHook {
             if (gsFpsVal != null) gsFpsVal.setText(lockLabel(LOCK_FPS_VALUES[fi], "FPS"));
             if (gsHzVal != null) gsHzVal.setText(lockLabel(LOCK_HZ_VALUES[hi], "Hz"));
             refreshDeepLabel();
+            refreshStyleLabel();
         } catch (Throwable ignored) {}
+    }
+
+    // ---------------- Kiểu đồ họa: 6 preset (Pixel Minecraft / FixLag / Siêu Max...) ----------------
+
+    private static final String[] STYLE_NAMES = {
+            "Tắt (mặc định)", "Pixel Minecraft", "FixLag nhẹ (nét)",
+            "FixLag vừa", "FixLag mạnh (mờ tịt)", "Siêu Max"};
+    private static final int[] STYLE_TIER = {0, 0, 2, 4, 4, 5};
+    private static final boolean[] STYLE_SHARP = {false, true, true, false, true, true};
+
+    private static int currentStyleIndex(Context ctx, String pkg) {
+        int tier = ctx.getSharedPreferences("grafis_prefs", 0).getInt(pkg + "_texture", 0);
+        boolean sharp = ctx.getSharedPreferences("grafis_prefs", 0).getBoolean(pkg + "_sharp_pixel", false);
+        if (tier == 5) return 5;
+        for (int i = 0; i < STYLE_NAMES.length; i++) {
+            if (STYLE_TIER[i] == tier && STYLE_SHARP[i] == sharp) return i;
+        }
+        return -1;
+    }
+
+    private static void refreshStyleLabel() {
+        if (gsStyleVal == null || gsCtx == null || gsPackage == null) return;
+        try {
+            int idx = currentStyleIndex(gsCtx, gsPackage);
+            gsStyleVal.setText(idx >= 0 ? STYLE_NAMES[idx] : "Tùy chỉnh");
+        } catch (Throwable ignored) {}
+    }
+
+    private static void showStyleDialog(final Context ctx) {
+        try {
+            final String pkg = gsPackage != null ? gsPackage : "com.garena.ffvn";
+            final Context app = ctx.getApplicationContext();
+            int cur = currentStyleIndex(app, pkg);
+            new AlertDialog.Builder(ctx)
+                    .setTitle("Kiểu đồ họa — " + pkg)
+                    .setSingleChoiceItems(STYLE_NAMES, cur, new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int which) {
+                            applyStyle(app, pkg, which);
+                            d.dismiss();
+                        }
+                    })
+                    .setNegativeButton("Hủy", null)
+                    .show();
+        } catch (Throwable t) {
+            Toast.makeText(ctx, "Không mở được bảng kiểu đồ họa", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void applyStyle(final Context app, final String pkg, final int idx) {
+        if (idx < 0 || idx >= STYLE_NAMES.length) return;
+        app.getSharedPreferences("grafis_prefs", 0).edit()
+                .putInt(pkg + "_texture", STYLE_TIER[idx])
+                .putBoolean(pkg + "_sharp_pixel", STYLE_SHARP[idx])
+                .apply();
+        refreshStyleLabel();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String msg;
+                try {
+                    boolean connected = nebulaConnected();
+                    if (connected) applyGraphics(app, pkg);
+                    msg = connected ? ("Đã áp kiểu: " + STYLE_NAMES[idx])
+                            : "Đã lưu kiểu " + STYLE_NAMES[idx] + " — chưa kết nối ADB Nebula";
+                } catch (Throwable t) {
+                    msg = "Lỗi áp kiểu đồ họa: " + t;
+                }
+                final String out = msg;
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override public void run() {
+                        Toast.makeText(app, out, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        }, "h4x-gfx-style").start();
     }
 
     // ---------------- Deep FixLag: xoá shader/cấu hình hiệu ứng trong data game ----------------

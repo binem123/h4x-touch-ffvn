@@ -628,7 +628,7 @@ def patch_game_space_sliders(dec):
     insert_at = None
     for i, line in enumerate(lines):
         if '@id/spacePanel' in line and '@dimen/_140sdp' in line:
-            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_210sdp')
+            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_228sdp')
             changed_panel = True
         if '@id/btn_space_graphics_reset' in line and line.rstrip().endswith('/>'):
             insert_at = i + 1
@@ -652,7 +652,13 @@ def patch_game_space_sliders(dec):
         '                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@+id/spaceDeepFixlagValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tắt" android:includeFontPadding="false" android:fontFamily="@font/gflight" />',
         '                </LinearLayout>',
     ]
-    rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz") + deep_row
+    style_row = [
+        '                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:clickable="true" android:focusable="true" android:id="@+id/spaceGfxStyleRow" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">',
+        '                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Kiểu đồ họa (Pixel, FixLag…)" android:includeFontPadding="false" android:layout_weight="1.0" android:fontFamily="@font/gfbold" />',
+        '                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@+id/spaceGfxStyleValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tắt" android:includeFontPadding="false" android:fontFamily="@font/gflight" />',
+        '                </LinearLayout>',
+    ]
+    rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz") + deep_row + style_row
     lines[insert_at:insert_at] = rows
     lp.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -677,7 +683,7 @@ def patch_game_space_sliders(dec):
     qt = qt.replace(a1, a1 + "\n\n    invoke-static {v0}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qt = qt.replace(a2, a2 + "\n\n    invoke-static/range {p1 .. p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qb0.write_text(qt, encoding="utf-8")
-    change("Game Space → Đồ họa: 2 thanh kéo Khoá FPS (cmd game set --fps) + Khoá Hz (min/peak_refresh_rate), thêm hàng Deep FixLag (xoá shader/cấu hình hiệu ứng trong 0/Android/data, cảnh báo ban, có backup/hoàn tác), lưu riêng từng game")
+    change("Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), Kiểu đồ họa 6 preset (Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max, Tắt), lưu riêng từng game")
 
 
 def extract_module_dex():
