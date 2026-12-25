@@ -241,8 +241,17 @@ def patch(root):
         s = "#import <Security/Security.h>\n" + s
     if "static void aimbotTick(void)" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
-"""static void aimbotTick(void) {
+"""static double aimLastTime = 0;
+static void *aimLastTarget = NULL;
+static double aimAcquire = 0;
+static int aimTargetIsHead = 1;
+
+static void aimbotTick(void) {
   if (me == NULL || me->object == NULL) return;
+  double now = CACurrentMediaTime();
+  double dt = now - aimLastTime;
+  aimLastTime = now;
+  if (dt <= 0.0 || dt > 0.2) dt = 0.016;
   void *cam = camera();
   if (cam == NULL) return;
   Vector3 camPos = getPosition(cam);
@@ -253,34 +262,47 @@ def patch(root):
   Vector3 fwd = getForward(camTf);
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
   void *best = NULL;
-  float bestDot = 0.90f; // ~25 degree FOV
+  float bestDot = 0.965f; // ~15 degree FOV (human-like)
   for (int i = 0; i < (int)enemies->size(); i++) {
     enemy_t *e = (*enemies)[i];
     if (e->object == NULL || e->object == me->object) continue;
     Vector3 p = e->location;
     if (p.X == 0.0f && p.Y == 0.0f && p.Z == 0.0f) continue;
-    float dx = p.X - me->location.X, dy = p.Y - me->location.Y, dz = p.Z - me->location.Z;
-    float d = sqrtf(dx*dx + dy*dy + dz*dz);
-    if (d < 0.5f || d > 80.0f) continue;
+    float ddx = p.X - me->location.X, ddy = p.Y - me->location.Y, ddz = p.Z - me->location.Z;
+    float d = sqrtf(ddx*ddx + ddy*ddy + ddz*ddz);
+    if (d < 0.5f || d > 55.0f) continue;
     Vector3 tgt = getPosition(e->object);
-    tgt.Y += 1.35f;
+    tgt.Y += 1.30f;
     float ax = tgt.X - camPos.X, ay = tgt.Y - camPos.Y, az = tgt.Z - camPos.Z;
     float len = sqrtf(ax*ax + ay*ay + az*az);
     if (len < 0.01f) continue;
     float dot = (ax*fwd.X + ay*fwd.Y + az*fwd.Z) / len;
     if (dot > bestDot) { bestDot = dot; best = e->object; }
   }
-  if (best == NULL) return;
+  if (best == NULL) { aimLastTarget = NULL; return; }
+  if (best != aimLastTarget) {
+    aimLastTarget = best;
+    aimAcquire = now;
+    aimTargetIsHead = (rand() % 10) < 7 ? 1 : 0; // 70% head, 30% body
+  }
+  if (now - aimAcquire < 0.18) return; // reaction time
   Vector3 tgt = getPosition(best);
-  tgt.Y += 1.35f;
+  tgt.Y += aimTargetIsHead ? 1.30f : 0.80f;
   float dx = tgt.X - camPos.X, dy = tgt.Y - camPos.Y, dz = tgt.Z - camPos.Z;
   float len = sqrtf(dx*dx + dy*dy + dz*dz);
   if (len < 0.01f) return;
   Vector3 dir(dx/len, dy/len, dz/len);
+  dir.Y += ((rand() % 100) - 50) / 4000.0f; // tiny human jitter
+  float l2 = sqrtf(dir.X*dir.X + dir.Y*dir.Y + dir.Z*dir.Z);
+  dir = Vector3(dir.X/l2, dir.Y/l2, dir.Z/l2);
   Quaternion want = Quaternion::LookRotation(dir);
   Quaternion (*getAim)(void *) = (Quaternion (*)(void *))getRealOffset(0x105B05734);
   Quaternion cur = getAim(me->object);
-  Quaternion q = Quaternion::Slerp(cur, want, 0.30f);
+  float t = (float)(dt * 5.0);
+  if (t > 0.25f) t = 0.25f;
+  if (t < 0.02f) t = 0.02f;
+  Quaternion q = Quaternion::Slerp(cur, want, t);
+  q = q * Quaternion::FromEuler(((rand() % 100) - 50) / 900.0f, ((rand() % 100) - 50) / 900.0f, 0.0f);
   void (*setAim)(void *, int, Quaternion) = (void (*)(void *, int, Quaternion))getRealOffset(0x105B180F8);
   setAim(me->object, 0, q);
 }
