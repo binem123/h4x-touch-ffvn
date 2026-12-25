@@ -105,6 +105,13 @@ def patch(root):
         s = s.replace("void (*LateUpdate)(void* _this);",
                       "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
 
+    # Force UIScreen initialization on the very first main-loop turn (avoids the
+    # +[UIScreen initialize] / dyld runtime-lock deadlock seen on FFVN launch).
+    if "dispatch_async(dispatch_get_main_queue(), ^{ (void)[UIScreen mainScreen]; });" not in s:
+        s = s.replace("%ctor {\n  CFNotificationCenterAddObserver",
+                      "%ctor {\n  dispatch_async(dispatch_get_main_queue(), ^{ (void)[UIScreen mainScreen]; });\n  CFNotificationCenterAddObserver",
+                      1)
+
     # Always-on: no menu toggling — ESP switches are forced on.
     s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
 
