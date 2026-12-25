@@ -74,12 +74,12 @@ I: Importing unknown files...
 I: Built apk into: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/built.apk
 
 built apk entries: 702
-new classes.dex size: 5740948
+new classes.dex size: 5740616
 built foregroundServiceType values: ['0x800', '0x40000000']
 resource ids: orig=3755 built=3762 common=3755 moved=0 missing=0
 module classes.dex size: 98296
 downloading arm64 XAPK: https://d.apkpure.com/b/XAPK/com.nebula.hnx?versionCode=133&nc=arm64-v8a&sv=32 attempt 1
-arm64 http status: 200 final url: https://data.winudf.com/XAPK/Y29tLm5lYnVsYS5obnhfMTMzX2E4MGVjMmJh?_p=Y29tLm5lYnVsYS5obng%3D&filename=Nebula+Touch_1.3.3_APKPure.xapk&full_size=10040932&is_hot=true&k=7b899522a95591aea0194bec3340bd4a6b30f2be&package_name=com.nebula.hnx&source=web&token=1798197182-562cb69a35-0-bf0fa8b8e70b7139683f6e186fa77e7a
+arm64 http status: 200 final url: https://data.winudf.com/XAPK/Y29tLm5lYnVsYS5obnhfMTMzX2E4MGVjMmJh?_p=Y29tLm5lYnVsYS5obng%3D&filename=Nebula+Touch_1.3.3_APKPure.xapk&full_size=10040932&is_hot=true&k=0b4cbca0fb19c82a5ff0c51b657467526b30f55b&package_name=com.nebula.hnx&source=web&token=1798197851-f9b3042bd2-0-e76de98d8c7519f2a5fa1d2b281728cc
 arm64 XAPK size: 10040932
 arm64 XAPK entries: ['com.nebula.hnx.apk', 'config.arm64_v8a.apk', 'config.en.apk', 'config.fr.apk', 'config.xxhdpi.apk', 'manifest.json']
 arm64 split file: config.arm64_v8a.apk size: 127420 libs: ['lib/arm64-v8a/libadb.so', 'lib/arm64-v8a/libinput_native.so', 'lib/arm64-v8a/libint_core.so', 'lib/arm64-v8a/libstarter.so']
@@ -107,14 +107,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/apks/config.armeabi_v7a.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.armeabi_v7a.apk
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/h4x.p12 --ks-key-alias h4x --ks-pass pass:h4xnebula --key-pass pass:h4xnebula --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --min-sdk-version 32 --out /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/config.armeabi_v7a.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.armeabi_v7a.apk
@@ -132,14 +132,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/apks/config.en.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.en.apk
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/h4x.p12 --ks-key-alias h4x --ks-pass pass:h4xnebula --key-pass pass:h4xnebula --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --min-sdk-version 32 --out /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/config.en.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.en.apk
@@ -157,14 +157,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/apks/config.fr.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.fr.apk
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/h4x.p12 --ks-key-alias h4x --ks-pass pass:h4xnebula --key-pass pass:h4xnebula --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --min-sdk-version 32 --out /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/config.fr.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.fr.apk
@@ -182,14 +182,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/apks/config.mdpi.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.mdpi.apk
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/h4x.p12 --ks-key-alias h4x --ks-pass pass:h4xnebula --key-pass pass:h4xnebula --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --min-sdk-version 32 --out /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/config.mdpi.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.mdpi.apk
@@ -207,14 +207,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f -p 4 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/apks/config.arm64_v8a.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.arm64_v8a.apk
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/h4x.p12 --ks-key-alias h4x --ks-pass pass:h4xnebula --key-pass pass:h4xnebula --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --min-sdk-version 32 --out /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/config.arm64_v8a.apk /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/aligned/config.arm64_v8a.apk
@@ -232,16 +232,16 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=h4x_v1, O=h4x_v1, C=VN
-V3.0 Signer: certificate SHA-256 digest: 674c20616382310160b81fa1a6ee427f567a970aca5e6ac35ec1221ec8424887
-V3.0 Signer: certificate SHA-1 digest: 4c067c5b201f91e61edee724b2cc7ef503daf11b
-V3.0 Signer: certificate MD5 digest: c310f6d5760ddf29c7cb3fbf5c7870e3
+V3.0 Signer: certificate SHA-256 digest: 687323688987361ff62cd38a331f89ddc90c73498b275a5cce6bdf93511ce2e0
+V3.0 Signer: certificate SHA-1 digest: 2e91aa29d0a9efddffdbee92f1801ab57e186b05
+V3.0 Signer: certificate MD5 digest: 6f7f2fb1edbc81143d09303e2fb3b647
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: cfbaa8068007f2e66d50855d8d6ef153edffb103c1406fdabb067cc53371af19
-V3.0 Signer: public key SHA-1 digest: e2a9c28407b3f0648a47fbb8279f62feec5a1555
-V3.0 Signer: public key MD5 digest: 1e90f940d693c4710d733112373847ad
+V3.0 Signer: public key SHA-256 digest: f19788d82cae7cba122ea20626c9a9f42f89edc98915a5bd78b57a94a6ddd1b6
+V3.0 Signer: public key SHA-1 digest: e2135128e2a18826e35c0e25fe3d70f7b213473f
+V3.0 Signer: public key MD5 digest: 9de75ec7ff696dd239fa9ec665d0373e
 
-XAPK output: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk 6746336 sha256=29c9557f95b3912c5b3d79f9530d81f5acc21938109933e2e68469a6a1250917
+XAPK output: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk 6745901 sha256=736839073e7d907ea57939cc8c398067056e4b1452ca800221be5d8d7917fa2f
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 dump badging /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/com.nebula.hnx.apk
 package: name='com.nebula.hnx' versionCode='133' versionName='1.3.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'32'
