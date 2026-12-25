@@ -1,7 +1,7 @@
 OK
 output=Nebula_Touch_1.3.3_h4x_patched.xapk
-size=6752897
-sha256=b2cb75a7a9077f687b50926b8fa227fbaf83dd879ea610db1aa0510ecb371005
+size=6752931
+sha256=5a634fb7cafcd212070f7a8c137e5a9aae8a38ce9bc108c3c24ad0a30f76187e
 
 Manifest: sửa foregroundServiceType mà apktool 2.7.0 làm rỗng (AdbPairingService=shortService, MainForegroundService=specialUse) — trước đây MainForegroundService crash trên Android 14/15 nên mất menu nổi trong game
 Việt hóa toàn bộ giao diện Nebula: 359 chuỗi strings.xml, EULA/arrays, nhãn cứng trong layout (menu nổi, target, crosshair, thông báo…)
