@@ -63,3 +63,13 @@ jobs:
         with:
           name: espff-deb
           path: ios-ff/esp/packages/*.deb
+
+      - name: Publish deb to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd ios-ff/esp
+          DEB=$(ls packages/*.deb | head -1)
+          TAG=ios_tweak_v1
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "iOS FF tweak (FF 1.135.1)" --notes "ESP / aim tweak for Free Fire 1.135.1 iOS (iPhone 7 Plus, Dopamine roothide)"
+          gh release upload $TAG "$DEB" --clobber
