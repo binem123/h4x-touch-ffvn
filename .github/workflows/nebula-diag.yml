@@ -1,0 +1,96 @@
+name: Nebula diagnostics (inspect + arm64 emulator)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/nebula-diag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download patched XAPK
+        run: |
+          curl -L --fail -o /tmp/nebula.xapk https://github.com/binem123/h4x-touch-ffvn/releases/download/nebula_patch_v1/Nebula_Touch_1.3.3_h4x_patched.xapk
+      - name: Inspect zip compression and resources
+        run: |
+          python3 - <<'PY'
+          import zipfile, json
+          z = zipfile.ZipFile('/tmp/nebula.xapk')
+          print('XAPK entries:', z.namelist())
+          mj = json.loads(z.read('manifest.json'))
+          print('manifest split_apks:', mj.get('split_apks'))
+          base = z.read('com.nebula.hnx.apk')
+          open('/tmp/base.apk','wb').write(base)
+          bz = zipfile.ZipFile('/tmp/base.apk')
+          names = [i.filename for i in bz.infolist()]
+          print('base entries:', len(names), 'duplicates:', len(names)-len(set(names)))
+          for n in ['AndroidManifest.xml','resources.arsc','classes.dex','classes2.dex']:
+              infos = [i for i in bz.infolist() if i.filename == n]
+              for i in infos:
+                  print('ENTRY', n, 'compress_type=', i.compress_type, 'size=', i.file_size,
+                        'csize=', i.compress_size, 'flags=', hex(i.flag_bits))
+          res = [i for i in bz.infolist() if i.filename.startswith('res/')]
+          print('res entries:', len(res), 'res compressed:', sum(1 for i in res if i.compress_type != 0))
+          print('sample res:', [(i.filename, i.compress_type) for i in res[:5]])
+          PY
+
+  device:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download patched XAPK
+        run: |
+          curl -L --fail -o nebula.xapk https://github.com/binem123/h4x-touch-ffvn/releases/download/nebula_patch_v1/Nebula_Touch_1.3.3_h4x_patched.xapk
+          mkdir -p nx && cd nx && unzip -q ../nebula.xapk && ls -la
+      - name: Run arm64 emulator check
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: arm64-v8a
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            cd nx
+            adb install-multiple -r com.nebula.hnx.apk config.armeabi_v7a.apk config.arm64_v8a.apk config.en.apk config.fr.apk config.mdpi.apk
+            adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity
+            sleep 8
+            adb exec-out screencap -p > ../nebula_shot.png
+            adb shell dumpsys activity activities | grep -E "com.nebula|mResumedActivity" > ../nebula_dumpsys.txt || true
+            adb logcat -d -t 1200 | grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ResourcesNotFound|ClassNotFound|UnsatisfiedLink" > ../nebula_logcat.txt || true
+            echo "=== logcat tail ==="
+            tail -n 150 ../nebula_logcat.txt || true
+            echo "=== dumpsys ==="
+            cat ../nebula_dumpsys.txt || true
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-diag
+          path: |
+            nebula_shot.png
+            nebula_logcat.txt
+            nebula_dumpsys.txt
+          if-no-files-found: ignore
+      - name: Publish diagnostics release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nebula_diag
+          name: Nebula diagnostics
+          prerelease: true
+          files: |
+            nebula_shot.png
+            nebula_logcat.txt
+            nebula_dumpsys.txt
