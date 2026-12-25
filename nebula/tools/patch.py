@@ -628,7 +628,7 @@ def patch_game_space_sliders(dec):
     insert_at = None
     for i, line in enumerate(lines):
         if '@id/spacePanel' in line and '@dimen/_140sdp' in line:
-            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_260sdp')
+            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_300sdp')
             changed_panel = True
         if '@id/btn_space_graphics_reset' in line and line.rstrip().endswith('/>'):
             insert_at = i + 1
@@ -661,6 +661,33 @@ def patch_game_space_sliders(dec):
     ]
     rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz") + deep_row + style_row
     lines[insert_at:insert_at] = rows
+
+    # Bọc cột phải trong ScrollView để không bị cắt mất thanh kéo trên khi màn hình thấp
+    wrap_open = False
+    for i, line in enumerate(lines):
+        if ('android:layout_marginStart="@dimen/_16sdp"' in line
+                and 'android:gravity="center_vertical"' in line
+                and 'android:orientation="vertical"' in line):
+            lines[i:i + 1] = [
+                '                <ScrollView android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="@dimen/_16sdp" android:fillViewport="true" android:overScrollMode="never">',
+                '                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">',
+            ]
+            wrap_open = True
+            break
+    if not wrap_open:
+        raise RuntimeError("right column anchor not found for ScrollView wrap")
+    glass_idx = None
+    for i, line in enumerate(lines):
+        if line.strip() == '</com.nebula.hnx.client.widget.GlassFrameLayout>':
+            glass_idx = i
+            break
+    if glass_idx is None:
+        raise RuntimeError("spacePanel close not found")
+    closes = [i for i in range(glass_idx) if lines[i].strip() == '</LinearLayout>']
+    if len(closes) < 2:
+        raise RuntimeError("column close anchor not found")
+    lines.insert(closes[-2] + 1, '                </ScrollView>')
+
     lp.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     qb0 = dec / "smali" / "qb0.smali"
