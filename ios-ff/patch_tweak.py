@@ -118,6 +118,8 @@ NEW_CTOR = """%ctor {
   }
   setup();
   dbgEnv();
+  cleanEnv();
+  installRootHooks();
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
   Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
   if (LateUpdate == NULL || Character$$Destroy == NULL) {
@@ -126,6 +128,7 @@ NEW_CTOR = """%ctor {
     _dyld_register_func_for_add_image(onImageAdded);
   }
   hideSelfFromDyld();
+  dbgChecks();
   dbgLog([NSString stringWithFormat:@"ctor lu=%p cd=%p", LateUpdate, Character$$Destroy]);
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
@@ -135,6 +138,15 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <mach/mach.h>
 #include <dlfcn.h>
 #include <string.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <sys/mount.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
@@ -153,7 +165,7 @@ static void dbgLog(NSString *line) {
 
 static void dbgTick(void) {
   static int tick = 0;
-  if (++tick % 120 != 0) return;
+  if (++tick % 600 != 0) return;
   int n = 0;
   if (entityManager != NULL && entityManager->enemies != NULL) n = (int)entityManager->enemies->size();
   dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p", tick, n, me->object]);
@@ -167,7 +179,33 @@ static void writePathString(const char *pos, const char *fake) {
   memcpy((void *)pos, fake, strlen(fake) + 1);
 }
 
+static void patchUUID(const struct mach_header_64 *mh) {
+  const struct load_command *lc = (const struct load_command *)(mh + 1);
+  for (uint32_t i = 0; i < mh->ncmds; i++) {
+    if (lc->cmd == LC_UUID) {
+      struct uuid_command *uc = (struct uuid_command *)lc;
+      vm_address_t page = (vm_address_t)uc->uuid & ~(vm_page_size - 1);
+      vm_protect(mach_task_self(), page, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE|VM_PROT_EXECUTE);
+      static const unsigned char nu[16] = {0x9c,0x36,0x1f,0x5a,0x7d,0x2b,0x4c,0x44,0xa1,0x9f,0x02,0x6b,0xf3,0x5d,0x88,0x21};
+      memcpy(uc->uuid, nu, 16);
+      return;
+    }
+    lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
+  }
+}
+
 static void hideSelfFromDyld(void) {
+  static const char *pool[] = {
+    "/usr/lib/libCoreKE.dylib",
+    "/usr/lib/libMTLCapture.dylib",
+    "/usr/lib/libMTLToolsDiagnostics.dylib",
+    "/usr/lib/libffi-trampolines.dylib",
+    "/usr/lib/libobjc-trampolines.dylib",
+    "/usr/lib/libSystem.B_asan.dylib",
+    "/usr/lib/libSystem_asan.dylib",
+    "/usr/lib/libstdc++.6.0.9.dylib"
+  };
+  int poolIdx = 0;
   Dl_info di;
   if (dladdr((void *)&hideSelfFromDyld, &di) != 0 && di.dli_fbase != NULL) {
     const struct mach_header_64 *mh = (const struct mach_header_64 *)di.dli_fbase;
@@ -176,27 +214,40 @@ static void hideSelfFromDyld(void) {
       if (lc->cmd == LC_ID_DYLIB) {
         struct dylib_command *dc = (struct dylib_command *)lc;
         char *name = (char *)dc + dc->dylib.name.offset;
-        if (dc->cmdsize - dc->dylib.name.offset >= strlen("/usr/lib/libCoreKE.dylib") + 1) {
-          writePathString(name, "/usr/lib/libCoreKE.dylib");
-        }
+        if (dc->cmdsize - dc->dylib.name.offset >= strlen(pool[0]) + 1) writePathString(name, pool[0]);
         break;
       }
       lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
-    }
-    uint32_t n = _dyld_image_count();
-    for (uint32_t i = 0; i < n; i++) {
-      if (_dyld_get_image_header(i) == (const struct mach_header *)di.dli_fbase) {
-        writePathString(_dyld_get_image_name(i), "/usr/lib/libCoreKE.dylib");
-      }
     }
   }
   uint32_t n = _dyld_image_count();
   for (uint32_t i = 0; i < n; i++) {
     const char *inm = _dyld_get_image_name(i);
     if (inm == NULL) continue;
-    if (strstr(inm, "/basebin/gen/dyld") != NULL) writePathString(inm, "/usr/lib/dyld");
-    else if (strstr(inm, "libinjector.dylib") != NULL) writePathString(inm, "/usr/lib/libMTLCapture.dylib");
-    else if (strstr(inm, "systemhook.dylib") != NULL) writePathString(inm, "/usr/lib/libMTLToolsDiagnostics.dylib");
+    const struct mach_header *hdr = _dyld_get_image_header(i);
+    if (strstr(inm, "/basebin/gen/dyld") != NULL) {
+      if (hdr != NULL) patchUUID((const struct mach_header_64 *)hdr);
+      writePathString(inm, "/usr/lib/dyld");
+      continue;
+    }
+    int suspect = 0;
+    if (strstr(inm, "procursus") != NULL) suspect = 1;
+    else if (strstr(inm, "preboot") != NULL) suspect = 1;
+    else if (strstr(inm, "TweakInject") != NULL) suspect = 1;
+    else if (strstr(inm, "ellekit") != NULL) suspect = 1;
+    else if (strstr(inm, "MobileSubstrate") != NULL) suspect = 1;
+    else if (strstr(inm, "/var/jb") != NULL) suspect = 1;
+    if (!suspect) continue;
+    if (di.dli_fbase != NULL && hdr == (const struct mach_header *)di.dli_fbase) continue;
+    if (poolIdx + 1 < (int)(sizeof(pool) / sizeof(pool[0]))) poolIdx++;
+    writePathString(inm, pool[poolIdx]);
+  }
+  if (di.dli_fbase != NULL) {
+    for (uint32_t i = 0; i < n; i++) {
+      if (_dyld_get_image_header(i) == (const struct mach_header *)di.dli_fbase) {
+        writePathString(_dyld_get_image_name(i), pool[0]);
+      }
+    }
   }
 }
 
@@ -259,6 +310,202 @@ static void dbgEnv(void) {
     if (i++ >= 60) break;
     dbgLog([NSString stringWithFormat:@"%@=%@", k, env[k]]);
   }
+}
+
+static void cleanEnv(void) {
+  NSDictionary *env = [[NSProcessInfo processInfo] environment];
+  for (NSString *k in env) {
+    NSString *v = env[k];
+    if ([k isEqualToString:@"PATH"]) {
+      setenv("PATH", "/usr/bin:/bin:/usr/sbin:/sbin", 1);
+      continue;
+    }
+    BOOL bad = NO;
+    if ([k hasPrefix:@"DYLD"]) bad = YES;
+    if ([k rangeOfString:@"DOPAMINE" options:NSCaseInsensitiveSearch].location != NSNotFound) bad = YES;
+    if ([k rangeOfString:@"JB" options:NSCaseInsensitiveSearch].location != NSNotFound) bad = YES;
+    if ([v rangeOfString:@"procursus"].location != NSNotFound) bad = YES;
+    if ([v rangeOfString:@"preboot"].location != NSNotFound) bad = YES;
+    if ([v rangeOfString:@"/var/jb"].location != NSNotFound) bad = YES;
+    if ([v rangeOfString:@"TweakInject"].location != NSNotFound) bad = YES;
+    if ([v rangeOfString:@"ellekit"].location != NSNotFound) bad = YES;
+    if (bad) unsetenv(k.UTF8String);
+  }
+}
+
+static int jbPathHidden(const char *p) {
+  if (p == NULL) return 0;
+  if (strstr(p, "/var/jb") != NULL) return 1;
+  if (strstr(p, "procursus") != NULL) return 1;
+  if (strstr(p, "dopamine") != NULL) return 1;
+  if (strstr(p, "TweakInject") != NULL) return 1;
+  if (strstr(p, "ellekit") != NULL) return 1;
+  if (strstr(p, "MobileSubstrate") != NULL) return 1;
+  if (strstr(p, "Sileo.app") != NULL) return 1;
+  if (strstr(p, "Zebra.app") != NULL) return 1;
+  if (strstr(p, "NewTerm.app") != NULL) return 1;
+  return 0;
+}
+
+static int jbNameHidden(const char *n) {
+  if (n == NULL) return 0;
+  if (strcmp(n, "jb") == 0) return 1;
+  if (strstr(n, "procursus") != NULL) return 1;
+  if (strstr(n, "dopamine") != NULL) return 1;
+  if (strstr(n, "TweakInject") != NULL) return 1;
+  if (strstr(n, "ellekit") != NULL) return 1;
+  if (strstr(n, "MobileSubstrate") != NULL) return 1;
+  if (strstr(n, "Sileo") != NULL) return 1;
+  if (strstr(n, "Zebra") != NULL) return 1;
+  if (strstr(n, "NewTerm") != NULL) return 1;
+  return 0;
+}
+
+static int (*orig_stat)(const char *, struct stat *);
+static int my_stat(const char *p, struct stat *b) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_stat(p, b);
+}
+static int (*orig_lstat)(const char *, struct stat *);
+static int my_lstat(const char *p, struct stat *b) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_lstat(p, b);
+}
+static int (*orig_stat64)(const char *, void *);
+static int my_stat64(const char *p, void *b) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_stat64(p, b);
+}
+static int (*orig_lstat64)(const char *, void *);
+static int my_lstat64(const char *p, void *b) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_lstat64(p, b);
+}
+static int (*orig_access)(const char *, int);
+static int my_access(const char *p, int m) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_access(p, m);
+}
+static int (*orig_faccessat)(int, const char *, int, int);
+static int my_faccessat(int fd, const char *p, int m, int fl) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_faccessat(fd, p, m, fl);
+}
+static int (*orig_open)(const char *, int, ...);
+static int my_open(const char *p, int flags, ...) {
+  mode_t mode = 0;
+  if (flags & O_CREAT) {
+    va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap);
+  }
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_open(p, flags, mode);
+}
+static int (*orig_openat)(int, const char *, int, ...);
+static int my_openat(int fd, const char *p, int flags, ...) {
+  mode_t mode = 0;
+  if (flags & O_CREAT) {
+    va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap);
+  }
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_openat(fd, p, flags, mode);
+}
+static FILE *(*orig_fopen)(const char *, const char *);
+static FILE *my_fopen(const char *p, const char *m) {
+  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  return orig_fopen(p, m);
+}
+static DIR *(*orig_opendir)(const char *);
+static DIR *my_opendir(const char *p) {
+  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  return orig_opendir(p);
+}
+static struct dirent *(*orig_readdir)(DIR *);
+static struct dirent *my_readdir(DIR *d) {
+  struct dirent *e;
+  while ((e = orig_readdir(d)) != NULL) {
+    if (jbNameHidden(e->d_name)) continue;
+    break;
+  }
+  return e;
+}
+static char *(*orig_realpath)(const char *, char *);
+static char *my_realpath(const char *p, char *r) {
+  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  char *out = orig_realpath(p, r);
+  if (out != NULL && (strstr(out, "procursus") != NULL || strstr(out, "preboot") != NULL || strstr(out, "/var/jb") != NULL || strstr(out, "dopamine") != NULL)) {
+    if (r == NULL) free(out);
+    errno = ENOENT;
+    return NULL;
+  }
+  return out;
+}
+static int (*orig_statfs)(const char *, struct statfs *);
+static int my_statfs(const char *p, struct statfs *b) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_statfs(p, b);
+}
+static ssize_t (*orig_readlink)(const char *, char *, size_t);
+static ssize_t my_readlink(const char *p, char *b, size_t n) {
+  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  return orig_readlink(p, b, n);
+}
+static pid_t my_fork(void) {
+  errno = EPERM;
+  return -1;
+}
+
+static void *gHooked[32];
+static int gHookedCount = 0;
+static void hookFirst(const char *name1, const char *name2, void *repl, void **origOut) {
+  void *p = NULL;
+  if (name1 != NULL) p = dlsym(RTLD_DEFAULT, name1);
+  if (p == NULL && name2 != NULL) p = dlsym(RTLD_DEFAULT, name2);
+  if (p == NULL) return;
+  for (int i = 0; i < gHookedCount; i++) if (gHooked[i] == p) return;
+  if (gHookedCount < 32) gHooked[gHookedCount++] = p;
+  MSHookFunction(p, repl, origOut);
+}
+
+static void installRootHooks(void) {
+  hookFirst("stat$INODE64", "stat", (void *)my_stat, (void **)&orig_stat);
+  hookFirst("lstat$INODE64", "lstat", (void *)my_lstat, (void **)&orig_lstat);
+  hookFirst("stat64", NULL, (void *)my_stat64, (void **)&orig_stat64);
+  hookFirst("lstat64", NULL, (void *)my_lstat64, (void **)&orig_lstat64);
+  hookFirst("access", NULL, (void *)my_access, (void **)&orig_access);
+  hookFirst("faccessat", NULL, (void *)my_faccessat, (void **)&orig_faccessat);
+  hookFirst("open", NULL, (void *)my_open, (void **)&orig_open);
+  hookFirst("openat", NULL, (void *)my_openat, (void **)&orig_openat);
+  hookFirst("fopen", NULL, (void *)my_fopen, (void **)&orig_fopen);
+  hookFirst("opendir", NULL, (void *)my_opendir, (void **)&orig_opendir);
+  hookFirst("readdir$INODE64", "readdir", (void *)my_readdir, (void **)&orig_readdir);
+  hookFirst("realpath$DARWIN_EXTSN", "realpath", (void *)my_realpath, (void **)&orig_realpath);
+  hookFirst("statfs$INODE64", "statfs", (void *)my_statfs, (void **)&orig_statfs);
+  hookFirst("readlink", NULL, (void *)my_readlink, (void **)&orig_readlink);
+  hookFirst("fork", NULL, (void *)my_fork, NULL);
+  dbgLog(@"root hooks installed");
+}
+
+static void dbgChecks(void) {
+  struct stat st;
+  int r1 = stat("/var/jb", &st);
+  int r2 = access("/var/jb/Applications/Sileo.app", F_OK);
+  int jbSeen = 0;
+  DIR *d = opendir("/var");
+  if (d != NULL) {
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL) {
+      if (strcmp(e->d_name, "jb") == 0) jbSeen = 1;
+    }
+    closedir(d);
+  }
+  int leaked = 0;
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *inm = _dyld_get_image_name(i);
+    if (inm == NULL) continue;
+    if (strstr(inm, "preboot") != NULL || strstr(inm, "/var/jb") != NULL || strstr(inm, "procursus") != NULL || strstr(inm, "TweakInject") != NULL || strstr(inm, "ellekit") != NULL) leaked++;
+  }
+  dbgLog([NSString stringWithFormat:@"checks jbstat=%d jbaccess=%d jbseen=%d images=%u leaked=%d", r1, r2, jbSeen, n, leaked]);
 }
 """
 
