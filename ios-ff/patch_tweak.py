@@ -8,6 +8,7 @@ Player class layout (Player.IsLocalPlayer() / Player.get_CurHP()).
 """
 import sys
 import os
+import re
 
 OLD_TO_NEW = {
     # Player.get_CurHP()
@@ -82,6 +83,9 @@ def patch(root):
         print("patched _LateUpdate head")
     else:
         raise SystemExit("_LateUpdate head block not found")
+
+    # Always-on: no menu toggling — ESP switches are forced on.
+    s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
 
     open(tweak, "w", encoding="utf-8").write(s)
 
