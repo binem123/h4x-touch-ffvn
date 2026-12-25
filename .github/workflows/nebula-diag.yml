@@ -71,10 +71,10 @@ jobs:
             adb shell settings put global hide_error_dialogs 1 || true
             (adb install-multiple -r nx/com.nebula.hnx.apk nx/config.armeabi_v7a.apk nx/config.arm64_v8a.apk nx/config.en.apk nx/config.fr.apk nx/config.mdpi.apk || true) > nebula_install.txt 2>&1
             cat nebula_install.txt
+            adb shell appops set com.nebula.hnx SYSTEM_ALERT_WINDOW allow || true
+            adb shell pm grant com.nebula.hnx android.permission.POST_NOTIFICATIONS || true
             adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity || true
-            sleep 20
-            adb shell input tap 420 1360 || true
-            sleep 3
+            sleep 18
             adb exec-out screencap -p > nebula_shot.png
             adb shell uiautomator dump /sdcard/ui.xml || true
             adb exec-out cat /sdcard/ui.xml > nebula_ui.xml || true
@@ -83,9 +83,8 @@ jobs:
             echo "PID=$PID"
             adb logcat -d -t 4000 > nebula_full_logcat.txt || true
             grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ClassNotFound|UnsatisfiedLink|ANR in" nebula_full_logcat.txt > nebula_logcat.txt || true
-            if [ -n "$PID" ]; then adb logcat -d --pid=$PID > nebula_app_logcat.txt || true; fi
-            echo "=== app logcat tail ==="
-            tail -n 120 nebula_app_logcat.txt || true
+            echo "=== ui texts ==="
+            grep -o 'text="[^"]*"' nebula_ui.xml | head -n 80 || true
             echo "=== logcat tail ==="
             tail -n 100 nebula_logcat.txt || true
             echo "=== dumpsys ==="
