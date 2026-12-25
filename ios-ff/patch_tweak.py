@@ -116,16 +116,21 @@ NEW_CTOR = """%ctor {
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
 
-HIDE_DYLD_CODE = """#include <mach-o/dyld_images.h>
-extern const struct dyld_all_image_infos *_dyld_get_all_image_infos(void);
+HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
+#include <mach/mach.h>
+#include <string.h>
 static void hideSelfFromDyld(void) {
-  const struct dyld_all_image_infos *ai = _dyld_get_all_image_infos();
-  if (ai == NULL) return;
-  struct dyld_image_info *info = (struct dyld_image_info *)ai->infoArray;
-  for (uint32_t i = 0; i < ai->infoArrayCount; i++) {
-    const char *p = info[i].imageFilePath;
-    if (p != NULL && strstr(p, "avfaudioext") != NULL) {
-      info[i].imageFilePath = "/usr/lib/libAudioToolbox.dylib";
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *nm = _dyld_get_image_name(i);
+    if (nm == NULL) continue;
+    if (strstr(nm, "avfaudioext") != NULL) {
+      const char *fake = "/usr/lib/libAudioToolbox.dylib";
+      if (strlen(nm) >= strlen(fake)) {
+        vm_address_t page = (vm_address_t)nm & ~(vm_page_size - 1);
+        vm_protect(mach_task_self(), page, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE|VM_PROT_EXECUTE);
+        memcpy((void *)nm, fake, strlen(fake) + 1);
+      }
     }
   }
 }
