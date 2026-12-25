@@ -9,5 +9,5 @@ Ads: q71.a/b/c() -> no-op (không khởi tạo/không tải quảng cáo AdMob)
 Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đặt vị trí nút Keo, giữ nút AUTO để spam hoặc bật/tắt, 0.001–100ms, vẫn kéo tâm
 Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo
 Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)
-Game Space → Graphics: thêm mức thứ 6 'Siêu Max' cho Texture Filtering (forceNearestFiltering:forceNearestMipFiltering:forceTextureLodOffset4 — gần như mất hết hiệu ứng)
-Game Space → Đồ họa: thêm 2 thanh kéo Khoá FPS (cmd game set --fps) và Khoá Hz (min/peak_refresh_rate), lưu riêng từng game
+Game Space → Graphics: 6 tầng Thấp→Max chỉ dùng cờ góc cạnh (nearest/mip/khử anisotropic/limit MSAA/async cache), BỎ LOD offset + downscale để KHÔNG làm mờ hình (giữ Full HD)
+Game Space → Đồ họa: 2 thanh kéo Khoá FPS (cmd game set --fps) + Khoá Hz (min/peak_refresh_rate), thêm hàng Deep FixLag (xoá shader/cấu hình hiệu ứng trong 0/Android/data, cảnh báo ban, có backup/hoàn tác), lưu riêng từng game
