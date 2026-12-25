@@ -549,30 +549,30 @@ def patch_graphics_supermax(dec):
         "const/4 v0, 0x0",
         "new-array v0, v0, [Ljava/lang/String;",
         "",
-        'const-string v1, "forceNearestFiltering"',
-        'const-string v2, "forceNearestMipFiltering"',
-        'const-string v3, "disableAnisotropicFiltering"',
-        'const-string v4, "mutableMipmapTextureUpload"',
-        'const-string v5, "limitSampleCountTo2"',
-        'const-string v6, "asyncGarbageCleanup"',
+        'const-string v1, "forceTextureLodOffset1"',
+        "filled-new-array {v1}, [Ljava/lang/String;",
+        "move-result-object v1",
         "",
-        "filled-new-array {v1, v2, v5, v6}, [Ljava/lang/String;",
-        "move-result-object v7",
-        "",
-        "filled-new-array {v2, v3}, [Ljava/lang/String;",
-        "move-result-object v5",
-        "",
-        "filled-new-array {v1, v2, v4}, [Ljava/lang/String;",
-        "move-result-object v4",
-        "",
-        "filled-new-array {v1, v2, v3}, [Ljava/lang/String;",
-        "move-result-object v3",
-        "",
+        'const-string v2, "forceTextureLodOffset2"',
         "filled-new-array {v2}, [Ljava/lang/String;",
         "move-result-object v2",
         "",
-        "move-object v1, v2",
-        "move-object v2, v5",
+        'const-string v3, "forceTextureLodOffset3"',
+        'const-string v4, "forceNearestMipFiltering"',
+        "filled-new-array {v4, v3}, [Ljava/lang/String;",
+        "move-result-object v3",
+        "",
+        'const-string v5, "forceTextureLodOffset4"',
+        "filled-new-array {v4, v5}, [Ljava/lang/String;",
+        "move-result-object v5",
+        "",
+        'const-string v6, "forceNearestFiltering"',
+        'const-string v7, "forceTextureLodOffset4"',
+        'const-string v4, "limitSampleCountTo2"',
+        "filled-new-array {v6, v7, v4}, [Ljava/lang/String;",
+        "move-result-object v7",
+        "",
+        "move-object v4, v5",
         "move-object v5, v7",
         "",
         "filled-new-array/range {v0 .. v5}, [[Ljava/lang/String;",
@@ -616,7 +616,7 @@ def patch_graphics_supermax(dec):
         raise RuntimeError("tb0 clinit anchors not found")
     lines.insert(arr_end, "    0x3da3d70a    # 0.08f")
     tb0.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    change("Game Space → Graphics: 6 tầng Thấp→Max chỉ dùng cờ góc cạnh (nearest/mip/khử anisotropic/limit MSAA/async cache), BỎ LOD offset + downscale để KHÔNG làm mờ hình (giữ Full HD)")
+    change("Game Space → Graphics: 6 tầng Thấp→Max dùng lại lọc texture của Nebula (LOD offset 1..4 + nearest mip), Max thêm nearest filtering + giới hạn MSAA; KHÔNG downscale màn hình nên không mờ cả màn hình")
 
 
 def patch_game_space_sliders(dec):
@@ -1042,17 +1042,24 @@ def main():
     change("64-bit: thêm split config.arm64_v8a.apk (APKPure 1.3.3 cùng signature gốc) — chạy được trên máy arm64-v8a lẫn armeabi-v7a")
     log("apks to sign:", ["com.nebula.hnx.apk"] + split_names)
 
-    # --- keystore ---
+    # --- keystore (dùng khoá cố định nebula/h4x.p12 để cài đè giữ nguyên dữ liệu/pairing) ---
+    ks_src = ROOT / "nebula" / "h4x.p12"
     ks = WORK / "h4x.p12"
     keytool = find_tool("keytool")
     if not keytool:
         raise RuntimeError("keytool not found")
-    rc, out = run([keytool, "-genkeypair", "-keystore", ks, "-storetype", "PKCS12",
-                   "-storepass", KEY_PASS, "-keypass", KEY_PASS, "-alias", KEY_ALIAS,
-                   "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
-                   "-dname", "CN=h4x_v1, O=h4x_v1, C=VN"])
+    if not ks_src.exists():
+        ks_src.parent.mkdir(parents=True, exist_ok=True)
+        rc, out = run([keytool, "-genkeypair", "-keystore", ks_src, "-storetype", "PKCS12",
+                       "-storepass", KEY_PASS, "-keypass", KEY_PASS, "-alias", KEY_ALIAS,
+                       "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+                       "-dname", "CN=h4x_v1, O=h4x_v1, C=VN"])
+        if not ks_src.exists():
+            raise RuntimeError("keytool failed")
+        change("Khoá ký cố định: tạo nebula/h4x.p12 — các bản sau cùng chữ ký, cài đè giữ nguyên dữ liệu & pairing ADB")
+    shutil.copyfile(ks_src, ks)
     if not ks.exists():
-        raise RuntimeError("keytool failed")
+        raise RuntimeError("keystore copy failed")
 
     apksigner = find_android_build_tool("apksigner") or find_tool("apksigner")
     zipalign = find_android_build_tool("zipalign") or find_tool("zipalign")
