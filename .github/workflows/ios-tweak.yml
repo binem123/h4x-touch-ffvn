@@ -33,6 +33,10 @@ jobs:
           curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS15.6.sdk.tar.xz
           tar -xJf /tmp/sdk.tar.xz -C $THEOS/sdks/
           ls $THEOS/sdks
+          mkdir -p $THEOS/toolchain/linux/iphone/bin
+          ln -sf "$(which clang)" $THEOS/toolchain/linux/iphone/bin/clang
+          ln -sf "$(which clang++)" $THEOS/toolchain/linux/iphone/bin/clang++
+          which ld64.lld || (apt-cache search lld | head)
 
       - name: Fetch upstream tweak source
         run: |
