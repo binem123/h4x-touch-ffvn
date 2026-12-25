@@ -16,7 +16,7 @@ jobs:
       - name: Install build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl git make clang lld libstdc++-12-dev libssl-dev libplist-dev libxml2-dev xz-utils dpkg-dev fakeroot zip unzip python3
+          sudo apt-get install -y curl git make clang lld llvm libstdc++-12-dev libssl-dev libplist-dev libxml2-dev xz-utils dpkg-dev fakeroot zip unzip python3
           ls -la /usr/bin/*lld* || true
 
       - name: Build ldid
@@ -37,8 +37,9 @@ jobs:
           mkdir -p $THEOS/toolchain/linux/iphone/bin
           ln -sf "$(which clang)" $THEOS/toolchain/linux/iphone/bin/clang
           ln -sf "$(which clang++)" $THEOS/toolchain/linux/iphone/bin/clang++
-          printf '#!/bin/sh\nexec llvm-strip "$@" 2>/dev/null || exit 0\n' | sudo tee $THEOS/toolchain/linux/iphone/bin/strip >/dev/null
+          printf '#!/bin/sh\nif command -v llvm-strip >/dev/null 2>&1; then llvm-strip "$@"; fi\nexit 0\n' | sudo tee $THEOS/toolchain/linux/iphone/bin/strip >/dev/null
           sudo chmod +x $THEOS/toolchain/linux/iphone/bin/strip
+          ls -la $THEOS/toolchain/linux/iphone/bin/
           which ld64.lld || (apt-cache search lld | head)
 
       - name: Fetch upstream tweak source
