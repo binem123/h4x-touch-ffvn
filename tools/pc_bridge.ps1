@@ -28,6 +28,21 @@ $server = Join-Path $dir "pc_mcp_server.py"
 Write-Host "Dang tai server..."
 Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/binem123/h4x-touch-ffvn/main/tools/pc_mcp_server.py" -OutFile $server
 
+$adbCandidates = @(
+    "C:\platform-tools\adb.exe",
+    (Join-Path $env:USERPROFILE "platform-tools\adb.exe"),
+    (Join-Path $env:LOCALAPPDATA "Android\Sdk\platform-tools\adb.exe")
+)
+$adbOk = (Get-Command adb -ErrorAction SilentlyContinue)
+if (-not $adbOk) { $adbOk = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+if (-not $adbOk) {
+    Write-Host "Chua co adb - dang tai Android platform-tools..."
+    $zip = Join-Path $dir "platform-tools.zip"
+    Invoke-WebRequest -UseBasicParsing "https://dl.google.com/android/repository/platform-tools-latest-windows.zip" -OutFile $zip
+    Expand-Archive -Path $zip -DestinationPath $env:USERPROFILE -Force
+    Remove-Item $zip -ErrorAction SilentlyContinue
+}
+
 $cloud = Join-Path $dir "cloudflared.exe"
 if (-not (Test-Path $cloud)) {
     Write-Host "Dang tai cloudflared..."
