@@ -1,4 +1,5 @@
 Manifest: sửa foregroundServiceType mà apktool 2.7.0 làm rỗng (AdbPairingService=shortService, MainForegroundService=specialUse) — trước đây MainForegroundService crash trên Android 14/15 nên mất menu nổi trong game
+Việt hóa toàn bộ giao diện Nebula: 359 chuỗi strings.xml, EULA/arrays, nhãn cứng trong layout (menu nổi, target, crosshair, thông báo…)
 PairIP: LicenseClient.checkLicense() -> no-op (bỏ kiểm tra license Google Play)
 License: NebulaBinder.licenseState() -> [3 (Elite), 2100-01-01]; submitLicense/restoreLicense -> 0; licenseEnt -> Long.MAX_VALUE; sessionMode -> 1 (mode Competitive/Balanced chọn trong app vẫn giữ đúng)
 Signature: NebulaIntNative.a() -> true, b() -> no-op (bỏ check chữ ký APK gốc; tiến trình ADB/NebulaService không còn halt(11) sau khi re-sign)
@@ -9,3 +10,4 @@ Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đ�
 Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo
 Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)
 Game Space → Graphics: thêm mức thứ 6 'Siêu Max' cho Texture Filtering (forceNearestFiltering:forceNearestMipFiltering:forceTextureLodOffset4 — gần như mất hết hiệu ứng)
+Game Space → Đồ họa: thêm 2 thanh kéo Khoá FPS (cmd game set --fps) và Khoá Hz (min/peak_refresh_rate), lưu riêng từng game
