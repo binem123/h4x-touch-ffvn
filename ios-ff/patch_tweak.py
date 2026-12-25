@@ -79,6 +79,39 @@ GETREALOFFSET_NEW = """uint64_t getRealOffset(uint64_t offset){
 \treturn KittyMemory::getAbsoluteAddress("UnityFramework", offset);
 }"""
 
+OLD_CTOR = """%ctor {
+  CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+}"""
+
+NEW_CTOR = """%ctor {
+  if (access("/var/mobile/ffvn_reset.flag", F_OK) == 0) {
+    unlink("/var/mobile/ffvn_reset.flag");
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    [ud removeObjectForKey:@"kGuestAccountUid"];
+    [ud removeObjectForKey:@"kGuestAccountPassword"];
+    [ud removeObjectForKey:@"OpenID"];
+    [ud synchronize];
+    NSDictionary *q = @{(id)kSecClass: (id)kSecClassGenericPassword,
+                        (id)kSecReturnAttributes: @YES,
+                        (id)kSecMatchLimit: (id)kSecMatchLimitAll};
+    CFTypeRef res = NULL;
+    if (SecItemCopyMatching((CFDictionaryRef)q, &res) == errSecSuccess && res != NULL) {
+      NSArray *items = (NSArray *)CFBridgingRelease(res);
+      for (NSDictionary *it in items) {
+        NSMutableDictionary *del = [NSMutableDictionary dictionary];
+        del[(id)kSecClass] = (id)kSecClassGenericPassword;
+        if (it[(id)kSecAttrService]) del[(id)kSecAttrService] = it[(id)kSecAttrService];
+        if (it[(id)kSecAttrAccount]) del[(id)kSecAttrAccount] = it[(id)kSecAttrAccount];
+        SecItemDelete((CFDictionaryRef)del);
+      }
+    }
+    NSString *cacheDir = [[NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES) firstObject]
+                          stringByAppendingPathComponent:@"Caches/com.garena.ffvn"];
+    [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
+  }
+  CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+}"""
+
 ESP_H = """#import <vector>
 #import <QuartzCore/QuartzCore.h>
 #import <UIKit/UIKit.h>
@@ -194,6 +227,15 @@ def patch(root):
     # Defer ESP window creation to first game tick (UIScreen initialize deadlocks during launch)
     s, n = re.subn(r'static void didFinishLaunching\(.*?\n\}', NEW_DIDFINISH, s, count=1, flags=re.S)
     print("patched didFinishLaunching", n)
+
+    if OLD_CTOR in s:
+        s = s.replace(OLD_CTOR, NEW_CTOR)
+        print("patched %ctor (guest reset flag)")
+    else:
+        print("WARN: %ctor block not found")
+
+    if "#import <Security/Security.h>" not in s:
+        s = "#import <Security/Security.h>\n" + s
     if "static void ensureESPInit(void);" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
                       "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
@@ -236,6 +278,9 @@ def patch(root):
                       "$(TWEAK_NAME)_LDFLAGS += -fuse-ld=lld\n\ninclude $(THEOS_MAKE_PATH)/tweak.mk")
     if "THEOS_PACKAGE_SCHEME" not in m:
         m = "THEOS_PACKAGE_SCHEME = rootless\n" + m
+    if "Security" not in m:
+        m = m.replace("$(TWEAK_NAME)_FRAMEWORKS = $(PROJ_COMMON_FRAMEWORKS)",
+                      "$(TWEAK_NAME)_FRAMEWORKS = $(PROJ_COMMON_FRAMEWORKS) Security")
     open(mk, "w", encoding="utf-8").write(m)
     print("patched Makefile")
 
