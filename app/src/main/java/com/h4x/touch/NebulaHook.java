@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -90,6 +91,50 @@ public final class NebulaHook {
         return value <= 0 ? "Tắt" : value + " " + unit;
     }
 
+    private static final String[] LOCK_DOWNSCALE = {"disable", "0.85", "0.75", "0.65", "0.5", "0.3"};
+
+    private static String downscaleFor(Context ctx, String pkg) {
+        int tier = 0;
+        try {
+            tier = ctx.getSharedPreferences("grafis_prefs", 0).getInt(pkg + "_texture", 0);
+        } catch (Throwable ignored) {}
+        if (tier < 0) tier = 0;
+        if (tier >= LOCK_DOWNSCALE.length) tier = LOCK_DOWNSCALE.length - 1;
+        return LOCK_DOWNSCALE[tier];
+    }
+
+    /** Áp mức downscale theo tầng đồ họa + lock FPS cho game hiện tại (GameManager). */
+    private static void applyGameTuning(final Context ctx, final String pkg) {
+        if (ctx == null || pkg == null) return;
+        try {
+            int fps = ctx.getSharedPreferences("grafis_prefs", 0).getInt(pkg + "_lock_fps", 0);
+            final String cmd = "cmd game set --downscale " + downscaleFor(ctx, pkg)
+                    + " --fps " + fps + " " + pkg;
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    try { nebulaExec(cmd); } catch (Throwable ignored) {}
+                }
+            }, "h4x-game-tuning").start();
+        } catch (Throwable ignored) {}
+    }
+
+    private static void hookPostTouch(View v, final long delayMs) {
+        if (v == null) return;
+        v.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(final View view, MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_UP
+                        || e.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    view.postDelayed(new Runnable() {
+                        @Override public void run() {
+                            applyGameTuning(gsCtx, gsPackage);
+                        }
+                    }, delayMs);
+                }
+                return false;
+            }
+        });
+    }
+
     public static void attachGameSpace(View root) {
         if (root == null) return;
         try {
@@ -100,6 +145,9 @@ public final class NebulaHook {
             gsFpsVal = (TextView) findView(root, ctx, "spaceLockFpsValue");
             gsHzVal = (TextView) findView(root, ctx, "spaceLockHzValue");
             if (gsFpsSeek == null || gsHzSeek == null) return;
+            hookPostTouch(findView(root, ctx, "spaceTextureSeek"), 450L);
+            hookPostTouch(findView(root, ctx, "spaceSharpSwitch"), 450L);
+            hookPostTouch(findView(root, ctx, "btn_space_graphics_reset"), 550L);
             gsFpsSeek.setMax(LOCK_FPS_VALUES.length - 1);
             gsHzSeek.setMax(LOCK_HZ_VALUES.length - 1);
             gsFpsSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -136,11 +184,9 @@ public final class NebulaHook {
         if (ctx != null) {
             new Thread(new Runnable() {
                 @Override public void run() {
+                    applyGameTuning(ctx, pkg);
                     try {
-                        SharedPreferences sp = ctx.getSharedPreferences("grafis_prefs", 0);
-                        int fps = sp.getInt(pkg + "_lock_fps", 0);
-                        int hz = sp.getInt(pkg + "_lock_hz", 0);
-                        nebulaExec("cmd game set --fps " + fps + " " + pkg);
+                        int hz = ctx.getSharedPreferences("grafis_prefs", 0).getInt(pkg + "_lock_hz", 0);
                         if (hz <= 0) {
                             nebulaExec("settings delete system min_refresh_rate; settings delete system peak_refresh_rate");
                         } else {
@@ -183,7 +229,8 @@ public final class NebulaHook {
             @Override public void run() {
                 try {
                     if (isFps) {
-                        nebulaExec("cmd game set --fps " + value + " " + pkg);
+                        nebulaExec("cmd game set --downscale " + downscaleFor(ctx, pkg)
+                                + " --fps " + value + " " + pkg);
                     } else if (value <= 0) {
                         nebulaExec("settings delete system min_refresh_rate; settings delete system peak_refresh_rate");
                     } else {
@@ -298,6 +345,7 @@ public final class NebulaHook {
                         ed.putBoolean(pkg + "_sharp_pixel", true);
                     }
                     ed.apply();
+                    applyGameTuning(app, pkg);
                     boolean connected = nebulaConnected();
                     if (connected) applyGraphics(app, pkg);
                     if (!connected) {
