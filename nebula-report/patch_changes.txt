@@ -10,4 +10,4 @@ Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đ�
 Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo
 Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)
 Game Space → Graphics: 6 tầng Thấp→Max dùng lại lọc texture của Nebula (LOD offset 1..4 + nearest mip), Max thêm nearest filtering + giới hạn MSAA; KHÔNG downscale màn hình nên không mờ cả màn hình
-Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), Kiểu đồ họa 6 preset (Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max, Tắt), lưu riêng từng game
+Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), thanh kéo Kiểu đồ họa 6 mức (Tắt, Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max), lưu riêng từng game

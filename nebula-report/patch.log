@@ -27,7 +27,7 @@ PATCH: Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macr
 PATCH: Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo
 PATCH: Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)
 PATCH: Game Space → Graphics: 6 tầng Thấp→Max dùng lại lọc texture của Nebula (LOD offset 1..4 + nearest mip), Max thêm nearest filtering + giới hạn MSAA; KHÔNG downscale màn hình nên không mờ cả màn hình
-PATCH: Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), Kiểu đồ họa 6 preset (Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max, Tắt), lưu riêng từng game
+PATCH: Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), thanh kéo Kiểu đồ họa 6 mức (Tắt, Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max), lưu riêng từng game
 stripped debug directives: 1296161
 PATCH: Debug: bỏ .line/.local khỏi dex để giảm dung lượng (không đổi hành vi)
 normalized dollar resources: files=33 refs=14
@@ -80,9 +80,9 @@ built apk entries: 702
 new classes.dex size: 5740732
 built foregroundServiceType values: ['0x800', '0x40000000']
 resource ids: orig=3755 built=3770 common=3755 moved=0 missing=0
-module classes.dex size: 112784
+module classes.dex size: 112320
 downloading arm64 XAPK: https://d.apkpure.com/b/XAPK/com.nebula.hnx?versionCode=133&nc=arm64-v8a&sv=32 attempt 1
-arm64 http status: 200 final url: https://data.winudf.com/XAPK/Y29tLm5lYnVsYS5obnhfMTMzX2E4MGVjMmJh?_p=Y29tLm5lYnVsYS5obng%3D&filename=Nebula+Touch_1.3.3_APKPure.xapk&full_size=10040932&is_hot=true&k=13d91f45e2f6ebeac3f8629e04f670a16b310de7&package_name=com.nebula.hnx&source=web&token=1798204135-472d810fc0-0-6360b316fa8874353394eca8e7b1bde7
+arm64 http status: 200 final url: https://data.winudf.com/XAPK/Y29tLm5lYnVsYS5obnhfMTMzX2E4MGVjMmJh?_p=Y29tLm5lYnVsYS5obng%3D&filename=Nebula+Touch_1.3.3_APKPure.xapk&full_size=10040932&is_hot=true&k=b14f5f133fa12563d7c212652ea8412a6b31111e&package_name=com.nebula.hnx&source=web&token=1798204958-70da83d240-0-76d41be01ef812c7ef27d577e177d964
 arm64 XAPK size: 10040932
 arm64 XAPK entries: ['com.nebula.hnx.apk', 'config.arm64_v8a.apk', 'config.en.apk', 'config.fr.apk', 'config.xxhdpi.apk', 'manifest.json']
 arm64 split file: config.arm64_v8a.apk size: 127420 libs: ['lib/arm64-v8a/libadb.so', 'lib/arm64-v8a/libinput_native.so', 'lib/arm64-v8a/libint_core.so', 'lib/arm64-v8a/libstarter.so']
@@ -239,7 +239,7 @@ V3.0 Signer: public key SHA-256 digest: 1efc5fc0bfc4f622620d124636bc257dfed5bee5
 V3.0 Signer: public key SHA-1 digest: f9c632ea0b7ba94ff655da6200bc450d0e155b0f
 V3.0 Signer: public key MD5 digest: 6f587813d386407e607d66ca0261683e
 
-XAPK output: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk 6753086 sha256=f0edbe57e1890758b119525207a18b196f5c0be199f83ef84b627b29ce596c90
+XAPK output: /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-out/Nebula_Touch_1.3.3_h4x_patched.xapk 6752897 sha256=b2cb75a7a9077f687b50926b8fa227fbaf83dd879ea610db1aa0510ecb371005
 $ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 dump badging /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/nebula-work-patch/signed/com.nebula.hnx.apk
 package: name='com.nebula.hnx' versionCode='133' versionName='1.3.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'32'

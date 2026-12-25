@@ -1,7 +1,7 @@
 OK
 output=Nebula_Touch_1.3.3_h4x_patched.xapk
-size=6753086
-sha256=f0edbe57e1890758b119525207a18b196f5c0be199f83ef84b627b29ce596c90
+size=6752897
+sha256=b2cb75a7a9077f687b50926b8fa227fbaf83dd879ea610db1aa0510ecb371005
 
 Manifest: sửa foregroundServiceType mà apktool 2.7.0 làm rỗng (AdbPairingService=shortService, MainForegroundService=specialUse) — trước đây MainForegroundService crash trên Android 14/15 nên mất menu nổi trong game
 Việt hóa toàn bộ giao diện Nebula: 359 chuỗi strings.xml, EULA/arrays, nhãn cứng trong layout (menu nổi, target, crosshair, thông báo…)
@@ -15,6 +15,6 @@ Module: thêm AutoClick Macro vào Nebula (Cài đặt → AutoClick Macro): đ�
 Menu trong game: thêm 2 module vào menu nổi Nebula (AutoClick + Siêu Max), kéo cao panel 130→165sdp + hình nền/hit-path theo
 Menu trong game: gắn NebulaHook.attachMenu() ngay sau khi Nebula inflate menu nổi (gắn click cho AutoClick + Siêu Max)
 Game Space → Graphics: 6 tầng Thấp→Max dùng lại lọc texture của Nebula (LOD offset 1..4 + nearest mip), Max thêm nearest filtering + giới hạn MSAA; KHÔNG downscale màn hình nên không mờ cả màn hình
-Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), Kiểu đồ họa 6 preset (Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max, Tắt), lưu riêng từng game
+Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), thanh kéo Kiểu đồ họa 6 mức (Tắt, Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max), lưu riêng từng game
 Debug: bỏ .line/.local khỏi dex để giảm dung lượng (không đổi hành vi)
 64-bit: thêm split config.arm64_v8a.apk (APKPure 1.3.3 cùng signature gốc) — chạy được trên máy arm64-v8a lẫn armeabi-v7a
