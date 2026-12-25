@@ -117,8 +117,14 @@ NEW_CTOR = """%ctor {
     [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
   }
   setup();
+  dbgEnv();
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
   Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
+  if (LateUpdate == NULL || Character$$Destroy == NULL) {
+    pendingLU = (void *)_LateUpdate;
+    pendingCD = (void *)_Character$$Destroy;
+    _dyld_register_func_for_add_image(onImageAdded);
+  }
   hideSelfFromDyld();
   dbgLog([NSString stringWithFormat:@"ctor lu=%p cd=%p", LateUpdate, Character$$Destroy]);
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
@@ -132,7 +138,7 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
-  if (dbgCount++ > 400) return;
+  if (dbgCount++ > 800) return;
   NSString *p = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/libcoredbg.txt"];
   NSFileHandle *fh = [NSFileHandle fileHandleForWritingAtPath:p];
   if (fh == nil) {
@@ -226,6 +232,33 @@ static void *swapIl2CppMethod(const char *moduleName, uint32_t token, void *repl
     return old;
   }
   return NULL;
+}
+
+static void *pendingLU = NULL;
+static void *pendingCD = NULL;
+
+static void onImageAdded(const struct mach_header *mh, intptr_t slide) {
+  if (pendingLU == NULL && pendingCD == NULL) return;
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    if (_dyld_get_image_header(i) != mh) continue;
+    const char *inm = _dyld_get_image_name(i);
+    if (inm != NULL && strstr(inm, "UnityFramework.framework/UnityFramework") != NULL) {
+      if (pendingLU != NULL) { LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, pendingLU); pendingLU = NULL; }
+      if (pendingCD != NULL) { Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, pendingCD); pendingCD = NULL; }
+      dbgLog([NSString stringWithFormat:@"addimg swap lu=%p cd=%p", LateUpdate, Character$$Destroy]);
+    }
+    break;
+  }
+}
+
+static void dbgEnv(void) {
+  NSDictionary *env = [[NSProcessInfo processInfo] environment];
+  int i = 0;
+  for (NSString *k in env) {
+    if (i++ >= 60) break;
+    dbgLog([NSString stringWithFormat:@"%@=%@", k, env[k]]);
+  }
 }
 """
 
