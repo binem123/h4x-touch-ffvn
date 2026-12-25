@@ -68,18 +68,17 @@ jobs:
           disable-animations: true
           script: |
             adb shell getprop ro.product.cpu.abilist
-            cd nx
-            (adb install-multiple -r com.nebula.hnx.apk config.armeabi_v7a.apk config.arm64_v8a.apk config.en.apk config.fr.apk config.mdpi.apk || true) > ../nebula_install.txt 2>&1
-            cat ../nebula_install.txt
+            (adb install-multiple -r nx/com.nebula.hnx.apk nx/config.armeabi_v7a.apk nx/config.arm64_v8a.apk nx/config.en.apk nx/config.fr.apk nx/config.mdpi.apk || true) > nebula_install.txt 2>&1
+            cat nebula_install.txt
             adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity || true
             sleep 8
-            adb exec-out screencap -p > ../nebula_shot.png
-            adb shell dumpsys activity activities | grep -E "com.nebula|mResumedActivity" > ../nebula_dumpsys.txt || true
-            adb logcat -d -t 1500 | grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ClassNotFound|UnsatisfiedLink|PackageManager" > ../nebula_logcat.txt || true
+            adb exec-out screencap -p > nebula_shot.png
+            adb shell dumpsys activity activities | grep -E "com.nebula|mResumedActivity" > nebula_dumpsys.txt || true
+            adb logcat -d -t 1500 | grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ClassNotFound|UnsatisfiedLink|PackageManager" > nebula_logcat.txt || true
             echo "=== logcat tail ==="
-            tail -n 150 ../nebula_logcat.txt || true
+            tail -n 150 nebula_logcat.txt || true
             echo "=== dumpsys ==="
-            cat ../nebula_dumpsys.txt || true
+            cat nebula_dumpsys.txt || true
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
