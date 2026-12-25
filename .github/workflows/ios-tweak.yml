@@ -30,7 +30,7 @@ jobs:
           export THEOS=$HOME/theos
           git clone --recursive --depth 1 https://github.com/theos/theos.git $THEOS
           mkdir -p $THEOS/sdks
-          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master/iPhoneOS15.2.sdk.tar.xz
+          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS15.6.sdk.tar.xz
           tar -xJf /tmp/sdk.tar.xz -C $THEOS/sdks/
           ls $THEOS/sdks
 
