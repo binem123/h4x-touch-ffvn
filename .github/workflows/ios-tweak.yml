@@ -37,6 +37,8 @@ jobs:
           mkdir -p $THEOS/toolchain/linux/iphone/bin
           ln -sf "$(which clang)" $THEOS/toolchain/linux/iphone/bin/clang
           ln -sf "$(which clang++)" $THEOS/toolchain/linux/iphone/bin/clang++
+          printf '#!/bin/sh\nexec llvm-strip "$@" 2>/dev/null || exit 0\n' | sudo tee $THEOS/toolchain/linux/iphone/bin/strip >/dev/null
+          sudo chmod +x $THEOS/toolchain/linux/iphone/bin/strip
           which ld64.lld || (apt-cache search lld | head)
 
       - name: Fetch upstream tweak source
