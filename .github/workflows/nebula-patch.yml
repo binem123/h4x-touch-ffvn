@@ -41,6 +41,13 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk nebula/source/h4x_touch_module.apk
           ls -lh nebula/source/h4x_touch_module.apk
 
+      - name: Use Android build-tools (new aapt2 for API 34+ manifest flags)
+        run: |
+          BT=$(ls -d /usr/local/lib/android/sdk/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          echo "build-tools: $BT"
+          if [ -n "$BT" ]; then echo "$BT" >> "$GITHUB_PATH"; fi
+          "$BT/aapt2" version || true
+
       - name: Install tools
         run: |
           sudo apt-get update -qq
@@ -60,6 +67,7 @@ jobs:
           python3 nebula/tools/patch.py > nebula-report-run.log 2>&1
           code=$?
           tail -n 120 nebula-report-run.log
+          git checkout -- nebula/source/h4x_touch_module.apk || true
           mkdir -p nebula-report
           cp nebula-report-run.log nebula-report/patch.log
           echo "patch_exit=$code" >> nebula-report/patch.log
@@ -127,8 +135,8 @@ jobs:
           mkdir -p nx && cd nx && unzip -q ../Nebula_Touch_1.3.3_h4x_patched.xapk && cd ..
           if [ -n "$AAPT2" ]; then
             "$AAPT2" dump xmltree nx/com.nebula.hnx.apk --file AndroidManifest.xml | grep -i foregroundServiceType | tee fgs_manifest.txt || true
-            grep -qi "0x00000800" fgs_manifest.txt
-            grep -qi "0x40000000" fgs_manifest.txt
+            grep -Eiq "foregroundServiceType.*=0x0*800" fgs_manifest.txt
+            grep -Eiq "foregroundServiceType.*=0x0*40000000" fgs_manifest.txt
             "$AAPT2" dump resources nx/com.nebula.hnx.apk | grep -E "button_h4x_autoclick|button_h4x_maxfixlag|btn_h4x_autoclick" | head -n 10
           fi
       - name: Enable KVM

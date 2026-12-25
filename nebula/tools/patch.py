@@ -475,7 +475,7 @@ def patch_menu_layout(dec):
 
     def menu_row(btn_id, icon, label):
         return (
-            '                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp">\n'
+            '                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp">\n'
             '                        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">\n'
             '                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/' + btn_id + '" android:background="@drawable/bg_floating_icon_inactive" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp">\n'
             '                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:src="@drawable/' + icon + '" />\n'
