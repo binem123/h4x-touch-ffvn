@@ -66,8 +66,9 @@ if (_this != NULL) {
 NEW_DIDFINISH = """static bool espInitDone = false;
 static void ensureESPInit(void) {
   if (espInitDone) return;
-  espInitDone = true;
   UIWindow *main = [UIApplication sharedApplication].keyWindow;
+  if (main == nil) return; // wait until the app window exists (UIScreen already initialized)
+  espInitDone = true;
   es = [[esp alloc]initWithFrame:main];
   setupMenu();
 }
