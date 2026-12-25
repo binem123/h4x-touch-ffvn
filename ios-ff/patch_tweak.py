@@ -88,6 +88,9 @@ def patch(root):
     mk = os.path.join(root, "Makefile")
     m = open(mk, encoding="utf-8").read()
     m = m.replace("MOBILE_THEOS=1", "MOBILE_THEOS=0")
+    if "_LDFLAGS" not in m:
+        m = m.replace("include $(THEOS_MAKE_PATH)/tweak.mk",
+                      "$(TWEAK_NAME)_LDFLAGS += -fuse-ld=lld\n\ninclude $(THEOS_MAKE_PATH)/tweak.mk")
     open(mk, "w", encoding="utf-8").write(m)
     print("patched Makefile")
 

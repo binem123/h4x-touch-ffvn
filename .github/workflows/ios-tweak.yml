@@ -17,6 +17,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl git make clang lld libstdc++-12-dev libssl-dev libplist-dev libxml2-dev xz-utils dpkg-dev fakeroot zip unzip python3
+          ls -la /usr/bin/*lld* || true
 
       - name: Build ldid
         run: |
