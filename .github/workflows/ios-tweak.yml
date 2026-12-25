@@ -9,13 +9,24 @@ on:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl git make clang lld libstdc++-12-dev libssl-dev libplist-dev libxml2-dev xz-utils dpkg-dev fakeroot zip unzip python3
+
+      - name: Build ldid
+        run: |
+          git clone --depth 1 https://github.com/ProcursusTeam/ldid /tmp/ldid
+          cd /tmp/ldid
+          make -j$(nproc)
+          sudo make install
+
       - name: Install Theos
         run: |
-          brew install ldid xz dpkg
           export THEOS=$HOME/theos
           git clone --recursive --depth 1 https://github.com/theos/theos.git $THEOS
           mkdir -p $THEOS/sdks
