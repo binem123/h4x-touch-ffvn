@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Walk through Nebula Touch onboarding/EULA, then open Settings -> AutoClick Macro."""
+"""Scroll Nebula EULA, accept, open Settings -> AutoClick Macro with strict timeouts."""
 import re
 import subprocess
 import sys
@@ -15,17 +15,24 @@ def log(msg):
     TRACE.flush()
 
 
-def adb(*args, binary=False, timeout=30):
-    p = subprocess.run(["adb"] + [str(a) for a in args], stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, timeout=timeout)
-    if binary:
-        return p.stdout or b""
-    return p.returncode, (p.stdout or b"").decode("utf-8", "replace")
+def adb(*args, binary=False, timeout=12):
+    try:
+        p = subprocess.run(["adb"] + [str(a) for a in args], stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, timeout=timeout)
+        if binary:
+            return p.stdout or b""
+        return p.returncode, (p.stdout or b"").decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        log("adb timeout: %s" % (args,))
+        return b"" if binary else (1, "")
+    except Exception as e:
+        log("adb error: %s %s" % (args, e))
+        return b"" if binary else (1, "")
 
 
 def dump_ui():
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    _, xml = adb("exec-out", "cat", "/sdcard/ui.xml")
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", timeout=15)
+    _, xml = adb("exec-out", "cat", "/sdcard/ui.xml", timeout=8)
     if "<hierarchy" not in xml:
         return None
     try:
@@ -47,19 +54,12 @@ def nodes(root):
         mm = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
         bounds = tuple(map(int, mm.groups())) if mm else None
         clickable = n.attrib.get("clickable") == "true"
-        cls = n.attrib.get("class", "")
-        out.append({"label": label, "bounds": bounds, "clickable": clickable, "cls": cls})
+        out.append({"label": label, "bounds": bounds, "clickable": clickable})
     return out
 
 
-def texts(root):
-    return [x["label"] for x in nodes(root)]
-
-
-def find(root, names, clickable_only=False):
+def find(root, names):
     ns = nodes(root)
-    if clickable_only:
-        ns = [x for x in ns if x["clickable"]]
     for name in names:
         low = name.lower()
         for item in ns:
@@ -77,68 +77,65 @@ def tap(item):
     b = item["bounds"]
     x = (b[0] + b[2]) // 2
     y = (b[1] + b[3]) // 2
-    adb("shell", "input", "tap", x, y)
+    log("tap %s at %d,%d" % (item["label"], x, y))
+    adb("shell", "input", "tap", x, y, timeout=8)
     return True
 
 
 def shot(name):
-    data = adb("exec-out", "screencap", "-p", binary=True)
+    data = adb("exec-out", "screencap", "-p", binary=True, timeout=15)
     with open(name, "wb") as f:
         f.write(data)
     log("saved %s %d" % (name, len(data)))
 
 
+def report(root, tag):
+    ns = nodes(root)
+    log("%s texts=%s" % (tag, [x["label"] for x in ns][:60]))
+    log("%s clickable=%s" % (tag, [x["label"] for x in ns if x["clickable"]][:30]))
+
+
 def main():
-    labels = ["agree", "accept", "i agree", "agree & continue", "continue",
-              "allow", "get started", "skip", "got it", "ok", "done", "next"]
-    root = None
-    for step in range(24):
-        root = dump_ui()
-        ns = nodes(root)
-        ts = [x["label"] for x in ns]
-        clicks = [x["label"] for x in ns if x["clickable"]]
-        log("STEP %d clickable=%s texts=%s" % (step, clicks[:30], ts[:30]))
-        if find(root, ["AutoClick Macro"]):
-            log("found AutoClick Macro in UI")
-            shot("nebula_settings.png")
-            break
-        hit = find(root, labels, clickable_only=True)
-        if hit:
-            log("tap clickable %s" % (hit,))
-            tap(hit)
-            time.sleep(2.5)
-            continue
-        adb("shell", "input", "swipe", 540, 1850, 540, 650, 300)
-        time.sleep(1.0)
-
+    time.sleep(1)
     root = dump_ui()
-    log("AFTER LOOP texts=%s" % texts(root)[:60])
-    shot("nebula_last.png")
+    report(root, "START")
+    hit = find(root, ["Accept Terms and Conditions"])
+    if not hit:
+        log("Accept button not visible yet, scrolling EULA to bottom")
+        for i in range(16):
+            adb("shell", "input", "swipe", 540, 1850, 540, 500, 250, timeout=8)
+            time.sleep(0.25)
+        time.sleep(0.5)
+        root = dump_ui()
+        report(root, "BOTTOM")
+        shot("nebula_eula_bottom.png")
+        hit = find(root, ["Accept Terms and Conditions", "Accept"])
+    if hit:
+        tap(hit)
+        time.sleep(4.0)
+    root = dump_ui()
+    report(root, "AFTER_ACCEPT")
+    shot("nebula_main.png")
 
-    if not find(root, ["AutoClick Macro"]):
-        hit = find(root, ["settings", "cài đặt", "setting", "menu", "more"])
-        if hit:
-            log("open settings via %s" % (hit,))
-            tap(hit)
-            time.sleep(3.0)
-            root = dump_ui()
-            log("SETTINGS texts=%s" % texts(root)[:60])
-            log("SETTINGS clickable=%s" % [x["label"] for x in nodes(root) if x["clickable"]][:30])
-            shot("nebula_settings.png")
-        else:
-            log("settings entry not found")
+    hit = find(root, ["settings", "cài đặt", "setting"])
+    if hit:
+        tap(hit)
+        time.sleep(3.0)
+        root = dump_ui()
+        report(root, "SETTINGS")
+        shot("nebula_settings.png")
+    else:
+        log("Settings entry not found")
 
-    if root is not None:
-        hit = find(root, ["autoclick macro", "auto click macro", "autoclick"])
-        if hit:
-            log("tap %s" % (hit,))
-            tap(hit)
-            time.sleep(3.0)
-            root = dump_ui()
-            log("AUTOCLICK texts=%s" % texts(root)[:60])
-            shot("nebula_autoclick.png")
-        else:
-            log("AutoClick Macro row not found")
+    hit = find(root, ["autoclick macro", "auto click macro", "autoclick"])
+    if hit:
+        tap(hit)
+        time.sleep(3.0)
+        root = dump_ui()
+        report(root, "AUTOCLICK")
+        shot("nebula_autoclick.png")
+    else:
+        log("AutoClick Macro row not found")
     return 0
 
 

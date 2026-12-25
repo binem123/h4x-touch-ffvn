@@ -12,7 +12,7 @@ adb shell appops set com.nebula.hnx REQUEST_IGNORE_BATTERY_OPTIMIZATIONS allow |
 adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity || true
 sleep 8
 
-python3 tools/nebula_ui_probe.py
+timeout 150 python3 tools/nebula_ui_probe.py || true
 
 adb shell dumpsys activity activities | grep -E "com.nebula|mResumedActivity" > nebula_dumpsys.txt || true
 PID=$(adb shell pidof com.nebula.hnx | tr -d '\r')

@@ -43,6 +43,7 @@ jobs:
 
   device:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -84,7 +85,7 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: nebula_diag
+          tag_name: nebula_diag2
           name: Nebula diagnostics
           prerelease: true
           overwrite_files: true
