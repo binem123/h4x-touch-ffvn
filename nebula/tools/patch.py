@@ -934,6 +934,12 @@ def main():
     new_dex = None
     built_apk = WORK / "built.apk"
     rc, out = run(["apktool", "b", "--use-aapt2", dec, "-o", built_apk])
+    if (rc != 0 or not built_apk.exists()) and ("use-aapt2" in (out or "").lower()
+                                                or "unrecognized" in (out or "").lower()
+                                                or "unknown option" in (out or "").lower()):
+        log("retrying apktool build without --use-aapt2")
+        built_apk.unlink(missing_ok=True)
+        rc, out = run(["apktool", "b", dec, "-o", built_apk])
     if built_apk.exists():
         try:
             with zipfile.ZipFile(built_apk) as bz:
