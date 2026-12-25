@@ -85,8 +85,9 @@ OLD_CTOR = """%ctor {
 }"""
 
 NEW_CTOR = """%ctor {
-  if (access("/var/mobile/ffvn_reset.flag", F_OK) == 0) {
-    unlink("/var/mobile/ffvn_reset.flag");
+  NSString *ffFlag = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/ffvn_reset.flag"];
+  if ([[NSFileManager defaultManager] fileExistsAtPath:ffFlag]) {
+    [[NSFileManager defaultManager] removeItemAtPath:ffFlag error:nil];
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     [ud removeObjectForKey:@"kGuestAccountUid"];
     [ud removeObjectForKey:@"kGuestAccountPassword"];
