@@ -50,6 +50,7 @@ NEW_LATEUPDATE_HEAD = """void _LateUpdate(void* _this)
 {
 
 if (_this != NULL) {
+  ensureESPInit();
   {
     bool (*isLocal)(void *) = (bool (*)(void *))getRealOffset(0x105AD6408); // COW.GamePlay.Player.IsLocalPlayer()
     if (me != NULL && isLocal(_this)) {
@@ -61,6 +62,17 @@ if (_this != NULL) {
   }
   entityManager->tryAddEnemy(_this);
   entityManager->updateEnemies(_this);"""
+
+NEW_DIDFINISH = """static bool espInitDone = false;
+static void ensureESPInit(void) {
+  if (espInitDone) return;
+  espInitDone = true;
+  UIWindow *main = [UIApplication sharedApplication].keyWindow;
+  es = [[esp alloc]initWithFrame:main];
+  setupMenu();
+}
+static void didFinishLaunching(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef info) {
+}"""
 
 
 def patch(root):
@@ -84,6 +96,13 @@ def patch(root):
         print("patched _LateUpdate head")
     else:
         raise SystemExit("_LateUpdate head block not found")
+
+    # Defer ESP window creation to first game tick (UIScreen initialize deadlocks during launch)
+    s, n = re.subn(r'static void didFinishLaunching\(.*?\n\}', NEW_DIDFINISH, s, count=1, flags=re.S)
+    print("patched didFinishLaunching", n)
+    if "static void ensureESPInit(void);" not in s:
+        s = s.replace("void (*LateUpdate)(void* _this);",
+                      "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
 
     # Always-on: no menu toggling — ESP switches are forced on.
     s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
