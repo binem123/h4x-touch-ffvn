@@ -339,60 +339,6 @@ def patch_nebula_module(dec):
             raise RuntimeError("btn_manage_keymap row not found in fragment_setting.xml")
         lt = lt[:pos] + row + lt[pos:]
         lp.write_text(lt, encoding="utf-8")
-    hook = dec / "smali" / "com" / "h4x" / "touch" / "NebulaHook.smali"
-    hook.parent.mkdir(parents=True, exist_ok=True)
-    if not hook.exists():
-        hook.write_text(
-            '.class public Lcom/h4x/touch/NebulaHook;\n'
-            '.super Ljava/lang/Object;\n'
-            '.implements Landroid/view/View$OnClickListener;\n\n'
-            '.method public constructor <init>()V\n'
-            '    .locals 0\n'
-            '    invoke-direct {p0}, Ljava/lang/Object;-><init>()V\n'
-            '    return-void\n'
-            '.end method\n\n'
-            '.method public static attachSettings(Landroid/view/View;)V\n'
-            '    .locals 5\n'
-            '    if-eqz p0, :end\n'
-            '    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;\n'
-            '    move-result-object v0\n'
-            '    if-eqz v0, :end\n'
-            '    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;\n'
-            '    move-result-object v1\n'
-            '    const-string v2, "btn_h4x_autoclick"\n'
-            '    const-string v3, "id"\n'
-            '    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n'
-            '    move-result-object v4\n'
-            '    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I\n'
-            '    move-result v1\n'
-            '    if-nez v1, :end\n'
-            '    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;\n'
-            '    move-result-object v1\n'
-            '    if-eqz v1, :end\n'
-            '    new-instance v2, Lcom/h4x/touch/NebulaHook;\n'
-            '    invoke-direct {v2}, Lcom/h4x/touch/NebulaHook;-><init>()V\n'
-            '    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n'
-            '    :end\n'
-            '    return-void\n'
-            '.end method\n\n'
-            '.method public onClick(Landroid/view/View;)V\n'
-            '    .locals 3\n'
-            '    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;\n'
-            '    move-result-object p1\n'
-            '    if-eqz p1, :end\n'
-            '    new-instance v0, Landroid/content/Intent;\n'
-            '    invoke-direct {v0}, Landroid/content/Intent;-><init>()V\n'
-            '    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\n'
-            '    move-result-object v1\n'
-            '    const-string v2, "com.h4x.touch.AutoClickActivity"\n'
-            '    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\n'
-            '    const/high16 v1, 0x10000000\n'
-            '    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;\n'
-            '    invoke-virtual {p1, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n'
-            '    :end\n'
-            '    return-void\n'
-            '.end method\n',
-            encoding="utf-8")
     settings = dec / "smali" / "cd1.smali"
     if not settings.exists():
         raise RuntimeError("settings fragment smali not found: smali/cd1.smali")
