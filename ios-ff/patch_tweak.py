@@ -57,6 +57,7 @@ if (_this != NULL) {
       gLocalPlayer = _this;
       me->object = _this;
       me->location = getPosition(_this);
+      aimbotTick();
       return;
     }
   }
@@ -236,6 +237,39 @@ def patch(root):
 
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
+    if "aimbotTick" not in s:
+        s = s.replace("void (*LateUpdate)(void* _this);",
+"""static void aimbotTick(void) {
+  if (me == NULL || me->object == NULL) return;
+  void *cam = camera();
+  if (cam == NULL) return;
+  Vector3 camPos = getPosition(cam);
+  std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
+  void *best = NULL;
+  float bestDist = 100000.0f;
+  for (int i = 0; i < (int)enemies->size(); i++) {
+    enemy_t *e = (*enemies)[i];
+    if (e->object == NULL || e->object == me->object) continue;
+    Vector3 p = e->location;
+    if (p.X == 0.0f && p.Y == 0.0f && p.Z == 0.0f) continue;
+    float dx = p.X - me->location.X, dy = p.Y - me->location.Y, dz = p.Z - me->location.Z;
+    float d = sqrtf(dx*dx + dy*dy + dz*dz);
+    if (d > 0.5f && d < bestDist) { bestDist = d; best = e->object; }
+  }
+  if (best == NULL) return;
+  Vector3 tgt = getPosition(best);
+  tgt.Y += 1.35f;
+  float dx = tgt.X - camPos.X, dy = tgt.Y - camPos.Y, dz = tgt.Z - camPos.Z;
+  float len = sqrtf(dx*dx + dy*dy + dz*dz);
+  if (len < 0.01f) return;
+  Vector3 dir(dx/len, dy/len, dz/len);
+  Quaternion q = Quaternion::LookRotation(dir);
+  void (*setAim)(void *, int, Quaternion) = (void (*)(void *, int, Quaternion))getRealOffset(0x105B180F8);
+  setAim(me->object, 0, q);
+}
+
+void (*LateUpdate)(void* _this);""", 1)
+        print("patched aimbot")
     if "static void ensureESPInit(void);" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
                       "static void ensureESPInit(void);\nvoid (*LateUpdate)(void* _this);", 1)
