@@ -40,7 +40,7 @@ jobs:
           PY
 
   device:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,22 +53,29 @@ jobs:
         run: |
           curl -L --fail -o nebula.xapk https://github.com/binem123/h4x-touch-ffvn/releases/download/nebula_patch_v1/Nebula_Touch_1.3.3_h4x_patched.xapk
           mkdir -p nx && cd nx && unzip -q ../nebula.xapk && ls -la
-      - name: Run arm64 emulator check
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run Nebula check on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
-          arch: arm64-v8a
+          arch: x86_64
           profile: pixel_6
           disable-animations: true
           script: |
+            adb shell getprop ro.product.cpu.abilist
             cd nx
-            adb install-multiple -r com.nebula.hnx.apk config.armeabi_v7a.apk config.arm64_v8a.apk config.en.apk config.fr.apk config.mdpi.apk
-            adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity
+            (adb install-multiple -r com.nebula.hnx.apk config.armeabi_v7a.apk config.arm64_v8a.apk config.en.apk config.fr.apk config.mdpi.apk || true) > ../nebula_install.txt 2>&1
+            cat ../nebula_install.txt
+            adb shell am start -n com.nebula.hnx/com.nebula.hnx.activity.MainActivity || true
             sleep 8
             adb exec-out screencap -p > ../nebula_shot.png
             adb shell dumpsys activity activities | grep -E "com.nebula|mResumedActivity" > ../nebula_dumpsys.txt || true
-            adb logcat -d -t 1200 | grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ResourcesNotFound|ClassNotFound|UnsatisfiedLink" > ../nebula_logcat.txt || true
+            adb logcat -d -t 1500 | grep -E "FATAL EXCEPTION|AndroidRuntime|com.nebula|pairip|Resources|ClassNotFound|UnsatisfiedLink|PackageManager" > ../nebula_logcat.txt || true
             echo "=== logcat tail ==="
             tail -n 150 ../nebula_logcat.txt || true
             echo "=== dumpsys ==="
@@ -82,6 +89,7 @@ jobs:
             nebula_shot.png
             nebula_logcat.txt
             nebula_dumpsys.txt
+            nebula_install.txt
           if-no-files-found: ignore
       - name: Publish diagnostics release
         if: always()
@@ -94,3 +102,4 @@ jobs:
             nebula_shot.png
             nebula_logcat.txt
             nebula_dumpsys.txt
+            nebula_install.txt
