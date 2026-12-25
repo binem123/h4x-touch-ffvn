@@ -41,12 +41,14 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk nebula/source/h4x_touch_module.apk
           ls -lh nebula/source/h4x_touch_module.apk
 
-      - name: Use Android build-tools (new aapt2 for API 34+ manifest flags)
+      - name: Install new Android build-tools (aapt2 for API 34+ manifest flags)
         run: |
-          BT=$(ls -d /usr/local/lib/android/sdk/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
-          echo "build-tools: $BT"
-          if [ -n "$BT" ]; then echo "$BT" >> "$GITHUB_PATH"; fi
-          "$BT/aapt2" version || true
+          curl -sSL -o /tmp/bt.zip https://dl.google.com/android/repository/build-tools_r36_linux.zip
+          unzip -q /tmp/bt.zip -d /tmp/bt
+          AAPT2_DIR=$(dirname "$(find /tmp/bt -name aapt2 -type f | head -n 1)")
+          echo "aapt2 dir: $AAPT2_DIR"
+          echo "$AAPT2_DIR" >> "$GITHUB_PATH"
+          "$AAPT2_DIR/aapt2" version
 
       - name: Install tools
         run: |

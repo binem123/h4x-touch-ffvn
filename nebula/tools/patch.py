@@ -774,6 +774,10 @@ def fetch_arm64_split():
 
 
 def main():
+    aapt2_path = find_android_build_tool("aapt2") or find_tool("aapt2")
+    if aapt2_path:
+        os.environ["PATH"] = str(Path(aapt2_path).parent) + os.pathsep + os.environ.get("PATH", "")
+        log("aapt2:", aapt2_path)
     for stale in ("patch_ok.txt", "patch_changes.txt"):
         p = REPORT / stale
         if p.exists():
