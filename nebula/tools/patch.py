@@ -628,7 +628,7 @@ def patch_game_space_sliders(dec):
     insert_at = None
     for i, line in enumerate(lines):
         if '@id/spacePanel' in line and '@dimen/_140sdp' in line:
-            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_228sdp')
+            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_260sdp')
             changed_panel = True
         if '@id/btn_space_graphics_reset' in line and line.rstrip().endswith('/>'):
             insert_at = i + 1
@@ -653,10 +653,11 @@ def patch_game_space_sliders(dec):
         '                </LinearLayout>',
     ]
     style_row = [
-        '                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:clickable="true" android:focusable="true" android:id="@+id/spaceGfxStyleRow" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">',
-        '                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Kiểu đồ họa (Pixel, FixLag…)" android:includeFontPadding="false" android:layout_weight="1.0" android:fontFamily="@font/gfbold" />',
+        '                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp">',
+        '                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Kiểu đồ họa" android:includeFontPadding="false" android:layout_weight="1.0" android:fontFamily="@font/gfbold" />',
         '                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@+id/spaceGfxStyleValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tắt" android:includeFontPadding="false" android:fontFamily="@font/gflight" />',
         '                </LinearLayout>',
+        '                <SeekBar android:id="@+id/spaceGfxStyleSeek" android:background="@null" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/_5sdp" android:progressDrawable="@drawable/space_seekbar_track" android:minHeight="@dimen/_10sdp" android:thumb="@drawable/space_seekbar_thumb" android:thumbOffset="0.0dip" android:paddingStart="@dimen/_1sdp" android:paddingEnd="@dimen/_1sdp" android:splitTrack="false" android:progressTint="#b3ffffff" android:progressBackgroundTint="#29ffffff" />',
     ]
     rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz") + deep_row + style_row
     lines[insert_at:insert_at] = rows
@@ -683,7 +684,7 @@ def patch_game_space_sliders(dec):
     qt = qt.replace(a1, a1 + "\n\n    invoke-static {v0}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qt = qt.replace(a2, a2 + "\n\n    invoke-static/range {p1 .. p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
     qb0.write_text(qt, encoding="utf-8")
-    change("Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), Kiểu đồ họa 6 preset (Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max, Tắt), lưu riêng từng game")
+    change("Game Space → Đồ họa: Khoá FPS + Khoá Hz, Deep FixLag (xoá shader data game, cảnh báo ban, backup/hoàn tác), thanh kéo Kiểu đồ họa 6 mức (Tắt, Pixel Minecraft, FixLag nhẹ/vừa/mạnh, Siêu Max), lưu riêng từng game")
 
 
 def extract_module_dex():

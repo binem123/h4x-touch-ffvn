@@ -84,7 +84,7 @@ public final class NebulaHook {
     private static TextView gsHzVal;
     private static View gsDeepRow;
     private static TextView gsDeepVal;
-    private static View gsStyleRow;
+    private static SeekBar gsStyleSeek;
     private static TextView gsStyleVal;
     private static String gsPackage;
 
@@ -153,12 +153,21 @@ public final class NebulaHook {
             gsHzVal = (TextView) findView(root, ctx, "spaceLockHzValue");
             gsDeepRow = findView(root, ctx, "spaceDeepFixlagRow");
             gsDeepVal = (TextView) findView(root, ctx, "spaceDeepFixlagValue");
-            gsStyleRow = findView(root, ctx, "spaceGfxStyleRow");
+            gsStyleSeek = (SeekBar) findView(root, ctx, "spaceGfxStyleSeek");
             gsStyleVal = (TextView) findView(root, ctx, "spaceGfxStyleValue");
-            if (gsStyleRow != null) {
-                gsStyleRow.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        showStyleDialog(v.getContext());
+            if (gsStyleSeek != null) {
+                gsStyleSeek.setMax(STYLE_NAMES.length - 1);
+                gsStyleSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                    @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                        if (progress >= 0 && progress < STYLE_NAMES.length && gsStyleVal != null) {
+                            gsStyleVal.setText(STYLE_NAMES[progress]);
+                        }
+                    }
+                    @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                    @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                        if (gsCtx != null && gsPackage != null) {
+                            applyStyle(gsCtx, gsPackage, seekBar.getProgress());
+                        }
                     }
                 });
             }
@@ -266,28 +275,9 @@ public final class NebulaHook {
         if (gsStyleVal == null || gsCtx == null || gsPackage == null) return;
         try {
             int idx = currentStyleIndex(gsCtx, gsPackage);
+            if (gsStyleSeek != null) gsStyleSeek.setProgress(Math.max(0, idx));
             gsStyleVal.setText(idx >= 0 ? STYLE_NAMES[idx] : "Tùy chỉnh");
         } catch (Throwable ignored) {}
-    }
-
-    private static void showStyleDialog(final Context ctx) {
-        try {
-            final String pkg = gsPackage != null ? gsPackage : "com.garena.ffvn";
-            final Context app = ctx.getApplicationContext();
-            int cur = currentStyleIndex(app, pkg);
-            new AlertDialog.Builder(ctx)
-                    .setTitle("Kiểu đồ họa — " + pkg)
-                    .setSingleChoiceItems(STYLE_NAMES, cur, new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface d, int which) {
-                            applyStyle(app, pkg, which);
-                            d.dismiss();
-                        }
-                    })
-                    .setNegativeButton("Hủy", null)
-                    .show();
-        } catch (Throwable t) {
-            Toast.makeText(ctx, "Không mở được bảng kiểu đồ họa", Toast.LENGTH_SHORT).show();
-        }
     }
 
     private static void applyStyle(final Context app, final String pkg, final int idx) {
