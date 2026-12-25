@@ -211,6 +211,17 @@ def patch(root):
     open(os.path.join(root, "esp.h"), "w", encoding="utf-8").write(ESP_H)
     open(os.path.join(root, "esp.mm"), "w", encoding="utf-8").write(ESP_MM)
 
+    # The upstream Menu.mm builds its Menu/Switches objects in global C++
+    # initializers ([[Menu alloc]init] at file scope). That runs inside dyld
+    # initializers and creates UIViews -> +[UIScreen initialize] deadlocks
+    # against dlopen's dyld lock. Make them nil (menu is unused now).
+    menumm = os.path.join(root, "Menu.mm")
+    mmm = open(menumm, encoding="utf-8").read()
+    mmm, n1 = re.subn(r'Menu \*menu = \[\[Menu alloc\]init\];', 'Menu *menu = nil;', mmm)
+    mmm, n2 = re.subn(r'Switches \*switches = \[\[Switches alloc\]init\];', 'Switches *switches = nil;', mmm)
+    print("patched Menu.mm globals", n1, n2)
+    open(menumm, "w", encoding="utf-8").write(mmm)
+
     macros = os.path.join(root, "Macros.h")
     mc = open(macros, encoding="utf-8").read()
     mc2, n = re.subn(GETREALOFFSET_OLD_RE, lambda m: GETREALOFFSET_NEW, mc, count=1, flags=re.S)
