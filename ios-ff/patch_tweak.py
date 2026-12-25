@@ -11,21 +11,22 @@ import os
 import re
 
 OLD_TO_NEW = {
+    # Free Fire VN (com.garena.ffvn, 1.135.1) offsets
     # Player.get_CurHP()
-    "0x1030ACDDC": "0x105B93E38",
+    "0x1030ACDDC": "0x105B8FB50",
     # Transform.get_forward()
-    "0x1041610D0": "0x108DAA85C",
+    "0x1041610D0": "0x108D9A750",
     # Component.get_transform()
-    "0x10411F080": "0x108D9AA20",
+    "0x10411F080": "0x108D8A914",
     # Transform.get_position_Injected()
-    "0x104160870": "0x108DA9FA0",
+    "0x104160870": "0x108D99E94",
     # Camera.get_main()
-    "0x10411D678": "0x108D444B8",
+    "0x10411D678": "0x108D343AC",
     # Camera.WorldToViewportPoint_Injected()
-    "0x10411CDC4": "0x108D43B44",
+    "0x10411CDC4": "0x108D33A38",
     # HOOK targets
-    "0x1030A21BC": "0x105B7F950",  # COW.GamePlay.Player.LateUpdate
-    "0x103077254": "0x105B2E6DC",  # COW.GamePlay.Player.OnOnDestroy
+    "0x1030A21BC": "0x105B7B668",  # COW.GamePlay.Player.LateUpdate
+    "0x103077254": "0x105B2A3F4",  # COW.GamePlay.Player.OnOnDestroy
 }
 
 OLD_GETLOCALPLAYER = """void *GetLocalPlayer() {
@@ -50,7 +51,7 @@ NEW_LATEUPDATE_HEAD = """void _LateUpdate(void* _this)
 
 if (_this != NULL) {
   {
-    bool (*isLocal)(void *) = (bool (*)(void *))getRealOffset(0x105ADA6F0); // COW.GamePlay.Player.IsLocalPlayer()
+    bool (*isLocal)(void *) = (bool (*)(void *))getRealOffset(0x105AD6408); // COW.GamePlay.Player.IsLocalPlayer()
     if (me != NULL && isLocal(_this)) {
       gLocalPlayer = _this;
       me->object = _this;
@@ -99,6 +100,11 @@ def patch(root):
         m = "THEOS_PACKAGE_SCHEME = rootless\n" + m
     open(mk, "w", encoding="utf-8").write(m)
     print("patched Makefile")
+
+    pl = os.path.join(root, "espff.plist")
+    open(pl, "w", encoding="utf-8").write(
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn"\n        );\n    };\n}\n')
+    print("patched espff.plist")
 
 
 if __name__ == "__main__":
