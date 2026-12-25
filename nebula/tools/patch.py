@@ -15,6 +15,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vi_strings import VI_STRINGS, VI_ARRAYS_XML
+
 ROOT = Path.cwd()
 XAPK = ROOT / "nebula" / "source" / "nebula_touch_1.3.3.xapk"
 ARM64_XAPK_URLS = [
@@ -383,6 +386,68 @@ def fix_manifest_fgs(dec):
     change("Manifest: sửa foregroundServiceType mà apktool 2.7.0 làm rỗng (AdbPairingService=shortService, MainForegroundService=specialUse) — trước đây MainForegroundService crash trên Android 14/15 nên mất menu nổi trong game")
 
 
+def localize_vietnamese(dec):
+    """Dịch toàn bộ chuỗi giao diện Nebula sang tiếng Việt (strings.xml + arrays + chữ cứng trong layout)."""
+    sp = dec / "res" / "values" / "strings.xml"
+    t = sp.read_text(encoding="utf-8", errors="replace")
+
+    def esc(s):
+        return (s.replace("&", "&amp;").replace("<", "&lt;")
+                 .replace(">", "&gt;").replace('"', "&quot;"))
+
+    changed = 0
+    for name, val in VI_STRINGS.items():
+        pat = re.compile(r'(<string name="' + re.escape(name) + r'">)(.*?)(</string>)', re.S)
+
+        def repl(m, val=val):
+            return m.group(1) + esc(val) + m.group(3)
+
+        t, n = pat.subn(repl, t, count=1)
+        if n:
+            changed += 1
+    sp.write_text(t, encoding="utf-8")
+    log("localized strings: %d/%d" % (changed, len(VI_STRINGS)))
+
+    ap = dec / "res" / "values" / "arrays.xml"
+    ap.write_text(VI_ARRAYS_XML, encoding="utf-8")
+
+    layout_repl = {
+        "overlay_floating_menu.xml": [("Pembersih Ram", "Dọn RAM")],
+        "overlay_settings_target.xml": [
+            ("Tap tidak memiliki pengaturan", "Chạm không có cài đặt"),
+            ("Repeat Tap", "Chạm lặp"),
+            ("Double Tap", "Chạm đúp"),
+            ("Release Tap", "Chạm nhả"),
+            (">Tap<", ">Chạm<"),
+            ("BATAL", "HỦY"),
+            ("SIMPAN", "LƯU"),
+        ],
+        "overlay_settings_crosshair.xml": [("POSITION", "VỊ TRÍ"), ("STYLE", "KIỂU")],
+        "overlay_mapping_editor.xml": [("Trigger 1", "Kích hoạt 1")],
+        "card_wireless_debugging.xml": [("Instruksi", "Hướng dẫn")],
+        "card_root.xml": [(">Start<", ">Bắt đầu<")],
+        "card_shizuku.xml": [(">Start<", ">Bắt đầu<")],
+        "item_add_game.xml": [("App Name", "Tên ứng dụng")],
+        "item_target_list.xml": [("Name Target", "Tên mục tiêu"), ("Target subtitle", "Mô tả mục tiêu")],
+        "dialog_update.xml": [("-Added Sensivity Optimize", "-Thêm tối ưu độ nhạy")],
+        "floating_clear_ram.xml": [("Membersihkan", "Đang dọn…")],
+    }
+    ldir = dec / "res" / "layout"
+    for fname, pairs in layout_repl.items():
+        p = ldir / fname
+        if not p.exists():
+            continue
+        lt = p.read_text(encoding="utf-8", errors="replace")
+        orig = lt
+        for a, b in pairs:
+            lt = lt.replace(a, b)
+        if fname == "floating_clear_ram.xml":
+            lt = re.sub(r'android:text="Menyiapkan[^"]*"', 'android:text="Đang chuẩn bị…"', lt)
+        if lt != orig:
+            p.write_text(lt, encoding="utf-8")
+    change("Việt hóa toàn bộ giao diện Nebula: %d chuỗi strings.xml, EULA/arrays, nhãn cứng trong layout (menu nổi, target, crosshair, thông báo…)" % changed)
+
+
 def verify_manifest_fgs(apk):
     aapt2 = find_android_build_tool("aapt2") or find_tool("aapt2")
     if not aapt2:
@@ -475,17 +540,6 @@ def patch_menu_hook(dec):
 
 
 def patch_graphics_supermax(dec):
-    arrays = dec / "res" / "values" / "arrays.xml"
-    at = arrays.read_text(encoding="utf-8", errors="replace")
-    old = '        <item>Ultra Light</item>\n    </string-array>'
-    if at.count(old) != 1:
-        old = '<item>Ultra Light</item></string-array>'
-    if at.count(old) != 1:
-        raise RuntimeError("texture_filter_labels anchor not found in arrays.xml")
-    new = old.replace('</string-array>', '    <item>Siêu Max</item>\n    </string-array>') if '\n' in old \
-        else old.replace('</string-array>', '<item>Siêu Max</item></string-array>')
-    arrays.write_text(at.replace(old, new), encoding="utf-8")
-
     v9 = dec / "smali" / "v9.smali"
     if not v9.exists():
         raise RuntimeError("v9.smali not found")
@@ -561,6 +615,61 @@ def patch_graphics_supermax(dec):
     lines.insert(arr_end, "    0x3da3d70a    # 0.08f")
     tb0.write_text("\n".join(lines) + "\n", encoding="utf-8")
     change("Game Space → Graphics: thêm mức thứ 6 'Siêu Max' cho Texture Filtering (forceNearestFiltering:forceNearestMipFiltering:forceTextureLodOffset4 — gần như mất hết hiệu ứng)")
+
+
+def patch_game_space_sliders(dec):
+    """Thêm 2 thanh kéo Khoá FPS / Khoá Hz vào Game Space → Đồ họa và nối vào NebulaHook."""
+    lp = dec / "res" / "layout" / "fragment_game_space.xml"
+    lt = lp.read_text(encoding="utf-8", errors="replace")
+    lines = lt.splitlines()
+    changed_panel = False
+    insert_at = None
+    for i, line in enumerate(lines):
+        if '@id/spacePanel' in line and '@dimen/_140sdp' in line:
+            lines[i] = line.replace('@dimen/_140sdp', '@dimen/_195sdp')
+            changed_panel = True
+        if '@id/btn_space_graphics_reset' in line and line.rstrip().endswith('/>'):
+            insert_at = i + 1
+    if not changed_panel:
+        raise RuntimeError("spacePanel height anchor not found")
+    if insert_at is None:
+        raise RuntimeError("btn_space_graphics_reset anchor not found")
+
+    def slider_rows(prefix, label):
+        return [
+            '                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp">',
+            '                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/anti_flash_white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="' + label + '" android:includeFontPadding="false" android:layout_weight="1.0" android:fontFamily="@font/gfbold" />',
+            '                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/anti_flash_white" android:id="@+id/' + prefix + 'Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tắt" android:includeFontPadding="false" android:fontFamily="@font/gflight" />',
+            '                </LinearLayout>',
+            '                <SeekBar android:id="@+id/' + prefix + 'Seek" android:background="@null" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/_5sdp" android:progressDrawable="@drawable/space_seekbar_track" android:minHeight="@dimen/_10sdp" android:thumb="@drawable/space_seekbar_thumb" android:thumbOffset="0.0dip" android:paddingStart="@dimen/_1sdp" android:paddingEnd="@dimen/_1sdp" android:splitTrack="false" android:progressTint="#b3ffffff" android:progressBackgroundTint="#29ffffff" />',
+        ]
+
+    rows = slider_rows("spaceLockFps", "Khoá FPS") + slider_rows("spaceLockHz", "Khoá Hz")
+    lines[insert_at:insert_at] = rows
+    lp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    qb0 = dec / "smali" / "qb0.smali"
+    if not qb0.exists():
+        raise RuntimeError("qb0.smali not found")
+    qt = qb0.read_text(encoding="utf-8", errors="replace")
+    qlines = qt.splitlines()
+    ms, me = find_method_block(qlines, "E(Landroid/view/View;Landroid/os/Bundle;)V")
+    if not any("NebulaHook;->attachGameSpace" in l for l in qlines[ms:me]):
+        ins = ms + 1
+        for i in range(ms + 1, me):
+            if qlines[i].strip().startswith(".locals"):
+                ins = i + 1
+                break
+        qlines.insert(ins, "    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->attachGameSpace(Landroid/view/View;)V")
+    qt = "\n".join(qlines) + "\n"
+    a1 = "    iput-object v0, p0, Lqb0;->V:Ljava/lang/String;"
+    a2 = "    iput-object p1, p0, Lqb0;->V:Ljava/lang/String;"
+    if qt.count(a1) != 1 or qt.count(a2) != 1:
+        raise RuntimeError("qb0 package anchors count mismatch: %d / %d" % (qt.count(a1), qt.count(a2)))
+    qt = qt.replace(a1, a1 + "\n\n    invoke-static {v0}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
+    qt = qt.replace(a2, a2 + "\n\n    invoke-static {p1}, Lcom/h4x/touch/NebulaHook;->setGamePackage(Ljava/lang/String;)V", 1)
+    qb0.write_text(qt, encoding="utf-8")
+    change("Game Space → Đồ họa: thêm 2 thanh kéo Khoá FPS (cmd game set --fps) và Khoá Hz (min/peak_refresh_rate), lưu riêng từng game")
 
 
 def extract_module_dex():
@@ -745,6 +854,7 @@ def main():
         raise RuntimeError("apktool decode failed")
 
     fix_manifest_fgs(dec)
+    localize_vietnamese(dec)
 
     # --- 1) PairIP license check off ---
     edit_smali(dec, "smali/com/pairip/licensecheck/LicenseClient.smali",
@@ -847,6 +957,7 @@ def main():
     patch_menu_layout(dec)
     patch_menu_hook(dec)
     patch_graphics_supermax(dec)
+    patch_game_space_sliders(dec)
 
     (REPORT / "patch_changes.txt").write_text("\n".join(CHANGES) + "\n", encoding="utf-8")
 

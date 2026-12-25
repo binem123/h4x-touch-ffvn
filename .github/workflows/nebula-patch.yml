@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'nebula/tools/patch.py'
+      - 'nebula/tools/**'
       - 'nebula/source/h4x_touch_module.apk'
       - 'app/**'
       - '.github/workflows/nebula-patch.yml'

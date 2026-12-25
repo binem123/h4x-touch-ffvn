@@ -6,6 +6,8 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.widget.SeekBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.lang.reflect.Method;
@@ -66,6 +68,131 @@ public final class NebulaHook {
                 }
             }
         } catch (Throwable ignored) {}
+    }
+
+    // ---------------- Game Space: khoá FPS / khoá Hz ----------------
+
+    private static final int[] LOCK_FPS_VALUES = {0, 30, 45, 60, 90, 120};
+    private static final int[] LOCK_HZ_VALUES = {0, 60, 90, 120, 144};
+    private static Context gsCtx;
+    private static SeekBar gsFpsSeek;
+    private static SeekBar gsHzSeek;
+    private static TextView gsFpsVal;
+    private static TextView gsHzVal;
+    private static String gsPackage;
+
+    private static View findView(View root, Context ctx, String name) {
+        int id = root.getResources().getIdentifier(name, "id", ctx.getPackageName());
+        return id == 0 ? null : root.findViewById(id);
+    }
+
+    private static String lockLabel(int value, String unit) {
+        return value <= 0 ? "Tắt" : value + " " + unit;
+    }
+
+    public static void attachGameSpace(View root) {
+        if (root == null) return;
+        try {
+            Context ctx = root.getContext();
+            gsCtx = ctx.getApplicationContext();
+            gsFpsSeek = (SeekBar) findView(root, ctx, "spaceLockFpsSeek");
+            gsHzSeek = (SeekBar) findView(root, ctx, "spaceLockHzSeek");
+            gsFpsVal = (TextView) findView(root, ctx, "spaceLockFpsValue");
+            gsHzVal = (TextView) findView(root, ctx, "spaceLockHzValue");
+            if (gsFpsSeek == null || gsHzSeek == null) return;
+            gsFpsSeek.setMax(LOCK_FPS_VALUES.length - 1);
+            gsHzSeek.setMax(LOCK_HZ_VALUES.length - 1);
+            gsFpsSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    if (progress >= 0 && progress < LOCK_FPS_VALUES.length && gsFpsVal != null) {
+                        gsFpsVal.setText(lockLabel(LOCK_FPS_VALUES[progress], "FPS"));
+                    }
+                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                    saveLock(seekBar.getProgress(), true);
+                }
+            });
+            gsHzSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    if (progress >= 0 && progress < LOCK_HZ_VALUES.length && gsHzVal != null) {
+                        gsHzVal.setText(lockLabel(LOCK_HZ_VALUES[progress], "Hz"));
+                    }
+                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                    saveLock(seekBar.getProgress(), false);
+                }
+            });
+            refreshGameSpaceLocks();
+        } catch (Throwable ignored) {}
+    }
+
+    public static void setGamePackage(String pkg) {
+        if (pkg == null || pkg.equals(gsPackage)) return;
+        gsPackage = pkg;
+        refreshGameSpaceLocks();
+        final Context ctx = gsCtx;
+        if (ctx != null) {
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        SharedPreferences sp = ctx.getSharedPreferences("grafis_prefs", 0);
+                        int fps = sp.getInt(pkg + "_lock_fps", 0);
+                        int hz = sp.getInt(pkg + "_lock_hz", 0);
+                        nebulaExec("cmd game set --fps " + fps + " " + pkg);
+                        if (hz <= 0) {
+                            nebulaExec("settings delete system min_refresh_rate; settings delete system peak_refresh_rate");
+                        } else {
+                            nebulaExec("settings put system min_refresh_rate " + hz
+                                    + "; settings put system peak_refresh_rate " + hz);
+                        }
+                    } catch (Throwable ignored) {}
+                }
+            }, "h4x-lock-restore").start();
+        }
+    }
+
+    private static int indexOf(int[] arr, int value) {
+        for (int i = 0; i < arr.length; i++) if (arr[i] == value) return i;
+        return 0;
+    }
+
+    private static void refreshGameSpaceLocks() {
+        if (gsCtx == null || gsPackage == null) return;
+        try {
+            SharedPreferences sp = gsCtx.getSharedPreferences("grafis_prefs", 0);
+            int fi = indexOf(LOCK_FPS_VALUES, sp.getInt(gsPackage + "_lock_fps", 0));
+            int hi = indexOf(LOCK_HZ_VALUES, sp.getInt(gsPackage + "_lock_hz", 0));
+            if (gsFpsSeek != null) gsFpsSeek.setProgress(fi);
+            if (gsHzSeek != null) gsHzSeek.setProgress(hi);
+            if (gsFpsVal != null) gsFpsVal.setText(lockLabel(LOCK_FPS_VALUES[fi], "FPS"));
+            if (gsHzVal != null) gsHzVal.setText(lockLabel(LOCK_HZ_VALUES[hi], "Hz"));
+        } catch (Throwable ignored) {}
+    }
+
+    private static void saveLock(int index, final boolean isFps) {
+        final Context ctx = gsCtx;
+        final String pkg = gsPackage;
+        if (ctx == null || pkg == null) return;
+        final int[] values = isFps ? LOCK_FPS_VALUES : LOCK_HZ_VALUES;
+        final int value = values[Math.max(0, Math.min(index, values.length - 1))];
+        ctx.getSharedPreferences("grafis_prefs", 0).edit()
+                .putInt(pkg + (isFps ? "_lock_fps" : "_lock_hz"), value).apply();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    if (isFps) {
+                        nebulaExec("cmd game set --fps " + value + " " + pkg);
+                    } else if (value <= 0) {
+                        nebulaExec("settings delete system min_refresh_rate; settings delete system peak_refresh_rate");
+                    } else {
+                        nebulaExec("settings put system min_refresh_rate " + value
+                                + "; settings put system peak_refresh_rate " + value);
+                    }
+                } catch (Throwable ignored) {}
+            }
+        }, isFps ? "h4x-lock-fps" : "h4x-lock-hz").start();
     }
 
     private static void openAutoClickActivity(Context ctx) {
