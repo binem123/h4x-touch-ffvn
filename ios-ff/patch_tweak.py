@@ -252,6 +252,7 @@ static void hookFirstSel(const char *cls, const char *prefix, int ncolons, IMP i
   }
   free(list);
 }
+static NSString *gFmDocLog = nil;
 static void vspoofLog(NSString *s) {
   int fd = open("/var/tmp/vspoof.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
   if (fd >= 0) {
@@ -261,6 +262,16 @@ static void vspoofLog(NSString *s) {
     static const char nl = 10;
     write(fd, &nl, 1);
     close(fd);
+  }
+  if (gFmDocLog != nil) {
+    int f2 = open(gFmDocLog.UTF8String, O_WRONLY | O_CREAT | O_APPEND, 0666);
+    if (f2 >= 0) {
+      const char *c2 = s.UTF8String;
+      write(f2, c2, strlen(c2));
+      static const char nl2 = 10;
+      write(f2, &nl2, 1);
+      close(f2);
+    }
   }
   dbgLog(s);
 }
@@ -307,6 +318,7 @@ static void installVersionSpoof(void) {
     hookIMv("MIBundle", "currentOSVersionForValidationWithError:", (IMP)spoof_mi_osver);
   }
   if ([bid isEqualToString:@"ai.milq.mobile"]) {
+    gFmDocLog = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/fm_tweak.log"];
     vspoofLog([NSString stringWithFormat:@"fm ctor pid=%d", getpid()]);
     NSSetUncaughtExceptionHandler(&fmExceptionHandler);
     signal(SIGABRT, fmSignalHandler);
