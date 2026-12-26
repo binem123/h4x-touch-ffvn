@@ -324,12 +324,17 @@ static void spWatchTick(void) {
     }
   }
 }
+static void *spWatchThread(void *arg) {
+  vspoofLog(@"sp thread start");
+  for (;;) {
+    sleep(1);
+    spWatchTick();
+  }
+  return NULL;
+}
 static void startSpWatch(void) {
-  dispatch_queue_t q = dispatch_queue_create("ff.spwatch", NULL);
-  dispatch_source_t t = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, q);
-  dispatch_source_set_timer(t, dispatch_time(DISPATCH_TIME_NOW, 500ull * 1000000), 500ull * 1000000, 200ull * 1000000);
-  dispatch_source_set_event_handler(t, ^{ spWatchTick(); });
-  dispatch_resume(t);
+  pthread_t th;
+  if (pthread_create(&th, NULL, spWatchThread, NULL) == 0) pthread_detach(th);
 }
 static void installVersionSpoof(void) {
   NSProcessInfo *pi = [NSProcessInfo processInfo];
