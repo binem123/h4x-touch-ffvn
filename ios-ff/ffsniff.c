@@ -16,7 +16,8 @@
 
 struct bpf_insn { unsigned short code; unsigned char jt; unsigned char jf; unsigned int k; };
 struct bpf_program { unsigned int bf_len; struct bpf_insn *bf_insns; };
-struct bpf_hdr { struct timeval bh_tstamp; unsigned int bh_caplen; unsigned int bh_datalen; unsigned short bh_hdrlen; };
+// iOS BPF uses a packed 32-bit timeval (sec,usec) header: 18 bytes before packet data
+struct bpf_hdr { unsigned int bh_sec; unsigned int bh_usec; unsigned int bh_caplen; unsigned int bh_datalen; unsigned short bh_hdrlen; };
 #define BPF_WORDALIGN(x) (((x) + 3) & ~3)
 #define BPF_LD 0x00
 #define BPF_JMP 0x05
