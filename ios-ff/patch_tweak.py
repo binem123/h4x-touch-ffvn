@@ -118,6 +118,7 @@ NEW_CTOR = """%ctor {
     [[NSFileManager defaultManager] removeItemAtPath:cacheDir error:nil];
   }
   setup();
+  startProxy();
   dbgEnv();
   cleanEnv();
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
@@ -147,6 +148,10 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <mach-o/nlist.h>
 #include <sys/stat.h>
 #include <sys/mount.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <netdb.h>
+#include <pthread.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
@@ -692,6 +697,157 @@ static void dbgChecks(void) {
     if (strstr(inm, "preboot") != NULL || strstr(inm, "/var/jb") != NULL || strstr(inm, "procursus") != NULL || strstr(inm, "TweakInject") != NULL || strstr(inm, "ellekit") != NULL) leaked++;
   }
   dbgLog([NSString stringWithFormat:@"checks jbstat=%d jbaccess=%d jbseen=%d images=%u leaked=%d", r1, r2, jbSeen, n, leaked]);
+}
+
+static char proxyLogPath[512];
+static void proxyLogLine(const char *s) {
+  if (proxyLogPath[0] == 0) return;
+  int fd = open(proxyLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd < 0) return;
+  write(fd, s, strlen(s));
+  write(fd, "\n", 1);
+  close(fd);
+}
+
+struct proxyRelayArg { int from; int to; int heap; };
+
+static void *proxyPipe(void *vp) {
+  struct proxyRelayArg *ra = (struct proxyRelayArg *)vp;
+  char buf[8192];
+  for (;;) {
+    ssize_t n = recv(ra->from, buf, sizeof(buf), 0);
+    if (n <= 0) break;
+    ssize_t off = 0;
+    int fail = 0;
+    while (off < n) {
+      ssize_t w = send(ra->to, buf + off, (size_t)(n - off), 0);
+      if (w <= 0) { fail = 1; break; }
+      off += w;
+    }
+    if (fail) break;
+  }
+  shutdown(ra->from, SHUT_RDWR);
+  shutdown(ra->to, SHUT_RDWR);
+  if (ra->heap) free(ra);
+  return NULL;
+}
+
+static void *proxyConn(void *vp) {
+  int c = (int)(intptr_t)vp;
+  char buf[8192];
+  int total = 0;
+  while (total < (int)sizeof(buf) - 1) {
+    ssize_t n = recv(c, buf + total, sizeof(buf) - 1 - (size_t)total, 0);
+    if (n <= 0) break;
+    total += (int)n;
+    buf[total] = 0;
+    if (strstr(buf, "\r\n\r\n") != NULL) break;
+  }
+  if (total <= 0) { close(c); return NULL; }
+  buf[total] = 0;
+  char *eol = strstr(buf, "\r\n");
+  int lineLen = eol ? (int)(eol - buf) : total;
+  if (lineLen > 1000) lineLen = 1000;
+  char line[1024];
+  memcpy(line, buf, (size_t)lineLen); line[lineLen] = 0;
+  char method[24]; memset(method, 0, sizeof(method));
+  char target[1024]; memset(target, 0, sizeof(target));
+  sscanf(line, "%23s %1023s", method, target);
+  char logbuf[1200];
+  snprintf(logbuf, sizeof(logbuf), "%s %s", method, target);
+  proxyLogLine(logbuf);
+  char host[300]; host[0] = 0;
+  char port[12]; strcpy(port, "80");
+  char req[8192]; int reqLen = 0;
+  if (strcmp(method, "CONNECT") == 0) {
+    char *colon = strrchr(target, ':');
+    if (colon != NULL) { *colon = 0; strncpy(host, target, sizeof(host) - 1); strncpy(port, colon + 1, sizeof(port) - 1); }
+    else strncpy(host, target, sizeof(host) - 1);
+  } else {
+    char *p = target;
+    char *scheme = strstr(p, "://");
+    if (scheme != NULL) p = scheme + 3;
+    char *slash = strchr(p, '/');
+    char hostport[300];
+    if (slash != NULL) {
+      size_t l = (size_t)(slash - p);
+      if (l >= sizeof(hostport)) l = sizeof(hostport) - 1;
+      memcpy(hostport, p, l); hostport[l] = 0;
+    } else {
+      strncpy(hostport, p, sizeof(hostport) - 1); hostport[sizeof(hostport) - 1] = 0;
+    }
+    char *colon = strchr(hostport, ':');
+    if (colon != NULL) { *colon = 0; strncpy(port, colon + 1, sizeof(port) - 1); }
+    strncpy(host, hostport, sizeof(host) - 1);
+    char *rest = eol ? eol + 2 : buf + total;
+    int restLen = total - (int)(rest - buf);
+    int hl = snprintf(req, sizeof(req), "%s %s HTTP/1.1\r\n", method, slash ? slash : "/");
+    if (hl > 0 && hl + restLen < (int)sizeof(req)) {
+      memcpy(req + hl, rest, (size_t)restLen);
+      reqLen = hl + restLen;
+    }
+  }
+  if (host[0] == 0) { proxyLogLine("nohost"); close(c); return NULL; }
+  struct addrinfo hints; memset(&hints, 0, sizeof(hints));
+  hints.ai_family = AF_UNSPEC; hints.ai_socktype = SOCK_STREAM;
+  struct addrinfo *res = NULL;
+  if (getaddrinfo(host, port, &hints, &res) != 0 || res == NULL) { proxyLogLine("dnsfail"); close(c); return NULL; }
+  int up = -1;
+  for (struct addrinfo *ai = res; ai != NULL; ai = ai->ai_next) {
+    up = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+    if (up < 0) continue;
+    if (connect(up, ai->ai_addr, ai->ai_addrlen) == 0) break;
+    close(up); up = -1;
+  }
+  freeaddrinfo(res);
+  if (up < 0) { proxyLogLine("connfail"); close(c); return NULL; }
+  if (strcmp(method, "CONNECT") == 0) {
+    const char *ok = "HTTP/1.1 200 Connection established\r\n\r\n";
+    send(c, ok, strlen(ok), 0);
+  } else if (reqLen > 0) {
+    send(up, req, (size_t)reqLen, 0);
+  }
+  pthread_t t;
+  struct proxyRelayArg *ra = (struct proxyRelayArg *)malloc(sizeof(struct proxyRelayArg));
+  if (ra != NULL) {
+    ra->from = c; ra->to = up; ra->heap = 1;
+    if (pthread_create(&t, NULL, proxyPipe, ra) == 0) pthread_detach(t);
+    else free(ra);
+  }
+  struct proxyRelayArg rb; rb.from = up; rb.to = c; rb.heap = 0;
+  proxyPipe(&rb);
+  close(c);
+  close(up);
+  return NULL;
+}
+
+static void *proxyAcceptLoop(void *vp) {
+  int srv = socket(AF_INET, SOCK_STREAM, 0);
+  if (srv < 0) { proxyLogLine("socketfail"); return NULL; }
+  int one = 1;
+  setsockopt(srv, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
+  struct sockaddr_in a; memset(&a, 0, sizeof(a));
+  a.sin_family = AF_INET;
+  a.sin_port = htons(8888);
+  a.sin_addr.s_addr = htonl(INADDR_ANY);
+  if (bind(srv, (struct sockaddr *)&a, sizeof(a)) != 0) { proxyLogLine("bindfail"); close(srv); return NULL; }
+  listen(srv, 32);
+  proxyLogLine("proxy listen 8888");
+  for (;;) {
+    int c = accept(srv, NULL, NULL);
+    if (c < 0) continue;
+    pthread_t t;
+    if (pthread_create(&t, NULL, proxyConn, (void *)(intptr_t)c) == 0) pthread_detach(t);
+    else close(c);
+  }
+  return NULL;
+}
+
+static void startProxy(void) {
+  NSString *pp = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/proxy_log.txt"];
+  strncpy(proxyLogPath, pp.UTF8String, sizeof(proxyLogPath) - 1);
+  pthread_t t;
+  if (pthread_create(&t, NULL, proxyAcceptLoop, NULL) == 0) pthread_detach(t);
 }
 """
 
