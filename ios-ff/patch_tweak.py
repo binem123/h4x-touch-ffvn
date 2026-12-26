@@ -156,6 +156,7 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <sys/stat.h>
 #include <sys/mount.h>
 #include <sys/socket.h>
+#include <signal.h>
 #include <netinet/in.h>
 #include <netdb.h>
 #include <pthread.h>
@@ -263,6 +264,18 @@ static void vspoofLog(NSString *s) {
   }
   dbgLog(s);
 }
+static void fmExceptionHandler(NSException *ex) {
+  vspoofLog([NSString stringWithFormat:@"fm ex %@: %@", ex.name, ex.reason]);
+  vspoofLog([[ex callStackSymbols] componentsJoinedByString:@" | "]);
+}
+static void fmSignalHandler(int sig) {
+  char buf[64];
+  int n = snprintf(buf, sizeof(buf), "fm signal %d\n", sig);
+  int fd = open("/var/tmp/vspoof.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
+  if (fd >= 0) { write(fd, buf, n); close(fd); }
+  signal(sig, SIG_DFL);
+  raise(sig);
+}
 static void installVersionSpoof(void) {
   NSProcessInfo *pi = [NSProcessInfo processInfo];
   NSString *pname = [pi processName] ?: @"";
@@ -292,6 +305,15 @@ static void installVersionSpoof(void) {
   } else if (isInstalld) {
     hookIMv("MIBundle", "currentOSVersionForValidationUsingPlatform:withError:", (IMP)spoof_installd_osver);
     hookIMv("MIBundle", "currentOSVersionForValidationWithError:", (IMP)spoof_mi_osver);
+  }
+  if ([bid isEqualToString:@"ai.milq.mobile"]) {
+    vspoofLog([NSString stringWithFormat:@"fm ctor pid=%d", getpid()]);
+    NSSetUncaughtExceptionHandler(&fmExceptionHandler);
+    signal(SIGABRT, fmSignalHandler);
+    signal(SIGSEGV, fmSignalHandler);
+    signal(SIGBUS, fmSignalHandler);
+    signal(SIGILL, fmSignalHandler);
+    signal(SIGTRAP, fmSignalHandler);
   }
   vspoofLog([NSString stringWithFormat:@"vspoof 27 in %@ bid=%@", pname, bid]);
 }
@@ -1482,7 +1504,7 @@ void (*LateUpdate)(void* _this);""", 1)
 
     pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
-        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore",\n            "ai.milq.mobile"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
     oldpl = os.path.join(root, "espff.plist")
     if os.path.exists(oldpl):
         os.remove(oldpl)
