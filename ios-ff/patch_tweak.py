@@ -834,10 +834,8 @@ static void aimbotTick(void) {
   if (best != aimLastTarget) {
     aimLastTarget = best;
     aimAcquire = now;
-    aimTargetIsHead = aimSwipeMode ? 1 : 0;
-  } else {
-    aimTargetIsHead = aimSwipeMode ? 1 : 0;
   }
+  aimTargetIsHead = 1; // always lock head while swipe detection is unreliable
   if (now - aimAcquire < 0.12) return; // reaction time
   Vector3 tgt = getPosition(best);
   tgt.Y += aimTargetIsHead ? 1.30f : 0.80f;
