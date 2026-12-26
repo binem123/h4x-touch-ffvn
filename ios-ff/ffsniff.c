@@ -29,6 +29,7 @@ struct bpf_hdr { struct timeval bh_tstamp; unsigned int bh_caplen; unsigned int 
 #define BPF_JEQ 0x10
 #define BIOCGBLEN _IOR('B', 102, unsigned int)
 #define BIOCSBLEN _IOWR('B', 102, unsigned int)
+#define BIOCGDLT _IOR('B', 106, unsigned int)
 #define BIOCSETF _IOW('B', 103, struct bpf_program)
 #define BIOCSETIF _IOW('B', 108, struct ifreq)
 #define BIOCSRTIMEOUT _IOW('B', 109, struct timeval)
@@ -94,7 +95,9 @@ int main(int argc, char **argv) {
   else { bp.bf_len = 10; bp.bf_insns = filter_host; }
   if (ioctl(fd, BIOCSETF, &bp) < 0) { fprintf(stderr, "setf: %s\n", strerror(errno)); return 1; }
   char hdr[160];
-  snprintf(hdr, sizeof(hdr), "# ffsniff start %s max=%d blen=%u rb=%d rt=%d", ipstr, g_max, blen, rb, rt);
+  unsigned int dlt = 0xffffffff;
+  ioctl(fd, BIOCGDLT, &dlt);
+  snprintf(hdr, sizeof(hdr), "# ffsniff start %s max=%d blen=%u rb=%d rt=%d dlt=%u", ipstr, g_max, blen, rb, rt, dlt);
   logline(hdr);
   unsigned int buflen = 0;
   if (ioctl(fd, BIOCGBLEN, &buflen) < 0 || buflen == 0) buflen = 65536;
@@ -112,7 +115,13 @@ int main(int argc, char **argv) {
       if (dbgn < 3) { logline("# read timeout"); dbgn++; }
       continue;
     }
-    if (dbgn < 3) { char gb[64]; snprintf(gb, sizeof(gb), "# got n=%d", (int)n); logline(gb); dbgn++; }
+    if (dbgn < 3) {
+      char gb[64]; snprintf(gb, sizeof(gb), "# got n=%d", (int)n); logline(gb);
+      char hex[300]; int hp = snprintf(hex, sizeof(hex), "# raw ");
+      for (int k = 0; k < 80 && k < (int)n; k++) hp += snprintf(hex + hp, (size_t)((int)sizeof(hex) - hp), "%02x", (unsigned char)buf[k]);
+      logline(hex);
+      dbgn++;
+    }
     char *p = buf;
     while (p < buf + n) {
       struct bpf_hdr *bh = (struct bpf_hdr *)p;
