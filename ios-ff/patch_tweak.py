@@ -289,6 +289,59 @@ static void fmSignalHandler(int sig) {
   raise(sig);
 }
 static long spTickCount = 0;
+static void spDumpMethods(Class cls, const char *tag) {
+  if (cls == NULL) return;
+  unsigned int n = 0;
+  Method *list = class_copyMethodList(cls, &n);
+  NSMutableString *ms = [NSMutableString string];
+  for (unsigned int i = 0; i < n; i++) {
+    const char *sn = sel_getName(method_getName(list[i]));
+    if (strstr(sn, "open") != NULL) { [ms appendFormat:@"%s ", sn]; }
+  }
+  free(list);
+  vspoofLog([NSString stringWithFormat:@"sp %s methods: %@", tag, ms]);
+}
+static BOOL spFbsOpen(NSString *s) {
+  Class fbs = objc_getClass("FBSSystemService");
+  if (fbs == NULL) { vspoofLog(@"sp no FBSSystemService"); return NO; }
+  id svc = ((id (*)(id, SEL))objc_msgSend)((id)fbs, sel_registerName("sharedService"));
+  if (svc == nil) { vspoofLog(@"sp no sharedService"); return NO; }
+  __block int done = 0;
+  __block int okres = 0;
+  __block id err = nil;
+  void (^cb)(id, BOOL) = ^(id e, BOOL ok) { done = 1; okres = ok ? 1 : 0; err = e; };
+  ((void (*)(id, SEL, id, id, id))objc_msgSend)(svc, sel_registerName("openApplication:options:withResult:"), s, @{}, cb);
+  for (int i = 0; i < 30 && !done; i++) {
+    [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+  }
+  vspoofLog([NSString stringWithFormat:@"sp fbs done=%d ok=%d err=%@", done, okres, err]);
+  return okres == 1;
+}
+static BOOL spOasOpen(NSString *s) {
+  Class oas = objc_getClass("FBSOpenApplicationService");
+  if (oas == NULL) {
+    dlopen("/System/Library/PrivateFrameworks/FrontBoardServices.framework/FrontBoardServices", RTLD_NOW);
+    oas = objc_getClass("FBSOpenApplicationService");
+  }
+  if (oas == NULL) { vspoofLog(@"sp no FBSOpenApplicationService"); return NO; }
+  if (spTickCount <= 2) spDumpMethods(oas, "FBSOpenApplicationService");
+  id svc = ((id (*)(id, SEL))objc_msgSend)((id)oas, sel_registerName("serviceWithDefaultShellEndpoint"));
+  if (svc == nil) { vspoofLog(@"sp no defaultShellEndpoint"); return NO; }
+  if (![svc respondsToSelector:sel_registerName("openApplication:withOptions:completion:")]) {
+    vspoofLog(@"sp oas no openApplication:withOptions:completion:");
+    return NO;
+  }
+  __block int done = 0;
+  __block id err = nil;
+  __block id info = nil;
+  void (^cb)(id, id) = ^(id e, id inf) { done = 1; err = e; info = inf; };
+  ((void (*)(id, SEL, id, id, id))objc_msgSend)(svc, sel_registerName("openApplication:withOptions:completion:"), s, @{}, cb);
+  for (int i = 0; i < 30 && !done; i++) {
+    [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+  }
+  vspoofLog([NSString stringWithFormat:@"sp oas done=%d err=%@ info=%@", done, err, info]);
+  return done && err == nil;
+}
 static void spWatchTick(void) {
   @autoreleasepool {
     spTickCount++;
@@ -307,19 +360,30 @@ static void spWatchTick(void) {
       buf[n] = 0;
       NSString *s = [[NSString stringWithUTF8String:buf] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
       if (s.length == 0) continue;
-      Class wsCls = objc_getClass("LSApplicationWorkspace");
-      if (wsCls == NULL) {
-        dlopen("/System/Library/PrivateFrameworks/MobileCoreServices.framework/MobileCoreServices", RTLD_NOW);
-        wsCls = objc_getClass("LSApplicationWorkspace");
-      }
-      if (wsCls == NULL) {
-        vspoofLog(@"sp no LSApplicationWorkspace");
-      } else {
-        id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
-        BOOL ok = ws ? ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), s) : NO;
-        vspoofLog([NSString stringWithFormat:@"sp open %@ -> %d", s, ok]);
-      }
       unlink(paths[i]);
+      BOOL ok = spFbsOpen(s);
+      if (!ok) ok = spOasOpen(s);
+      if (!ok) {
+        Class wsCls = objc_getClass("LSApplicationWorkspace");
+        if (wsCls == NULL) {
+          dlopen("/System/Library/PrivateFrameworks/MobileCoreServices.framework/MobileCoreServices", RTLD_NOW);
+          wsCls = objc_getClass("LSApplicationWorkspace");
+        }
+        if (wsCls != NULL) {
+          id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
+          BOOL lsok = ws ? ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), s) : NO;
+          vspoofLog([NSString stringWithFormat:@"sp ls %@ -> %d", s, lsok]);
+        }
+        @try {
+          Class pCls = objc_getClass("LSApplicationProxy");
+          id proxy = pCls ? ((id (*)(id, SEL, id))objc_msgSend)((id)pCls, sel_registerName("applicationProxyForIdentifier:"), s) : nil;
+          id atype = proxy ? ((id (*)(id, SEL))objc_msgSend)(proxy, sel_registerName("applicationType")) : nil;
+          id minos = proxy ? ((id (*)(id, SEL))objc_msgSend)(proxy, sel_registerName("minimumSystemVersion")) : nil;
+          vspoofLog([NSString stringWithFormat:@"sp proxy=%@ type=%@ minos=%@", proxy, atype, minos]);
+        } @catch (NSException *ex) {
+          vspoofLog([NSString stringWithFormat:@"sp proxy ex %@", ex.reason]);
+        }
+      }
       break;
     }
   }
