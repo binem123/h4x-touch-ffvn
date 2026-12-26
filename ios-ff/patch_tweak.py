@@ -178,18 +178,108 @@ static void dbgLog(NSString *line) {
   [fh closeFile];
 }
 
+static int jsIntVal(id v) {
+  if (v == nil) return 0;
+  if ([v respondsToSelector:@selector(toInt32)]) return ((int (*)(id, SEL))objc_msgSend)(v, @selector(toInt32));
+  if ([v respondsToSelector:@selector(intValue)]) return [v intValue];
+  return 0;
+}
+static BOOL spoof_isOSAtLeast(id self, SEL _cmd, id a, id b, id c) {
+  int ma = jsIntVal(a), mi = jsIntVal(b), pa = jsIntVal(c);
+  if (ma < 27) return YES;
+  if (ma == 27 && mi <= 0) return YES;
+  return NO;
+}
+static NSString *spoof_ver(id self, SEL _cmd) { return @"27.0"; }
+static NSString *spoof_ams_productVersion(id self, SEL _cmd) { return @"27.0"; }
+static NSString *spoof_ams_buildVersion(id self, SEL _cmd) { return @"27A1"; }
+static id spoof_ams_cachedUA(id self, SEL _cmd, NSString *bid) { return nil; }
+static void spoof_ams_cacheUA(id self, SEL _cmd, NSString *ua, NSString *bid) { }
+static NSString *spoof_installd_osver(id self, SEL _cmd, unsigned long *platform, id *err) {
+  if (platform != NULL) *platform = 1;
+  return @"27.0";
+}
+static IMP gOrigClientInfo = NULL;
+static NSString *spoof_clientInfoHeader(id self, SEL _cmd) {
+  NSString *s = gOrigClientInfo ? ((NSString *(*)(id, SEL))gOrigClientInfo)(self, _cmd) : nil;
+  if (s == nil) return s;
+  return [s stringByReplacingOccurrencesOfString:@"15.8.8" withString:@"27.0"];
+}
+static IMP gOrigUAHeader = NULL;
+static void spoof_uaHeader(id self, SEL _cmd, id client) {
+  if (gOrigUAHeader) ((void (*)(id, SEL, id))gOrigUAHeader)(self, _cmd, client);
+  id req = self;
+  NSString *ua = [req valueForHTTPHeaderField:@"User-Agent"];
+  if (ua.length > 0) {
+    NSString *nua = [ua stringByReplacingOccurrencesOfString:@"15.8.8" withString:@"27.0"];
+    if (![nua isEqualToString:ua]) [req setValue:nua forHTTPHeaderField:@"User-Agent"];
+  }
+}
+static void hookIMv(const char *cls, const char *sel, IMP imp) {
+  Class c = objc_getClass(cls);
+  if (c == NULL) return;
+  Method m = class_getInstanceMethod(c, sel_registerName(sel));
+  if (m != NULL) method_setImplementation(m, imp);
+}
+static IMP hookIMs(const char *cls, const char *sel, IMP imp) {
+  Class c = objc_getClass(cls);
+  if (c == NULL) return NULL;
+  Method m = class_getInstanceMethod(c, sel_registerName(sel));
+  if (m == NULL) return NULL;
+  return method_setImplementation(m, imp);
+}
+static void hookCMv(const char *cls, const char *sel, IMP imp) {
+  Class c = objc_getClass(cls);
+  if (c == NULL) return;
+  Method m = class_getClassMethod(c, sel_registerName(sel));
+  if (m != NULL) method_setImplementation(m, imp);
+}
+static void hookFirstSel(const char *cls, const char *prefix, int ncolons, IMP imp) {
+  Class c = objc_getClass(cls);
+  if (c == NULL) return;
+  unsigned int n = 0;
+  Method *list = class_copyMethodList(c, &n);
+  if (list == NULL) return;
+  size_t plen = strlen(prefix);
+  for (unsigned int i = 0; i < n; i++) {
+    const char *sn = sel_getName(method_getName(list[i]));
+    if (strncmp(sn, prefix, plen) != 0) continue;
+    int col = 0;
+    for (const char *p = sn; *p; p++) if (*p == ':') col++;
+    if (col == ncolons) { method_setImplementation(list[i], imp); break; }
+  }
+  free(list);
+}
 static void installVersionSpoof(void) {
-  Class ud = objc_getClass("UIDevice");
-  if (ud != nil) {
-    Method m = class_getInstanceMethod(ud, sel_registerName("systemVersion"));
-    if (m != NULL) method_setImplementation(m, imp_implementationWithBlock(^NSString *(id _self){ return @"27.0"; }));
+  NSProcessInfo *pi = [NSProcessInfo processInfo];
+  NSString *pname = [pi processName] ?: @"";
+  NSString *bid = [[NSBundle mainBundle] bundleIdentifier] ?: @"";
+  BOOL isAppStore = [bid isEqualToString:@"com.apple.AppStore"];
+  BOOL isAppStored = [pname isEqualToString:@"appstored"];
+  BOOL isComp = [pname isEqualToString:@"appstorecomponentsd"];
+  BOOL isItunes = [pname isEqualToString:@"itunesstored"];
+  BOOL isInstalld = [pname isEqualToString:@"installd"];
+  if (isAppStore) {
+    hookFirstSel("_TtC9JetEngine12JSHostObject", "isOSAtLeast", 3, (IMP)spoof_isOSAtLeast);
+    hookIMv("UIDevice", "systemVersion", (IMP)spoof_ver);
+    Class piCls = objc_getClass("NSProcessInfo");
+    if (piCls != NULL) {
+      Method pm = class_getInstanceMethod(piCls, sel_registerName("operatingSystemVersion"));
+      if (pm != NULL) method_setImplementation(pm, imp_implementationWithBlock(^NSOperatingSystemVersion(id _self){ NSOperatingSystemVersion v; v.majorVersion = 27; v.minorVersion = 0; v.patchVersion = 0; return v; }));
+    }
+    gOrigUAHeader = hookIMs("NSMutableURLRequest", "ams_addUserAgentHeaderFromClient:", (IMP)spoof_uaHeader);
+  } else if (isAppStored || isComp || isItunes) {
+    hookCMv("AMSDevice", "productVersion", (IMP)spoof_ams_productVersion);
+    hookCMv("AMSDevice", "buildVersion", (IMP)spoof_ams_buildVersion);
+    hookCMv("AMSUserAgent", "cachedUserAgentForBundleIdentifier:", (IMP)spoof_ams_cachedUA);
+    hookCMv("AMSUserAgent", "cacheUserAgent:forBundleIdentifier:", (IMP)spoof_ams_cacheUA);
+    gOrigClientInfo = hookIMs("AADeviceInfo", "clientInfoHeader", (IMP)spoof_clientInfoHeader);
+    if (isAppStored) hookIMv("Device", "productVersion", (IMP)spoof_ver);
+    if (isItunes) hookIMv("SSDevice", "productVersion", (IMP)spoof_ver);
+  } else if (isInstalld) {
+    hookIMv("MIBundle", "currentOSVersionForValidationUsingPlatform:withError:", (IMP)spoof_installd_osver);
   }
-  Class pi = objc_getClass("NSProcessInfo");
-  if (pi != nil) {
-    Method m2 = class_getInstanceMethod(pi, sel_registerName("operatingSystemVersion"));
-    if (m2 != NULL) method_setImplementation(m2, imp_implementationWithBlock(^NSOperatingSystemVersion(id _self){ NSOperatingSystemVersion v; v.majorVersion = 27; v.minorVersion = 0; v.patchVersion = 0; return v; }));
-  }
-  dbgLog(@"vspoof 27 installed");
+  dbgLog([NSString stringWithFormat:@"vspoof 27 in %@", pname]);
 }
 
 static int gStatHits = 0, gAccessHits = 0, gOpenHits = 0, gOtherHits = 0, gHiddenHits = 0, gProbeLog = 0;
@@ -1378,7 +1468,7 @@ void (*LateUpdate)(void* _this);""", 1)
 
     pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
-        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore"\n        );\n    };\n}\n')
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
     oldpl = os.path.join(root, "espff.plist")
     if os.path.exists(oldpl):
         os.remove(oldpl)
