@@ -270,7 +270,7 @@ static void fmExceptionHandler(NSException *ex) {
 }
 static void fmSignalHandler(int sig) {
   char buf[64];
-  int n = snprintf(buf, sizeof(buf), "fm signal %d\n", sig);
+  int n = snprintf(buf, sizeof(buf), "fm signal %d\\n", sig);
   int fd = open("/var/tmp/vspoof.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
   if (fd >= 0) { write(fd, buf, n); close(fd); }
   signal(sig, SIG_DFL);
