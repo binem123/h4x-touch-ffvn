@@ -796,7 +796,7 @@ static void *proxyConn(void *vp) {
   for (struct addrinfo *ai = res; ai != NULL; ai = ai->ai_next) {
     up = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
     if (up < 0) continue;
-    if (connect(up, ai->ai_addr, ai->ai_addrlen) == 0) break;
+    if (::connect(up, ai->ai_addr, ai->ai_addrlen) == 0) break;
     close(up); up = -1;
   }
   freeaddrinfo(res);
@@ -830,7 +830,7 @@ static void *proxyAcceptLoop(void *vp) {
   a.sin_family = AF_INET;
   a.sin_port = htons(8888);
   a.sin_addr.s_addr = htonl(INADDR_ANY);
-  if (bind(srv, (struct sockaddr *)&a, sizeof(a)) != 0) { proxyLogLine("bindfail"); close(srv); return NULL; }
+  if (::bind(srv, (struct sockaddr *)&a, sizeof(a)) != 0) { proxyLogLine("bindfail"); close(srv); return NULL; }
   listen(srv, 32);
   proxyLogLine("proxy listen 8888");
   for (;;) {
