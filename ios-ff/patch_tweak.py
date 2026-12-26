@@ -119,7 +119,6 @@ NEW_CTOR = """%ctor {
   setup();
   dbgEnv();
   cleanEnv();
-  installRootHooks();
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
   Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
   if (LateUpdate == NULL || Character$$Destroy == NULL) {
