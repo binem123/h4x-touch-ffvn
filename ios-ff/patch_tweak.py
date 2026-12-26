@@ -140,6 +140,7 @@ NEW_CTOR = """%ctor {
 }"""
 
 HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
+#include <dispatch/dispatch.h>
 #import <objc/runtime.h>
 #include <mach-o/loader.h>
 #include <mach/mach.h>
@@ -287,6 +288,37 @@ static void fmSignalHandler(int sig) {
   signal(sig, SIG_DFL);
   raise(sig);
 }
+static void spWatchTick(void) {
+  @autoreleasepool {
+    NSString *p = @"/var/mobile/Library/Preferences/ffopen.cmd";
+    NSString *s = [NSString stringWithContentsOfFile:p encoding:NSUTF8StringEncoding error:nil];
+    if (s != nil) {
+      s = [s stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+      if (s.length > 0) {
+        Class wsCls = objc_getClass("LSApplicationWorkspace");
+        if (wsCls == NULL) {
+          dlopen("/System/Library/PrivateFrameworks/MobileCoreServices.framework/MobileCoreServices", RTLD_NOW);
+          wsCls = objc_getClass("LSApplicationWorkspace");
+        }
+        if (wsCls == NULL) {
+          vspoofLog(@"sp no LSApplicationWorkspace");
+        } else {
+          id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
+          BOOL ok = ws ? ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), s) : NO;
+          vspoofLog([NSString stringWithFormat:@"sp open %@ -> %d", s, ok]);
+        }
+      }
+      [[NSFileManager defaultManager] removeItemAtPath:p error:nil];
+    }
+  }
+}
+static void startSpWatch(void) {
+  dispatch_queue_t q = dispatch_queue_create("ff.spwatch", NULL);
+  dispatch_source_t t = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, q);
+  dispatch_source_set_timer(t, dispatch_time(DISPATCH_TIME_NOW, 500ull * 1000000), 500ull * 1000000, 200ull * 1000000);
+  dispatch_source_set_event_handler(t, ^{ spWatchTick(); });
+  dispatch_resume(t);
+}
 static void installVersionSpoof(void) {
   NSProcessInfo *pi = [NSProcessInfo processInfo];
   NSString *pname = [pi processName] ?: @"";
@@ -296,6 +328,12 @@ static void installVersionSpoof(void) {
   BOOL isComp = [pname isEqualToString:@"appstorecomponentsd"];
   BOOL isItunes = [pname isEqualToString:@"itunesstored"];
   BOOL isInstalld = [pname isEqualToString:@"installd"];
+  if ([bid isEqualToString:@"com.apple.springboard"]) {
+    gFmDocLog = @"/var/mobile/Library/Preferences/ffopen_sb.log";
+    vspoofLog([NSString stringWithFormat:@"sp watch start pid=%d", getpid()]);
+    startSpWatch();
+    return;
+  }
   if (isAppStore) {
     hookFirstSel("_TtC9JetEngine12JSHostObject", "isOSAtLeast", 3, (IMP)spoof_isOSAtLeast);
     hookIMv("UIDevice", "systemVersion", (IMP)spoof_ver);
@@ -1516,7 +1554,7 @@ void (*LateUpdate)(void* _this);""", 1)
 
     pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
-        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore",\n            "ai.milq.mobile"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore",\n            "com.apple.springboard",\n            "ai.milq.mobile"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
     oldpl = os.path.join(root, "espff.plist")
     if os.path.exists(oldpl):
         os.remove(oldpl)
