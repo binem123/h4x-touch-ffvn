@@ -167,13 +167,25 @@ static void dbgLog(NSString *line) {
   [fh closeFile];
 }
 
+static int gStatHits = 0, gAccessHits = 0, gOpenHits = 0, gOtherHits = 0, gHiddenHits = 0, gProbeLog = 0;
+static int isProbePath(const char *p) {
+  if (p == NULL) return 0;
+  static const char *kw[] = {"jb","Cydia","Sileo","Zebra","NewTerm","ubstrate","apt","dpkg","sshd","bash","jailbreak","procursus","ellekit","TweakInject","preboot","dopamine",NULL};
+  for (int i = 0; kw[i] != NULL; i++) if (strcasestr(p, kw[i]) != NULL) return 1;
+  return 0;
+}
+static void probeLog(const char *fn, const char *p, int hid) {
+  if (gProbeLog++ > 160) return;
+  dbgLog([NSString stringWithFormat:@"probe %s(%s) hid=%d", fn, p ? p : "?", hid]);
+}
+
 static void dbgTick(void) {
   static int tick = 0;
   if (++tick % 600 != 0) return;
   int n = 0;
   if (entityManager != NULL && entityManager->enemies != NULL) n = (int)entityManager->enemies->size();
   void *cam = camera();
-  dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p cam=%p", tick, n, me->object, cam]);
+  dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p cam=%p st=%d ac=%d op=%d ot=%d hid=%d", tick, n, me->object, cam, gStatHits, gAccessHits, gOpenHits, gOtherHits, gHiddenHits]);
 }
 
 static void writePathString(const char *pos, const char *fake) {
@@ -377,64 +389,105 @@ static int jbNameHidden(const char *n) {
 
 static int (*orig_stat)(const char *, struct stat *);
 static int my_stat(const char *p, struct stat *b) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gStatHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("stat", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_stat(p, b);
 }
 static int (*orig_lstat)(const char *, struct stat *);
 static int my_lstat(const char *p, struct stat *b) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gStatHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("lstat", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_lstat(p, b);
 }
 static int (*orig_stat64)(const char *, void *);
 static int my_stat64(const char *p, void *b) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gStatHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("stat64", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_stat64(p, b);
 }
 static int (*orig_lstat64)(const char *, void *);
 static int my_lstat64(const char *p, void *b) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gStatHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("lstat64", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_lstat64(p, b);
 }
 static int (*orig_access)(const char *, int);
 static int my_access(const char *p, int m) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gAccessHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("access", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_access(p, m);
 }
 static int (*orig_faccessat)(int, const char *, int, int);
 static int my_faccessat(int fd, const char *p, int m, int fl) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gAccessHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("faccessat", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_faccessat(fd, p, m, fl);
 }
 static int (*orig_open)(const char *, int, ...);
 static int my_open(const char *p, int flags, ...) {
+  gOpenHits++;
   mode_t mode = 0;
   if (flags & O_CREAT) {
     va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap);
   }
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("open", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_open(p, flags, mode);
 }
 static int (*orig_openat)(int, const char *, int, ...);
 static int my_openat(int fd, const char *p, int flags, ...) {
+  gOpenHits++;
   mode_t mode = 0;
   if (flags & O_CREAT) {
     va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap);
   }
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("openat", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_openat(fd, p, flags, mode);
 }
 static FILE *(*orig_fopen)(const char *, const char *);
 static FILE *my_fopen(const char *p, const char *m) {
-  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  gOpenHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("fopen", p, h);
+  if (h) { errno = ENOENT; return NULL; }
   return orig_fopen(p, m);
 }
 static DIR *(*orig_opendir)(const char *);
 static DIR *my_opendir(const char *p) {
-  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  gOtherHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("opendir", p, h);
+  if (h) { errno = ENOENT; return NULL; }
   return orig_opendir(p);
 }
 static struct dirent *(*orig_readdir)(DIR *);
 static struct dirent *my_readdir(DIR *d) {
+  gOtherHits++;
   struct dirent *e;
   while ((e = orig_readdir(d)) != NULL) {
     if (jbNameHidden(e->d_name)) continue;
@@ -444,7 +497,11 @@ static struct dirent *my_readdir(DIR *d) {
 }
 static char *(*orig_realpath)(const char *, char *);
 static char *my_realpath(const char *p, char *r) {
-  if (jbPathHidden(p)) { errno = ENOENT; return NULL; }
+  gOtherHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("realpath", p, h);
+  if (h) { errno = ENOENT; return NULL; }
   char *out = orig_realpath(p, r);
   if (out != NULL && (strstr(out, "procursus") != NULL || strstr(out, "preboot") != NULL || strstr(out, "/var/jb") != NULL || strstr(out, "dopamine") != NULL)) {
     if (r == NULL) free(out);
@@ -455,15 +512,25 @@ static char *my_realpath(const char *p, char *r) {
 }
 static int (*orig_statfs)(const char *, struct statfs *);
 static int my_statfs(const char *p, struct statfs *b) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gOtherHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("statfs", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_statfs(p, b);
 }
 static ssize_t (*orig_readlink)(const char *, char *, size_t);
 static ssize_t my_readlink(const char *p, char *b, size_t n) {
-  if (jbPathHidden(p)) { errno = ENOENT; return -1; }
+  gOtherHits++;
+  int h = jbPathHidden(p);
+  if (h) gHiddenHits++;
+  if (h || isProbePath(p)) probeLog("readlink", p, h);
+  if (h) { errno = ENOENT; return -1; }
   return orig_readlink(p, b, n);
 }
 static pid_t my_fork(void) {
+  gOtherHits++;
+  probeLog("fork", "", 0);
   errno = EPERM;
   return -1;
 }
@@ -778,6 +845,22 @@ static Quaternion aimPrevRot;
 static int aimPrevRotValid = 0;
 static int aimSwipeMode = 0;
 
+static Vector3 getHeadPos(void *pl) {
+  void *(*headTf)(void *) = (void *(*)(void *))getRealOffset(0x105B1BDEC); // Player.get_HeadBoneTransform
+  void (*gp)(void *, Vector3 *) = (void (*)(void *, Vector3 *))getRealOffset(0x108D99E94); // Transform.get_position_Injected
+  if (headTf != NULL && gp != NULL) {
+    void *tf = headTf(pl);
+    if (tf != NULL) {
+      Vector3 hp = Vector3(0, 0, 0);
+      gp(tf, &hp);
+      if (hp.X != 0.0f || hp.Y != 0.0f || hp.Z != 0.0f) return hp;
+    }
+  }
+  Vector3 p = getPosition(pl);
+  p.Y += 1.30f;
+  return p;
+}
+
 static void aimbotTick(void) {
   if (me == NULL || me->object == NULL) return;
   double now = CACurrentMediaTime();
@@ -819,8 +902,7 @@ static void aimbotTick(void) {
     float ddx = p.X - me->location.X, ddy = p.Y - me->location.Y, ddz = p.Z - me->location.Z;
     float d = sqrtf(ddx*ddx + ddy*ddy + ddz*ddz);
     if (d < 0.5f || d > 55.0f) continue;
-    Vector3 tgt = p;
-    tgt.Y += 1.30f;
+    Vector3 tgt = getHeadPos(e->object);
     float ax = tgt.X - camPos.X, ay = tgt.Y - camPos.Y, az = tgt.Z - camPos.Z;
     float len = sqrtf(ax*ax + ay*ay + az*az);
     if (len < 0.01f) continue;
@@ -837,8 +919,8 @@ static void aimbotTick(void) {
   }
   aimTargetIsHead = 1; // always lock head while swipe detection is unreliable
   if (now - aimAcquire < 0.12) return; // reaction time
-  Vector3 tgt = getPosition(best);
-  tgt.Y += aimTargetIsHead ? 1.30f : 0.80f;
+  Vector3 tgt = aimTargetIsHead ? getHeadPos(best) : getPosition(best);
+  if (!aimTargetIsHead) tgt.Y += 0.80f;
   float dx = tgt.X - camPos.X, dy = tgt.Y - camPos.Y, dz = tgt.Z - camPos.Z;
   float len = sqrtf(dx*dx + dy*dy + dz*dz);
   if (len < 0.01f) return;
@@ -858,8 +940,8 @@ static void aimbotTick(void) {
   aimFields[3] = q.W;
   if (logNow) {
     Quaternion after = getAim(me->object);
-    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d av=%.2f cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
-      bestDirDot, bestDist, aimTargetIsHead, angVel, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
+    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d av=%.2f fwd=(%.2f,%.2f,%.2f) tgt=(%.1f,%.1f,%.1f) cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
+      bestDirDot, bestDist, aimTargetIsHead, angVel, fwd.X, fwd.Y, fwd.Z, tgt.X, tgt.Y, tgt.Z, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
   }
 }
 
