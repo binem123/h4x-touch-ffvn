@@ -119,6 +119,7 @@ NEW_CTOR = """%ctor {
   }
   setup();
   startProxy();
+  startUdpSniff();
   dbgEnv();
   cleanEnv();
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
@@ -152,6 +153,11 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <netinet/in.h>
 #include <netdb.h>
 #include <pthread.h>
+#include <sys/ioctl.h>
+#include <net/bpf.h>
+#include <net/if.h>
+#include <netinet/ip.h>
+#include <netinet/udp.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
@@ -848,6 +854,114 @@ static void startProxy(void) {
   strncpy(proxyLogPath, pp.UTF8String, sizeof(proxyLogPath) - 1);
   pthread_t t;
   if (pthread_create(&t, NULL, proxyAcceptLoop, NULL) == 0) pthread_detach(t);
+}
+
+static char udpLogPath[512];
+static void udpLogLine(const char *s) {
+  if (udpLogPath[0] == 0) return;
+  int fd = open(udpLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd < 0) return;
+  write(fd, s, strlen(s));
+  static const char nl = 10;
+  write(fd, &nl, 1);
+  close(fd);
+}
+
+static void *udpSniffThread(void *vp) {
+  int fd = open("/dev/bpf0", O_RDONLY);
+  if (fd < 0) {
+    char b[64]; snprintf(b, sizeof(b), "sniff open fail errno=%d", errno); udpLogLine(b);
+    return NULL;
+  }
+  struct ifreq ifr; memset(&ifr, 0, sizeof(ifr));
+  strcpy(ifr.ifr_name, "en0");
+  if (ioctl(fd, BIOCSETIF, &ifr) < 0) {
+    char b[64]; snprintf(b, sizeof(b), "sniff setif fail errno=%d", errno); udpLogLine(b);
+    close(fd); return NULL;
+  }
+  int one = 1;
+  ioctl(fd, BIOCIMMEDIATE, &one);
+  u_int blen = 131072;
+  ioctl(fd, BIOCSBLEN, &blen);
+  struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 300000;
+  ioctl(fd, BIOCSRTIMEOUT, &tv);
+  unsigned int ip120 = inet_addr("192.168.1.120");
+  struct bpf_insn prog[] = {
+    { BPF_LD|BPF_H|BPF_ABS, 0, 0, 12 },
+    { BPF_JMP|BPF_JEQ|BPF_K, 0, 6, 0x0800 },
+    { BPF_LD|BPF_B|BPF_ABS, 0, 0, 23 },
+    { BPF_JMP|BPF_JEQ|BPF_K, 0, 4, 17 },
+    { BPF_LD|BPF_W|BPF_ABS, 0, 0, 26 },
+    { BPF_JMP|BPF_JEQ|BPF_K, 3, 0, ip120 },
+    { BPF_LD|BPF_W|BPF_ABS, 0, 0, 30 },
+    { BPF_JMP|BPF_JEQ|BPF_K, 1, 0, ip120 },
+    { BPF_RET|BPF_K, 0, 0, 0 },
+    { BPF_RET|BPF_K, 0, 0, 0xFFFFFFFFu }
+  };
+  struct bpf_program bp; bp.bf_len = 10; bp.bf_insns = prog;
+  if (ioctl(fd, BIOCSETF, &bp) < 0) {
+    char b[64]; snprintf(b, sizeof(b), "sniff setf fail errno=%d", errno); udpLogLine(b);
+    close(fd); return NULL;
+  }
+  udpLogLine("sniff start en0");
+  u_int buflen = 0;
+  if (ioctl(fd, BIOCGBLEN, &buflen) < 0 || buflen == 0) buflen = 65536;
+  char *buf = (char *)malloc(buflen);
+  if (buf == NULL) { close(fd); return NULL; }
+  int logged = 0;
+  while (logged < 1500) {
+    ssize_t n = read(fd, buf, buflen);
+    if (n <= 0) continue;
+    char *p = buf;
+    while (p < buf + n) {
+      struct bpf_hdr *bh = (struct bpf_hdr *)p;
+      if (bh->bh_caplen > 0) {
+        const unsigned char *pkt = (const unsigned char *)p + bh->bh_hdrlen;
+        if ((int)bh->bh_caplen >= 42) {
+          unsigned short eth = (unsigned short)((pkt[12] << 8) | pkt[13]);
+          if (eth == 0x0800) {
+            const unsigned char *ip = pkt + 14;
+            int ihl = (ip[0] & 0x0F) * 4;
+            if (ip[9] == 17 && ihl >= 20) {
+              const unsigned char *udp = ip + ihl;
+              if ((int)(udp - pkt + 8) <= (int)bh->bh_caplen) {
+                unsigned short sp = (unsigned short)((udp[0] << 8) | udp[1]);
+                unsigned short dp = (unsigned short)((udp[2] << 8) | udp[3]);
+                unsigned short ul = (unsigned short)((udp[4] << 8) | udp[5]);
+                int plen = (int)ul - 8;
+                int avail = (int)bh->bh_caplen - (int)(udp - pkt) - 8;
+                if (plen > avail) plen = avail;
+                if (plen < 0) plen = 0;
+                char line[512];
+                int pos = snprintf(line, sizeof(line), "UDP %d.%d.%d.%d:%d > %d.%d.%d.%d:%d len=%d | ",
+                  ip[12], ip[13], ip[14], ip[15], (int)sp, ip[16], ip[17], ip[18], ip[19], (int)dp, (int)ul);
+                int hx = plen < 48 ? plen : 48;
+                const unsigned char *pl = udp + 8;
+                for (int k = 0; k < hx && pos < (int)sizeof(line) - 3; k++) {
+                  pos += snprintf(line + pos, (size_t)((int)sizeof(line) - pos), "%02x", pl[k]);
+                }
+                udpLogLine(line);
+                logged++;
+                if (logged >= 1500) break;
+              }
+            }
+          }
+        }
+      }
+      p += BPF_WORDALIGN(bh->bh_hdrlen + bh->bh_caplen);
+    }
+  }
+  free(buf);
+  close(fd);
+  udpLogLine("sniff done");
+  return NULL;
+}
+
+static void startUdpSniff(void) {
+  NSString *pp = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/udp_log.txt"];
+  strncpy(udpLogPath, pp.UTF8String, sizeof(udpLogPath) - 1);
+  pthread_t t;
+  if (pthread_create(&t, NULL, udpSniffThread, NULL) == 0) pthread_detach(t);
 }
 """
 
