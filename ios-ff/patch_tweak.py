@@ -78,7 +78,7 @@ static void didFinishLaunching(CFNotificationCenterRef center, void *observer, C
 
 GETREALOFFSET_OLD_RE = r'uint64_t getRealOffset\(uint64_t offset\)\{.*?\n\}'
 GETREALOFFSET_NEW = """uint64_t getRealOffset(uint64_t offset){
-\treturn KittyMemory::getAbsoluteAddress("UnityFramework", offset);
+\treturn KittyMemory::getAbsoluteAddress("UnityFramework", offset - 0x100000000ULL);
 }"""
 
 OLD_CTOR = """%ctor {
@@ -724,6 +724,25 @@ void (*LateUpdate)(void* _this);""", 1)
     if "static void ensureESPInit(void);" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
                       "static void ensureESPInit(void);\nstatic void dbgTick(void);\nvoid (*LateUpdate)(void* _this);", 1)
+
+    # UnityFramework is dlopen'ed lazily, so file-scope getRealOffset() calls
+    # (Component$$get_transform / Transform$$get_position_Injected) ran before
+    # the framework existed and hold garbage. Resolve them per call instead.
+    if "void *(*gt)(void *)" not in s:
+        s, n = re.subn(r'Vector3 getPosition\(void \*component\)\s*\{.*?\n\}',
+"""Vector3 getPosition(void *component){
+  Vector3 out;
+  void *(*gt)(void *) = (void *(*)(void *))getRealOffset(0x108D8A914);
+  void (*gp)(void *, Vector3 *) = (void (*)(void *, Vector3 *))getRealOffset(0x108D99E94);
+  void *transform = gt(component);
+  gp(transform, &out);
+  return out;
+}""", s, count=1, flags=re.S)
+        print("patched getPosition", n)
+    s = re.sub(r'void \*\(\*Component\$\$get_transform\)\(void \*component\) = .*?;',
+               'void *(*Component$$get_transform)(void *component) = NULL;', s)
+    s = re.sub(r'void \(\*Transform\$\$get_position_Injected\)\(void \*Transform, Vector3 \*outPosition\) = .*?;',
+               'void (*Transform$$get_position_Injected)(void *Transform, Vector3 *outPosition) = NULL;', s)
 
     # Always-on: no menu toggling — ESP switches are forced on.
     s = re.sub(r'\[switches isSwitchOn:@"[^"]*"\]', 'YES', s)
