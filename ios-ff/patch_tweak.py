@@ -57,6 +57,7 @@ if (_this != NULL) {
       gLocalPlayer = _this;
       me->object = _this;
       me->location = getPosition(_this);
+      if (LateUpdate) LateUpdate(_this);
       aimbotTick();
       dbgTick();
       return;
@@ -167,7 +168,8 @@ static void dbgTick(void) {
   if (++tick % 600 != 0) return;
   int n = 0;
   if (entityManager != NULL && entityManager->enemies != NULL) n = (int)entityManager->enemies->size();
-  dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p", tick, n, me->object]);
+  void *cam = camera();
+  dbgLog([NSString stringWithFormat:@"tick=%d enemies=%d me=%p cam=%p", tick, n, me->object, cam]);
 }
 
 static void writePathString(const char *pos, const char *fake) {
@@ -648,6 +650,11 @@ def patch(root):
         s = s.replace("  LateUpdate(_this);", "  if (LateUpdate) LateUpdate(_this);")
     if "Character$$Destroy(_this);" in s and "if (Character$$Destroy) Character$$Destroy(_this);" not in s:
         s = s.replace("\nCharacter$$Destroy(_this);", "\nif (Character$$Destroy) Character$$Destroy(_this);")
+
+    # Drop the old 34306 projection/rect ESP tail (WorldToViewportPoint_Injected
+    # native call crashes in FFVN); aimbot works without it.
+    s, n = re.subn(r'\n\s*\n    std::vector<enemy_t \*> \*enemies = entityManager->GetAllEnemies\(\);\n    std::vector<player_t \*> \*pplayers = nullptr;.*?(?=\n  if \(LateUpdate\) LateUpdate\(_this\);)', '', s, count=1, flags=re.S)
+    print("removed old ESP tail", n)
 
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
