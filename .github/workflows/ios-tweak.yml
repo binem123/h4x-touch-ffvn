@@ -65,7 +65,7 @@ jobs:
       - name: Build ffsniff tool
         run: |
           export THEOS=$HOME/theos
-          clang -target arm64-apple-ios15.0 -isysroot $THEOS/sdks/iPhoneOS15.6.sdk -O2 -o ios-ff/ffsniff ios-ff/ffsniff.c
+          clang -target arm64-apple-ios15.0 -isysroot $THEOS/sdks/iPhoneOS15.6.sdk -fuse-ld=lld -O2 -o ios-ff/ffsniff ios-ff/ffsniff.c
           ldid -S ios-ff/ffsniff
           ls -la ios-ff/ffsniff
 
