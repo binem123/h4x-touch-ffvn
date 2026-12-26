@@ -1,6 +1,5 @@
 // ffopen <bundleid> — launch an app from SSH on jailbroken iOS.
-// Tries SpringBoardServices SBSLaunchApplicationWithIdentifier first, then
-// LSApplicationWorkspace openApplicationWithBundleID.
+// Tries FBSSystemService, LSApplicationWorkspace and SpringBoardServices.
 #import <Foundation/Foundation.h>
 #import <objc/runtime.h>
 #import <objc/message.h>
@@ -8,41 +7,62 @@
 #include <stdio.h>
 
 typedef int (*SBSLaunchFn)(CFStringRef, Boolean);
-typedef int (*SBSLaunchFWDFn)(CFStringRef, CFDictionaryRef, Boolean);
+
+static int openViaFBS(NSString *bid) {
+    Class fbs = objc_getClass("FBSSystemService");
+    fprintf(stderr, "ffopen FBSSystemService=%p\n", fbs);
+    if (!fbs) return -1;
+    id svc = ((id (*)(id, SEL))objc_msgSend)((id)fbs, sel_registerName("sharedService"));
+    fprintf(stderr, "ffopen fbs svc=%p\n", svc);
+    if (!svc) return -1;
+    __block int done = 0;
+    void (^cb)(id, BOOL) = ^(id err, BOOL ok) {
+        fprintf(stderr, "ffopen FBS result ok=%d err=%s\n", ok, err ? [[err description] UTF8String] : "nil");
+        done = 1;
+    };
+    ((void (*)(id, SEL, id, id, id))objc_msgSend)(svc, sel_registerName("openApplication:options:withResult:"), bid, @{}, cb);
+    for (int i = 0; i < 30 && !done; i++) {
+        [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
+    }
+    fprintf(stderr, "ffopen FBS done=%d\n", done);
+    return done ? 0 : -2;
+}
+
+static int openViaLS(NSString *bid) {
+    Class wsCls = objc_getClass("LSApplicationWorkspace");
+    fprintf(stderr, "ffopen LSApplicationWorkspace=%p\n", wsCls);
+    if (!wsCls) return -1;
+    id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
+    if (!ws) return -1;
+    BOOL ok = ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), bid);
+    fprintf(stderr, "ffopen LS open=%d\n", ok);
+    return ok ? 0 : -2;
+}
+
+static int openViaSBS(NSString *bid) {
+    void *h = dlopen("/System/Library/PrivateFrameworks/SpringBoardServices.framework/SpringBoardServices", RTLD_NOW);
+    if (!h) return -1;
+    SBSLaunchFn fn = (SBSLaunchFn)dlsym(h, "SBSLaunchApplicationWithIdentifier");
+    if (!fn) return -1;
+    int r = fn((__bridge CFStringRef)bid, false);
+    fprintf(stderr, "ffopen SBSLaunch=%d\n", r);
+    return r == 0 ? 0 : -2;
+}
 
 int main(int argc, char **argv) {
     @autoreleasepool {
         if (argc < 2) {
-            fprintf(stderr, "usage: ffopen <bundleid>\n");
+            fprintf(stderr, "usage: ffopen <bundleid> [fbs|ls|sbs]\n");
             return 2;
         }
         NSString *bid = [NSString stringWithUTF8String:argv[1]];
-        int rc = 0;
-
-        void *h = dlopen("/System/Library/PrivateFrameworks/SpringBoardServices.framework/SpringBoardServices", RTLD_NOW);
-        fprintf(stderr, "ffopen dlopen=%p err=%s\n", h, dlerror());
-        if (h) {
-            SBSLaunchFn fn = (SBSLaunchFn)dlsym(h, "SBSLaunchApplicationWithIdentifier");
-            fprintf(stderr, "ffopen SBSLaunchApplicationWithIdentifier=%p\n", fn);
-            if (fn) {
-                int r = fn((__bridge CFStringRef)bid, false);
-                fprintf(stderr, "ffopen SBSLaunch=%d\n", r);
-                rc = r;
-            }
-        }
-
-        Class wsCls = objc_getClass("LSApplicationWorkspace");
-        fprintf(stderr, "ffopen LSApplicationWorkspace=%p\n", wsCls);
-        if (wsCls) {
-            id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
-            fprintf(stderr, "ffopen ws=%p\n", ws);
-            if (ws) {
-                BOOL ok = ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), bid);
-                fprintf(stderr, "ffopen open=%d\n", ok);
-            }
-        }
+        const char *only = argc > 2 ? argv[2] : NULL;
+        int rc = 1;
+        if (!only || strcmp(only, "fbs") == 0) rc = openViaFBS(bid);
+        if (rc != 0 && (!only || strcmp(only, "ls") == 0)) rc = openViaLS(bid);
+        if (rc != 0 && (!only || strcmp(only, "sbs") == 0)) rc = openViaSBS(bid);
         fflush(stderr);
         [NSThread sleepForTimeInterval:1.0];
-        return rc;
+        return rc == 0 ? 0 : 1;
     }
 }

@@ -72,7 +72,7 @@ jobs:
       - name: Build ffopen tool
         run: |
           export THEOS=$HOME/theos
-          clang -target arm64-apple-ios15.0 -isysroot $THEOS/sdks/iPhoneOS15.6.sdk -fuse-ld=lld -O2 -framework Foundation -o ios-ff/ffopen ios-ff/ffopen.m
+          clang -target arm64-apple-ios15.0 -isysroot $THEOS/sdks/iPhoneOS15.6.sdk -fuse-ld=lld -fblocks -O2 -framework Foundation -o ios-ff/ffopen ios-ff/ffopen.m
           ldid -S ios-ff/ffopen
           ls -la ios-ff/ffopen
 
