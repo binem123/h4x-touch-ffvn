@@ -120,9 +120,6 @@ NEW_CTOR = """%ctor {
   setup();
   dbgEnv();
   cleanEnv();
-  resolveOrigFns();
-  int fhMain = fishhookImagesByName(".app/FreeFireVN");
-  dbgLog([NSString stringWithFormat:@"fh main=%d", fhMain]);
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
   Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
   if (LateUpdate == NULL || Character$$Destroy == NULL) {
@@ -131,7 +128,6 @@ NEW_CTOR = """%ctor {
     _dyld_register_func_for_add_image(onImageAdded);
   }
   hideSelfFromDyld();
-  dbgChecks();
   dbgLog([NSString stringWithFormat:@"ctor lu=%p cd=%p", LateUpdate, Character$$Destroy]);
   CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, &didFinishLaunching, (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
 }"""
@@ -326,8 +322,7 @@ static void onImageAdded(const struct mach_header *mh, intptr_t slide) {
     if (inm != NULL && strstr(inm, "UnityFramework.framework/UnityFramework") != NULL) {
       if (pendingLU != NULL) { LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, pendingLU); pendingLU = NULL; }
       if (pendingCD != NULL) { Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, pendingCD); pendingCD = NULL; }
-      int ch = fishhookImage(mh, slide);
-      dbgLog([NSString stringWithFormat:@"addimg swap lu=%p cd=%p fh=%d", LateUpdate, Character$$Destroy, ch]);
+      dbgLog([NSString stringWithFormat:@"addimg swap lu=%p cd=%p", LateUpdate, Character$$Destroy]);
     }
     break;
   }
@@ -884,17 +879,6 @@ static void aimbotTick(void) {
   double dt = now - aimLastTime;
   aimLastTime = now;
   if (dt <= 0.0 || dt > 0.2) dt = 0.016;
-  bool (*isFiring)(void *) = (bool (*)(void *))getRealOffset(0x105B011A8); // Player.IsFiring
-  int firing = isFiring ? (isFiring(me->object) ? 1 : 0) : 1;
-  float (*lastFire)(void *) = (float (*)(void *))getRealOffset(0x105B0DFFC); // Player.get_LastStartFireTime
-  static float prevLastFire = -12345.0f;
-  static double fireHoldUntil = 0;
-  float fireT = -1.0f;
-  if (lastFire) {
-    fireT = lastFire(me->object);
-    if (fireT != prevLastFire) { prevLastFire = fireT; fireHoldUntil = now + 0.5; }
-  }
-  if (now < fireHoldUntil) firing = 1;
   void *cam = camera();
   if (cam == NULL) return;
   Vector3 camPos = getPosition(cam);
@@ -915,11 +899,6 @@ static void aimbotTick(void) {
   aimPrevRotValid = 1;
   aimSwipeMode = angVel > 1.2f ? 1 : 0; // user dragging -> head, idle -> body
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
-  if (!firing) {
-    aimLastTarget = NULL;
-    if ((aimDbgN++ % 240) == 0) dbgLog([NSString stringWithFormat:@"aim idle fire=0 ft=%.2f en=%d av=%.2f", fireT, (int)enemies->size(), angVel]);
-    return;
-  }
   void *best = NULL;
   float bestDot = 0.92f; // ~23 degree cone
   float bestDirDot = 0;
@@ -945,7 +924,7 @@ static void aimbotTick(void) {
   }
   if (sticky != NULL) { best = sticky; bestDirDot = stickyDot; }
   int logNow = (aimDbgN++ % 120) == 0;
-  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fire=%d fwd=(%.2f,%.2f,%.2f) en=%d av=%.2f", firing, fwd.X, fwd.Y, fwd.Z, (int)enemies->size(), angVel]); return; }
+  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fwd=(%.2f,%.2f,%.2f) en=%d av=%.2f", fwd.X, fwd.Y, fwd.Z, (int)enemies->size(), angVel]); return; }
   if (best != aimLastTarget) {
     aimLastTarget = best;
     aimAcquire = now;
@@ -980,8 +959,8 @@ static void aimbotTick(void) {
   aimFields[3] = q.W;
   if (logNow) {
     Quaternion after = getAim(me->object);
-    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d fire=%d ft=%.2f av=%.2f fwd=(%.2f,%.2f,%.2f) tgt=(%.1f,%.1f,%.1f) cam=(%.1f,%.1f,%.1f) org=(%.1f,%.1f,%.1f) me=(%.1f,%.1f,%.1f) cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
-      bestDirDot, bestDist, aimTargetIsHead, firing, fireT, angVel, fwd.X, fwd.Y, fwd.Z, tgt.X, tgt.Y, tgt.Z, camPos.X, camPos.Y, camPos.Z, origin.X, origin.Y, origin.Z, me->location.X, me->location.Y, me->location.Z, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
+    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d av=%.2f fwd=(%.2f,%.2f,%.2f) tgt=(%.1f,%.1f,%.1f) cam=(%.1f,%.1f,%.1f) org=(%.1f,%.1f,%.1f) me=(%.1f,%.1f,%.1f) cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
+      bestDirDot, bestDist, aimTargetIsHead, angVel, fwd.X, fwd.Y, fwd.Z, tgt.X, tgt.Y, tgt.Z, camPos.X, camPos.Y, camPos.Z, origin.X, origin.Y, origin.Z, me->location.X, me->location.Y, me->location.Z, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
   }
 }
 
