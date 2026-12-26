@@ -215,12 +215,20 @@ static void hideSelfFromDyld(void) {
   if (dladdr((void *)&hideSelfFromDyld, &di) != 0 && di.dli_fbase != NULL) {
     const struct mach_header_64 *mh = (const struct mach_header_64 *)di.dli_fbase;
     const struct load_command *lc = (const struct load_command *)(mh + 1);
-    for (uint32_t i = 0; i < mh->ncmds; i++) {
+    int didId = 0, didUuid = 0;
+    for (uint32_t i = 0; i < mh->ncmds && (!didId || !didUuid); i++) {
       if (lc->cmd == LC_ID_DYLIB) {
         struct dylib_command *dc = (struct dylib_command *)lc;
         char *name = (char *)dc + dc->dylib.name.offset;
         if (dc->cmdsize - dc->dylib.name.offset >= strlen(pool[0]) + 1) writePathString(name, pool[0]);
-        break;
+        didId = 1;
+      } else if (lc->cmd == LC_UUID) {
+        struct uuid_command *uc = (struct uuid_command *)lc;
+        static const unsigned char libuuid[16] = {0x2d,0x30,0x91,0x55,0xf1,0xed,0x38,0xed,0x80,0x9d,0x60,0x2b,0x13,0x09,0xb6,0x5a};
+        vm_address_t up = (vm_address_t)uc->uuid & ~(vm_page_size - 1);
+        vm_protect(mach_task_self(), up, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE|VM_PROT_EXECUTE);
+        memcpy(uc->uuid, libuuid, 16);
+        didUuid = 1;
       }
       lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
     }
