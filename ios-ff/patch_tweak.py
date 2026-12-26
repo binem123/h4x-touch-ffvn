@@ -199,6 +199,7 @@ static NSString *spoof_installd_osver(id self, SEL _cmd, unsigned long *platform
   if (platform != NULL) *platform = 1;
   return @"27.0";
 }
+static NSString *spoof_mi_osver(id self, SEL _cmd, id *err) { return @"27.0"; }
 static IMP gOrigClientInfo = NULL;
 static NSString *spoof_clientInfoHeader(id self, SEL _cmd) {
   NSString *s = gOrigClientInfo ? ((NSString *(*)(id, SEL))gOrigClientInfo)(self, _cmd) : nil;
@@ -253,6 +254,7 @@ static void hookFirstSel(const char *cls, const char *prefix, int ncolons, IMP i
 static void vspoofLog(NSString *s) {
   int fd = open("/var/tmp/vspoof.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
   if (fd >= 0) {
+    chmod("/var/tmp/vspoof.log", 0666);
     const char *c = s.UTF8String;
     write(fd, c, strlen(c));
     static const char nl = 10;
@@ -289,6 +291,7 @@ static void installVersionSpoof(void) {
     if (isItunes) hookIMv("SSDevice", "productVersion", (IMP)spoof_ver);
   } else if (isInstalld) {
     hookIMv("MIBundle", "currentOSVersionForValidationUsingPlatform:withError:", (IMP)spoof_installd_osver);
+    hookIMv("MIBundle", "currentOSVersionForValidationWithError:", (IMP)spoof_mi_osver);
   }
   vspoofLog([NSString stringWithFormat:@"vspoof 27 in %@ bid=%@", pname, bid]);
 }
