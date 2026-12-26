@@ -664,6 +664,7 @@ def patch(root):
 static void *aimLastTarget = NULL;
 static double aimAcquire = 0;
 static int aimTargetIsHead = 1;
+static int aimDbgN = 0;
 
 static void aimbotTick(void) {
   if (me == NULL || me->object == NULL) return;
@@ -681,24 +682,28 @@ static void aimbotTick(void) {
   Vector3 fwd = getForward(camTf);
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
   void *best = NULL;
-  float bestDot = 0.965f; // ~15 degree FOV (human-like)
+  float bestDot = 0.866f; // ~30 degree cone while testing
+  float bestDirDot = 0;
+  float bestDist = 0;
   for (int i = 0; i < (int)enemies->size(); i++) {
     enemy_t *e = (*enemies)[i];
     if (e->object == NULL || e->object == me->object) continue;
-    Vector3 p = e->location;
+    Vector3 p = getPosition(e->object);
+    e->location = p;
     if (p.X == 0.0f && p.Y == 0.0f && p.Z == 0.0f) continue;
     float ddx = p.X - me->location.X, ddy = p.Y - me->location.Y, ddz = p.Z - me->location.Z;
     float d = sqrtf(ddx*ddx + ddy*ddy + ddz*ddz);
     if (d < 0.5f || d > 55.0f) continue;
-    Vector3 tgt = getPosition(e->object);
+    Vector3 tgt = p;
     tgt.Y += 1.30f;
     float ax = tgt.X - camPos.X, ay = tgt.Y - camPos.Y, az = tgt.Z - camPos.Z;
     float len = sqrtf(ax*ax + ay*ay + az*az);
     if (len < 0.01f) continue;
     float dot = (ax*fwd.X + ay*fwd.Y + az*fwd.Z) / len;
-    if (dot > bestDot) { bestDot = dot; best = e->object; }
+    if (dot > bestDot) { bestDot = dot; best = e->object; bestDirDot = dot; bestDist = d; }
   }
-  if (best == NULL) { aimLastTarget = NULL; return; }
+  int logNow = (aimDbgN++ % 120) == 0;
+  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fwd=(%.2f,%.2f,%.2f) en=%d", fwd.X, fwd.Y, fwd.Z, (int)enemies->size()]); return; }
   if (best != aimLastTarget) {
     aimLastTarget = best;
     aimAcquire = now;
@@ -724,6 +729,11 @@ static void aimbotTick(void) {
   q = q * Quaternion::FromEuler(((rand() % 100) - 50) / 900.0f, ((rand() % 100) - 50) / 900.0f, 0.0f);
   void (*setAim)(void *, int, Quaternion) = (void (*)(void *, int, Quaternion))getRealOffset(0x105B180F8);
   setAim(me->object, 0, q);
+  if (logNow) {
+    Quaternion after = getAim(me->object);
+    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
+      bestDirDot, bestDist, aimTargetIsHead, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, after.X, after.Y, after.Z, after.W]);
+  }
 }
 
 void (*LateUpdate)(void* _this);""", 1)
