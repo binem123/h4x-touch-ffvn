@@ -154,10 +154,8 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <netdb.h>
 #include <pthread.h>
 #include <sys/ioctl.h>
-#include <net/bpf.h>
+#include <sys/ioccom.h>
 #include <net/if.h>
-#include <netinet/ip.h>
-#include <netinet/udp.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
@@ -855,6 +853,26 @@ static void startProxy(void) {
   pthread_t t;
   if (pthread_create(&t, NULL, proxyAcceptLoop, NULL) == 0) pthread_detach(t);
 }
+
+struct bpf_insn { unsigned short code; unsigned char jt; unsigned char jf; unsigned int k; };
+struct bpf_program { unsigned int bf_len; struct bpf_insn *bf_insns; };
+struct bpf_hdr { struct timeval bh_tstamp; unsigned int bh_caplen; unsigned int bh_datalen; unsigned short bh_hdrlen; };
+#define BPF_WORDALIGN(x) (((x) + 3) & ~3)
+#define BPF_LD 0x00
+#define BPF_JMP 0x05
+#define BPF_RET 0x06
+#define BPF_W 0x00
+#define BPF_H 0x08
+#define BPF_B 0x10
+#define BPF_ABS 0x20
+#define BPF_K 0x00
+#define BPF_JEQ 0x10
+#define BIOCGBLEN _IOR('B', 102, unsigned int)
+#define BIOCSBLEN _IOWR('B', 102, unsigned int)
+#define BIOCSETF _IOW('B', 103, struct bpf_program)
+#define BIOCSETIF _IOW('B', 108, struct ifreq)
+#define BIOCSRTIMEOUT _IOW('B', 109, struct timeval)
+#define BIOCIMMEDIATE _IOW('B', 112, unsigned int)
 
 static char udpLogPath[512];
 static void udpLogLine(const char *s) {
