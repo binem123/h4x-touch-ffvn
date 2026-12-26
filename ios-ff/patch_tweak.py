@@ -87,6 +87,11 @@ OLD_CTOR = """%ctor {
 }"""
 
 NEW_CTOR = """%ctor {
+  NSString *ffBid = [[NSBundle mainBundle] bundleIdentifier];
+  if (![ffBid isEqualToString:@"com.garena.ffvn"]) {
+    installVersionSpoof();
+    return;
+  }
   NSString *ffFlag = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/ffvn_reset.flag"];
   if ([[NSFileManager defaultManager] fileExistsAtPath:ffFlag]) {
     [[NSFileManager defaultManager] removeItemAtPath:ffFlag error:nil];
@@ -135,6 +140,7 @@ NEW_CTOR = """%ctor {
 }"""
 
 HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
+#import <objc/runtime.h>
 #include <mach-o/loader.h>
 #include <mach/mach.h>
 #include <dlfcn.h>
@@ -170,6 +176,20 @@ static void dbgLog(NSString *line) {
   [fh seekToEndOfFile];
   [fh writeData:[[line stringByAppendingString:@"\\n"] dataUsingEncoding:NSUTF8StringEncoding]];
   [fh closeFile];
+}
+
+static void installVersionSpoof(void) {
+  Class ud = objc_getClass("UIDevice");
+  if (ud != nil) {
+    Method m = class_getInstanceMethod(ud, sel_registerName("systemVersion"));
+    if (m != NULL) method_setImplementation(m, imp_implementationWithBlock(^NSString *(id _self){ return @"27.0"; }));
+  }
+  Class pi = objc_getClass("NSProcessInfo");
+  if (pi != nil) {
+    Method m2 = class_getInstanceMethod(pi, sel_registerName("operatingSystemVersion"));
+    if (m2 != NULL) method_setImplementation(m2, imp_implementationWithBlock(^NSOperatingSystemVersion(id _self){ NSOperatingSystemVersion v; v.majorVersion = 27; v.minorVersion = 0; v.patchVersion = 0; return v; }));
+  }
+  dbgLog(@"vspoof 27 installed");
 }
 
 static int gStatHits = 0, gAccessHits = 0, gOpenHits = 0, gOtherHits = 0, gHiddenHits = 0, gProbeLog = 0;
@@ -1358,7 +1378,7 @@ void (*LateUpdate)(void* _this);""", 1)
 
     pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
-        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn"\n        );\n    };\n}\n')
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore"\n        );\n    };\n}\n')
     oldpl = os.path.join(root, "espff.plist")
     if os.path.exists(oldpl):
         os.remove(oldpl)
