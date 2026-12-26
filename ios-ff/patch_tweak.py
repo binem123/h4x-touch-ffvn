@@ -903,7 +903,7 @@ static void *udpSniffThread(void *vp) {
   ioctl(fd, BIOCSBLEN, &blen);
   struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 300000;
   ioctl(fd, BIOCSRTIMEOUT, &tv);
-  unsigned int ip120 = inet_addr("192.168.1.120");
+  unsigned int ip120 = 0xC0A80178u; // 192.168.1.120
   struct bpf_insn prog[] = {
     { BPF_LD|BPF_H|BPF_ABS, 0, 0, 12 },
     { BPF_JMP|BPF_JEQ|BPF_K, 0, 6, 0x0800 },
