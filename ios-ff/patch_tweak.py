@@ -658,6 +658,9 @@ def patch(root):
 
     if "#import <Security/Security.h>" not in s:
         s = "#import <Security/Security.h>\n" + s
+    if "static void ensureESPInit(void);" not in s:
+        s = s.replace("void (*LateUpdate)(void* _this);",
+                      "static void ensureESPInit(void);\nstatic void dbgTick(void);\nstatic void dbgLog(NSString *line);\nvoid (*LateUpdate)(void* _this);", 1)
     if "static void aimbotTick(void)" not in s:
         s = s.replace("void (*LateUpdate)(void* _this);",
 """static double aimLastTime = 0;
@@ -738,9 +741,6 @@ static void aimbotTick(void) {
 
 void (*LateUpdate)(void* _this);""", 1)
         print("patched aimbot")
-    if "static void ensureESPInit(void);" not in s:
-        s = s.replace("void (*LateUpdate)(void* _this);",
-                      "static void ensureESPInit(void);\nstatic void dbgTick(void);\nstatic void dbgLog(NSString *line);\nvoid (*LateUpdate)(void* _this);", 1)
 
     # UnityFramework is dlopen'ed lazily, so file-scope getRealOffset() calls
     # (Component$$get_transform / Transform$$get_position_Injected) ran before
