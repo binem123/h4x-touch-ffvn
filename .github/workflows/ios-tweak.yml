@@ -62,10 +62,19 @@ jobs:
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           ls -la packages/
 
+      - name: Build ffsniff tool
+        run: |
+          export THEOS=$HOME/theos
+          clang -target arm64-apple-ios15.0 -isysroot $THEOS/sdks/iPhoneOS15.6.sdk -O2 -o ios-ff/ffsniff ios-ff/ffsniff.c
+          ldid -S ios-ff/ffsniff
+          ls -la ios-ff/ffsniff
+
       - uses: actions/upload-artifact@v4
         with:
           name: espff-deb
-          path: ios-ff/esp/packages/*.deb
+          path: |
+            ios-ff/esp/packages/*.deb
+            ios-ff/ffsniff
 
       - name: Publish deb to release
         env:
@@ -75,4 +84,4 @@ jobs:
           DEB=$(ls packages/*.deb | head -1)
           TAG=ios_tweak_v1
           gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "iOS FF tweak (FF 1.135.1)" --notes "ESP / aim tweak for Free Fire 1.135.1 iOS (iPhone 7 Plus, Dopamine roothide)"
-          gh release upload $TAG "$DEB" --clobber
+          gh release upload $TAG "$DEB" ../ffsniff --clobber
