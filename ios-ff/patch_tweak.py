@@ -774,6 +774,9 @@ static void *aimLastTarget = NULL;
 static double aimAcquire = 0;
 static int aimTargetIsHead = 1;
 static int aimDbgN = 0;
+static Quaternion aimPrevRot;
+static int aimPrevRotValid = 0;
+static int aimSwipeMode = 0;
 
 static void aimbotTick(void) {
   if (me == NULL || me->object == NULL) return;
@@ -789,11 +792,24 @@ static void aimbotTick(void) {
   void *camTf = getTransform(cam);
   if (camTf == NULL) return;
   Vector3 fwd = getForward(camTf);
+  Quaternion (*getAim)(void *) = (Quaternion (*)(void *))getRealOffset(0x105B05734);
+  Quaternion cur = getAim(me->object);
+  float angVel = 0.0f;
+  if (aimPrevRotValid) {
+    float d = fabsf(cur.X*aimPrevRot.X + cur.Y*aimPrevRot.Y + cur.Z*aimPrevRot.Z + cur.W*aimPrevRot.W);
+    if (d > 1.0f) d = 1.0f;
+    angVel = 2.0f * acosf(d) / (float)dt;
+  }
+  aimPrevRot = cur;
+  aimPrevRotValid = 1;
+  aimSwipeMode = angVel > 1.2f ? 1 : 0; // user dragging -> head, idle -> body
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
   void *best = NULL;
-  float bestDot = 0.866f; // ~30 degree cone while testing
+  float bestDot = 0.92f; // ~23 degree cone
   float bestDirDot = 0;
   float bestDist = 0;
+  void *sticky = NULL;
+  float stickyDot = 0;
   for (int i = 0; i < (int)enemies->size(); i++) {
     enemy_t *e = (*enemies)[i];
     if (e->object == NULL || e->object == me->object) continue;
@@ -809,39 +825,43 @@ static void aimbotTick(void) {
     float len = sqrtf(ax*ax + ay*ay + az*az);
     if (len < 0.01f) continue;
     float dot = (ax*fwd.X + ay*fwd.Y + az*fwd.Z) / len;
+    if (e->object == aimLastTarget && dot > 0.85f) { sticky = e->object; stickyDot = dot; bestDist = d; }
     if (dot > bestDot) { bestDot = dot; best = e->object; bestDirDot = dot; bestDist = d; }
   }
+  if (sticky != NULL) { best = sticky; bestDirDot = stickyDot; }
   int logNow = (aimDbgN++ % 120) == 0;
-  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fwd=(%.2f,%.2f,%.2f) en=%d", fwd.X, fwd.Y, fwd.Z, (int)enemies->size()]); return; }
+  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fwd=(%.2f,%.2f,%.2f) en=%d av=%.2f", fwd.X, fwd.Y, fwd.Z, (int)enemies->size(), angVel]); return; }
   if (best != aimLastTarget) {
     aimLastTarget = best;
     aimAcquire = now;
-    aimTargetIsHead = (rand() % 10) < 7 ? 1 : 0; // 70% head, 30% body
+    aimTargetIsHead = aimSwipeMode ? 1 : 0;
+  } else {
+    aimTargetIsHead = aimSwipeMode ? 1 : 0;
   }
-  if (now - aimAcquire < 0.18) return; // reaction time
+  if (now - aimAcquire < 0.12) return; // reaction time
   Vector3 tgt = getPosition(best);
   tgt.Y += aimTargetIsHead ? 1.30f : 0.80f;
   float dx = tgt.X - camPos.X, dy = tgt.Y - camPos.Y, dz = tgt.Z - camPos.Z;
   float len = sqrtf(dx*dx + dy*dy + dz*dz);
   if (len < 0.01f) return;
   Vector3 dir(dx/len, dy/len, dz/len);
-  dir.Y += ((rand() % 100) - 50) / 4000.0f; // tiny human jitter
+  dir.Y += ((rand() % 100) - 50) / 20000.0f; // tiny jitter
   float l2 = sqrtf(dir.X*dir.X + dir.Y*dir.Y + dir.Z*dir.Z);
   dir = Vector3(dir.X/l2, dir.Y/l2, dir.Z/l2);
   Quaternion want = Quaternion::LookRotation(dir);
-  Quaternion (*getAim)(void *) = (Quaternion (*)(void *))getRealOffset(0x105B05734);
-  Quaternion cur = getAim(me->object);
-  float t = (float)(dt * 5.0);
-  if (t > 0.25f) t = 0.25f;
-  if (t < 0.02f) t = 0.02f;
+  float t = (float)(dt * 12.0);
+  if (t > 0.45f) t = 0.45f;
+  if (t < 0.08f) t = 0.08f;
   Quaternion q = Quaternion::Slerp(cur, want, t);
-  q = q * Quaternion::FromEuler(((rand() % 100) - 50) / 900.0f, ((rand() % 100) - 50) / 900.0f, 0.0f);
-  void (*setAim)(void *, int, Quaternion) = (void (*)(void *, int, Quaternion))getRealOffset(0x105B180F8);
-  setAim(me->object, 0, q);
+  float *aimFields = (float *)((char *)me->object + 0x68c);
+  aimFields[0] = q.X;
+  aimFields[1] = q.Y;
+  aimFields[2] = q.Z;
+  aimFields[3] = q.W;
   if (logNow) {
     Quaternion after = getAim(me->object);
-    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
-      bestDirDot, bestDist, aimTargetIsHead, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, after.X, after.Y, after.Z, after.W]);
+    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d av=%.2f cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
+      bestDirDot, bestDist, aimTargetIsHead, angVel, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
   }
 }
 
