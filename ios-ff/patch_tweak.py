@@ -1161,7 +1161,43 @@ static Vector3 getHeadPos(void *pl) {
   return p;
 }
 
+#include <dlfcn.h>
+static int ffKeysDumped = 0;
+static void dumpI2CppKeys(void) {
+  if (ffKeysDumped) return;
+  ffKeysDumped = 1;
+  void *(*dom_get)(void) = (void *(*)(void))dlsym(RTLD_DEFAULT, "il2cpp_domain_get");
+  void *(*asm_open)(void *, const char *) = (void *(*)(void *, const char *))dlsym(RTLD_DEFAULT, "il2cpp_domain_assembly_open");
+  void *(*asm_img)(void *) = (void *(*)(void *))dlsym(RTLD_DEFAULT, "il2cpp_assembly_get_image");
+  void *(*cls_get)(void *, const char *, const char *) = (void *(*)(void *, const char *, const char *))dlsym(RTLD_DEFAULT, "il2cpp_class_from_name");
+  void *(*fld_get)(void *, const char *) = (void *(*)(void *, const char *))dlsym(RTLD_DEFAULT, "il2cpp_class_get_field_from_name");
+  void (*fld_static)(void *, void *) = (void (*)(void *, void *))dlsym(RTLD_DEFAULT, "il2cpp_field_static_get_value");
+  if (!dom_get || !asm_open || !asm_img || !cls_get || !fld_get || !fld_static) { dbgLog(@"keys: il2cpp api missing"); return; }
+  void *dom = dom_get();
+  void *asmx = asm_open(dom, "Assembly-CSharp.dll");
+  if (!asmx) { dbgLog(@"keys: asm null"); return; }
+  void *img = asm_img(asmx);
+  void *klass = cls_get(img, "GCommon", "UDPParameters");
+  if (!klass) { dbgLog(@"keys: UDPParameters null"); return; }
+  const char *names[] = {"SECRET_KEY","HEAD_SECRET","SECRET_KEY_PROXY","HEAD_SECRET_PROXY","MSG_KEY_MIN","MSG_KEY_MID","MSG_KEY_MAX",NULL};
+  for (int i = 0; names[i]; i++) {
+    void *f = fld_get(klass, names[i]);
+    if (!f) { dbgLog([NSString stringWithFormat:@"key %s: nofield", names[i]]); continue; }
+    void *val = NULL;
+    fld_static(f, &val);
+    if (val == NULL) { dbgLog([NSString stringWithFormat:@"key %s: null", names[i]]); continue; }
+    unsigned long len = *(unsigned long *)((char *)val + 0x18);
+    unsigned long lim = len > 64 ? 64 : len;
+    char hex[200]; int p = 0;
+    unsigned char *d = (unsigned char *)val + 0x20;
+    for (unsigned long k = 0; k < lim && p < 180; k++) p += snprintf(hex + p, sizeof(hex) - p, "%02x", d[k]);
+    hex[p] = 0;
+    dbgLog([NSString stringWithFormat:@"key %s len=%lu hex=%s", names[i], len, hex]);
+  }
+}
+
 static void aimbotTick(void) {
+  dumpI2CppKeys();
   if (me == NULL || me->object == NULL) return;
   double now = CACurrentMediaTime();
   double dt = now - aimLastTime;
