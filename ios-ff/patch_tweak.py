@@ -288,27 +288,39 @@ static void fmSignalHandler(int sig) {
   signal(sig, SIG_DFL);
   raise(sig);
 }
+static long spTickCount = 0;
 static void spWatchTick(void) {
   @autoreleasepool {
-    NSString *p = @"/var/mobile/Library/Preferences/ffopen.cmd";
-    NSString *s = [NSString stringWithContentsOfFile:p encoding:NSUTF8StringEncoding error:nil];
-    if (s != nil) {
-      s = [s stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-      if (s.length > 0) {
-        Class wsCls = objc_getClass("LSApplicationWorkspace");
-        if (wsCls == NULL) {
-          dlopen("/System/Library/PrivateFrameworks/MobileCoreServices.framework/MobileCoreServices", RTLD_NOW);
-          wsCls = objc_getClass("LSApplicationWorkspace");
-        }
-        if (wsCls == NULL) {
-          vspoofLog(@"sp no LSApplicationWorkspace");
-        } else {
-          id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
-          BOOL ok = ws ? ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), s) : NO;
-          vspoofLog([NSString stringWithFormat:@"sp open %@ -> %d", s, ok]);
-        }
+    spTickCount++;
+    if (spTickCount == 1) vspoofLog([NSString stringWithFormat:@"sp tick1 home=%@", NSHomeDirectory()]);
+    const char *paths[] = {"/var/tmp/ffopen.cmd", "/var/mobile/Library/Preferences/ffopen.cmd", "/var/mobile/ffopen.cmd", NULL};
+    for (int i = 0; paths[i] != NULL; i++) {
+      int fd = open(paths[i], O_RDONLY);
+      if (fd < 0) {
+        if (spTickCount == 1) vspoofLog([NSString stringWithFormat:@"sp open %s errno=%d", paths[i], errno]);
+        continue;
       }
-      [[NSFileManager defaultManager] removeItemAtPath:p error:nil];
+      char buf[256];
+      ssize_t n = read(fd, buf, sizeof(buf) - 1);
+      close(fd);
+      if (n <= 0) continue;
+      buf[n] = 0;
+      NSString *s = [[NSString stringWithUTF8String:buf] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+      if (s.length == 0) continue;
+      Class wsCls = objc_getClass("LSApplicationWorkspace");
+      if (wsCls == NULL) {
+        dlopen("/System/Library/PrivateFrameworks/MobileCoreServices.framework/MobileCoreServices", RTLD_NOW);
+        wsCls = objc_getClass("LSApplicationWorkspace");
+      }
+      if (wsCls == NULL) {
+        vspoofLog(@"sp no LSApplicationWorkspace");
+      } else {
+        id ws = ((id (*)(id, SEL))objc_msgSend)((id)wsCls, sel_registerName("defaultWorkspace"));
+        BOOL ok = ws ? ((BOOL (*)(id, SEL, id))objc_msgSend)(ws, sel_registerName("openApplicationWithBundleID:"), s) : NO;
+        vspoofLog([NSString stringWithFormat:@"sp open %@ -> %d", s, ok]);
+      }
+      unlink(paths[i]);
+      break;
     }
   }
 }
