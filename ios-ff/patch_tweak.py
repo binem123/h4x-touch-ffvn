@@ -154,7 +154,7 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 
 static int dbgCount = 0;
 static void dbgLog(NSString *line) {
-  if (dbgCount++ > 800) return;
+  if (dbgCount++ > 4000) return;
   NSString *p = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/libcoredbg.txt"];
   NSFileHandle *fh = [NSFileHandle fileHandleForWritingAtPath:p];
   if (fh == nil) {
@@ -170,12 +170,16 @@ static void dbgLog(NSString *line) {
 static int gStatHits = 0, gAccessHits = 0, gOpenHits = 0, gOtherHits = 0, gHiddenHits = 0, gProbeLog = 0;
 static int isProbePath(const char *p) {
   if (p == NULL) return 0;
-  static const char *kw[] = {"jb","Cydia","Sileo","Zebra","NewTerm","ubstrate","apt","dpkg","sshd","bash","jailbreak","procursus","ellekit","TweakInject","preboot","dopamine",NULL};
+  if (strncmp(p, "/private/var/mobile/Containers", 30) == 0) return 0;
+  if (strncmp(p, "/var/mobile/Containers", 22) == 0) return 0;
+  if (strncmp(p, "/var/containers/Bundle/Application", 34) == 0) return 0;
+  if (strncmp(p, "/private/var/containers/Bundle", 30) == 0) return 0;
+  static const char *kw[] = {"/usr/","/bin","/sbin","/etc","/Library","/Applications","/System","/var/jb","/jb","/private/preboot","/private/var/lib","/private/var/tmp","/var/lib","/var/tmp","/dev/","procursus","ellekit","TweakInject","dopamine","Cydia","Sileo","Zebra","NewTerm","ubstrate","systemhook",NULL};
   for (int i = 0; kw[i] != NULL; i++) if (strcasestr(p, kw[i]) != NULL) return 1;
   return 0;
 }
 static void probeLog(const char *fn, const char *p, int hid) {
-  if (gProbeLog++ > 160) return;
+  if (gProbeLog++ > 700) return;
   dbgLog([NSString stringWithFormat:@"probe %s(%s) hid=%d", fn, p ? p : "?", hid]);
 }
 
@@ -370,6 +374,7 @@ static int jbPathHidden(const char *p) {
   if (strstr(p, "Sileo.app") != NULL) return 1;
   if (strstr(p, "Zebra.app") != NULL) return 1;
   if (strstr(p, "NewTerm.app") != NULL) return 1;
+  if (strstr(p, "systemhook") != NULL) return 1;
   return 0;
 }
 
@@ -384,7 +389,12 @@ static int jbNameHidden(const char *n) {
   if (strstr(n, "Sileo") != NULL) return 1;
   if (strstr(n, "Zebra") != NULL) return 1;
   if (strstr(n, "NewTerm") != NULL) return 1;
+  if (strstr(n, "systemhook") != NULL) return 1;
   return 0;
+}
+
+static int isDyldLink(const char *p) {
+  return p != NULL && (strcmp(p, "/usr/lib/dyld") == 0 || strcmp(p, "/private/usr/lib/dyld") == 0);
 }
 
 static int (*orig_stat)(const char *, struct stat *);
@@ -403,7 +413,9 @@ static int my_lstat(const char *p, struct stat *b) {
   if (h) gHiddenHits++;
   if (h || isProbePath(p)) probeLog("lstat", p, h);
   if (h) { errno = ENOENT; return -1; }
-  return orig_lstat(p, b);
+  int r = orig_lstat(p, b);
+  if (r == 0 && b != NULL && isDyldLink(p)) b->st_mode = (b->st_mode & ~S_IFMT) | S_IFREG;
+  return r;
 }
 static int (*orig_stat64)(const char *, void *);
 static int my_stat64(const char *p, void *b) {
@@ -498,6 +510,10 @@ static struct dirent *my_readdir(DIR *d) {
 static char *(*orig_realpath)(const char *, char *);
 static char *my_realpath(const char *p, char *r) {
   gOtherHits++;
+  if (isDyldLink(p)) {
+    if (r != NULL) { strcpy(r, "/usr/lib/dyld"); return r; }
+    return strdup("/usr/lib/dyld");
+  }
   int h = jbPathHidden(p);
   if (h) gHiddenHits++;
   if (h || isProbePath(p)) probeLog("realpath", p, h);
@@ -522,6 +538,7 @@ static int my_statfs(const char *p, struct statfs *b) {
 static ssize_t (*orig_readlink)(const char *, char *, size_t);
 static ssize_t my_readlink(const char *p, char *b, size_t n) {
   gOtherHits++;
+  if (isDyldLink(p)) { errno = EINVAL; return -1; }
   int h = jbPathHidden(p);
   if (h) gHiddenHits++;
   if (h || isProbePath(p)) probeLog("readlink", p, h);
@@ -867,6 +884,17 @@ static void aimbotTick(void) {
   double dt = now - aimLastTime;
   aimLastTime = now;
   if (dt <= 0.0 || dt > 0.2) dt = 0.016;
+  bool (*isFiring)(void *) = (bool (*)(void *))getRealOffset(0x105B011A8); // Player.IsFiring
+  int firing = isFiring ? (isFiring(me->object) ? 1 : 0) : 1;
+  float (*lastFire)(void *) = (float (*)(void *))getRealOffset(0x105B0DFFC); // Player.get_LastStartFireTime
+  static float prevLastFire = -12345.0f;
+  static double fireHoldUntil = 0;
+  float fireT = -1.0f;
+  if (lastFire) {
+    fireT = lastFire(me->object);
+    if (fireT != prevLastFire) { prevLastFire = fireT; fireHoldUntil = now + 0.5; }
+  }
+  if (now < fireHoldUntil) firing = 1;
   void *cam = camera();
   if (cam == NULL) return;
   Vector3 camPos = getPosition(cam);
@@ -887,6 +915,11 @@ static void aimbotTick(void) {
   aimPrevRotValid = 1;
   aimSwipeMode = angVel > 1.2f ? 1 : 0; // user dragging -> head, idle -> body
   std::vector<enemy_t *> *enemies = entityManager->GetAllEnemies();
+  if (!firing) {
+    aimLastTarget = NULL;
+    if ((aimDbgN++ % 240) == 0) dbgLog([NSString stringWithFormat:@"aim idle fire=0 ft=%.2f en=%d av=%.2f", fireT, (int)enemies->size(), angVel]);
+    return;
+  }
   void *best = NULL;
   float bestDot = 0.92f; // ~23 degree cone
   float bestDirDot = 0;
@@ -912,16 +945,23 @@ static void aimbotTick(void) {
   }
   if (sticky != NULL) { best = sticky; bestDirDot = stickyDot; }
   int logNow = (aimDbgN++ % 120) == 0;
-  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fwd=(%.2f,%.2f,%.2f) en=%d av=%.2f", fwd.X, fwd.Y, fwd.Z, (int)enemies->size(), angVel]); return; }
+  if (best == NULL) { aimLastTarget = NULL; if (logNow) dbgLog([NSString stringWithFormat:@"aim none fire=%d fwd=(%.2f,%.2f,%.2f) en=%d av=%.2f", firing, fwd.X, fwd.Y, fwd.Z, (int)enemies->size(), angVel]); return; }
   if (best != aimLastTarget) {
     aimLastTarget = best;
     aimAcquire = now;
   }
   aimTargetIsHead = 1; // always lock head while swipe detection is unreliable
-  if (now - aimAcquire < 0.12) return; // reaction time
+  if (now - aimAcquire < 0.05) return; // reaction time
   Vector3 tgt = aimTargetIsHead ? getHeadPos(best) : getPosition(best);
   if (!aimTargetIsHead) tgt.Y += 0.80f;
-  float dx = tgt.X - camPos.X, dy = tgt.Y - camPos.Y, dz = tgt.Z - camPos.Z;
+  Vector3 (*getAimStart)(void *) = (Vector3 (*)(void *))getRealOffset(0x105B8B244); // Player.get_AimStartPostion
+  Vector3 origin = camPos;
+  if (getAimStart != NULL) {
+    Vector3 as = getAimStart(me->object);
+    float mdx = as.X - me->location.X, mdy = as.Y - me->location.Y, mdz = as.Z - me->location.Z;
+    if (!isnan(as.X) && !isnan(as.Y) && !isnan(as.Z) && (mdx*mdx + mdy*mdy + mdz*mdz) < 9.0f && (as.X != 0.0f || as.Y != 0.0f || as.Z != 0.0f)) origin = as;
+  }
+  float dx = tgt.X - origin.X, dy = tgt.Y - origin.Y, dz = tgt.Z - origin.Z;
   float len = sqrtf(dx*dx + dy*dy + dz*dz);
   if (len < 0.01f) return;
   Vector3 dir(dx/len, dy/len, dz/len);
@@ -940,8 +980,8 @@ static void aimbotTick(void) {
   aimFields[3] = q.W;
   if (logNow) {
     Quaternion after = getAim(me->object);
-    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d av=%.2f fwd=(%.2f,%.2f,%.2f) tgt=(%.1f,%.1f,%.1f) cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
-      bestDirDot, bestDist, aimTargetIsHead, angVel, fwd.X, fwd.Y, fwd.Z, tgt.X, tgt.Y, tgt.Z, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
+    dbgLog([NSString stringWithFormat:@"aim set dot=%.3f d=%.1f head=%d fire=%d ft=%.2f av=%.2f fwd=(%.2f,%.2f,%.2f) tgt=(%.1f,%.1f,%.1f) cam=(%.1f,%.1f,%.1f) org=(%.1f,%.1f,%.1f) me=(%.1f,%.1f,%.1f) cur=(%.2f,%.2f,%.2f,%.2f) want=(%.2f,%.2f,%.2f,%.2f) q=(%.2f,%.2f,%.2f,%.2f) after=(%.2f,%.2f,%.2f,%.2f)",
+      bestDirDot, bestDist, aimTargetIsHead, firing, fireT, angVel, fwd.X, fwd.Y, fwd.Z, tgt.X, tgt.Y, tgt.Z, camPos.X, camPos.Y, camPos.Z, origin.X, origin.Y, origin.Z, me->location.X, me->location.Y, me->location.Z, cur.X, cur.Y, cur.Z, cur.W, want.X, want.Y, want.Z, want.W, q.X, q.Y, q.Z, q.W, after.X, after.Y, after.Z, after.W]);
   }
 }
 
