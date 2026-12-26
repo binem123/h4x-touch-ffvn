@@ -653,7 +653,7 @@ def patch(root):
 
     # Drop the old 34306 projection/rect ESP tail (WorldToViewportPoint_Injected
     # native call crashes in FFVN); aimbot works without it.
-    s, n = re.subn(r'\n\s*\n    std::vector<enemy_t \*> \*enemies = entityManager->GetAllEnemies\(\);\n    std::vector<player_t \*> \*pplayers = nullptr;.*?(?=\n  if \(LateUpdate\) LateUpdate\(_this\);)', '', s, count=1, flags=re.S)
+    s, n = re.subn(r'\n\s*\n    std::vector<enemy_t \*> \*enemies = entityManager->GetAllEnemies\(\);\n    std::vector<player_t \*> \*pplayers = nullptr;.*?(?=\n  if \(LateUpdate\) LateUpdate\(_this\);)', '\n  }', s, count=1, flags=re.S)
     print("removed old ESP tail", n)
 
     if "#import <Security/Security.h>" not in s:
