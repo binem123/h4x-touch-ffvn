@@ -705,7 +705,7 @@ static void proxyLogLine(const char *s) {
   int fd = open(proxyLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
   if (fd < 0) return;
   write(fd, s, strlen(s));
-  write(fd, "\n", 1);
+  write(fd, "\\n", 1);
   close(fd);
 }
 
@@ -741,11 +741,11 @@ static void *proxyConn(void *vp) {
     if (n <= 0) break;
     total += (int)n;
     buf[total] = 0;
-    if (strstr(buf, "\r\n\r\n") != NULL) break;
+    if (strstr(buf, "\\r\\n\\r\\n") != NULL) break;
   }
   if (total <= 0) { close(c); return NULL; }
   buf[total] = 0;
-  char *eol = strstr(buf, "\r\n");
+  char *eol = strstr(buf, "\\r\\n");
   int lineLen = eol ? (int)(eol - buf) : total;
   if (lineLen > 1000) lineLen = 1000;
   char line[1024];
@@ -781,7 +781,7 @@ static void *proxyConn(void *vp) {
     strncpy(host, hostport, sizeof(host) - 1);
     char *rest = eol ? eol + 2 : buf + total;
     int restLen = total - (int)(rest - buf);
-    int hl = snprintf(req, sizeof(req), "%s %s HTTP/1.1\r\n", method, slash ? slash : "/");
+    int hl = snprintf(req, sizeof(req), "%s %s HTTP/1.1\\r\\n", method, slash ? slash : "/");
     if (hl > 0 && hl + restLen < (int)sizeof(req)) {
       memcpy(req + hl, rest, (size_t)restLen);
       reqLen = hl + restLen;
@@ -802,7 +802,7 @@ static void *proxyConn(void *vp) {
   freeaddrinfo(res);
   if (up < 0) { proxyLogLine("connfail"); close(c); return NULL; }
   if (strcmp(method, "CONNECT") == 0) {
-    const char *ok = "HTTP/1.1 200 Connection established\r\n\r\n";
+    const char *ok = "HTTP/1.1 200 Connection established\\r\\n\\r\\n";
     send(c, ok, strlen(ok), 0);
   } else if (reqLen > 0) {
     send(up, req, (size_t)reqLen, 0);
