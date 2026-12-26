@@ -250,6 +250,17 @@ static void hookFirstSel(const char *cls, const char *prefix, int ncolons, IMP i
   }
   free(list);
 }
+static void vspoofLog(NSString *s) {
+  int fd = open("/var/tmp/vspoof.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
+  if (fd >= 0) {
+    const char *c = s.UTF8String;
+    write(fd, c, strlen(c));
+    static const char nl = 10;
+    write(fd, &nl, 1);
+    close(fd);
+  }
+  dbgLog(s);
+}
 static void installVersionSpoof(void) {
   NSProcessInfo *pi = [NSProcessInfo processInfo];
   NSString *pname = [pi processName] ?: @"";
@@ -279,7 +290,7 @@ static void installVersionSpoof(void) {
   } else if (isInstalld) {
     hookIMv("MIBundle", "currentOSVersionForValidationUsingPlatform:withError:", (IMP)spoof_installd_osver);
   }
-  dbgLog([NSString stringWithFormat:@"vspoof 27 in %@", pname]);
+  vspoofLog([NSString stringWithFormat:@"vspoof 27 in %@ bid=%@", pname, bid]);
 }
 
 static int gStatHits = 0, gAccessHits = 0, gOpenHits = 0, gOtherHits = 0, gHiddenHits = 0, gProbeLog = 0;
