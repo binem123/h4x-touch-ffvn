@@ -33,6 +33,8 @@ struct bpf_hdr { struct timeval bh_tstamp; unsigned int bh_caplen; unsigned int 
 #define BIOCSETIF _IOW('B', 108, struct ifreq)
 #define BIOCSRTIMEOUT _IOW('B', 109, struct timeval)
 #define BIOCIMMEDIATE _IOW('B', 112, unsigned int)
+#define BIOCSSEESENT _IOW('B', 118, unsigned int)
+#define BIOCPROMISC _IO('B', 105)
 
 static FILE *g_out = NULL;
 static int g_logged = 0;
@@ -60,10 +62,12 @@ int main(int argc, char **argv) {
   if (ioctl(fd, BIOCSETIF, &ifr) < 0) { fprintf(stderr, "setif: %s\n", strerror(errno)); return 1; }
   int one = 1;
   ioctl(fd, BIOCIMMEDIATE, &one);
+  ioctl(fd, BIOCSSEESENT, &one);
+  ioctl(fd, BIOCPROMISC, NULL);
   unsigned int blen = 131072;
-  ioctl(fd, BIOCSBLEN, &blen);
+  int rb = ioctl(fd, BIOCSBLEN, &blen);
   struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 300000;
-  ioctl(fd, BIOCSRTIMEOUT, &tv);
+  int rt = ioctl(fd, BIOCSRTIMEOUT, &tv);
   unsigned int ipv = (a << 24) | (b << 16) | (c << 8) | d;
   struct bpf_insn filter_host[] = {
     { BPF_LD|BPF_H|BPF_ABS, 0, 0, 12 },
@@ -89,16 +93,26 @@ int main(int argc, char **argv) {
   if (any) { bp.bf_len = 6; bp.bf_insns = filter_any; }
   else { bp.bf_len = 10; bp.bf_insns = filter_host; }
   if (ioctl(fd, BIOCSETF, &bp) < 0) { fprintf(stderr, "setf: %s\n", strerror(errno)); return 1; }
-  char hdr[128];
-  snprintf(hdr, sizeof(hdr), "# ffsniff start %s max=%d", ipstr, g_max);
+  char hdr[160];
+  snprintf(hdr, sizeof(hdr), "# ffsniff start %s max=%d blen=%u rb=%d rt=%d", ipstr, g_max, blen, rb, rt);
   logline(hdr);
   unsigned int buflen = 0;
   if (ioctl(fd, BIOCGBLEN, &buflen) < 0 || buflen == 0) buflen = 65536;
   char *buf = (char *)malloc(buflen);
   if (buf == NULL) return 1;
+  int dbgn = 0;
   while (g_logged < g_max) {
     ssize_t n = read(fd, buf, buflen);
-    if (n <= 0) continue;
+    if (n < 0) {
+      if (dbgn < 5) { char eb[96]; snprintf(eb, sizeof(eb), "# read err %s", strerror(errno)); logline(eb); dbgn++; }
+      usleep(10000);
+      continue;
+    }
+    if (n == 0) {
+      if (dbgn < 3) { logline("# read timeout"); dbgn++; }
+      continue;
+    }
+    if (dbgn < 3) { char gb[64]; snprintf(gb, sizeof(gb), "# got n=%d", (int)n); logline(gb); dbgn++; }
     char *p = buf;
     while (p < buf + n) {
       struct bpf_hdr *bh = (struct bpf_hdr *)p;
