@@ -120,6 +120,9 @@ NEW_CTOR = """%ctor {
   setup();
   dbgEnv();
   cleanEnv();
+  resolveOrigFns();
+  int fhMain = fishhookImagesByName(".app/FreeFireVN");
+  dbgLog([NSString stringWithFormat:@"fh main=%d", fhMain]);
   LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, (void *)_LateUpdate);
   Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, (void *)_Character$$Destroy);
   if (LateUpdate == NULL || Character$$Destroy == NULL) {
@@ -145,6 +148,7 @@ HIDE_DYLD_CODE = """#include <mach-o/dyld.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <dirent.h>
+#include <mach-o/nlist.h>
 #include <sys/stat.h>
 #include <sys/mount.h>
 
@@ -288,9 +292,9 @@ static void *swapIl2CppMethod(const char *moduleName, uint32_t token, void *repl
 
 static void *pendingLU = NULL;
 static void *pendingCD = NULL;
+static int fishhookImage(const struct mach_header *mh, intptr_t slide);
 
 static void onImageAdded(const struct mach_header *mh, intptr_t slide) {
-  if (pendingLU == NULL && pendingCD == NULL) return;
   uint32_t n = _dyld_image_count();
   for (uint32_t i = 0; i < n; i++) {
     if (_dyld_get_image_header(i) != mh) continue;
@@ -298,7 +302,8 @@ static void onImageAdded(const struct mach_header *mh, intptr_t slide) {
     if (inm != NULL && strstr(inm, "UnityFramework.framework/UnityFramework") != NULL) {
       if (pendingLU != NULL) { LateUpdate = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036EBC, pendingLU); pendingLU = NULL; }
       if (pendingCD != NULL) { Character$$Destroy = (void (*)(void *))swapIl2CppMethod("Assembly-CSharp.dll", 0x06036DC7, pendingCD); pendingCD = NULL; }
-      dbgLog([NSString stringWithFormat:@"addimg swap lu=%p cd=%p", LateUpdate, Character$$Destroy]);
+      int ch = fishhookImage(mh, slide);
+      dbgLog([NSString stringWithFormat:@"addimg swap lu=%p cd=%p fh=%d", LateUpdate, Character$$Destroy, ch]);
     }
     break;
   }
@@ -455,35 +460,128 @@ static pid_t my_fork(void) {
   return -1;
 }
 
-static void *gHooked[32];
-static int gHookedCount = 0;
-static void hookFirst(const char *name1, const char *name2, void *repl, void **origOut) {
-  void *p = NULL;
-  if (name1 != NULL) p = dlsym(RTLD_DEFAULT, name1);
-  if (p == NULL && name2 != NULL) p = dlsym(RTLD_DEFAULT, name2);
-  if (p == NULL) return;
-  for (int i = 0; i < gHookedCount; i++) if (gHooked[i] == p) return;
-  if (gHookedCount < 32) gHooked[gHookedCount++] = p;
-  MSHookFunction(p, repl, origOut);
+static void resolveOrigFns(void) {
+  orig_stat = (int (*)(const char *, struct stat *))dlsym(RTLD_DEFAULT, "stat$INODE64");
+  if (orig_stat == NULL) orig_stat = (int (*)(const char *, struct stat *))dlsym(RTLD_DEFAULT, "stat");
+  orig_lstat = (int (*)(const char *, struct stat *))dlsym(RTLD_DEFAULT, "lstat$INODE64");
+  if (orig_lstat == NULL) orig_lstat = (int (*)(const char *, struct stat *))dlsym(RTLD_DEFAULT, "lstat");
+  orig_stat64 = (int (*)(const char *, void *))dlsym(RTLD_DEFAULT, "stat64");
+  orig_lstat64 = (int (*)(const char *, void *))dlsym(RTLD_DEFAULT, "lstat64");
+  orig_access = (int (*)(const char *, int))dlsym(RTLD_DEFAULT, "access");
+  orig_faccessat = (int (*)(int, const char *, int, int))dlsym(RTLD_DEFAULT, "faccessat");
+  orig_open = (int (*)(const char *, int, ...))dlsym(RTLD_DEFAULT, "open");
+  orig_openat = (int (*)(int, const char *, int, ...))dlsym(RTLD_DEFAULT, "openat");
+  orig_fopen = (FILE *(*)(const char *, const char *))dlsym(RTLD_DEFAULT, "fopen");
+  orig_opendir = (DIR *(*)(const char *))dlsym(RTLD_DEFAULT, "opendir");
+  orig_readdir = (struct dirent *(*)(DIR *))dlsym(RTLD_DEFAULT, "readdir$INODE64");
+  if (orig_readdir == NULL) orig_readdir = (struct dirent *(*)(DIR *))dlsym(RTLD_DEFAULT, "readdir");
+  orig_realpath = (char *(*)(const char *, char *))dlsym(RTLD_DEFAULT, "realpath$DARWIN_EXTSN");
+  if (orig_realpath == NULL) orig_realpath = (char *(*)(const char *, char *))dlsym(RTLD_DEFAULT, "realpath");
+  orig_statfs = (int (*)(const char *, struct statfs *))dlsym(RTLD_DEFAULT, "statfs$INODE64");
+  if (orig_statfs == NULL) orig_statfs = (int (*)(const char *, struct statfs *))dlsym(RTLD_DEFAULT, "statfs");
+  orig_readlink = (ssize_t (*)(const char *, char *, size_t))dlsym(RTLD_DEFAULT, "readlink");
 }
 
-static void installRootHooks(void) {
-  hookFirst("stat$INODE64", "stat", (void *)my_stat, (void **)&orig_stat);
-  hookFirst("lstat$INODE64", "lstat", (void *)my_lstat, (void **)&orig_lstat);
-  hookFirst("stat64", NULL, (void *)my_stat64, (void **)&orig_stat64);
-  hookFirst("lstat64", NULL, (void *)my_lstat64, (void **)&orig_lstat64);
-  hookFirst("access", NULL, (void *)my_access, (void **)&orig_access);
-  hookFirst("faccessat", NULL, (void *)my_faccessat, (void **)&orig_faccessat);
-  hookFirst("open", NULL, (void *)my_open, (void **)&orig_open);
-  hookFirst("openat", NULL, (void *)my_openat, (void **)&orig_openat);
-  hookFirst("fopen", NULL, (void *)my_fopen, (void **)&orig_fopen);
-  hookFirst("opendir", NULL, (void *)my_opendir, (void **)&orig_opendir);
-  hookFirst("readdir$INODE64", "readdir", (void *)my_readdir, (void **)&orig_readdir);
-  hookFirst("realpath$DARWIN_EXTSN", "realpath", (void *)my_realpath, (void **)&orig_realpath);
-  hookFirst("statfs$INODE64", "statfs", (void *)my_statfs, (void **)&orig_statfs);
-  hookFirst("readlink", NULL, (void *)my_readlink, (void **)&orig_readlink);
-  hookFirst("fork", NULL, (void *)my_fork, NULL);
-  dbgLog(@"root hooks installed");
+static const char *jbSymBase(const char *name) {
+  if (name == NULL) return NULL;
+  if (name[0] == '_') name++;
+  static const char *bases[] = {"stat","lstat","stat64","lstat64","access","faccessat","open","openat","fopen","opendir","readdir","realpath","statfs","readlink","fork",NULL};
+  for (int i = 0; bases[i] != NULL; i++) {
+    size_t n = strlen(bases[i]);
+    if (strncmp(name, bases[i], n) == 0 && (name[n] == '\0' || name[n] == '$')) return bases[i];
+  }
+  return NULL;
+}
+
+static void *jbReplFor(const char *base) {
+  if (strcmp(base, "stat") == 0) return orig_stat ? (void *)my_stat : NULL;
+  if (strcmp(base, "lstat") == 0) return orig_lstat ? (void *)my_lstat : NULL;
+  if (strcmp(base, "stat64") == 0) return orig_stat64 ? (void *)my_stat64 : NULL;
+  if (strcmp(base, "lstat64") == 0) return orig_lstat64 ? (void *)my_lstat64 : NULL;
+  if (strcmp(base, "access") == 0) return orig_access ? (void *)my_access : NULL;
+  if (strcmp(base, "faccessat") == 0) return orig_faccessat ? (void *)my_faccessat : NULL;
+  if (strcmp(base, "open") == 0) return orig_open ? (void *)my_open : NULL;
+  if (strcmp(base, "openat") == 0) return orig_openat ? (void *)my_openat : NULL;
+  if (strcmp(base, "fopen") == 0) return orig_fopen ? (void *)my_fopen : NULL;
+  if (strcmp(base, "opendir") == 0) return orig_opendir ? (void *)my_opendir : NULL;
+  if (strcmp(base, "readdir") == 0) return orig_readdir ? (void *)my_readdir : NULL;
+  if (strcmp(base, "realpath") == 0) return orig_realpath ? (void *)my_realpath : NULL;
+  if (strcmp(base, "statfs") == 0) return orig_statfs ? (void *)my_statfs : NULL;
+  if (strcmp(base, "readlink") == 0) return orig_readlink ? (void *)my_readlink : NULL;
+  if (strcmp(base, "fork") == 0) return (void *)my_fork;
+  return NULL;
+}
+
+static int fishhookImage(const struct mach_header *mh, intptr_t slide) {
+  if (mh == NULL || mh->magic != MH_MAGIC_64) return 0;
+  const struct mach_header_64 *h = (const struct mach_header_64 *)mh;
+  const struct symtab_command *symtab = NULL;
+  const struct dysymtab_command *dysym = NULL;
+  const struct segment_command_64 *linkedit = NULL;
+  const struct load_command *lc = (const struct load_command *)(h + 1);
+  for (uint32_t i = 0; i < h->ncmds; i++) {
+    if (lc->cmd == LC_SEGMENT_64) {
+      const struct segment_command_64 *seg = (const struct segment_command_64 *)lc;
+      if (strcmp(seg->segname, "__LINKEDIT") == 0) linkedit = seg;
+    } else if (lc->cmd == LC_SYMTAB) {
+      symtab = (const struct symtab_command *)lc;
+    } else if (lc->cmd == LC_DYSYMTAB) {
+      dysym = (const struct dysymtab_command *)lc;
+    }
+    lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
+  }
+  if (symtab == NULL || dysym == NULL || linkedit == NULL) return 0;
+  if (dysym->nindirectsyms == 0) return 0;
+  uintptr_t linkeditBase = (uintptr_t)slide + linkedit->vmaddr - linkedit->fileoff;
+  const struct nlist_64 *syms = (const struct nlist_64 *)(linkeditBase + symtab->symoff);
+  const char *strs = (const char *)(linkeditBase + symtab->stroff);
+  const uint32_t *ind = (const uint32_t *)(linkeditBase + dysym->indirectsymoff);
+  int changed = 0;
+  lc = (const struct load_command *)(h + 1);
+  for (uint32_t i = 0; i < h->ncmds; i++) {
+    if (lc->cmd == LC_SEGMENT_64) {
+      const struct segment_command_64 *seg = (const struct segment_command_64 *)lc;
+      const struct section_64 *secs = (const struct section_64 *)(seg + 1);
+      for (uint32_t s = 0; s < seg->nsects; s++) {
+        uint32_t typ = secs[s].flags & SECTION_TYPE;
+        if (typ != S_NON_LAZY_SYMBOL_POINTERS && typ != S_LAZY_SYMBOL_POINTERS) continue;
+        if (secs[s].reserved1 >= dysym->nindirectsyms) continue;
+        uintptr_t base = (uintptr_t)secs[s].addr + (uintptr_t)slide;
+        uint64_t count = secs[s].size / 8;
+        for (uint64_t j = 0; j < count; j++) {
+          uint32_t ii = secs[s].reserved1 + (uint32_t)j;
+          if (ii >= dysym->nindirectsyms) break;
+          uint32_t si = ind[ii];
+          if (si & 0xC0000000u) continue;
+          if (si >= symtab->nsyms) continue;
+          const char *nm = strs + syms[si].n_un.n_strx;
+          const char *bs = jbSymBase(nm);
+          if (bs == NULL) continue;
+          void *repl = jbReplFor(bs);
+          if (repl == NULL) continue;
+          void **slot = (void **)(base + (uintptr_t)(j * 8));
+          if (*slot == repl) continue;
+          uintptr_t pg = (uintptr_t)slot & ~(uintptr_t)(vm_page_size - 1);
+          vm_protect(mach_task_self(), (vm_address_t)pg, (vm_size_t)vm_page_size, FALSE, VM_PROT_READ|VM_PROT_WRITE);
+          *slot = repl;
+          changed++;
+        }
+      }
+    }
+    lc = (const struct load_command *)((const char *)lc + lc->cmdsize);
+  }
+  return changed;
+}
+
+static int fishhookImagesByName(const char *needle) {
+  int total = 0;
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *inm = _dyld_get_image_name(i);
+    if (inm == NULL || strstr(inm, needle) == NULL) continue;
+    total += fishhookImage(_dyld_get_image_header(i), _dyld_get_image_vmaddr_slide(i));
+  }
+  return total;
 }
 
 static void dbgChecks(void) {
