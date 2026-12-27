@@ -374,11 +374,14 @@ static void fmFixWeakImports(void) {
   const char *sympool = (const char *)(fix + fh->symbols_offset);
   const uint8_t *imports = fix + fh->imports_offset;
   const struct fm_starts_image *si = (const struct fm_starts_image *)(fix + fh->starts_offset);
-  int miss = 0, patched = 0, binds = 0;
+  int miss = 0, patched = 0, binds = 0, walked = 0, fails = 0;
+  const uint32_t *sios = (const uint32_t *)((const uint8_t *)si + 4);
+  vspoofLog([NSString stringWithFormat:@"fm2 si sc=%u o=%x,%x,%x,%x", si->seg_count, sios[0], sios[1], sios[2], sios[3]]);
   for (uint32_t s = 0; s < si->seg_count && s < 32; s++) {
-    uint32_t sio = si->seg_info_offset[s];
+    uint32_t sio = sios[s];
     if (sio == 0) continue;
     const struct fm_starts_seg *ss = (const struct fm_starts_seg *)((const uint8_t *)si + sio);
+    vspoofLog([NSString stringWithFormat:@"fm2 s%u sz=%u pg=%u fmt=%u pc=%u so=%llx st0=%x", s, ss->size, ss->page_size, ss->pointer_format, ss->page_count, (unsigned long long)ss->segment_offset, ss->page_start[0]]);
     if (ss->pointer_format != 6 && ss->pointer_format != 2) {
       vspoofLog([NSString stringWithFormat:@"fm2 seg%u ptrfmt=%u", s, ss->pointer_format]);
       continue;
@@ -390,7 +393,8 @@ static void fmFixWeakImports(void) {
       for (int steps = 0; steps < 4096; steps++) {
         uint64_t foff = ss->segment_offset + (uint64_t)p * ss->page_size + off;
         uint64_t addr = 0;
-        if (!fmFindSeg(segs, nseg, foff, 8, &addr)) break;
+        if (!fmFindSeg(segs, nseg, foff, 8, &addr)) { fails++; break; }
+        walked++;
         uint64_t raw = *(const uint64_t *)(uintptr_t)addr;
         uint32_t next = (uint32_t)((raw >> 51) & 0xFFF);
         if (raw >> 63) {
@@ -436,7 +440,7 @@ static void fmFixWeakImports(void) {
       }
     }
   }
-  vspoofLog([NSString stringWithFormat:@"fm2 done binds=%d miss=%d patched=%d", binds, miss, patched]);
+  vspoofLog([NSString stringWithFormat:@"fm2 done binds=%d miss=%d patched=%d walked=%d fails=%d nseg=%d", binds, miss, patched, walked, fails, nseg]);
 }
 static long spTickCount = 0;
 static void spDumpMethods(Class cls, const char *tag) {
