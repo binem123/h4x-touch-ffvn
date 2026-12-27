@@ -306,10 +306,41 @@ static int fmFindSeg(struct fm_seg *segs, int n, uint64_t foff, uint64_t len, ui
   }
   return 0;
 }
+static uint32_t fmFindMainIndex(void) {
+  char exe[1024];
+  uint32_t sz = sizeof(exe);
+  if (_NSGetExecutablePath(exe, &sz) != 0) exe[0] = 0;
+  char real[1024];
+  const char *want = exe[0] ? realpath(exe, real) : NULL;
+  uint32_t n = _dyld_image_count();
+  for (uint32_t i = 0; i < n; i++) {
+    const char *nm = _dyld_get_image_name(i);
+    if (nm == NULL) continue;
+    if (want != NULL && strcmp(nm, want) == 0) return i;
+  }
+  for (uint32_t i = 0; i < n; i++) {
+    const char *nm = _dyld_get_image_name(i);
+    if (nm == NULL) continue;
+    if (strstr(nm, "PhoneCode") != NULL) return i;
+  }
+  return 0;
+}
 static void fmFixWeakImports(void) {
-  const struct mach_header_64 *mh = (const struct mach_header_64 *)_dyld_get_image_header(0);
+  uint32_t ic = _dyld_image_count();
+  int ilog = 0;
+  for (uint32_t i = 0; i < ic; i++) {
+    const char *nm = _dyld_get_image_name(i);
+    if (nm == NULL) continue;
+    if (strstr(nm, "Frameworks/") != NULL || strstr(nm, "Observation") != NULL || strstr(nm, "DarwinFoundation") != NULL) {
+      if (ilog++ < 40) vspoofLog([NSString stringWithFormat:@"fm2 img %u %s", i, nm]);
+    }
+  }
+  uint32_t midx = fmFindMainIndex();
+  const char *mname = _dyld_get_image_name(midx);
+  const struct mach_header_64 *mh = (const struct mach_header_64 *)_dyld_get_image_header(midx);
   if (mh == NULL || mh->magic != MH_MAGIC_64) { vspoofLog(@"fm2 no main header"); return; }
-  intptr_t slide = _dyld_get_image_vmaddr_slide(0);
+  intptr_t slide = _dyld_get_image_vmaddr_slide(midx);
+  vspoofLog([NSString stringWithFormat:@"fm2 main idx=%u n=%u %s", midx, ic, mname ? mname : "?"]);
   struct fm_seg segs[16];
   int nseg = 0;
   const struct linkedit_data_command *fixcmd = NULL;
@@ -332,7 +363,10 @@ static void fmFixWeakImports(void) {
   }
   if (fixcmd == NULL) { vspoofLog(@"fm2 no chained fixups"); return; }
   uint64_t fixaddr = 0;
-  if (!fmFindSeg(segs, nseg, fixcmd->dataoff, 32, &fixaddr)) { vspoofLog(@"fm2 fixups unmapped"); return; }
+  if (!fmFindSeg(segs, nseg, fixcmd->dataoff, 32, &fixaddr)) {
+    vspoofLog([NSString stringWithFormat:@"fm2 fixups unmapped off=%x segs=%d", fixcmd->dataoff, nseg]);
+    return;
+  }
   const uint8_t *fix = (const uint8_t *)(uintptr_t)fixaddr;
   const struct fm_fix_header *fh = (const struct fm_fix_header *)fix;
   vspoofLog([NSString stringWithFormat:@"fm2 fixups impfmt=%u symfmt=%u imports=%u", fh->imports_format, fh->symbols_format, fh->imports_count]);
