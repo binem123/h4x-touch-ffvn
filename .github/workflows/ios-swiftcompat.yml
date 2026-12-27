@@ -70,6 +70,7 @@ jobs:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           mkdir -p darwin
           cat > darwin/stubs.swift <<'EOF'
+          import Darwin.C
           @_silgen_name("__stderrp")
           var __stderrp: UnsafeMutablePointer<UnsafeMutablePointer<FILE>?>
 
@@ -86,6 +87,7 @@ jobs:
           EOF
           xcrun --sdk iphoneos swiftc -target arm64-apple-ios15.0 -sdk "$SDK" -emit-library -module-name Darwin -parse-as-library -O -o out/libswift_DarwinFoundation2.dylib darwin/stubs.swift 2>&1 | tail -20
           ls -la out
+          nm -gU out/libswift_DarwinFoundation2.dylib 2>/dev/null | grep -i std || true
 
       - name: Upload built dylibs to release
         env:
