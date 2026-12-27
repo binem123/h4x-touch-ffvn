@@ -422,7 +422,7 @@ static void fmFixWeakImports(void) {
   const char *sympool = (const char *)(fix + fh->symbols_offset);
   const uint8_t *imports = fix + fh->imports_offset;
   const struct fm_starts_image *si = (const struct fm_starts_image *)(fix + fh->starts_offset);
-  int miss = 0, patched = 0, binds = 0, walked = 0, fails = 0, uniq = 0;
+  int miss = 0, patched = 0, binds = 0, walked = 0, fails = 0, uniq = 0, dlog = 0;
   const char *seen[200];
   const uint32_t *sios = (const uint32_t *)((const uint8_t *)si + 4);
   uint32_t seg_count = si->seg_count;
@@ -485,13 +485,26 @@ static void fmFixWeakImports(void) {
                     vspoofLog([NSString stringWithFormat:@"fm2 patchfail %s kr=%d", nm, (int)kr]);
                   }
                 } else if (cur == 0) {
-                  int dup = 0;
-                  for (int k = 0; k < uniq; k++) if (seen[k] == nm) { dup = 1; break; }
-                  if (!dup) {
-                    if (uniq < 200) seen[uniq++] = nm;
-                    vspoofLog([NSString stringWithFormat:@"fm2 miss %s slot=%p weak=%u", nm, (void *)(uintptr_t)addr, weak]);
+                  const char *cname = (nm[0] == '_') ? nm + 1 : nm;
+                  void *ds = dlsym(RTLD_DEFAULT, cname);
+                  if (ds != NULL) {
+                    vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
+                    kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+                    if (kr != KERN_SUCCESS) kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE);
+                    if (kr == KERN_SUCCESS) {
+                      *(uint64_t *)(uintptr_t)addr = (uint64_t)(uintptr_t)ds;
+                      patched++;
+                      if (dlog++ < 40) vspoofLog([NSString stringWithFormat:@"fm2 dsym %s -> %p", cname, ds]);
+                    }
+                  } else {
+                    int dup = 0;
+                    for (int k = 0; k < uniq; k++) if (seen[k] == nm) { dup = 1; break; }
+                    if (!dup) {
+                      if (uniq < 200) seen[uniq++] = nm;
+                      vspoofLog([NSString stringWithFormat:@"fm2 miss %s slot=%p weak=%u", nm, (void *)(uintptr_t)addr, weak]);
+                    }
+                    miss++;
                   }
-                  miss++;
                 }
               }
             }
