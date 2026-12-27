@@ -1635,7 +1635,7 @@ void (*LateUpdate)(void* _this);""", 1)
 
     pl = os.path.join(root, "avfaudioext.plist")
     open(pl, "w", encoding="utf-8").write(
-        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore",\n            "com.apple.springboard",\n            "ai.milq.mobile"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
+        '{\n    Filter =     {\n        Bundles =         (\n            "com.garena.ffvn",\n            "com.apple.AppStore",\n            "ai.milq.mobile"\n        );\n        Executables =         (\n            "appstored",\n            "appstorecomponentsd",\n            "itunesstored",\n            "installd"\n        );\n    };\n}\n')
     oldpl = os.path.join(root, "espff.plist")
     if os.path.exists(oldpl):
         os.remove(oldpl)
