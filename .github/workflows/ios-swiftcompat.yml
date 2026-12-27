@@ -37,6 +37,19 @@ jobs:
           void _swift_observation_tls_set(void *v) { pthread_once(&gOnce, mkkey); pthread_setspecific(gKey, v); }
           }
           EOF
+          cat > obs/compat.cpp <<'EOF'
+          #include <cstddef>
+          extern "C" {
+          const void *swift_getTypeByMangledNameInContext(const char *name, size_t len, const void *ctx, const void *const *args);
+          const void *swift_getTypeByMangledNameInContextInMetadataState(size_t state, const char *name, size_t len, const void *ctx, const void *const *args);
+          const void *swift_getTypeByMangledNameInContext2(const char *name, size_t len, const void *ctx, const void *const *args) {
+            return swift_getTypeByMangledNameInContext(name, len, ctx, args);
+          }
+          const void *swift_getTypeByMangledNameInContextInMetadataState2(size_t state, const char *name, size_t len, const void *ctx, const void *const *args) {
+            return swift_getTypeByMangledNameInContextInMetadataState(state, name, len, ctx, args);
+          }
+          }
+          EOF
           ls -la obs
 
       - name: Build libswiftObservation.dylib
@@ -44,7 +57,8 @@ jobs:
           set -x
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           xcrun --sdk iphoneos clang++ -target arm64-apple-ios15.0 -isysroot "$SDK" -c obs/glue.cpp -o obs/glue.o
-          xcrun --sdk iphoneos swiftc -target arm64-apple-ios15.0 -sdk "$SDK" -emit-library -module-name Observation -parse-as-library -O -o out/libswiftObservation.dylib obs/Observable.swift obs/ObservationRegistrar.swift obs/ObservationTracking.swift obs/Locking.swift obs/ThreadLocal.swift obs/glue.o 2>&1 | tail -40
+          xcrun --sdk iphoneos clang++ -target arm64-apple-ios15.0 -isysroot "$SDK" -c obs/compat.cpp -o obs/compat.o
+          xcrun --sdk iphoneos swiftc -target arm64-apple-ios15.0 -sdk "$SDK" -emit-library -module-name Observation -parse-as-library -O -o out/libswiftObservation.dylib obs/Observable.swift obs/ObservationRegistrar.swift obs/ObservationTracking.swift obs/Locking.swift obs/ThreadLocal.swift obs/glue.o obs/compat.o 2>&1 | tail -40
           ls -la out
           file out/libswiftObservation.dylib 2>/dev/null || true
           nm -gU out/libswiftObservation.dylib 2>/dev/null | grep -c ObservationRegistrar || true
