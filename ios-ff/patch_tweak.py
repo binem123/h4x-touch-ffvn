@@ -427,30 +427,28 @@ static void fmFixWeakImports(void) {
               uint64_t addr = 0;
               if (fmFindSeg(segs, nseg, foff, 8, slide, &addr)) {
                 uint64_t cur = *(volatile uint64_t *)(uintptr_t)addr;
-                if (cur == 0) {
-                  void *stub = NULL;
-                  if (strstr(nm, "6Darwin6stdoutSpy") != NULL) stub = (void *)fmStdoutGetter;
-                  else if (strstr(nm, "6Darwin6stderrSpy") != NULL) stub = (void *)fmStderrGetter;
-                  if (stub != NULL) {
-                    vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
-                    kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
-                    if (kr != KERN_SUCCESS) kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE);
-                    if (kr == KERN_SUCCESS) {
-                      *(uint64_t *)(uintptr_t)addr = (uint64_t)(uintptr_t)stub;
-                      patched++;
-                      vspoofLog([NSString stringWithFormat:@"fm2 patch %s slot=%p", nm, (void *)(uintptr_t)addr]);
-                    } else {
-                      vspoofLog([NSString stringWithFormat:@"fm2 patchfail %s kr=%d", nm, (int)kr]);
-                    }
+                void *stub = NULL;
+                if (strstr(nm, "6Darwin6stdoutSpy") != NULL) stub = (void *)fmStdoutGetter;
+                else if (strstr(nm, "6Darwin6stderrSpy") != NULL) stub = (void *)fmStderrGetter;
+                if (stub != NULL) {
+                  vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
+                  kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+                  if (kr != KERN_SUCCESS) kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE);
+                  if (kr == KERN_SUCCESS) {
+                    *(uint64_t *)(uintptr_t)addr = (uint64_t)(uintptr_t)stub;
+                    patched++;
+                    vspoofLog([NSString stringWithFormat:@"fm2 patch %s slot=%p was=%p", nm, (void *)(uintptr_t)addr, (void *)(uintptr_t)cur]);
                   } else {
-                    int dup = 0;
-                    for (int k = 0; k < uniq; k++) if (seen[k] == nm) { dup = 1; break; }
-                    if (!dup) {
-                      if (uniq < 200) seen[uniq++] = nm;
-                      vspoofLog([NSString stringWithFormat:@"fm2 miss %s slot=%p weak=%u", nm, (void *)(uintptr_t)addr, weak]);
-                    }
-                    miss++;
+                    vspoofLog([NSString stringWithFormat:@"fm2 patchfail %s kr=%d", nm, (int)kr]);
                   }
+                } else if (cur == 0) {
+                  int dup = 0;
+                  for (int k = 0; k < uniq; k++) if (seen[k] == nm) { dup = 1; break; }
+                  if (!dup) {
+                    if (uniq < 200) seen[uniq++] = nm;
+                    vspoofLog([NSString stringWithFormat:@"fm2 miss %s slot=%p weak=%u", nm, (void *)(uintptr_t)addr, weak]);
+                  }
+                  miss++;
                 }
               }
             }
