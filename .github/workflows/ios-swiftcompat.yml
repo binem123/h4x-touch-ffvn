@@ -95,6 +95,21 @@ jobs:
           ls -la out
           nm -gU out/libswift_DarwinFoundation2.dylib 2>/dev/null | grep -i std || true
 
+      - name: Probe SwiftUI symbol manglings
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          cat > probe.swift <<'EOF'
+          import SwiftUI
+          struct P: View {
+            @State var x = 0
+            var body: some View {
+              EmptyView().onChange(of: x, perform: { _ in })
+            }
+          }
+          EOF
+          xcrun --sdk iphoneos swiftc -target arm64-apple-ios15.0 -sdk "$SDK" -c probe.swift -o probe.o 2>&1 | tail -20
+          nm -u probe.o 2>/dev/null | grep -i -E 'Change|onChange' | head -30 || true
+
       - name: Upload built dylibs to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
