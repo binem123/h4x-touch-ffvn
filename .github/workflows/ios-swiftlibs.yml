@@ -1,0 +1,51 @@
+name: ios-swiftlibs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ios-swiftlibs.yml'
+      - 'ios-ff/swiftlibs.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find device swift runtime dylibs
+        run: |
+          set -x
+          ls /Applications | head
+          xcode-select -p
+          for n in libswiftObservation.dylib libswift_StringProcessing.dylib libswift_DarwinFoundation2.dylib libswiftCore.dylib; do
+            echo "== $n"
+            find /Applications /Library/Developer -name "$n" 2>/dev/null | head -10
+          done
+
+      - name: Collect iphoneos dylibs
+        run: |
+          mkdir -p out
+          for n in libswiftObservation.dylib libswift_StringProcessing.dylib libswift_DarwinFoundation2.dylib; do
+            p=$(find /Applications/Xcode*.app -path '*iphoneos*' -name "$n" 2>/dev/null | head -1)
+            echo "$n -> $p"
+            if [ -n "$p" ]; then cp "$p" out/; fi
+          done
+          ls -la out || true
+          # also check for whole iphoneos swift dir in Xcode
+          find /Applications/Xcode*.app -type d -name iphoneos -path '*swift*' 2>/dev/null | head -5
+
+      - name: Upload found libs to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          ls -la
+          n=$(ls | wc -l)
+          if [ "$n" -gt 0 ]; then
+            TAG=ios_tweak_v1
+            for f in *; do gh release upload $TAG "$f" --clobber || true; done
+          fi
