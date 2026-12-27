@@ -298,6 +298,48 @@ struct fm_starts_seg { uint32_t size; uint16_t page_size, pointer_format; uint64
 struct fm_seg { uint64_t vmaddr, vmsize, fileoff, filesize; };
 static void *fmStdoutGetter(void) { return (void *)__stdoutp; }
 static void *fmStderrGetter(void) { return (void *)__stderrp; }
+typedef void *(*fmRetainFn)(void *);
+typedef void (*fmReleaseFn)(void *);
+static fmRetainFn gFmSwiftRetain = NULL;
+static fmReleaseFn gFmSwiftRelease = NULL;
+static fmRetainFn gFmObjcRetain = NULL;
+static fmReleaseFn gFmObjcRelease = NULL;
+extern "C" void *fmSwiftRetainCall(void *obj) { return gFmSwiftRetain ? gFmSwiftRetain(obj) : obj; }
+extern "C" void fmSwiftReleaseCall(void *obj) { if (gFmSwiftRelease) gFmSwiftRelease(obj); }
+extern "C" void *fmObjcRetainCall(void *obj) { return gFmObjcRetain ? gFmObjcRetain(obj) : obj; }
+extern "C" void fmObjcReleaseCall(void *obj) { if (gFmObjcRelease) gFmObjcRelease(obj); }
+#define FM_NUMS3(X, p, t) X(p, t, 1) X(p, t, 2) X(p, t, 3) X(p, t, 4) X(p, t, 5) X(p, t, 6) X(p, t, 7) X(p, t, 8) X(p, t, 9) X(p, t, 10) X(p, t, 11) X(p, t, 12) X(p, t, 13) X(p, t, 14) X(p, t, 15) X(p, t, 16) X(p, t, 17) X(p, t, 18) X(p, t, 19) X(p, t, 20) X(p, t, 21) X(p, t, 22) X(p, t, 23) X(p, t, 24) X(p, t, 25) X(p, t, 26) X(p, t, 27) X(p, t, 28)
+#define FM_NUMS2(X, p) X(p, 1) X(p, 2) X(p, 3) X(p, 4) X(p, 5) X(p, 6) X(p, 7) X(p, 8) X(p, 9) X(p, 10) X(p, 11) X(p, 12) X(p, 13) X(p, 14) X(p, 15) X(p, 16) X(p, 17) X(p, 18) X(p, 19) X(p, 20) X(p, 21) X(p, 22) X(p, 23) X(p, 24) X(p, 25) X(p, 26) X(p, 27) X(p, 28)
+#define FM_RR_DECL(p, t, n) extern "C" void *p##n(void);
+FM_NUMS3(FM_RR_DECL, fmSR, fmSwiftRetainCall)
+FM_NUMS3(FM_RR_DECL, fmSL, fmSwiftReleaseCall)
+FM_NUMS3(FM_RR_DECL, fmOR, fmObjcRetainCall)
+FM_NUMS3(FM_RR_DECL, fmOL, fmObjcReleaseCall)
+#define FM_RR_STUB(p, t, n) __asm__(".globl _" #p #n "\\n.p2align 2\\n_" #p #n ":\\n mov x0, x" #n "\\n b _" #t "\\n");
+FM_NUMS3(FM_RR_STUB, fmSR, fmSwiftRetainCall)
+FM_NUMS3(FM_RR_STUB, fmSL, fmSwiftReleaseCall)
+FM_NUMS3(FM_RR_STUB, fmOR, fmObjcRetainCall)
+FM_NUMS3(FM_RR_STUB, fmOL, fmObjcReleaseCall)
+#define FM_RR_CASE(p, n) case n: return (void *)&p##n;
+static void *fmXStubFor(const char *nm) {
+  int kind = -1;
+  const char *p = NULL;
+  if (strncmp(nm, "_swift_retain_x", 15) == 0) { kind = 0; p = nm + 15; }
+  else if (strncmp(nm, "_swift_release_x", 16) == 0) { kind = 1; p = nm + 16; }
+  else if (strncmp(nm, "_objc_retain_x", 14) == 0) { kind = 2; p = nm + 14; }
+  else if (strncmp(nm, "_objc_release_x", 15) == 0) { kind = 3; p = nm + 15; }
+  if (kind < 0 || p == NULL || *p < '1' || *p > '9') return NULL;
+  int n = 0;
+  while (*p >= '0' && *p <= '9') { n = n * 10 + (*p - '0'); p++; }
+  if (*p != 0 || n < 1 || n > 28) return NULL;
+  switch (kind) {
+    case 0: switch (n) { FM_NUMS2(FM_RR_CASE, fmSR) } break;
+    case 1: switch (n) { FM_NUMS2(FM_RR_CASE, fmSL) } break;
+    case 2: switch (n) { FM_NUMS2(FM_RR_CASE, fmOR) } break;
+    case 3: switch (n) { FM_NUMS2(FM_RR_CASE, fmOL) } break;
+  }
+  return NULL;
+}
 static int fmFindSeg(struct fm_seg *segs, int n, uint64_t foff, uint64_t len, intptr_t slide, uint64_t *addr) {
   for (int i = 0; i < n; i++) {
     if (foff >= segs[i].fileoff && foff + len <= segs[i].fileoff + segs[i].filesize) {
@@ -430,6 +472,7 @@ static void fmFixWeakImports(void) {
                 void *stub = NULL;
                 if (strstr(nm, "6Darwin6stdoutSpy") != NULL) stub = (void *)fmStdoutGetter;
                 else if (strstr(nm, "6Darwin6stderrSpy") != NULL) stub = (void *)fmStderrGetter;
+                else stub = fmXStubFor(nm);
                 if (stub != NULL) {
                   vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
                   kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
@@ -614,6 +657,25 @@ static void installVersionSpoof(void) {
   if ([bid isEqualToString:@"ai.milq.mobile"]) {
     gFmDocLog = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/fm_tweak.log"];
     vspoofLog([NSString stringWithFormat:@"fm ctor pid=%d", getpid()]);
+    gFmSwiftRetain = (fmRetainFn)dlsym(RTLD_DEFAULT, "swift_retain");
+    gFmSwiftRelease = (fmReleaseFn)dlsym(RTLD_DEFAULT, "swift_release");
+    gFmObjcRetain = (fmRetainFn)dlsym(RTLD_DEFAULT, "objc_retain");
+    gFmObjcRelease = (fmReleaseFn)dlsym(RTLD_DEFAULT, "objc_release");
+    if (gFmSwiftRetain == NULL || gFmSwiftRelease == NULL) {
+      void *hs = dlopen("/usr/lib/swift/libswiftCore.dylib", RTLD_NOW);
+      if (hs != NULL) {
+        if (gFmSwiftRetain == NULL) gFmSwiftRetain = (fmRetainFn)dlsym(hs, "swift_retain");
+        if (gFmSwiftRelease == NULL) gFmSwiftRelease = (fmReleaseFn)dlsym(hs, "swift_release");
+      }
+    }
+    if (gFmObjcRetain == NULL || gFmObjcRelease == NULL) {
+      void *ho = dlopen("/usr/lib/libobjc.A.dylib", RTLD_NOW);
+      if (ho != NULL) {
+        if (gFmObjcRetain == NULL) gFmObjcRetain = (fmRetainFn)dlsym(ho, "objc_retain");
+        if (gFmObjcRelease == NULL) gFmObjcRelease = (fmReleaseFn)dlsym(ho, "objc_release");
+      }
+    }
+    vspoofLog([NSString stringWithFormat:@"fm2 dlsym sr=%p sl=%p or=%p ol=%p", gFmSwiftRetain, gFmSwiftRelease, gFmObjcRetain, gFmObjcRelease]);
     fmFixWeakImports();
     NSSetUncaughtExceptionHandler(&fmExceptionHandler);
     signal(SIGABRT, fmSignalHandler);
