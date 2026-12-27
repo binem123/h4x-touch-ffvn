@@ -288,6 +288,122 @@ static void fmSignalHandler(int sig) {
   signal(sig, SIG_DFL);
   raise(sig);
 }
+#ifndef LC_DYLD_CHAINED_FIXUPS
+#define LC_DYLD_CHAINED_FIXUPS 0x80000034
+#endif
+struct fm_fix_header { uint32_t fixups_version, starts_offset, imports_offset, symbols_offset, imports_count, imports_format, symbols_format; };
+struct fm_starts_image { uint32_t seg_count; uint32_t seg_info_offset[1]; };
+struct fm_starts_seg { uint32_t size; uint16_t page_size, pointer_format; uint64_t segment_offset; uint32_t max_valid_pointer; uint16_t page_count; uint16_t page_start[1]; };
+struct fm_seg { uint64_t vmaddr, vmsize, fileoff, filesize; };
+static void *fmStdoutGetter(void) { extern void *__stdoutp; return __stdoutp; }
+static void *fmStderrGetter(void) { extern void *__stderrp; return __stderrp; }
+static int fmFindSeg(struct fm_seg *segs, int n, uint64_t foff, uint64_t len, uint64_t *addr) {
+  for (int i = 0; i < n; i++) {
+    if (foff >= segs[i].fileoff && foff + len <= segs[i].fileoff + segs[i].filesize) {
+      *addr = segs[i].vmaddr + (foff - segs[i].fileoff);
+      return 1;
+    }
+  }
+  return 0;
+}
+static void fmFixWeakImports(void) {
+  const struct mach_header_64 *mh = (const struct mach_header_64 *)_dyld_get_image_header(0);
+  if (mh == NULL || mh->magic != MH_MAGIC_64) { vspoofLog(@"fm2 no main header"); return; }
+  intptr_t slide = _dyld_get_image_vmaddr_slide(0);
+  struct fm_seg segs[16];
+  int nseg = 0;
+  const struct linkedit_data_command *fixcmd = NULL;
+  const struct load_command *lc = (const struct load_command *)(mh + 1);
+  for (uint32_t i = 0; i < mh->ncmds && i < 4096; i++) {
+    if (lc->cmd == LC_SEGMENT_64) {
+      const struct segment_command_64 *sc = (const struct segment_command_64 *)lc;
+      if (nseg < 16) {
+        segs[nseg].vmaddr = sc->vmaddr + slide;
+        segs[nseg].vmsize = sc->vmsize;
+        segs[nseg].fileoff = sc->fileoff;
+        segs[nseg].filesize = sc->filesize;
+        nseg++;
+      }
+    } else if (lc->cmd == LC_DYLD_CHAINED_FIXUPS) {
+      fixcmd = (const struct linkedit_data_command *)lc;
+    }
+    if (lc->cmdsize == 0) break;
+    lc = (const struct load_command *)((const uint8_t *)lc + lc->cmdsize);
+  }
+  if (fixcmd == NULL) { vspoofLog(@"fm2 no chained fixups"); return; }
+  uint64_t fixaddr = 0;
+  if (!fmFindSeg(segs, nseg, fixcmd->dataoff, 32, &fixaddr)) { vspoofLog(@"fm2 fixups unmapped"); return; }
+  const uint8_t *fix = (const uint8_t *)(uintptr_t)fixaddr;
+  const struct fm_fix_header *fh = (const struct fm_fix_header *)fix;
+  vspoofLog([NSString stringWithFormat:@"fm2 fixups impfmt=%u symfmt=%u imports=%u", fh->imports_format, fh->symbols_format, fh->imports_count]);
+  if (fh->symbols_format != 0) { vspoofLog(@"fm2 symbols compressed"); return; }
+  const char *sympool = (const char *)(fix + fh->symbols_offset);
+  const uint8_t *imports = fix + fh->imports_offset;
+  const struct fm_starts_image *si = (const struct fm_starts_image *)(fix + fh->starts_offset);
+  int miss = 0, patched = 0, binds = 0;
+  for (uint32_t s = 0; s < si->seg_count && s < 32; s++) {
+    uint32_t sio = si->seg_info_offset[s];
+    if (sio == 0) continue;
+    const struct fm_starts_seg *ss = (const struct fm_starts_seg *)((const uint8_t *)si + sio);
+    if (ss->pointer_format != 6 && ss->pointer_format != 2) {
+      vspoofLog([NSString stringWithFormat:@"fm2 seg%u ptrfmt=%u", s, ss->pointer_format]);
+      continue;
+    }
+    for (uint32_t p = 0; p < ss->page_count; p++) {
+      uint16_t ps = ss->page_start[p];
+      if (ps == 0xFFFF || (ps & 0x8000)) continue;
+      uint32_t off = ps;
+      for (int steps = 0; steps < 4096; steps++) {
+        uint64_t foff = ss->segment_offset + (uint64_t)p * ss->page_size + off;
+        uint64_t addr = 0;
+        if (!fmFindSeg(segs, nseg, foff, 8, &addr)) break;
+        uint64_t raw = *(const uint64_t *)(uintptr_t)addr;
+        uint32_t next = (uint32_t)((raw >> 51) & 0xFFF);
+        if (raw >> 63) {
+          uint32_t ord = (uint32_t)(raw & 0xFFFFFF);
+          if (ord < fh->imports_count) {
+            uint32_t weak = 0, name_off = 0;
+            if (fh->imports_format == 3) {
+              uint64_t v64 = *(const uint64_t *)(const void *)(imports + (size_t)ord * 16);
+              weak = (uint32_t)((v64 >> 16) & 1);
+              name_off = (uint32_t)(v64 >> 32);
+            } else {
+              uint32_t iv = *(const uint32_t *)(const void *)(imports + (size_t)ord * (fh->imports_format == 2 ? 8 : 4));
+              weak = (iv >> 8) & 1;
+              name_off = iv >> 9;
+            }
+            const char *nm = sympool + name_off;
+            binds++;
+            uint64_t cur = *(const uint64_t *)(uintptr_t)addr;
+            if (cur == 0) {
+              void *stub = NULL;
+              if (strstr(nm, "6Darwin6stdoutSpy") != NULL) stub = (void *)fmStdoutGetter;
+              else if (strstr(nm, "6Darwin6stderrSpy") != NULL) stub = (void *)fmStderrGetter;
+              if (stub != NULL) {
+                vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
+                kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+                if (kr != KERN_SUCCESS) kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE);
+                if (kr == KERN_SUCCESS) {
+                  *(uint64_t *)(uintptr_t)addr = (uint64_t)(uintptr_t)stub;
+                  patched++;
+                  vspoofLog([NSString stringWithFormat:@"fm2 patch %s slot=%p", nm, (void *)(uintptr_t)addr]);
+                } else {
+                  vspoofLog([NSString stringWithFormat:@"fm2 patchfail %s kr=%d", nm, (int)kr]);
+                }
+              } else {
+                if (miss < 150) vspoofLog([NSString stringWithFormat:@"fm2 miss %s slot=%p weak=%u", nm, (void *)(uintptr_t)addr, weak]);
+                miss++;
+              }
+            }
+          }
+        }
+        if (next == 0) break;
+        off += next * 4;
+      }
+    }
+  }
+  vspoofLog([NSString stringWithFormat:@"fm2 done binds=%d miss=%d patched=%d", binds, miss, patched]);
+}
 static long spTickCount = 0;
 static void spDumpMethods(Class cls, const char *tag) {
   if (cls == NULL) return;
@@ -439,6 +555,7 @@ static void installVersionSpoof(void) {
   if ([bid isEqualToString:@"ai.milq.mobile"]) {
     gFmDocLog = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/fm_tweak.log"];
     vspoofLog([NSString stringWithFormat:@"fm ctor pid=%d", getpid()]);
+    fmFixWeakImports();
     NSSetUncaughtExceptionHandler(&fmExceptionHandler);
     signal(SIGABRT, fmSignalHandler);
     signal(SIGSEGV, fmSignalHandler);
