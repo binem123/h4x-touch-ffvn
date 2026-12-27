@@ -321,6 +321,13 @@ FM_NUMS3(FM_RR_STUB, fmSL, fmSwiftReleaseCall)
 FM_NUMS3(FM_RR_STUB, fmOR, fmObjcRetainCall)
 FM_NUMS3(FM_RR_STUB, fmOL, fmObjcReleaseCall)
 #define FM_RR_CASE(p, n) case n: return (void *)&p##n;
+static void *fmSubstFor(const char *nm) {
+  if (strcmp(nm, "_$s7SwiftUI22PresentedWindowContentVMn") == 0) {
+    void *d = dlsym(RTLD_DEFAULT, "$s7SwiftUI7TabViewVMn");
+    return d;
+  }
+  return NULL;
+}
 static void *fmXStubFor(const char *nm) {
   int kind = -1;
   const char *p = NULL;
@@ -487,6 +494,8 @@ static void fmFixWeakImports(void) {
                 } else if (cur == 0) {
                   const char *cname = (nm[0] == '_') ? nm + 1 : nm;
                   void *ds = dlsym(RTLD_DEFAULT, cname);
+                  const char *how = "dsym";
+                  if (ds == NULL) { ds = fmSubstFor(nm); how = "subst"; }
                   if (ds != NULL) {
                     vm_address_t pg = (vm_address_t)addr & ~(vm_address_t)0x3FFF;
                     kern_return_t kr = vm_protect(mach_task_self(), pg, 0x4000, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
@@ -494,7 +503,8 @@ static void fmFixWeakImports(void) {
                     if (kr == KERN_SUCCESS) {
                       *(uint64_t *)(uintptr_t)addr = (uint64_t)(uintptr_t)ds;
                       patched++;
-                      if (dlog++ < 40) vspoofLog([NSString stringWithFormat:@"fm2 dsym %s -> %p", cname, ds]);
+                      if (strcmp(how, "subst") == 0) vspoofLog([NSString stringWithFormat:@"fm2 %s %s -> %p", how, cname, ds]);
+                      else if (dlog++ < 40) vspoofLog([NSString stringWithFormat:@"fm2 %s %s -> %p", how, cname, ds]);
                     }
                   } else {
                     int dup = 0;
