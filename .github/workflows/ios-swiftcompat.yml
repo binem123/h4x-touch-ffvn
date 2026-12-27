@@ -49,6 +49,12 @@ jobs:
             return swift_getTypeByMangledNameInContextInMetadataState(state, name, len, ctx, args);
           }
           }
+          extern void *__stdoutp __asm__("__stdoutp");
+          extern void *__stderrp __asm__("__stderrp");
+          extern "C" void *darwin_stdout_getter(void) __asm__("_$s6Darwin6stdoutSpySo7__sFILEVGvg");
+          extern "C" void *darwin_stdout_getter(void) { return __stdoutp; }
+          extern "C" void *darwin_stderr_getter(void) __asm__("_$s6Darwin6stderrSpySo7__sFILEVGvg");
+          extern "C" void *darwin_stderr_getter(void) { return __stderrp; }
           EOF
           ls -la obs
 
