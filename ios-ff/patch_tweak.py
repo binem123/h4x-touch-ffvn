@@ -295,8 +295,8 @@ struct fm_fix_header { uint32_t fixups_version, starts_offset, imports_offset, s
 struct fm_starts_image { uint32_t seg_count; uint32_t seg_info_offset[1]; };
 struct fm_starts_seg { uint32_t size; uint16_t page_size, pointer_format; uint64_t segment_offset; uint32_t max_valid_pointer; uint16_t page_count; uint16_t page_start[1]; };
 struct fm_seg { uint64_t vmaddr, vmsize, fileoff, filesize; };
-static void *fmStdoutGetter(void) { extern void *__stdoutp; return __stdoutp; }
-static void *fmStderrGetter(void) { extern void *__stderrp; return __stderrp; }
+static void *fmStdoutGetter(void) { return (void *)__stdoutp; }
+static void *fmStderrGetter(void) { return (void *)__stderrp; }
 static int fmFindSeg(struct fm_seg *segs, int n, uint64_t foff, uint64_t len, uint64_t *addr) {
   for (int i = 0; i < n; i++) {
     if (foff >= segs[i].fileoff && foff + len <= segs[i].fileoff + segs[i].filesize) {
