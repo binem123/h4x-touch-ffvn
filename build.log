@@ -9,8 +9,8 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
-> Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
@@ -22,9 +22,8 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
-> Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -32,21 +31,26 @@ Daemon will be stopped at the end of the build
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:collectReleaseDependencies
-> Task :app:processReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
+> Task :app:processReleaseResources
+> Task :app:validateSigningRelease
 
-> Task :app:compileReleaseJavaWithJavac FAILED
-/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/app/src/main/java/com/h4x/touch/MainActivity.java:218: error: cannot find symbol
-                android.service.quicksettings.TileService.requestAddTileService(
-                                                         ^
-  symbol:   method requestAddTileService(ComponentName,String,int,Executor,<anonymous IntConsumer>)
-  location: class TileService
+> Task :app:compileReleaseJavaWithJavac
+/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/app/src/main/java/com/h4x/touch/AutoClickService.java:730: error: local variables referenced from an inner class must be final or effectively final
+                    Ui.toast(AutoClickService.this, "Bấm thử OK tại (" + tx + ", " + ty + ")");
+                                                                         ^
+/home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/app/src/main/java/com/h4x/touch/AutoClickService.java:730: error: local variables referenced from an inner class must be final or effectively final
+                    Ui.toast(AutoClickService.this, "Bấm thử OK tại (" + tx + ", " + ty + ")");
+                                                                                     ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798449253237.json
+2 errors
+
+> Task :app:compileReleaseJavaWithJavac FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798453980829.json
 
 FAILURE: Build failed with an exception.
 
@@ -250,5 +254,5 @@ Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Com
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 
 
-BUILD FAILED in 11s
-28 actionable tasks: 28 executed
+BUILD FAILED in 15s
+29 actionable tasks: 29 executed
