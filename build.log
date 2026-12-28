@@ -9,8 +9,8 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
-> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
@@ -23,8 +23,8 @@ Daemon will be stopped at the end of the build
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseManifestForPackage
-> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
+> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -39,14 +39,14 @@ Daemon will be stopped at the end of the build
 
 > Task :app:compileReleaseJavaWithJavac FAILED
 /home/runner/work/h4x-touch-ffvn/h4x-touch-ffvn/app/src/main/java/com/h4x/touch/MainActivity.java:218: error: cannot find symbol
-                requestAddTileService(new android.content.ComponentName(this, BoostTileService.class),
-                ^
+                android.service.quicksettings.TileService.requestAddTileService(
+                                                         ^
   symbol:   method requestAddTileService(ComponentName,String,int,Executor,<anonymous IntConsumer>)
-  location: class MainActivity
+  location: class TileService
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 1 error
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798449041026.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798449253237.json
 
 FAILURE: Build failed with an exception.
 
