@@ -20,8 +20,6 @@ public class AutoClickActivity extends Activity {
     private TextView serviceStatus;
     private TextView posStatus;
     private TextView bubbleStatus;
-    private Button modeHoldBtn;
-    private Button modeToggleBtn;
     private Button bubbleBtn;
     private EditText durationEdit;
     private EditText intervalEdit;
@@ -113,30 +111,20 @@ public class AutoClickActivity extends Activity {
         TextView dLabel = Ui.text(this, "Thời gian chạm (ms) — 0.001 đến 100", 13, Ui.TEXT, true);
         dLabel.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 4));
         speedCard.addView(dLabel);
-        durationEdit = speedInput(fmt(prefs.getFloat(AutoClickService.KEY_DURATION, 1f)));
+        durationEdit = speedInput(fmt(prefs.getFloat(AutoClickService.KEY_DURATION, 20f)));
         speedCard.addView(durationEdit);
 
         TextView iLabel = Ui.text(this, "Nhịp bấm (ms) — 0.001 đến 100", 13, Ui.TEXT, true);
         iLabel.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
         speedCard.addView(iLabel);
-        intervalEdit = speedInput(fmt(prefs.getFloat(AutoClickService.KEY_INTERVAL, 10f)));
+        intervalEdit = speedInput(fmt(prefs.getFloat(AutoClickService.KEY_INTERVAL, 15f)));
         speedCard.addView(intervalEdit);
 
         Ui.addButton(this, speedCard, "Lưu tốc độ", true, v -> saveSpeed());
         TextView speedHint = Ui.hint(this,
-                "Nhịp nhỏ hơn thời gian chạm sẽ bấm nối tiếp ngay khi nhả. Trong game, cú chạm luôn được giữ tối thiểu 8ms để game kịp nhận (giá trị nhỏ hơn 8ms vẫn được lưu nhưng khi bấm sẽ làm tròn lên 8ms).");
+                "Mặc định: chạm 20 ms, nhịp 15 ms (bấm nối tiếp liền tay). Trong game mỗi cú chạm luôn được giữ tối thiểu 15 ms để game kịp nhận; nhịp nhỏ hơn thời gian chạm sẽ bấm ngay khi vừa nhả.");
         speedHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         speedCard.addView(speedHint);
-
-        // --- mode ---
-        LinearLayout modeCard = Ui.card(this, content);
-        modeCard.addView(Ui.text(this, "Kiểu chạy", 16, Ui.TEXT, true));
-        modeHoldBtn = Ui.addButton(this, modeCard, "Giữ nút AUTO để spam", true, v -> setMode(0));
-        modeToggleBtn = Ui.addButton(this, modeCard, "Bật/tắt: chạm nút AUTO", false, v -> setMode(1));
-        TextView modeHint = Ui.hint(this,
-                "Chạm hoặc giữ nút AUTO để bật spam liên tục; chạm lại nút AUTO để tắt hết (Android cắt cảm ứng nút khi bắn nên nhả tay cần chạm lại).");
-        modeHint.setPadding(0, Ui.dp(this, 6), 0, 0);
-        modeCard.addView(modeHint);
 
         // --- floating trigger ---
         LinearLayout bubbleCard = Ui.card(this, content);
@@ -156,7 +144,7 @@ public class AutoClickActivity extends Activity {
         });
         Ui.addButton(this, bubbleCard, "Mở Free Fire VN", false, v -> Ui.openFreeFireVN(this));
         TextView bubbleHint = Ui.hint(this,
-                "Giữ nút AUTO để spam; kéo nút để dời chỗ; ngón khác vẫn kéo tâm. Tâm ngắm tự tắt khi bắt đầu spam.");
+                "Chạm nút AUTO 1 lần để bắt đầu spam, chạm lần nữa để dừng (không cần giữ tay — nút chuyển màu cam khi đang bấm). Kéo nút để dời chỗ; ngón khác vẫn kéo tâm. Tâm ngắm tự tắt khi bắt đầu spam.");
         bubbleHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         bubbleCard.addView(bubbleHint);
 
@@ -225,13 +213,6 @@ public class AutoClickActivity extends Activity {
         Ui.toast(this, "Đã lưu: chạm " + fmt(dur) + " ms · nhịp " + fmt(inter) + " ms");
     }
 
-    private void setMode(int mode) {
-        prefs.edit().putInt(AutoClickService.KEY_MODE, mode).apply();
-        AutoClickService s = AutoClickService.get();
-        if (s != null) s.refreshConfig();
-        refresh();
-    }
-
     private boolean isServiceEnabled() {
         if (AutoClickService.get() != null) return true;
         try {
@@ -286,17 +267,6 @@ public class AutoClickActivity extends Activity {
             bubbleBtn.setText(s != null && s.isBubbleVisible()
                     ? "Ẩn nút AUTO" : "Hiện nút AUTO trên game");
         }
-        int mode = prefs.getInt(AutoClickService.KEY_MODE, 0);
-        if (modeHoldBtn != null && modeToggleBtn != null) {
-            styleMode(modeHoldBtn, mode == 0, "Giữ nút AUTO để spam");
-            styleMode(modeToggleBtn, mode == 1, "Bật/tắt: chạm nút AUTO");
-        }
-    }
-
-    private void styleMode(Button b, boolean on, String label) {
-        b.setText(on ? "✓ " + label : label);
-        b.setTextColor(on ? Ui.BG : Ui.CYAN);
-        b.setBackground(Ui.rounded(this, on ? Ui.CYAN : Ui.CARD2, 14, on ? 0 : Ui.CYAN));
     }
 
     @Override

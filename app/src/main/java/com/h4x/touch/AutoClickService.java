@@ -23,8 +23,9 @@ import android.widget.TextView;
 
 /**
  * AutoClick Macro cho Free Fire VN: bấm lặp tại một điểm (nút Keo / Gloo Wall) bằng
- * AccessibilityService.dispatchGesture. Nút AUTO nổi: chạm/giữ để bật spam, chạm lại
- * để tắt hết, kéo để dời nút; ngón khác vẫn kéo tâm bình thường.
+ * AccessibilityService.dispatchGesture. Nút AUTO nổi: chạm để bật/tắt spam (không cần
+ * giữ tay nên ngón tay không nằm trên màn hình khi macro bấm), kéo để dời nút; ngón
+ * khác vẫn kéo tâm bình thường.
  */
 public class AutoClickService extends AccessibilityService {
     public static final String PREFS = "h4x_autoclick";
@@ -63,14 +64,15 @@ public class AutoClickService extends AccessibilityService {
     private double durationMs = 1.0;
     private boolean toggleMode = false;
     private boolean spamming = false;
-    private boolean fingerDown = false;
+    private boolean pendingStart = false;
     private long tapStartNanos = 0L;
     private int tapDone = 0;
     private int tapCancel = 0;
     private int dispatchFails = 0;
-    private Runnable pendingHold;
-    private static final int MIN_GAME_DURATION_MS = 8;
+    private Runnable startRunnable;
+    private static final int MIN_GAME_DURATION_MS = 15;
     private static final String KEY_DEFAULTS_V2 = "defaults_v2";
+    private static final String KEY_DEFAULTS_V3 = "defaults_v3";
 
     private final Runnable spamRunnable = new Runnable() {
         @Override
@@ -144,21 +146,40 @@ public class AutoClickService extends AccessibilityService {
     }
 
     public static void migrateDefaults(SharedPreferences prefs) {
-        if (prefs == null || prefs.getBoolean(KEY_DEFAULTS_V2, false)) return;
-        float dur = prefs.getFloat(KEY_DURATION, 1f);
-        float inter = prefs.getFloat(KEY_INTERVAL, 10f);
+        if (prefs == null) return;
+        SharedPreferences.Editor e = prefs.edit();
         boolean changed = false;
-        if (dur < 5f) {
-            dur = 10f;
+        if (!prefs.getBoolean(KEY_DEFAULTS_V2, false)) {
+            float dur = prefs.getFloat(KEY_DURATION, 1f);
+            float inter = prefs.getFloat(KEY_INTERVAL, 10f);
+            if (dur < 5f) {
+                dur = 10f;
+                changed = true;
+            }
+            if (inter < 5f) {
+                inter = 15f;
+                changed = true;
+            }
+            if (changed) e.putFloat(KEY_DURATION, dur).putFloat(KEY_INTERVAL, inter);
+            e.putBoolean(KEY_DEFAULTS_V2, true);
             changed = true;
         }
-        if (inter < 5f) {
-            inter = 15f;
+        if (!prefs.getBoolean(KEY_DEFAULTS_V3, false)) {
+            float dur = prefs.getFloat(KEY_DURATION, 10f);
+            float inter = prefs.getFloat(KEY_INTERVAL, 15f);
+            if (dur < 20f) {
+                dur = 20f;
+                changed = true;
+            }
+            if (inter < 10f) {
+                inter = 15f;
+                changed = true;
+            }
+            if (changed) e.putFloat(KEY_DURATION, dur).putFloat(KEY_INTERVAL, inter);
+            e.putBoolean(KEY_DEFAULTS_V3, true);
             changed = true;
         }
-        SharedPreferences.Editor e = prefs.edit().putBoolean(KEY_DEFAULTS_V2, true);
-        if (changed) e.putFloat(KEY_DURATION, dur).putFloat(KEY_INTERVAL, inter);
-        e.apply();
+        if (changed) e.apply();
     }
 
     private void migrateDefaults() {
@@ -168,8 +189,8 @@ public class AutoClickService extends AccessibilityService {
     public void reloadPrefs() {
         if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         migrateDefaults();
-        intervalMs = clampMs(prefs.getFloat(KEY_INTERVAL, 10f));
-        durationMs = clampMs(prefs.getFloat(KEY_DURATION, 1f));
+        intervalMs = clampMs(prefs.getFloat(KEY_INTERVAL, 15f));
+        durationMs = clampMs(prefs.getFloat(KEY_DURATION, 20f));
         toggleMode = prefs.getInt(KEY_MODE, 0) == 1;
     }
 
@@ -358,38 +379,18 @@ public class AutoClickService extends AccessibilityService {
             public boolean onTouch(View v, MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
-                        Log.d(TAG, "bubble down raw=" + e.getRawX() + "," + e.getRawY());
                         downRawX = e.getRawX();
                         downRawY = e.getRawY();
                         startX = bubbleLp.x;
                         startY = bubbleLp.y;
                         moved = false;
-                        if (spamming) {
-                            // Chạm lại nút AUTO để tắt hết.
-                            fingerDown = false;
-                            cancelPendingHold();
-                            stopSpam();
-                            updateBubbleStyle();
-                            return true;
-                        }
-                        fingerDown = true;
-                        cancelPendingHold();
-                        pendingHold = new Runnable() {
-                            @Override
-                            public void run() {
-                                if (!fingerDown || moved || spamming) return;
-                                startSpam();
-                            }
-                        };
-                        handler.postDelayed(pendingHold, 60L);
-                        updateBubbleStyle();
                         return true;
                     case MotionEvent.ACTION_MOVE:
                         float dx = e.getRawX() - downRawX;
                         float dy = e.getRawY() - downRawY;
                         if (!moved && (Math.abs(dx) > dp(6) || Math.abs(dy) > dp(6))) {
                             moved = true;
-                            cancelPendingHold();
+                            cancelPendingStart();
                             stopSpam();
                         }
                         if (moved) {
@@ -400,22 +401,26 @@ public class AutoClickService extends AccessibilityService {
                         return true;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
-                        Log.d(TAG, "bubble up moved=" + moved + " action=" + e.getActionMasked());
-                        cancelPendingHold();
                         if (moved) {
-                            fingerDown = false;
                             prefs.edit().putInt(KEY_BX, bubbleLp.x).putInt(KEY_BY, bubbleLp.y).apply();
-                            stopSpam();
                         } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
-                            boolean wasDown = fingerDown;
-                            fingerDown = false;
-                            // Chạm nhanh (nhả trước 60ms) vẫn bật auto.
-                            if (!spamming && wasDown) startSpam();
-                        } else {
-                            // dispatchGesture hủy touch stream của nút AUTO ở cú tap đầu;
-                            // bỏ qua cancel này, auto vẫn chạy tới khi chạm lại nút AUTO.
-                            fingerDown = false;
-                            if (spamming) Log.d(TAG, "hold cancel ignored");
+                            if (spamming) {
+                                stopSpam();
+                            } else {
+                                // Chạm để bật/tắt spam: nhả tay hẳn rồi mới bấm, để ngón tay không
+                                // nằm trên màn hình lúc dispatchGesture (game nhận như cú chạm thật).
+                                cancelPendingStart();
+                                pendingStart = true;
+                                startRunnable = new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        pendingStart = false;
+                                        startRunnable = null;
+                                        startSpam();
+                                    }
+                                };
+                                handler.postDelayed(startRunnable, 120L);
+                            }
                         }
                         updateBubbleStyle();
                         return true;
@@ -445,8 +450,7 @@ public class AutoClickService extends AccessibilityService {
     }
 
     private void removeBubble() {
-        fingerDown = false;
-        cancelPendingHold();
+        cancelPendingStart();
         stopSpam();
         if (bubble != null && wm != null) {
             try { wm.removeView(bubble); } catch (Exception ignored) {}
@@ -457,16 +461,17 @@ public class AutoClickService extends AccessibilityService {
 
     private void updateBubbleStyle() {
         if (bubble == null) return;
-        boolean active = spamming || fingerDown;
+        boolean active = spamming || pendingStart;
         bubble.setBackground(Ui.rounded(this, active ? Ui.ORANGE : Ui.CYAN, 22, Ui.ORANGE));
         bubble.setTextColor(Ui.BG);
     }
 
-    private void cancelPendingHold() {
-        if (pendingHold != null) {
-            handler.removeCallbacks(pendingHold);
-            pendingHold = null;
+    private void cancelPendingStart() {
+        if (startRunnable != null) {
+            handler.removeCallbacks(startRunnable);
+            startRunnable = null;
         }
+        pendingStart = false;
     }
 
     // ---------------- in-game control panel (mở từ menu trong game của Nebula) ----------------
@@ -637,6 +642,7 @@ public class AutoClickService extends AccessibilityService {
 
     private void startSpam() {
         if (spamming) return;
+        pendingStart = false;
         reloadPrefs();
         removePanel();
         int tx = prefs.getInt(KEY_X, -1);
@@ -681,6 +687,8 @@ public class AutoClickService extends AccessibilityService {
         try {
             Path path = new Path();
             path.moveTo((float) tx, (float) ty);
+            // Dịch nhẹ 0.75px để game/engine nhận đây là cú chạm (một số game bỏ qua stroke đứng yên).
+            path.lineTo(tx + 0.75f, ty + 0.75f);
             GestureDescription.StrokeDescription stroke =
                     new GestureDescription.StrokeDescription(path, 0L, dur);
             GestureDescription gd = new GestureDescription.Builder()
@@ -722,7 +730,8 @@ public class AutoClickService extends AccessibilityService {
             final int fy = ty;
             Path path = new Path();
             path.moveTo((float) tx, (float) ty);
-            long dur = Math.max(20L, Math.round(durationMs));
+            path.lineTo(tx + 0.75f, ty + 0.75f);
+            long dur = Math.max(40L, Math.round(durationMs));
             GestureDescription gd = new GestureDescription.Builder()
                     .addStroke(new GestureDescription.StrokeDescription(path, 0L, dur))
                     .build();

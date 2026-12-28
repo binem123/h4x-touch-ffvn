@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test AutoClick Macro trên emulator: đặt vị trí, hiện nút AUTO, giữ để spam, nhả để tắt."""
+"""Test AutoClick Macro trên emulator: đặt vị trí, hiện nút AUTO, chạm để bật spam, chạm lại để tắt."""
 import re
 import subprocess
 import sys
@@ -224,7 +224,7 @@ def main():
         print("bubble rect:", (bx, by, bw, bh))
     else:
         hold_x, hold_y = 120, 445
-    print("holding AUTO at", (hold_x, hold_y))
+    print("tapping AUTO at", (hold_x, hold_y))
     adb("root")
     time.sleep(1.5)
     adb("wait-for-device")
@@ -234,18 +234,19 @@ def main():
     if dev:
         print("chosen touchscreen:", dev)
         raw_down(dev, hold_x, hold_y)
-        time.sleep(0.9)
+        time.sleep(0.12)
         raw_up(dev)
-        time.sleep(0.7)
+        time.sleep(1.5)
     else:
         print("no raw touchscreen; falling back to input swipe")
-        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 900)
+        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 2, hold_y, 100)
+        time.sleep(1.5)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
-    print("---- H4XAutoClick logs after hold ----")
+    print("---- H4XAutoClick logs after tap ----")
     print(logs.strip())
     starts = re.findall(r"start target=(-?\d+),(-?\d+) duration=([0-9.]+) interval=([0-9.]+) toggle=(\w+)", logs)
     if not starts:
-        print("FAIL: hold did not start auto click")
+        print("FAIL: tap did not start auto click")
         return 1
     # Chạm lại nút AUTO để tắt hết.
     if dev:
@@ -253,7 +254,7 @@ def main():
         time.sleep(0.08)
         raw_up(dev)
     else:
-        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 3, hold_y, 80)
+        adb("shell", "input", "swipe", hold_x, hold_y, hold_x + 2, hold_y, 80)
     time.sleep(0.8)
     _, logs = adb("logcat", "-d", "-s", "H4XAutoClick:D")
     print("---- H4XAutoClick logs after stop tap ----")
@@ -277,9 +278,9 @@ def main():
         print("FAIL: still tapping while not touched")
         ok = False
     if not ok:
-        print("FAIL: hold-to-spam did not produce completed taps")
+        print("FAIL: tap-to-toggle did not produce completed taps")
         return 1
-    print("PASS: hold = auto click, release = off")
+    print("PASS: tap = auto click on, tap again = off")
     return 0
 
 
