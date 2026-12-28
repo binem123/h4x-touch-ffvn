@@ -119,6 +119,7 @@ public class AutoClickService extends AccessibilityService {
     private TextView recordBarCancelBtn;
     private View recordCapture;
     private WindowManager.LayoutParams recordCaptureLp;
+    private boolean captureDetached = false;
     private boolean recording = false;
     private long recordStartNs = 0L;
     private int recordFlushIdx = 0;
@@ -768,6 +769,7 @@ public class AutoClickService extends AccessibilityService {
         recordStartNs = System.nanoTime();
         recordFlushIdx = 0;
         recordPassPending = false;
+        captureDetached = false;
         RecordView rv = new RecordView(this);
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
@@ -801,28 +803,48 @@ public class AutoClickService extends AccessibilityService {
     private void stopCapture() {
         handler.removeCallbacks(recordTick);
         recordPassPending = false;
-        if (recordCapture != null && wm != null) {
+        if (recordCapture != null && wm != null && !captureDetached) {
             try { wm.removeView(recordCapture); } catch (Exception ignored) {}
         }
+        captureDetached = false;
         recordCapture = null;
         recordCaptureLp = null;
         recording = false;
     }
 
-    private void setCaptureTouchable(boolean touchable) {
-        if (recordCapture == null || recordCaptureLp == null || wm == null) return;
-        int flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
-        if (!touchable) flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-        if (recordCaptureLp.flags == flags) return;
-        recordCaptureLp.flags = flags;
-        try { wm.updateViewLayout(recordCapture, recordCaptureLp); } catch (Exception ignored) {}
+    private void detachCapture() {
+        if (recordCapture == null || recordCaptureLp == null || wm == null || captureDetached) return;
+        try {
+            wm.removeView(recordCapture);
+            captureDetached = true;
+        } catch (Exception e) {
+            Log.d(TAG, "capture detach error " + e);
+        }
+    }
+
+    private void reattachCapture() {
+        if (!recording || recordCapture == null || recordCaptureLp == null || wm == null
+                || !captureDetached) return;
+        boolean barAttached = recordBar != null && recordBar.getParent() != null;
+        if (barAttached) {
+            try { wm.removeView(recordBar); } catch (Exception ignored) {}
+        }
+        try {
+            wm.addView(recordCapture, recordCaptureLp);
+            captureDetached = false;
+        } catch (Exception e) {
+            captureDetached = false;
+            Log.d(TAG, "capture reattach error " + e);
+        }
+        if (barAttached) {
+            try { wm.addView(recordBar, recordBarLp); } catch (Exception ignored) {}
+        }
     }
 
     /**
      * Ghi xuyên game: ngay khi anh nhấc hết ngón tay, thao tác vừa làm được bắn lại vào game
-     * (cùng vị trí, cùng thời gian giữ/kéo) để game phản hồi như lúc chơi thật.
+     * (cùng vị trí, cùng thời gian giữ/kéo) để game phản hồi như lúc chơi thật. Lớp ghi được
+     * gỡ hẳn khỏi cửa sổ trong lúc bắn để cú chạm đi thẳng vào game, không bị lớp ghi chặn.
      */
     private void flushRecordPassthrough() {
         if (!recording || recordPassPending) return;
@@ -865,7 +887,7 @@ public class AutoClickService extends AccessibilityService {
         final int n = added;
         Log.d(TAG, "macro pass strokes=" + n + " dur=" + total);
         recordPassPending = true;
-        setCaptureTouchable(false);
+        detachCapture();
         final Runnable fire = new Runnable() {
             @Override
             public void run() {
@@ -887,8 +909,8 @@ public class AutoClickService extends AccessibilityService {
                 if (!ok) recordPassDone();
             }
         };
-        // Đợi 2 khung hình để cửa sổ ghi nhận FLAG_NOT_TOUCHABLE rồi mới bắn vào game.
-        handler.postDelayed(fire, 40L);
+        // Gỡ lớp ghi xong mới bắn để cú chạm chắc chắn vào game.
+        handler.postDelayed(fire, 20L);
     }
 
     private void recordPassDone() {
@@ -896,9 +918,9 @@ public class AutoClickService extends AccessibilityService {
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (recording) setCaptureTouchable(true);
+                reattachCapture();
             }
-        }, 30L);
+        }, 25L);
     }
 
     private void finishRecordPointer(int id, long now) {
