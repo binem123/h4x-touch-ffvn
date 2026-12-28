@@ -19,6 +19,9 @@
 - **Thông tin thiết bị**: model, Android, màn hình/refresh rate, RAM, CPU, pin, con trỏ, mạng; sao chép báo cáo.
 - **Công cụ**: mở Free Fire VN, DND/Game Mode, tối ưu pin, mở nhanh cài đặt, lệnh ADB có thể sao chép.
 - **Boost nhạy FF VN**: một chạm đặt con trỏ `+4`, bật HUD nếu có quyền Overlay, mở tối ưu pin.
+- **Chế độ thi đấu (1 chạm)**: boost nhạy, DND (nếu có quyền), giữ màn hình sáng 30 phút, bật HUD — tắt sẽ khôi phục cài đặt gốc.
+- **Ô H4X Boost trên thanh thông báo**: Quick Settings Tile bật/tắt chế độ thi đấu không cần mở app.
+- **HUD nâng cấp**: pin % + nhiệt độ, RAM trống, tốc độ con trỏ, FPS ước lượng.
 - **AutoClick Macro**: spam keo FF VN — đặt vị trí nút Keo/Gloo Wall, giữ nút AUTO để bấm liên tục (hoặc chạy bật/tắt), vẫn kéo tâm bằng ngón khác; nhịp/thời gian chạm 0.001–100 ms (AccessibilityService, không root).
 
 ## Android ảo trên GitHub Actions

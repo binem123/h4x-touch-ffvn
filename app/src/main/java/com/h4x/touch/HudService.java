@@ -172,7 +172,9 @@ public class HudService extends Service {
                             ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
                             : WindowManager.LayoutParams.TYPE_PHONE,
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                            | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                            | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+                            | (CompetitiveMode.isActive(this)
+                                    ? WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON : 0),
                     PixelFormat.TRANSLUCENT);
             params.gravity = Gravity.TOP | Gravity.START;
             params.x = Ui.dp(this, 16);
@@ -230,13 +232,22 @@ public class HudService extends Service {
             Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
             int tenths = battery == null ? Integer.MIN_VALUE
                     : battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
+            int level = battery == null ? Integer.MIN_VALUE : battery.getIntExtra(BatteryManager.EXTRA_LEVEL, Integer.MIN_VALUE);
+            int scale = battery == null ? Integer.MIN_VALUE : battery.getIntExtra(BatteryManager.EXTRA_SCALE, Integer.MIN_VALUE);
             if (tempView != null) {
-                tempView.setText(tenths == Integer.MIN_VALUE
-                        ? "Nhiệt độ pin: --"
-                        : String.format("Nhiệt độ pin: %.1f°C", tenths / 10f));
+                StringBuilder sb = new StringBuilder();
+                if (level != Integer.MIN_VALUE && scale > 0) {
+                    sb.append("Pin: ").append(Math.round(level * 100f / scale)).append("%");
+                } else {
+                    sb.append("Pin: --");
+                }
+                sb.append(tenths == Integer.MIN_VALUE
+                        ? " • Nhiệt độ: --"
+                        : String.format(" • Nhiệt độ: %.1f°C", tenths / 10f));
+                tempView.setText(sb.toString());
             }
         } catch (Exception e) {
-            if (tempView != null) tempView.setText("Nhiệt độ pin: --");
+            if (tempView != null) tempView.setText("Pin: -- • Nhiệt độ: --");
         }
         try {
             ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);

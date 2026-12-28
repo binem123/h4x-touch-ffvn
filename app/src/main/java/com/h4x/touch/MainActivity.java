@@ -18,6 +18,7 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
     private LinearLayout statusChips;
+    private TextView compStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +52,22 @@ public class MainActivity extends Activity {
         Ui.addButton(this, quickCard, "Mở Free Fire VN", false, v -> Ui.openFreeFireVN(this));
         Ui.addButton(this, quickCard, "Mở cài đặt màn hình", false,
                 v -> Ui.openIntent(this, Settings.ACTION_DISPLAY_SETTINGS));
+
+        LinearLayout compCard = Ui.card(this, content);
+        compCard.addView(Ui.text(this, "Chế độ thi đấu", 16, Ui.TEXT, true));
+        TextView compDesc = Ui.hint(this,
+                "Một chạm: boost nhạy +4, bật DND (nếu có quyền), giữ màn hình sáng 30 phút và bật HUD. Tắt sẽ khôi phục lại như cũ.");
+        compDesc.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
+        compCard.addView(compDesc);
+        compStatus = Ui.text(this, "", 13, Ui.CYAN, true);
+        compStatus.setPadding(0, 0, 0, Ui.dp(this, 6));
+        compCard.addView(compStatus);
+        Ui.addButton(this, compCard, "Bật / Tắt chế độ thi đấu", true, v -> toggleCompetitive());
+        Ui.addButton(this, compCard, "Thêm ô H4X Boost vào thanh thông báo", false, v -> requestAddTile());
+        TextView compHint = Ui.hint(this,
+                "Mẹo: kéo thanh thông báo xuống → Sửa → kéo ô H4X Boost ra để bật/tắt nhanh không cần mở app.");
+        compHint.setPadding(0, Ui.dp(this, 4), 0, 0);
+        compCard.addView(compHint);
 
         addToolCard(content, "Tăng nhạy màn", "Độ nhạy con trỏ, preset FF VN, vùng cảm ứng", PointerSpeedActivity.class);
         addToolCard(content, "AutoClick Macro", "Spam keo FF VN — giữ/đè bấm liên tục, vẫn kéo tâm", AutoClickActivity.class);
@@ -91,6 +108,15 @@ public class MainActivity extends Activity {
 
     private void refreshStatuses() {
         statusChips.removeAllViews();
+        if (compStatus != null) {
+            if (CompetitiveMode.isActive(this)) {
+                compStatus.setText("● Đang bật — con trỏ +4, HUD, DND, màn hình sáng 30 phút");
+                compStatus.setTextColor(Ui.GREEN);
+            } else {
+                compStatus.setText("○ Đang tắt");
+                compStatus.setTextColor(Ui.DIM);
+            }
+        }
 
         boolean overlay = Settings.canDrawOverlays(this);
         boolean write = Settings.System.canWrite(this);
@@ -158,6 +184,50 @@ public class MainActivity extends Activity {
         startHud();
         Ui.toast(this, "Đã boost nhạy FF VN: con trỏ +4, HUD bật");
         requestBatteryIgnore();
+    }
+
+    private void toggleCompetitive() {
+        if (CompetitiveMode.isActive(this)) {
+            CompetitiveMode.disable(this);
+            Ui.toast(this, "Đã tắt chế độ thi đấu — khôi phục cài đặt gốc");
+            refreshStatuses();
+            return;
+        }
+        if (!Settings.System.canWrite(this)) {
+            Ui.toast(this, "Cấp quyền Ghi cài đặt để bật chế độ thi đấu");
+            Ui.openPackageIntent(this, Settings.ACTION_MANAGE_WRITE_SETTINGS, getPackageName());
+            return;
+        }
+        if (!Settings.canDrawOverlays(this)) {
+            Ui.toast(this, "Cấp quyền Overlay để bật HUD trong chế độ thi đấu");
+            Ui.openPackageIntent(this, Settings.ACTION_MANAGE_OVERLAY_PERMISSION, getPackageName());
+            return;
+        }
+        boolean ok = CompetitiveMode.enable(this);
+        if (ok) {
+            Ui.toast(this, "Đã bật chế độ thi đấu: con trỏ +4, HUD, DND, màn hình sáng");
+            refreshStatuses();
+        } else {
+            Ui.toast(this, "Không bật được chế độ thi đấu");
+        }
+    }
+
+    private void requestAddTile() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                requestAddTileService(new android.content.ComponentName(this, BoostTileService.class),
+                        "H4X Boost", R.drawable.ic_stat_hud, getMainExecutor(),
+                        new java.util.function.IntConsumer() {
+                            @Override public void accept(int result) {
+                                Ui.toast(MainActivity.this, result != 0
+                                        ? "Đã thêm ô H4X Boost vào thanh thông báo"
+                                        : "Hãy kéo thanh thông báo xuống → Sửa → kéo ô H4X Boost ra");
+                            }
+                        });
+                return;
+            } catch (Exception ignored) {}
+        }
+        Ui.toast(this, "Kéo thanh thông báo xuống → nút Sửa (bút chì) → kéo ô H4X Boost ra");
     }
 
     private void startHud() {
