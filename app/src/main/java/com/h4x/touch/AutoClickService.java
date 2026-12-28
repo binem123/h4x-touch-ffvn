@@ -421,6 +421,11 @@ public class AutoClickService extends AccessibilityService {
                                 };
                                 handler.postDelayed(startRunnable, 120L);
                             }
+                        } else if (spamming) {
+                            // Đang bấm mà chạm nút AUTO: dispatchGesture làm hệ thống hủy cảm ứng
+                            // thật trên nút nên sự kiện tới là ACTION_CANCEL — coi như chạm để dừng.
+                            Log.d(TAG, "bubble cancel while spamming -> stop");
+                            stopSpam();
                         }
                         updateBubbleStyle();
                         return true;
