@@ -862,7 +862,10 @@ public class AutoClickService extends AccessibilityService {
             if (s.points.isEmpty()) continue;
             long start = Math.max(0L, s.startMs - base);
             if (start > 4000L) continue;
-            long dur = Math.max(15L, Math.min(10000L, s.durationMs));
+            boolean quickTap = s.points.size() == 1 && s.durationMs < 350L;
+            long dur = quickTap
+                    ? Math.max(15L, Math.min(35L, s.durationMs))
+                    : Math.max(15L, Math.min(10000L, s.durationMs));
             Path path = new Path();
             float[] p0 = s.points.get(0);
             path.moveTo(p0[0], p0[1]);
@@ -910,7 +913,7 @@ public class AutoClickService extends AccessibilityService {
             }
         };
         // Gỡ lớp ghi xong mới bắn để cú chạm chắc chắn vào game.
-        handler.postDelayed(fire, 20L);
+        handler.postDelayed(fire, 12L);
     }
 
     private void recordPassDone() {
@@ -920,7 +923,7 @@ public class AutoClickService extends AccessibilityService {
             public void run() {
                 reattachCapture();
             }
-        }, 25L);
+        }, 10L);
     }
 
     private void finishRecordPointer(int id, long now) {
