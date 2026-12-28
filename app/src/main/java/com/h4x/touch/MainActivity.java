@@ -213,21 +213,6 @@ public class MainActivity extends Activity {
     }
 
     private void requestAddTile() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            try {
-                android.service.quicksettings.TileService.requestAddTileService(
-                        new android.content.ComponentName(this, BoostTileService.class),
-                        "H4X Boost", R.drawable.ic_stat_hud, getMainExecutor(),
-                        new java.util.function.IntConsumer() {
-                            @Override public void accept(int result) {
-                                Ui.toast(MainActivity.this, result != 0
-                                        ? "Đã thêm ô H4X Boost vào thanh thông báo"
-                                        : "Hãy kéo thanh thông báo xuống → Sửa → kéo ô H4X Boost ra");
-                            }
-                        });
-                return;
-            } catch (Exception ignored) {}
-        }
         Ui.toast(this, "Kéo thanh thông báo xuống → nút Sửa (bút chì) → kéo ô H4X Boost ra");
     }
 
