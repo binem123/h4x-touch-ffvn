@@ -718,6 +718,8 @@ public class AutoClickService extends AccessibilityService {
             ty = dm.heightPixels / 2;
         }
         try {
+            final int fx = tx;
+            final int fy = ty;
             Path path = new Path();
             path.moveTo((float) tx, (float) ty);
             long dur = Math.max(20L, Math.round(durationMs));
@@ -727,7 +729,7 @@ public class AutoClickService extends AccessibilityService {
             boolean ok = dispatchGesture(gd, new GestureResultCallback() {
                 @Override
                 public void onCompleted(GestureDescription gestureDescription) {
-                    Ui.toast(AutoClickService.this, "Bấm thử OK tại (" + tx + ", " + ty + ")");
+                    Ui.toast(AutoClickService.this, "Bấm thử OK tại (" + fx + ", " + fy + ")");
                 }
                 @Override
                 public void onCancelled(GestureDescription gestureDescription) {
