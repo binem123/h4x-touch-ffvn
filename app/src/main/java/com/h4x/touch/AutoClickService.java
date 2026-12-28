@@ -118,8 +118,11 @@ public class AutoClickService extends AccessibilityService {
     private TextView recordBarMainBtn;
     private TextView recordBarCancelBtn;
     private View recordCapture;
+    private WindowManager.LayoutParams recordCaptureLp;
     private boolean recording = false;
     private long recordStartNs = 0L;
+    private int recordFlushIdx = 0;
+    private boolean recordPassPending = false;
     private final ArrayList<MacroStroke> recordStrokes = new ArrayList<>();
     private final ArrayList<MacroStroke> recordActive = new ArrayList<>();
     private final ArrayList<Integer> recordActiveIds = new ArrayList<>();
@@ -726,7 +729,7 @@ public class AutoClickService extends AccessibilityService {
         }
         Log.d(TAG, "record bar shown");
         logRecordBarRects();
-        Ui.toast(this, "Bấm ● Ghi rồi chạm theo thứ tự trong game, xong bấm ■ Lưu");
+        Ui.toast(this, "Bấm ● Ghi rồi thao tác như bình thường trong game (game vẫn phản hồi), xong bấm ■ Lưu");
     }
 
     private void logRecordBarRects() {
@@ -763,6 +766,8 @@ public class AutoClickService extends AccessibilityService {
         recordActiveIds.clear();
         recording = true;
         recordStartNs = System.nanoTime();
+        recordFlushIdx = 0;
+        recordPassPending = false;
         RecordView rv = new RecordView(this);
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
@@ -773,6 +778,7 @@ public class AutoClickService extends AccessibilityService {
                         | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
+        recordCaptureLp = lp;
         // Cho lớp bắt cảm ứng nằm dưới thanh điều khiển.
         try { wm.removeView(recordBar); } catch (Exception ignored) {}
         try {
@@ -780,6 +786,7 @@ public class AutoClickService extends AccessibilityService {
             recordCapture = rv;
         } catch (Exception e) {
             recordCapture = null;
+            recordCaptureLp = null;
             Log.d(TAG, "capture error " + e);
         }
         try { wm.addView(recordBar, recordBarLp); } catch (Exception ignored) {}
@@ -793,11 +800,105 @@ public class AutoClickService extends AccessibilityService {
 
     private void stopCapture() {
         handler.removeCallbacks(recordTick);
+        recordPassPending = false;
         if (recordCapture != null && wm != null) {
             try { wm.removeView(recordCapture); } catch (Exception ignored) {}
         }
         recordCapture = null;
+        recordCaptureLp = null;
         recording = false;
+    }
+
+    private void setCaptureTouchable(boolean touchable) {
+        if (recordCapture == null || recordCaptureLp == null || wm == null) return;
+        int flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
+        if (!touchable) flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        if (recordCaptureLp.flags == flags) return;
+        recordCaptureLp.flags = flags;
+        try { wm.updateViewLayout(recordCapture, recordCaptureLp); } catch (Exception ignored) {}
+    }
+
+    /**
+     * Ghi xuyên game: ngay khi anh nhấc hết ngón tay, thao tác vừa làm được bắn lại vào game
+     * (cùng vị trí, cùng thời gian giữ/kéo) để game phản hồi như lúc chơi thật.
+     */
+    private void flushRecordPassthrough() {
+        if (!recording || recordPassPending) return;
+        if (recordFlushIdx >= recordStrokes.size()) return;
+        ArrayList<MacroStroke> session = new ArrayList<>(
+                recordStrokes.subList(recordFlushIdx, recordStrokes.size()));
+        recordFlushIdx = recordStrokes.size();
+        if (session.isEmpty()) return;
+        long base = Long.MAX_VALUE;
+        for (MacroStroke s : session) base = Math.min(base, s.startMs);
+        GestureDescription.Builder b = new GestureDescription.Builder();
+        int added = 0;
+        long total = 0L;
+        for (MacroStroke s : session) {
+            if (s.points.isEmpty()) continue;
+            long start = Math.max(0L, s.startMs - base);
+            if (start > 4000L) continue;
+            long dur = Math.max(15L, Math.min(10000L, s.durationMs));
+            Path path = new Path();
+            float[] p0 = s.points.get(0);
+            path.moveTo(p0[0], p0[1]);
+            if (s.points.size() == 1) {
+                path.lineTo(p0[0] + 0.75f, p0[1] + 0.75f);
+            } else {
+                for (int i = 1; i < s.points.size(); i++) {
+                    float[] p = s.points.get(i);
+                    path.lineTo(p[0], p[1]);
+                }
+            }
+            try {
+                b.addStroke(new GestureDescription.StrokeDescription(path, start, dur));
+                added++;
+                total = Math.max(total, start + dur);
+            } catch (Exception e) {
+                Log.d(TAG, "macro pass stroke skipped " + e);
+            }
+        }
+        if (added == 0) return;
+        final GestureDescription gd = b.build();
+        final int n = added;
+        Log.d(TAG, "macro pass strokes=" + n + " dur=" + total);
+        recordPassPending = true;
+        setCaptureTouchable(false);
+        final Runnable fire = new Runnable() {
+            @Override
+            public void run() {
+                if (!recording) {
+                    recordPassPending = false;
+                    return;
+                }
+                boolean ok = dispatchGesture(gd, new GestureResultCallback() {
+                    @Override
+                    public void onCompleted(GestureDescription gestureDescription) {
+                        recordPassDone();
+                    }
+
+                    @Override
+                    public void onCancelled(GestureDescription gestureDescription) {
+                        recordPassDone();
+                    }
+                }, handler);
+                if (!ok) recordPassDone();
+            }
+        };
+        // Đợi 2 khung hình để cửa sổ ghi nhận FLAG_NOT_TOUCHABLE rồi mới bắn vào game.
+        handler.postDelayed(fire, 40L);
+    }
+
+    private void recordPassDone() {
+        recordPassPending = false;
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (recording) setCaptureTouchable(true);
+            }
+        }, 30L);
     }
 
     private void finishRecordPointer(int id, long now) {
@@ -886,15 +987,16 @@ public class AutoClickService extends AccessibilityService {
             frame.setColor(Ui.ORANGE);
             dot.setStyle(Paint.Style.FILL);
             dot.setColor(Ui.CYAN);
-            setBackgroundColor(0x33000000);
+            setBackgroundColor(0x14000000);
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
             float d = getResources().getDisplayMetrics().density;
+            frame.setStrokeWidth(2f * d);
             canvas.drawRect(2f * d, 2f * d, getWidth() - 2f * d, getHeight() - 2f * d, frame);
-            for (float[] p : dots) canvas.drawCircle(p[0], p[1], 13f * d, dot);
+            for (float[] p : dots) canvas.drawCircle(p[0], p[1], 10f * d, dot);
         }
 
         private float[] screenPoint(MotionEvent e, int index) {
@@ -944,10 +1046,12 @@ public class AutoClickService extends AccessibilityService {
             }
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
                 finishRecordPointer(e.getPointerId(e.getActionIndex()), now);
+                if (recordActiveIds.isEmpty()) flushRecordPassthrough();
                 return true;
             }
             if (action == MotionEvent.ACTION_CANCEL) {
                 finishAllRecordPointers();
+                flushRecordPassthrough();
                 return true;
             }
             return true;

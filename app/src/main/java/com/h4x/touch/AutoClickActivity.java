@@ -185,7 +185,7 @@ public class AutoClickActivity extends Activity {
             refresh();
         });
         TextView macroHint = Ui.hint(this,
-                "Khác AutoClick (chỉ lặp 1 điểm): macro ghi lại đúng thứ tự chạm/kéo nhiều điểm + nhịp thời gian trong game rồi tự bấm lại y hệt theo vòng lặp. Vào game → mở H4X → Ghi macro (hoặc bấm nút trên) → chạm các vị trí cần bấm → ■ Lưu → chạm nút MACRO nổi để chạy/dừng.");
+                "Khác AutoClick (chỉ lặp 1 điểm): macro ghi lại đúng thứ tự chạm/kéo nhiều điểm + nhịp thời gian trong game rồi tự bấm lại y hệt theo vòng lặp. Vào game → mở H4X → Ghi macro → bấm ● Ghi rồi thao tác như bình thường (mỗi thao tác được bắn ngay vào game nên game vẫn phản hồi, hơi trễ ~0.1s) → bấm ■ Lưu → chạm nút MACRO nổi để chạy/dừng.");
         macroHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         macroCard.addView(macroHint);
 

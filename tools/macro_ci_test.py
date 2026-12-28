@@ -46,6 +46,9 @@ def main():
     bx, by, bw, bh = map(int, m[-1])
     mx, my = bx + bw // 2, by + bh // 2
     print("record main button at", (mx, my))
+    # Đưa app ra nền để cú bắn xuyên (pass-through) không bấm nhầm nút của app.
+    ac.adb("shell", "input", "keyevent", "3")
+    time.sleep(0.8)
     ac.adb("root")
     time.sleep(1.5)
     ac.adb("wait-for-device")
@@ -74,7 +77,14 @@ def main():
     tap_raw(dev, p1[0], p1[1], 0.06)
     time.sleep(0.45)
     tap_raw(dev, p2[0], p2[1], 0.06)
-    time.sleep(0.25)
+    time.sleep(0.4)
+    l = logs()
+    print("---- logs after 2 recorded taps ----")
+    print(l.strip() or "(none)")
+    passes = re.findall(r"macro pass strokes=(\d+)", l)
+    if len(passes) < 2:
+        print("FAIL: pass-through not dispatched for recorded taps (%d)" % len(passes))
+        return 1
 
     # 3) Bấm ■ Lưu
     ac.adb("logcat", "-c")
