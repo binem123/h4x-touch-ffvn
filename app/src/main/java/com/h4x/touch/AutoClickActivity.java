@@ -21,6 +21,10 @@ public class AutoClickActivity extends Activity {
     private TextView posStatus;
     private TextView bubbleStatus;
     private Button bubbleBtn;
+    private Button macroRunBtn;
+    private Button macroBubbleBtn;
+    private Button macroGapBtn;
+    private TextView macroStatus;
     private EditText durationEdit;
     private EditText intervalEdit;
 
@@ -39,8 +43,8 @@ public class AutoClickActivity extends Activity {
         blp.setMargins(0, 0, 0, Ui.dp(this, 10));
         content.addView(back, blp);
 
-        content.addView(Ui.title(this, "AutoClick Macro"));
-        TextView sub = Ui.subtitle(this, "Spam keo FF VN — bấm cực nhanh, vẫn kéo tâm bình thường");
+        content.addView(Ui.title(this, "AutoClick & Macro"));
+        TextView sub = Ui.subtitle(this, "AutoClick lặp 1 điểm + Macro ghi nhiều bước kiểu Nebula / Panda");
         sub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
         content.addView(sub);
 
@@ -125,6 +129,65 @@ public class AutoClickActivity extends Activity {
                 "Mặc định: chạm 20 ms, nhịp 15 ms (bấm nối tiếp liền tay). Trong game mỗi cú chạm luôn được giữ tối thiểu 15 ms để game kịp nhận; nhịp nhỏ hơn thời gian chạm sẽ bấm ngay khi vừa nhả.");
         speedHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         speedCard.addView(speedHint);
+
+        // --- macro nhiều bước ---
+        LinearLayout macroCard = Ui.card(this, content);
+        macroCard.addView(Ui.text(this, "Macro nhiều bước (như Nebula / Panda)", 16, Ui.TEXT, true));
+        macroStatus = Ui.text(this, "", 13, Ui.CYAN, true);
+        macroStatus.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
+        macroCard.addView(macroStatus);
+        Ui.addButton(this, macroCard, "Ghi macro trong game", true, v -> {
+            AutoClickService s = AutoClickService.get();
+            if (s == null) {
+                Ui.toast(this, "Bật dịch vụ Trợ năng trước");
+                return;
+            }
+            s.showRecordBar();
+            Ui.openFreeFireVN(this);
+            refresh();
+        });
+        macroRunBtn = Ui.addButton(this, macroCard, "▶ Chạy macro", false, v -> {
+            AutoClickService s = AutoClickService.get();
+            if (s == null) {
+                Ui.toast(this, "Bật dịch vụ Trợ năng trước");
+                return;
+            }
+            s.toggleMacro();
+            refresh();
+        });
+        macroBubbleBtn = Ui.addButton(this, macroCard, "Hiện nút MACRO nổi", false, v -> {
+            AutoClickService s = AutoClickService.get();
+            if (s == null) {
+                Ui.toast(this, "Bật dịch vụ Trợ năng trước");
+                return;
+            }
+            s.setMacroBubbleVisible(!s.isMacroBubbleVisible());
+            refresh();
+        });
+        Ui.addButton(this, macroCard, "Xóa macro", false, v -> {
+            AutoClickService s = AutoClickService.get();
+            if (s != null) s.stopMacroPlayback();
+            prefs.edit().remove(AutoClickService.KEY_MACRO).apply();
+            Ui.toast(this, "Đã xóa macro");
+            refresh();
+        });
+        macroGapBtn = Ui.addButton(this, macroCard, "Nghỉ giữa mỗi vòng: 10 ms", false, v -> {
+            final int[] gaps = {0, 10, 25, 50, 100, 250, 500, 1000, 2000};
+            int cur = prefs.getInt(AutoClickService.KEY_MACRO_LOOP_GAP, 10);
+            int next = gaps[0];
+            for (int g : gaps) {
+                if (g > cur) {
+                    next = g;
+                    break;
+                }
+            }
+            prefs.edit().putInt(AutoClickService.KEY_MACRO_LOOP_GAP, next).apply();
+            refresh();
+        });
+        TextView macroHint = Ui.hint(this,
+                "Khác AutoClick (chỉ lặp 1 điểm): macro ghi lại đúng thứ tự chạm/kéo nhiều điểm + nhịp thời gian trong game rồi tự bấm lại y hệt theo vòng lặp. Vào game → mở H4X → Ghi macro (hoặc bấm nút trên) → chạm các vị trí cần bấm → ■ Lưu → chạm nút MACRO nổi để chạy/dừng.");
+        macroHint.setPadding(0, Ui.dp(this, 6), 0, 0);
+        macroCard.addView(macroHint);
 
         // --- floating trigger ---
         LinearLayout bubbleCard = Ui.card(this, content);
@@ -266,6 +329,31 @@ public class AutoClickActivity extends Activity {
         if (bubbleBtn != null) {
             bubbleBtn.setText(s != null && s.isBubbleVisible()
                     ? "Ẩn nút AUTO" : "Hiện nút AUTO trên game");
+        }
+        if (macroStatus != null) {
+            int mc = AutoClickService.macroCount(prefs);
+            long md = AutoClickService.macroDurationMs(prefs);
+            boolean playing = s != null && s.isMacroPlaying();
+            if (mc <= 0) {
+                macroStatus.setText("○ Chưa có macro — bấm Ghi macro trong game");
+                macroStatus.setTextColor(Ui.RED);
+            } else {
+                macroStatus.setText((playing ? "● Đang chạy · " : "● ") + mc + " thao tác · "
+                        + String.format(Locale.US, "%.2f", md / 1000.0) + " giây");
+                macroStatus.setTextColor(playing ? Ui.ORANGE : Ui.GREEN);
+            }
+        }
+        if (macroRunBtn != null) {
+            boolean playing = s != null && s.isMacroPlaying();
+            macroRunBtn.setText(playing ? "■ Dừng macro" : "▶ Chạy macro");
+        }
+        if (macroBubbleBtn != null) {
+            boolean vis = s != null && s.isMacroBubbleVisible();
+            macroBubbleBtn.setText(vis ? "Ẩn nút MACRO nổi" : "Hiện nút MACRO nổi");
+        }
+        if (macroGapBtn != null) {
+            int gap = prefs.getInt(AutoClickService.KEY_MACRO_LOOP_GAP, 10);
+            macroGapBtn.setText("Nghỉ giữa mỗi vòng: " + gap + " ms");
         }
     }
 

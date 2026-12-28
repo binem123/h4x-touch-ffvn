@@ -21,6 +21,12 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * AutoClick Macro cho Free Fire VN: bấm lặp tại một điểm (nút Keo / Gloo Wall) bằng
  * AccessibilityService.dispatchGesture. Nút AUTO nổi: chạm để bật/tắt spam (không cần
@@ -38,10 +44,18 @@ public class AutoClickService extends AccessibilityService {
     public static final String KEY_PICKER = "picker_enabled";
     public static final String KEY_BX = "bubble_x";
     public static final String KEY_BY = "bubble_y";
+    public static final String KEY_MACRO = "macro_json";
+    public static final String KEY_MACRO_LOOP_GAP = "macro_loop_gap";
+    public static final String KEY_MACRO_BUBBLE = "macro_bubble_enabled";
+    public static final String KEY_MACRO_BX = "macro_bubble_x";
+    public static final String KEY_MACRO_BY = "macro_bubble_y";
 
     public static final double MIN_MS = 0.001;
     public static final double MAX_MS = 100.0;
     private static final String TAG = "H4XAutoClick";
+    private static final int MAX_RECORD_MS = 30000;
+    private static final long MAX_GESTURE_MS = 55000L;
+    private static final int MAX_POINTS_PER_STROKE = 96;
 
     private static volatile AutoClickService instance;
 
@@ -59,6 +73,79 @@ public class AutoClickService extends AccessibilityService {
     private TextView panelIntervalBtn;
     private TextView panelDurationBtn;
     private TextView panelBubbleBtn;
+    private TextView panelMacroBtn;
+
+    private TextView macroBubble;
+    private WindowManager.LayoutParams macroBubbleLp;
+    private boolean macroPlaying = false;
+    private boolean macroPending = false;
+    private Runnable macroStartRunnable;
+    private final Runnable macroNextRunnable = new Runnable() {
+        @Override
+        public void run() {
+            dispatchMacroNext();
+        }
+    };
+    private GestureDescription macroGesture;
+    private long macroGestureDuration = 0L;
+    private int macroGestureStrokes = 0;
+    private int macroIter = 0;
+    private int macroDone = 0;
+    private int macroCancel = 0;
+    private int macroFails = 0;
+    private final GestureResultCallback macroCallback = new GestureResultCallback() {
+        @Override
+        public void onCompleted(GestureDescription gestureDescription) {
+            macroDone++;
+            if (!macroPlaying) return;
+            macroIter++;
+            handler.removeCallbacks(macroNextRunnable);
+            handler.postDelayed(macroNextRunnable, macroLoopGapMs());
+        }
+
+        @Override
+        public void onCancelled(GestureDescription gestureDescription) {
+            macroCancel++;
+            if (!macroPlaying) return;
+            handler.removeCallbacks(macroNextRunnable);
+            handler.postDelayed(macroNextRunnable, 30L);
+        }
+    };
+
+    private LinearLayout recordBar;
+    private WindowManager.LayoutParams recordBarLp;
+    private TextView recordBarStatus;
+    private TextView recordBarMainBtn;
+    private TextView recordBarCancelBtn;
+    private View recordCapture;
+    private boolean recording = false;
+    private long recordStartNs = 0L;
+    private final ArrayList<MacroStroke> recordStrokes = new ArrayList<>();
+    private final ArrayList<MacroStroke> recordActive = new ArrayList<>();
+    private final ArrayList<Integer> recordActiveIds = new ArrayList<>();
+    private final Runnable recordTick = new Runnable() {
+        @Override
+        public void run() {
+            if (!recording) return;
+            long elapsed = (System.nanoTime() - recordStartNs) / 1000000L;
+            if (elapsed >= MAX_RECORD_MS) {
+                saveMacroRecording();
+                return;
+            }
+            if (recordBarStatus != null) {
+                recordBarStatus.setText("Ghi " + fmtSec(elapsed) + " · "
+                        + (recordStrokes.size()) + " thao tác");
+            }
+            handler.postDelayed(this, 100L);
+        }
+    };
+
+    /** Một thao tác trong macro: bắt đầu ở startMs, giữ/kéo durationMs theo danh sách điểm. */
+    public static class MacroStroke {
+        public long startMs;
+        public long durationMs;
+        public final ArrayList<float[]> points = new ArrayList<>();
+    }
 
     private double intervalMs = 10.0;
     private double durationMs = 1.0;
@@ -109,6 +196,7 @@ public class AutoClickService extends AccessibilityService {
         Log.d(TAG, "service connected");
         if (prefs.getBoolean(KEY_PICKER, false)) showPicker();
         if (prefs.getBoolean(KEY_BUBBLE, false)) showBubble();
+        if (prefs.getBoolean(KEY_MACRO_BUBBLE, false)) showMacroBubble();
     }
 
     @Override
@@ -123,6 +211,8 @@ public class AutoClickService extends AccessibilityService {
     public boolean onUnbind(android.content.Intent intent) {
         removePicker();
         removeBubble();
+        removeMacroBubble();
+        removeRecordBar();
         removePanel();
         return super.onUnbind(intent);
     }
@@ -131,6 +221,8 @@ public class AutoClickService extends AccessibilityService {
     public void onDestroy() {
         removePicker();
         removeBubble();
+        removeMacroBubble();
+        removeRecordBar();
         removePanel();
         if (instance == this) instance = null;
         super.onDestroy();
@@ -479,6 +571,619 @@ public class AutoClickService extends AccessibilityService {
         pendingStart = false;
     }
 
+    // ---------------- macro nhiều bước (ghi thao tác thật rồi phát lại) ----------------
+
+    public static String fmtSec(long ms) {
+        return String.format(java.util.Locale.US, "%.2fs", Math.max(0L, ms) / 1000.0);
+    }
+
+    private static String macroToJson(List<MacroStroke> strokes) {
+        try {
+            JSONArray arr = new JSONArray();
+            for (MacroStroke s : strokes) {
+                JSONObject o = new JSONObject();
+                o.put("s", s.startMs);
+                o.put("d", s.durationMs);
+                JSONArray pts = new JSONArray();
+                for (float[] p : s.points) {
+                    JSONArray pt = new JSONArray();
+                    pt.put(Math.round(p[0] * 10.0) / 10.0);
+                    pt.put(Math.round(p[1] * 10.0) / 10.0);
+                    pts.put(pt);
+                }
+                o.put("p", pts);
+                arr.put(o);
+            }
+            return arr.toString();
+        } catch (Exception e) {
+            return "[]";
+        }
+    }
+
+    private static ArrayList<MacroStroke> macroFromJson(String json) {
+        ArrayList<MacroStroke> list = new ArrayList<>();
+        if (json == null || json.isEmpty()) return list;
+        try {
+            JSONArray arr = new JSONArray(json);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                MacroStroke s = new MacroStroke();
+                s.startMs = Math.max(0L, o.optLong("s", 0L));
+                s.durationMs = Math.max(15L, Math.min(10000L, o.optLong("d", 40L)));
+                JSONArray pts = o.optJSONArray("p");
+                if (pts == null) continue;
+                for (int j = 0; j < pts.length(); j++) {
+                    JSONArray pt = pts.optJSONArray(j);
+                    if (pt == null || pt.length() < 2) continue;
+                    s.points.add(new float[]{(float) pt.optDouble(0, 0), (float) pt.optDouble(1, 0)});
+                }
+                if (!s.points.isEmpty()) list.add(s);
+            }
+        } catch (Exception ignored) {}
+        return list;
+    }
+
+    private static long macroDurationOf(List<MacroStroke> strokes) {
+        long max = 0L;
+        for (MacroStroke s : strokes) max = Math.max(max, s.startMs + s.durationMs);
+        return max;
+    }
+
+    public static int macroCount(SharedPreferences p) {
+        return p == null ? 0 : macroFromJson(p.getString(KEY_MACRO, "")).size();
+    }
+
+    public static long macroDurationMs(SharedPreferences p) {
+        return p == null ? 0L : macroDurationOf(macroFromJson(p.getString(KEY_MACRO, "")));
+    }
+
+    public boolean isMacroPlaying() {
+        return macroPlaying;
+    }
+
+    public boolean isMacroBubbleVisible() {
+        return macroBubble != null;
+    }
+
+    public int getMacroLoopGap() {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        return Math.max(0, Math.min(5000, prefs.getInt(KEY_MACRO_LOOP_GAP, 10)));
+    }
+
+    public void setMacroLoopGap(int ms) {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.edit().putInt(KEY_MACRO_LOOP_GAP, Math.max(0, Math.min(5000, ms))).apply();
+    }
+
+    public void setMacroBubbleVisible(boolean visible) {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.edit().putBoolean(KEY_MACRO_BUBBLE, visible).apply();
+        if (visible) showMacroBubble(); else removeMacroBubble();
+        updatePanel();
+    }
+
+    public void toggleMacro() {
+        if (macroPlaying) stopMacroPlayback(); else startMacroPlayback();
+    }
+
+    // ----- ghi macro: thanh điều khiển nổi + lớp bắt cảm ứng toàn màn hình -----
+
+    private LinearLayout.LayoutParams barBtnLp() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(4), 0, dp(2), 0);
+        return lp;
+    }
+
+    public void showRecordBar() {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        if (wm == null) wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        if (recordBar != null) {
+            Ui.toast(this, "Thanh ghi macro đang mở trên màn hình");
+            return;
+        }
+        if (wm == null) return;
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(10), dp(7), dp(8), dp(7));
+        bar.setBackground(Ui.rounded(this, 0xF2111827, 16, Ui.ORANGE));
+        recordBarStatus = Ui.text(this, "Macro nhiều bước", 12, Ui.TEXT, true);
+        bar.addView(recordBarStatus);
+        recordBarMainBtn = panelButton("● Ghi", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (recording) saveMacroRecording(); else beginMacroRecording();
+            }
+        });
+        bar.addView(recordBarMainBtn, barBtnLp());
+        recordBarCancelBtn = panelButton("Đóng", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                removeRecordBar();
+            }
+        });
+        bar.addView(recordBarCancelBtn, barBtnLp());
+        recordBarLp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT);
+        recordBarLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        recordBarLp.y = dp(36);
+        try {
+            wm.addView(bar, recordBarLp);
+            recordBar = bar;
+        } catch (Exception e) {
+            recordBar = null;
+            Log.d(TAG, "record bar error " + e);
+            Ui.toast(this, "Không mở được thanh ghi macro");
+            return;
+        }
+        Log.d(TAG, "record bar shown");
+        logRecordBarRects();
+        Ui.toast(this, "Bấm ● Ghi rồi chạm theo thứ tự trong game, xong bấm ■ Lưu");
+    }
+
+    private void logRecordBarRects() {
+        if (recordBar == null) return;
+        recordBar.post(new Runnable() {
+            @Override
+            public void run() {
+                if (recordBar == null || recordBar.getParent() == null) return;
+                int[] loc = new int[2];
+                recordBar.getLocationOnScreen(loc);
+                Log.d(TAG, "record bar rect x=" + loc[0] + " y=" + loc[1]
+                        + " w=" + recordBar.getWidth() + " h=" + recordBar.getHeight());
+                logViewRect("record main rect", recordBarMainBtn);
+                logViewRect("record cancel rect", recordBarCancelBtn);
+            }
+        });
+    }
+
+    private void logViewRect(String label, View v) {
+        if (v == null || v.getParent() == null) return;
+        int[] loc = new int[2];
+        v.getLocationOnScreen(loc);
+        Log.d(TAG, label + " x=" + loc[0] + " y=" + loc[1]
+                + " w=" + v.getWidth() + " h=" + v.getHeight());
+    }
+
+    private void beginMacroRecording() {
+        if (recordBar == null || recording || wm == null) return;
+        if (picker != null) setPickerVisible(false);
+        if (autoSpamming()) stopSpam();
+        if (macroPlaying) stopMacroPlayback();
+        recordStrokes.clear();
+        recordActive.clear();
+        recordActiveIds.clear();
+        recording = true;
+        recordStartNs = System.nanoTime();
+        RecordView rv = new RecordView(this);
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.TOP | Gravity.START;
+        // Cho lớp bắt cảm ứng nằm dưới thanh điều khiển.
+        try { wm.removeView(recordBar); } catch (Exception ignored) {}
+        try {
+            wm.addView(rv, lp);
+            recordCapture = rv;
+        } catch (Exception e) {
+            recordCapture = null;
+            Log.d(TAG, "capture error " + e);
+        }
+        try { wm.addView(recordBar, recordBarLp); } catch (Exception ignored) {}
+        if (recordBarMainBtn != null) recordBarMainBtn.setText("■ Lưu");
+        if (recordBarCancelBtn != null) recordBarCancelBtn.setText("Hủy");
+        if (recordBarStatus != null) recordBarStatus.setText("Ghi 0.00s · 0 thao tác");
+        handler.removeCallbacks(recordTick);
+        handler.post(recordTick);
+        Log.d(TAG, "macro rec start");
+    }
+
+    private void stopCapture() {
+        handler.removeCallbacks(recordTick);
+        if (recordCapture != null && wm != null) {
+            try { wm.removeView(recordCapture); } catch (Exception ignored) {}
+        }
+        recordCapture = null;
+        recording = false;
+    }
+
+    private void finishRecordPointer(int id, long now) {
+        int i = recordActiveIds.indexOf(id);
+        if (i < 0) return;
+        MacroStroke s = recordActive.remove(i);
+        recordActiveIds.remove(i);
+        long endMs = (now - recordStartNs) / 1000000L;
+        s.durationMs = Math.max(15L, Math.min(10000L, endMs - s.startMs));
+    }
+
+    private void finishAllRecordPointers() {
+        long now = System.nanoTime();
+        while (!recordActiveIds.isEmpty()) {
+            finishRecordPointer(recordActiveIds.get(recordActiveIds.size() - 1), now);
+        }
+    }
+
+    private void saveMacroRecording() {
+        if (!recording) return;
+        finishAllRecordPointers();
+        stopCapture();
+        if (recordStrokes.isEmpty()) {
+            Log.d(TAG, "macro save empty");
+            Ui.toast(this, "Chưa ghi được thao tác nào — bấm ● Ghi rồi chạm lên màn hình");
+            resetRecordBarIdle();
+            return;
+        }
+        if (recordStrokes.size() > 80) {
+            // Giữ 80 thao tác đầu để không vượt giới hạn 60s của GestureDescription.
+            while (recordStrokes.size() > 80) recordStrokes.remove(recordStrokes.size() - 1);
+        }
+        long dur = macroDurationOf(recordStrokes);
+        if (dur > MAX_GESTURE_MS) {
+            // Bỏ các thao tác bắt đầu quá muộn để vừa 1 lần phát.
+            ArrayList<MacroStroke> kept = new ArrayList<>();
+            for (MacroStroke s : recordStrokes) {
+                if (s.startMs + s.durationMs <= MAX_GESTURE_MS) kept.add(s);
+            }
+            recordStrokes.clear();
+            recordStrokes.addAll(kept);
+            dur = macroDurationOf(recordStrokes);
+        }
+        prefs.edit().putString(KEY_MACRO, macroToJson(recordStrokes)).apply();
+        Log.d(TAG, "macro saved strokes=" + recordStrokes.size() + " dur=" + dur);
+        Ui.toast(this, "Đã lưu macro: " + recordStrokes.size() + " thao tác · " + fmtSec(dur)
+                + " — chạm nút MACRO nổi để chạy/dừng");
+        removeRecordBar();
+        setMacroBubbleVisible(true);
+    }
+
+    private void resetRecordBarIdle() {
+        if (recordBarMainBtn != null) recordBarMainBtn.setText("● Ghi");
+        if (recordBarCancelBtn != null) recordBarCancelBtn.setText("Đóng");
+        if (recordBarStatus != null) recordBarStatus.setText("Macro nhiều bước");
+        logRecordBarRects();
+    }
+
+    public void removeRecordBar() {
+        boolean wasRecording = recording;
+        stopCapture();
+        recordStrokes.clear();
+        recordActive.clear();
+        recordActiveIds.clear();
+        if (recordBar != null && wm != null) {
+            try { wm.removeView(recordBar); } catch (Exception ignored) {}
+        }
+        recordBar = null;
+        recordBarLp = null;
+        recordBarStatus = null;
+        recordBarMainBtn = null;
+        recordBarCancelBtn = null;
+        if (wasRecording) Ui.toast(this, "Đã hủy ghi macro");
+    }
+
+    private class RecordView extends View {
+        private final Paint frame = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final ArrayList<float[]> dots = new ArrayList<>();
+
+        RecordView(Context c) {
+            super(c);
+            float d = c.getResources().getDisplayMetrics().density;
+            frame.setStyle(Paint.Style.STROKE);
+            frame.setStrokeWidth(3f * d);
+            frame.setColor(Ui.ORANGE);
+            dot.setStyle(Paint.Style.FILL);
+            dot.setColor(Ui.CYAN);
+            setBackgroundColor(0x33000000);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float d = getResources().getDisplayMetrics().density;
+            canvas.drawRect(2f * d, 2f * d, getWidth() - 2f * d, getHeight() - 2f * d, frame);
+            for (float[] p : dots) canvas.drawCircle(p[0], p[1], 13f * d, dot);
+        }
+
+        private float[] screenPoint(MotionEvent e, int index) {
+            int[] loc = new int[2];
+            getLocationOnScreen(loc);
+            return new float[]{e.getX(index) + loc[0], e.getY(index) + loc[1]};
+        }
+
+        private void addDot(float[] p) {
+            dots.add(p);
+            if (dots.size() > 48) dots.remove(0);
+            invalidate();
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            if (!recording) return true;
+            long now = System.nanoTime();
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                int idx = e.getActionIndex();
+                int id = e.getPointerId(idx);
+                float[] p = screenPoint(e, idx);
+                MacroStroke s = new MacroStroke();
+                s.startMs = Math.max(0L, (now - recordStartNs) / 1000000L);
+                s.points.add(p);
+                recordStrokes.add(s);
+                recordActive.add(s);
+                recordActiveIds.add(id);
+                addDot(p);
+                return true;
+            }
+            if (action == MotionEvent.ACTION_MOVE) {
+                for (int i = 0; i < e.getPointerCount(); i++) {
+                    int ai = recordActiveIds.indexOf(e.getPointerId(i));
+                    if (ai < 0) continue;
+                    MacroStroke s = recordActive.get(ai);
+                    if (s.points.size() >= MAX_POINTS_PER_STROKE) continue;
+                    float[] p = screenPoint(e, i);
+                    float[] last = s.points.get(s.points.size() - 1);
+                    if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= 4f) {
+                        s.points.add(p);
+                        addDot(p);
+                    }
+                }
+                return true;
+            }
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
+                finishRecordPointer(e.getPointerId(e.getActionIndex()), now);
+                return true;
+            }
+            if (action == MotionEvent.ACTION_CANCEL) {
+                finishAllRecordPointers();
+                return true;
+            }
+            return true;
+        }
+    }
+
+    // ----- phát lại macro -----
+
+    private boolean autoSpamming() {
+        return spamming;
+    }
+
+    private int macroLoopGapMs() {
+        return getMacroLoopGap();
+    }
+
+    private GestureDescription buildMacroGesture(List<MacroStroke> strokes) {
+        if (strokes.isEmpty()) return null;
+        GestureDescription.Builder b = new GestureDescription.Builder();
+        long maxDur = 0L;
+        int added = 0;
+        for (MacroStroke s : strokes) {
+            if (s.points.isEmpty()) continue;
+            long start = s.startMs;
+            if (start >= MAX_GESTURE_MS) continue;
+            long dur = Math.max(15L, s.durationMs);
+            if (start + dur > MAX_GESTURE_MS) dur = MAX_GESTURE_MS - start;
+            if (dur < 1L) continue;
+            Path path = new Path();
+            float[] p0 = s.points.get(0);
+            path.moveTo(p0[0], p0[1]);
+            if (s.points.size() == 1) {
+                // Dịch nhẹ để game nhận là cú chạm thật (giống AutoClick).
+                path.lineTo(p0[0] + 0.75f, p0[1] + 0.75f);
+            } else {
+                for (int i = 1; i < s.points.size(); i++) {
+                    float[] p = s.points.get(i);
+                    path.lineTo(p[0], p[1]);
+                }
+            }
+            try {
+                b.addStroke(new GestureDescription.StrokeDescription(path, start, dur));
+                added++;
+                maxDur = Math.max(maxDur, start + dur);
+            } catch (Exception e) {
+                Log.d(TAG, "macro stroke skipped " + e);
+            }
+        }
+        if (added == 0) return null;
+        macroGestureStrokes = added;
+        macroGestureDuration = maxDur;
+        return b.build();
+    }
+
+    public void startMacroPlayback() {
+        if (macroPlaying) return;
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        ArrayList<MacroStroke> list = macroFromJson(prefs.getString(KEY_MACRO, ""));
+        GestureDescription gd = buildMacroGesture(list);
+        if (gd == null) {
+            Log.d(TAG, "macro start blocked: empty");
+            Ui.toast(this, "Chưa có macro — mở AutoClick & Macro → Ghi macro trong game");
+            return;
+        }
+        if (spamming) stopSpam();
+        macroPlaying = true;
+        macroPending = false;
+        macroFails = 0;
+        macroIter = 0;
+        macroDone = 0;
+        macroCancel = 0;
+        macroGesture = gd;
+        Log.d(TAG, "macro start strokes=" + macroGestureStrokes + " dur=" + macroGestureDuration
+                + " gap=" + macroLoopGapMs());
+        handler.removeCallbacks(macroNextRunnable);
+        dispatchMacroNext();
+        updateMacroBubbleStyle();
+        updatePanel();
+    }
+
+    private void dispatchMacroNext() {
+        if (!macroPlaying || macroGesture == null) return;
+        boolean ok = dispatchGesture(macroGesture, macroCallback, handler);
+        if (!ok) {
+            macroFails++;
+            Log.d(TAG, "macro dispatch failed #" + macroFails);
+            if (macroFails >= 20) {
+                stopMacroPlayback();
+            } else {
+                handler.removeCallbacks(macroNextRunnable);
+                handler.postDelayed(macroNextRunnable, 30L);
+            }
+        } else {
+            macroFails = 0;
+        }
+    }
+
+    public void stopMacroPlayback() {
+        if (!macroPlaying) {
+            updateMacroBubbleStyle();
+            return;
+        }
+        macroPlaying = false;
+        handler.removeCallbacks(macroNextRunnable);
+        Log.d(TAG, "macro stop iter=" + macroIter + " done=" + macroDone + " cancel=" + macroCancel);
+        updateMacroBubbleStyle();
+        updatePanel();
+    }
+
+    // ----- nút MACRO nổi -----
+
+    private void showMacroBubble() {
+        if (macroBubble != null || wm == null) return;
+        macroBubble = new TextView(this);
+        macroBubble.setText("MACRO");
+        macroBubble.setTextSize(13);
+        macroBubble.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        macroBubble.setTextColor(Ui.BG);
+        macroBubble.setGravity(Gravity.CENTER);
+        macroBubble.setPadding(dp(10), dp(9), dp(10), dp(9));
+        macroBubble.setElevation(dp(4));
+        macroBubbleLp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        macroBubbleLp.gravity = Gravity.TOP | Gravity.START;
+        macroBubbleLp.x = prefs.getInt(KEY_MACRO_BX, dp(16));
+        macroBubbleLp.y = prefs.getInt(KEY_MACRO_BY, dp(240));
+        macroBubble.setOnTouchListener(new View.OnTouchListener() {
+            float downRawX, downRawY;
+            int startX, startY;
+            boolean moved;
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downRawX = e.getRawX();
+                        downRawY = e.getRawY();
+                        startX = macroBubbleLp.x;
+                        startY = macroBubbleLp.y;
+                        moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - downRawX;
+                        float dy = e.getRawY() - downRawY;
+                        if (!moved && (Math.abs(dx) > dp(6) || Math.abs(dy) > dp(6))) {
+                            moved = true;
+                            cancelMacroPending();
+                            stopMacroPlayback();
+                        }
+                        if (moved) {
+                            macroBubbleLp.x = startX + (int) dx;
+                            macroBubbleLp.y = startY + (int) dy;
+                            try { wm.updateViewLayout(macroBubble, macroBubbleLp); } catch (Exception ignored) {}
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        if (moved) {
+                            prefs.edit().putInt(KEY_MACRO_BX, macroBubbleLp.x)
+                                    .putInt(KEY_MACRO_BY, macroBubbleLp.y).apply();
+                        } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                            if (macroPlaying) {
+                                stopMacroPlayback();
+                            } else {
+                                cancelMacroPending();
+                                macroPending = true;
+                                macroStartRunnable = new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        macroPending = false;
+                                        macroStartRunnable = null;
+                                        startMacroPlayback();
+                                    }
+                                };
+                                handler.postDelayed(macroStartRunnable, 120L);
+                            }
+                        } else if (macroPlaying) {
+                            Log.d(TAG, "macro bubble cancel while playing -> stop");
+                            stopMacroPlayback();
+                        }
+                        updateMacroBubbleStyle();
+                        return true;
+                }
+                return false;
+            }
+        });
+        try {
+            wm.addView(macroBubble, macroBubbleLp);
+            Log.d(TAG, "macro bubble shown x=" + macroBubbleLp.x + " y=" + macroBubbleLp.y);
+        } catch (Exception e) {
+            macroBubble = null;
+            Log.d(TAG, "macro bubble error " + e);
+            return;
+        }
+        updateMacroBubbleStyle();
+        macroBubble.post(new Runnable() {
+            @Override
+            public void run() {
+                if (macroBubble == null || macroBubble.getParent() == null) return;
+                int[] loc = new int[2];
+                macroBubble.getLocationOnScreen(loc);
+                Log.d(TAG, "macro bubble rect x=" + loc[0] + " y=" + loc[1]
+                        + " w=" + macroBubble.getWidth() + " h=" + macroBubble.getHeight());
+            }
+        });
+    }
+
+    private void removeMacroBubble() {
+        cancelMacroPending();
+        stopMacroPlayback();
+        if (macroBubble != null && wm != null) {
+            try { wm.removeView(macroBubble); } catch (Exception ignored) {}
+        }
+        macroBubble = null;
+        macroBubbleLp = null;
+    }
+
+    private void updateMacroBubbleStyle() {
+        if (macroBubble == null) return;
+        boolean active = macroPlaying || macroPending;
+        macroBubble.setBackground(Ui.rounded(this, active ? Ui.ORANGE : 0xFFA855F7, 22, 0));
+        macroBubble.setTextColor(Ui.BG);
+    }
+
+    private void cancelMacroPending() {
+        if (macroStartRunnable != null) {
+            handler.removeCallbacks(macroStartRunnable);
+            macroStartRunnable = null;
+        }
+        macroPending = false;
+    }
+
     // ---------------- in-game control panel (mở từ menu trong game của Nebula) ----------------
 
     private static final double[] INTERVAL_PRESETS =
@@ -597,6 +1302,22 @@ public class AutoClickService extends AccessibilityService {
             }
         }), panelBtnLp());
 
+        LinearLayout row4 = Ui.row(this);
+        root.addView(row4);
+        row4.addView(panelButton("Ghi macro", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                removePanel();
+                showRecordBar();
+            }
+        }), panelBtnLp());
+        panelMacroBtn = panelButton("Macro ▶", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                toggleMacro();
+                updatePanel();
+            }
+        });
+        row4.addView(panelMacroBtn, panelBtnLp());
+
         panelLp = new WindowManager.LayoutParams(
                 dp(268), WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -629,6 +1350,9 @@ public class AutoClickService extends AccessibilityService {
         if (panelBubbleBtn != null) {
             panelBubbleBtn.setText(bubble != null ? "Ẩn nút AUTO" : "Nút AUTO");
         }
+        if (panelMacroBtn != null) {
+            panelMacroBtn.setText(macroPlaying ? "Macro ■" : "Macro ▶");
+        }
     }
 
     private void removePanel() {
@@ -641,6 +1365,7 @@ public class AutoClickService extends AccessibilityService {
         panelIntervalBtn = null;
         panelDurationBtn = null;
         panelBubbleBtn = null;
+        panelMacroBtn = null;
     }
 
     // ---------------- auto click engine ----------------

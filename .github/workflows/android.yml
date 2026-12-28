@@ -95,6 +95,7 @@ jobs:
             sleep 2
             adb logcat -d -t 400 | grep -E "FATAL EXCEPTION|AndroidRuntime" && exit 1 || true
             python3 tools/autoclick_ci_test.py
+            python3 tools/macro_ci_test.py
 
       - name: Upload screenshots
         if: always()

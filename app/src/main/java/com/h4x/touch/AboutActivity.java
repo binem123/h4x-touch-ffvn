@@ -30,7 +30,8 @@ public class AboutActivity extends Activity {
         card.addView(Ui.text(this, "Mục đích", 16, Ui.TEXT, true));
         TextView p1 = Ui.text(this,
                 "Preset độ nhạy, đo vùng cảm ứng, kiểm tra đa điểm, HUD FPS/nhiệt độ/RAM, "
-                        + "AutoClick Macro spam keo, tốc độ con trỏ và phím tắt cài đặt cho Free Fire VN.",
+                        + "AutoClick & Macro (spam keo, ghi macro nhiều bước kiểu Nebula/Panda), "
+                        + "tốc độ con trỏ và phím tắt cài đặt cho Free Fire VN.",
                 13, Ui.TEXT, false);
         p1.setPadding(0, Ui.dp(this, 7), 0, 0);
         card.addView(p1);
