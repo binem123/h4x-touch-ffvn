@@ -215,7 +215,8 @@ public class MainActivity extends Activity {
     private void requestAddTile() {
         if (Build.VERSION.SDK_INT >= 33) {
             try {
-                requestAddTileService(new android.content.ComponentName(this, BoostTileService.class),
+                android.service.quicksettings.TileService.requestAddTileService(
+                        new android.content.ComponentName(this, BoostTileService.class),
                         "H4X Boost", R.drawable.ic_stat_hud, getMainExecutor(),
                         new java.util.function.IntConsumer() {
                             @Override public void accept(int result) {
