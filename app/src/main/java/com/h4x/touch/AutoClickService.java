@@ -67,7 +67,10 @@ public class AutoClickService extends AccessibilityService {
     private long tapStartNanos = 0L;
     private int tapDone = 0;
     private int tapCancel = 0;
+    private int dispatchFails = 0;
     private Runnable pendingHold;
+    private static final int MIN_GAME_DURATION_MS = 8;
+    private static final String KEY_DEFAULTS_V2 = "defaults_v2";
 
     private final Runnable spamRunnable = new Runnable() {
         @Override
@@ -140,8 +143,31 @@ public class AutoClickService extends AccessibilityService {
         return Math.max(MIN_MS, Math.min(MAX_MS, v));
     }
 
+    public static void migrateDefaults(SharedPreferences prefs) {
+        if (prefs == null || prefs.getBoolean(KEY_DEFAULTS_V2, false)) return;
+        float dur = prefs.getFloat(KEY_DURATION, 1f);
+        float inter = prefs.getFloat(KEY_INTERVAL, 10f);
+        boolean changed = false;
+        if (dur < 5f) {
+            dur = 10f;
+            changed = true;
+        }
+        if (inter < 5f) {
+            inter = 15f;
+            changed = true;
+        }
+        SharedPreferences.Editor e = prefs.edit().putBoolean(KEY_DEFAULTS_V2, true);
+        if (changed) e.putFloat(KEY_DURATION, dur).putFloat(KEY_INTERVAL, inter);
+        e.apply();
+    }
+
+    private void migrateDefaults() {
+        migrateDefaults(prefs);
+    }
+
     public void reloadPrefs() {
         if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        migrateDefaults();
         intervalMs = clampMs(prefs.getFloat(KEY_INTERVAL, 10f));
         durationMs = clampMs(prefs.getFloat(KEY_DURATION, 1f));
         toggleMode = prefs.getInt(KEY_MODE, 0) == 1;
@@ -624,6 +650,7 @@ public class AutoClickService extends AccessibilityService {
         spamming = true;
         tapDone = 0;
         tapCancel = 0;
+        dispatchFails = 0;
         Log.d(TAG, "start target=" + tx + "," + ty + " duration=" + durationMs
                 + " interval=" + intervalMs + " toggle=" + toggleMode);
         handler.removeCallbacks(spamRunnable);
@@ -647,7 +674,10 @@ public class AutoClickService extends AccessibilityService {
             stopSpam();
             return;
         }
-        long dur = Math.max(1L, Math.round(durationMs));
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        tx = Math.max(1, Math.min(Math.max(dm.widthPixels, dm.heightPixels) - 1, tx));
+        ty = Math.max(1, Math.min(Math.max(dm.widthPixels, dm.heightPixels) - 1, ty));
+        long dur = Math.max(MIN_GAME_DURATION_MS, Math.round(durationMs));
         try {
             Path path = new Path();
             path.moveTo((float) tx, (float) ty);
@@ -659,12 +689,56 @@ public class AutoClickService extends AccessibilityService {
             tapStartNanos = System.nanoTime();
             boolean ok = dispatchGesture(gd, tapCallback, handler);
             if (!ok) {
-                Log.d(TAG, "dispatch failed");
-                stopSpam();
+                dispatchFails++;
+                Log.d(TAG, "dispatch failed #" + dispatchFails);
+                if (dispatchFails >= 15) {
+                    stopSpam();
+                } else {
+                    handler.removeCallbacks(spamRunnable);
+                    handler.postDelayed(spamRunnable, 25L);
+                }
+            } else {
+                dispatchFails = 0;
             }
         } catch (Exception e) {
             Log.d(TAG, "dispatch error " + e);
             stopSpam();
+        }
+    }
+
+    /** Bấm thử 1 lần tại vị trí đã đặt (hoặc giữa màn hình) để kiểm tra macro. */
+    public boolean testTap() {
+        if (prefs == null) prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        reloadPrefs();
+        int tx = prefs.getInt(KEY_X, -1);
+        int ty = prefs.getInt(KEY_Y, -1);
+        if (tx < 0 || ty < 0) {
+            DisplayMetrics dm = getResources().getDisplayMetrics();
+            tx = dm.widthPixels / 2;
+            ty = dm.heightPixels / 2;
+        }
+        try {
+            Path path = new Path();
+            path.moveTo((float) tx, (float) ty);
+            long dur = Math.max(20L, Math.round(durationMs));
+            GestureDescription gd = new GestureDescription.Builder()
+                    .addStroke(new GestureDescription.StrokeDescription(path, 0L, dur))
+                    .build();
+            boolean ok = dispatchGesture(gd, new GestureResultCallback() {
+                @Override
+                public void onCompleted(GestureDescription gestureDescription) {
+                    Ui.toast(AutoClickService.this, "Bấm thử OK tại (" + tx + ", " + ty + ")");
+                }
+                @Override
+                public void onCancelled(GestureDescription gestureDescription) {
+                    Ui.toast(AutoClickService.this, "Bấm thử bị hủy (có cảm ứng khác đang chạm?)");
+                }
+            }, handler);
+            Log.d(TAG, "test tap x=" + tx + " y=" + ty + " ok=" + ok);
+            return ok;
+        } catch (Exception e) {
+            Log.d(TAG, "test tap error " + e);
+            return false;
         }
     }
 

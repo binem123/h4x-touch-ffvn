@@ -30,6 +30,7 @@ public class AutoClickActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = getSharedPreferences(AutoClickService.PREFS, MODE_PRIVATE);
+        AutoClickService.migrateDefaults(prefs);
 
         ScrollView scroll = Ui.scrollScreen(this);
         LinearLayout content = Ui.content(this, scroll);
@@ -91,6 +92,15 @@ public class AutoClickActivity extends Activity {
             Ui.toast(this, "Đã xóa vị trí bấm");
             refresh();
         });
+        Ui.addButton(this, posCard, "Bấm thử tại vị trí", false, v -> {
+            AutoClickService s = AutoClickService.get();
+            if (s == null) {
+                Ui.toast(this, "Bật dịch vụ Trợ năng trước");
+                return;
+            }
+            boolean ok = s.testTap();
+            Ui.toast(this, ok ? "Đã gửi 1 cú bấm thử — xem thông báo kết quả" : "Không gửi được — thử tắt/bật lại Trợ năng");
+        });
         TextView posHint = Ui.hint(this,
                 "Mở Free Fire VN ở màn hình chơi (ngang), kéo vòng ngắm vào nút Keo / Gloo Wall rồi thả tay.");
         posHint.setPadding(0, Ui.dp(this, 6), 0, 0);
@@ -114,7 +124,7 @@ public class AutoClickActivity extends Activity {
 
         Ui.addButton(this, speedCard, "Lưu tốc độ", true, v -> saveSpeed());
         TextView speedHint = Ui.hint(this,
-                "Tối đa 100ms, tối thiểu 0.001ms. Android làm tròn thao tác chạm tối thiểu ~1ms; nhịp nhỏ hơn thời gian chạm sẽ bấm nối tiếp ngay khi nhả.");
+                "Nhịp nhỏ hơn thời gian chạm sẽ bấm nối tiếp ngay khi nhả. Trong game, cú chạm luôn được giữ tối thiểu 8ms để game kịp nhận (giá trị nhỏ hơn 8ms vẫn được lưu nhưng khi bấm sẽ làm tròn lên 8ms).");
         speedHint.setPadding(0, Ui.dp(this, 6), 0, 0);
         speedCard.addView(speedHint);
 
